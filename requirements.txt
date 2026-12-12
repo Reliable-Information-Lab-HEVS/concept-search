@@ -1,0 +1,11 @@
+# Python 3.12. On a GPU machine install the CUDA build of torch first (https://pytorch.org).
+torch>=2.5
+sentence-transformers>=3.0
+bertopic>=0.17
+umap-learn>=0.5
+hdbscan>=0.8
+scikit-learn>=1.5
+pandas>=2.2
+pyarrow>=16
+numpy>=1.26
+plotly>=5

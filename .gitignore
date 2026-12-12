@@ -1,0 +1,15 @@
+# data and run outputs stay local (large; commit only on purpose)
+data/
+results/
+# local / superseded files
+__pycache__/
+*.docx
+~$*
+CLAUDE.md
+keywords.txt
+run_pipeline.sh
+minimal_apertus_search_script/cispa_50.json
+minimal_apertus_search_script/__pycache__/
+# never commit keys
+.env
+*api_key*
