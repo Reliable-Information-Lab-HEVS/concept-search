@@ -1,0 +1,33 @@
+{
+  "topic": 9,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"zero-knowledge proof\"\nKnown variants of the seed (already searched): \"Zero-Knowledge-Beweis\", \"preuve à divulgation nulle\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\ndoi, journal, acm, pp, symposium, micali silvio, siam, journal acm, cryptology, proceedings\n\n8 example paragraphs from the cluster (100 paragraphs in total, from 28 documents):\n[1] (en) 9. ^ a b Groth, J; Kohlweiss, M (14 April 2015). \"One-Out-of-Many Proofs: Or How to Leak a Secret and Spend a Coin\". Annual International Conference on the Theory and Applications of Cryptographic Techniques. Lecture Notes in Computer Science. Berlin, Heidelberg: EUROCRYPT 2015. 9057: 253–280. doi:10.1007/978-3-662-46803-6_9. ISBN 978-3-662-46802-9.\n[2] (en) 6. ^ Goldwasser, S.; Micali, S.; Rackoff, C. (1989), \"The knowledge complexity of interactive proof systems\", SIAM Journal on Computing (Philadelphia: Society for Industrial and Applied Mathematics) 18 (1): 186–208, doi:10.1137/0218012, ISSN 1095-7111\n[3] (en) - Goldwasser, S.; Micali, S.; Rackoff, C. (1989), \"The knowledge complexity of interactive proof systems\" (PDF), SIAM Journal on Computing (Philadelphia: Society for Industrial and Applied Mathematics) 18 (1): 186–208, doi:10.1137/0218012, ISSN 1095-7111\n[4] (en) Groth, J; Lu, S; (2007) A ton-interactive shuffle with pairing based verifiability. In: Kurosawa, K, (ed.) ADVANCES IN CRYPTOLOGY - ASIACRYPT 2007. (pp. 51 - 67). SPRINGER-VERLAG BERLIN Full text not available from this repository.\n[5] (en) - Mouris, Dimitris; Tsoutsos, Nektarios Georgios (2021). \"Zilch: A Framework for Deploying Transparent Zero-Knowledge Proofs\". IEEE Transactions on Information Forensics and Security. 16: 3269–3284. doi:10.1109/TIFS.2021.3074869. ISSN 1556-6021.\n[6] (en) 6. ^ Goldreich, Oded (1985). \"A zero-knowledge proof that a two-prime moduli is not a Blum integer\". Unpublished manuscript. 7. ^ Goldreich, Oded; Micali, Silvio; Wigderson, Avi (1991). \"Proofs that yield nothing but their validity\". Journal of the ACM 38 (3): 690–728. doi:10.1145/116825.116852.\n[7] (en) - Wu, Huixin; Wang, Feng (2014). \"A Survey of Noninteractive Zero Knowledge Proof System and Its Applications\". The Scientific World Journal 2014: 1–7. doi:10.1155/2014/560484. PMC 4032740. PMID 24883407.\n[8] (en) Goldreich, O., S. Micali and A. Wigderson, “How to Play any Mental Game or A Completeness Theorem for Distributed Protocols with Honest Majority.” Proceedings of the 19th Symposium on Theory of Computing, pp. 218-229, May 1987. This paper shows the utility of zero-knowledge proofs for cryptographic protocols. It gives an efficient compiler that takes any protocol which is private and secure for honest, reliable parties, and transforms it into one which is private and secure even if a third of the participants are deviating from the protocol in an arbitrary malicious and collaborative manner.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"zero-knowledge proof\" itself or its known variants (\"Zero-Knowledge-Beweis\", \"preuve à divulgation nulle\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Zero-Knowledge Proofs in Cryptography\",\n  \"description\": \"The cluster contains academic papers and proceedings discussing zero-knowledge proofs, their theoretical foundations, and applications in cryptography.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"interactive proof systems\",\n    \"noninteractive zero knowledge proof\",\n    \"cryptographic protocols with zero-knowledge\",\n    \"Micali Silvio\",\n    \"EUROCRYPT 2015\",\n    \"SIAM Journal on Computing\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 117,
+    "prompt_tokens": 1371,
+    "total_tokens": 1488,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "parsed": {
+    "label": "Zero-Knowledge Proofs in Cryptography",
+    "description": "The cluster contains academic papers and proceedings discussing zero-knowledge proofs, their theoretical foundations, and applications in cryptography.",
+    "is_noise": false,
+    "search_terms": [
+      "interactive proof systems",
+      "cryptographic protocols with zero-knowledge",
+      "Micali Silvio",
+      "EUROCRYPT 2015",
+      "SIAM Journal on Computing"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "noninteractive zero knowledge proof"
+    ]
+  },
+  "seconds": 31.7
+}

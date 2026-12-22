@@ -1,0 +1,13 @@
+2026-12-11 21:57:26,803 INFO query='Drohnenabwehr' mode=all languages=all excluded datasets=['stackv2-edu', 'starcoder', 'starcoder-extras']: 905 matching documents (exact count)
+2026-12-11 21:57:26,809 INFO reachable ranks 1..905; page size 20; 10 main sample positions
+2026-12-11 21:57:27,744 INFO page 0 (ranks 1-20): 20 hits, 20 new -> 20/200 docs
+2026-12-11 21:57:29,674 INFO page 4 (ranks 81-100): 20 hits, 20 new -> 40/200 docs
+2026-12-11 21:57:31,503 INFO page 9 (ranks 181-200): 20 hits, 20 new -> 60/200 docs
+2026-12-11 21:57:33,376 INFO page 13 (ranks 261-280): 20 hits, 20 new -> 80/200 docs
+2026-12-11 21:57:35,440 INFO page 18 (ranks 361-380): 20 hits, 20 new -> 100/200 docs
+2026-12-11 21:57:37,453 INFO page 23 (ranks 461-480): 20 hits, 20 new -> 120/200 docs
+2026-12-11 21:57:39,422 INFO page 27 (ranks 541-560): 20 hits, 20 new -> 140/200 docs
+2026-12-11 21:57:41,211 INFO page 32 (ranks 641-660): 20 hits, 20 new -> 160/200 docs
+2026-12-11 21:57:43,312 INFO page 36 (ranks 721-740): 20 hits, 20 new -> 180/200 docs
+2026-12-11 21:57:45,264 INFO page 41 (ranks 821-840): 20 hits, 20 new -> 200/200 docs
+2026-12-11 21:57:46,289 INFO run batch_n200 done: 200 docs saved to data/raw/drohnenabwehr/batch_n200.jsonl.gz

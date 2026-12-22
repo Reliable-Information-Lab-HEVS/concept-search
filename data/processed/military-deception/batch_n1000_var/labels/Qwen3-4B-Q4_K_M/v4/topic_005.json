@@ -1,0 +1,33 @@
+{
+  "topic": 5,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"military deception\"\nKnown variants of the seed (already searched): \"Täuschung\", \"Tarnung\", \"decoy\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nale, towed, missile, missiles, systems, radar, aircraft, torpedo, bae, optic\n\n8 example paragraphs from the cluster (139 paragraphs in total, from 37 documents):\n[1] (en) Anti-radiation missiles help neutralize hostile airspaces and take out the enemy's ability to defend itself in advance. The Air Force said, \"Coalition forces in Operation Desert Storm operated 'at will' over Iraq and Kuwait after gaining control of the EM spectrum early in the war.\"\n[2] (en) The contract modification, which incorporates spare components, is to supply improved naval floor ship protection in opposition to fashionable superior torpedoes in help of the Navy’s Undersea Defensive Warfare Program workplace.\n[3] (en) Military Technical Institute has produced modernization program for Oganj M-77. Oganj to use many different rockets including Grad 122mm and Oganj 128mm. As part of modernization new rocket 128mm with range of 50 km and better CEP will be produced by Krušik. For the needs of the Serbian Army, the process of modernization of the existing Oganj M-77 weapons has begun in order to switch to modern digitalized technology, which enables the tool service to occupy a firing position, act and leave it in 3 minutes without getting out of the vehicle. It used to take 26 minutes to occupy a firing positio …\n[4] (en) Traditionally, most military weapons were made from metal, making them bulky and expensive to assemble. But as plastic has gained more utility in military weapon manufacturing, weaponry components are lighter and abrasion resistant. As a result, plastic is now used to manufacture a range of high-precision weapon parts.\n[5] (en) lot 9 mald-j A Raytheon MALD-J attached to the pylon of a B-52. The US Air Force just offered Raytheon $118 million for a contract to provide Lot 9 Miniature Air Launched Decoy Jammers (MALD-J) to support their aircraft, UPI reports\n[6] (en) The contract to supply the Mk59 naval floating corner reflector decoy system is valued at $41.7 million over the next five years and will see the decoy system fitted to U.S. frigates/destroyers. Ground Based Ballistic Missile Defence Systems Market Report 2016-2026\n[7] (en) These are America’s most intense electronic weapons The fire-optic towed decoy can lure missiles away by becoming the target. (photo: BAE brochure) The AN/ALE-55 fibre-optic decoy is towed behind to protect fighters, bombers, and transport aircraft from radio frequency-related threats, such as an incoming missile’s tracking on the aircraft. More from Business Insider: Do Not Sell My Personal Information\n[8] (en) Anti-radiation missiles rarely receive the main beam of radars, but most of the time only undesired side lobes. Any decoy needs to begin to emulate this main lobe/side lobe pattern realistically and can decoy the ARM in a moment when the real radar is temporarily shut down. The radar doesn't necessarily need to be shut down till the ARM's impact if the ARM seems to be locked on the decoy emitter.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"military deception\" itself or its known variants (\"Täuschung\", \"Tarnung\", \"decoy\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Military Deception and Countermeasures\",\n  \"description\": \"The cluster discusses military deception techniques, anti-radiation missiles, radar systems, and countermeasures used in warfare.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"anti-radiation missiles\",\n    \"radar decoy systems\",\n    \"towed decoy\",\n    \"MALD-J\",\n    \"ALE-55\",\n    \"Undersea Defensive Warfare Program\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 111,
+    "prompt_tokens": 1117,
+    "total_tokens": 1228,
+    "prompt_tokens_details": {
+      "cached_tokens": 118
+    }
+  },
+  "parsed": {
+    "label": "Military Deception and Countermeasures",
+    "description": "The cluster discusses military deception techniques, anti-radiation missiles, radar systems, and countermeasures used in warfare.",
+    "is_noise": false,
+    "search_terms": [
+      "anti-radiation missiles",
+      "MALD-J",
+      "ALE-55",
+      "Undersea Defensive Warfare Program"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "radar decoy systems",
+      "towed decoy"
+    ]
+  },
+  "seconds": 21.3
+}

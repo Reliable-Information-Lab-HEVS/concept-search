@@ -1,0 +1,33 @@
+{
+  "topic": 64,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"GPS spoofing\"\nKnown variants of the seed (already searched): \"GNSS jamming\", \"GPS-Störung\", \"brouillage GPS\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nhet, van, kan, een, valse, falske, locatie, af, te, locaties\n\n3 example paragraphs from the cluster (13 paragraphs in total, from 3 documents):\n[1] (nld) Valse GPS-locaties kunnen worden gebruikt voor kwaadaardige doeleinden, zoals het plegen van fraude, het verspreiden van valse informatie of het omzeilen van locatiegebaseerde beperkingen. Het is essentieel om valse GPS-locaties te detecteren om dit soort activiteiten te voorkomen en persoonlijke informatie te beschermen.\n[2] (en) Com detectar ubicacions GPS falses? Millor solució el 2023 The global positioning system (GPS) has become an essential technology in our daily lives. It’s used in navigation systems, location-based services, and tracking devices. However, with the rise of location-based apps and services, the possibility of fake GPS locations has also increased. In this article, we’ll take a look at some of the methods that can be used to detect fake GPS locations.\n[3] (dan) Folk kan forfalske deres placering ved hjælp af GPS-spoofing-apps som f.eks Aimerlab MobiGo, jailbreaking eller rooting-enheder, vpn som NordVPN, Wi-Fi spoofing og emulatorer. 2. Hvorfor er det vigtigt at opdage falske GPS-positioner?\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"GPS spoofing\" itself or its known variants (\"GNSS jamming\", \"GPS-Störung\", \"brouillage GPS\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"False GPS Locations and Detection\",\n  \"description\": \"The cluster discusses the use of fake GPS locations for malicious purposes and methods to detect them.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"valse GPS-locaties\",\n    \"falske GPS-positioner\",\n    \"GPS spoofing apps\",\n    \"Aimerlab MobiGo\",\n    \"jailbreaking\",\n    \"Wi-Fi spoofing\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 107,
+    "prompt_tokens": 736,
+    "total_tokens": 843,
+    "prompt_tokens_details": {
+      "cached_tokens": 120
+    }
+  },
+  "parsed": {
+    "label": "False GPS Locations and Detection",
+    "description": "The cluster discusses the use of fake GPS locations for malicious purposes and methods to detect them.",
+    "is_noise": false,
+    "search_terms": [
+      "valse GPS-locaties",
+      "falske GPS-positioner",
+      "Aimerlab MobiGo",
+      "jailbreaking",
+      "Wi-Fi spoofing"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "GPS spoofing apps"
+    ]
+  },
+  "seconds": 15.9
+}

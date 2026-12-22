@@ -1,0 +1,13 @@
+2026-12-11 22:53:04,822 INFO query='Patriot air defence' mode=phrase languages=all excluded datasets=['stackv2-edu', 'starcoder', 'starcoder-extras']: 6232 matching documents (exact count)
+2026-12-11 22:53:04,831 INFO reachable ranks 1..6232; page size 100; 10 main sample positions
+2026-12-11 22:53:07,043 INFO page 0 (ranks 1-100): 100 hits, 100 new -> 100/1000 docs
+2026-12-11 22:53:10,197 INFO page 6 (ranks 601-700): 100 hits, 100 new -> 200/1000 docs
+2026-12-11 22:53:12,850 INFO page 12 (ranks 1201-1300): 100 hits, 100 new -> 300/1000 docs
+2026-12-11 22:53:15,576 INFO page 18 (ranks 1801-1900): 100 hits, 100 new -> 400/1000 docs
+2026-12-11 22:53:18,752 INFO page 25 (ranks 2501-2600): 100 hits, 100 new -> 500/1000 docs
+2026-12-11 22:53:21,615 INFO page 31 (ranks 3101-3200): 100 hits, 100 new -> 600/1000 docs
+2026-12-11 22:53:24,602 INFO page 37 (ranks 3701-3800): 100 hits, 100 new -> 700/1000 docs
+2026-12-11 22:53:27,704 INFO page 44 (ranks 4401-4500): 100 hits, 100 new -> 800/1000 docs
+2026-12-11 22:53:31,059 INFO page 50 (ranks 5001-5100): 100 hits, 100 new -> 900/1000 docs
+2026-12-11 22:53:34,461 INFO page 56 (ranks 5601-5700): 100 hits, 100 new -> 1000/1000 docs
+2026-12-11 22:53:35,479 INFO run batch_n1000 done: 1000 docs saved to data/raw/patriot-air-defence/batch_n1000.jsonl.gz

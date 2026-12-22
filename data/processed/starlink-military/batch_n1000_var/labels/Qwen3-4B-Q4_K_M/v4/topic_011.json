@@ -1,0 +1,32 @@
+{
+  "topic": 11,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"Starlink military\"\nKnown variants of the seed (already searched): \"Starlink Ukraine\", \"satellite internet war\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\ndogecoin, binance, positive, coin, vil, bitstream, negative, og, jeg, code copy\n\n4 example paragraphs from the cluster (9 paragraphs in total, from 4 documents):\n[1] (en) Binance, the world’s largest doge coin exchange Binance is the largest exchange in the world. Dogecoin is also the most traded coin on Binance. If you sign up for Binance through the invitation link above, you will receive a lifetime 20% discount on all Binance coin transaction fees.\n[2] (en) Bitcoin, not dog coin. https://t.co/2y70XyNRrW Money can not make it on memes alone. https://t.co/D7OFB0WEoh Good write-up on potential privacy issues with Clubhouse. I myself installed it on an otherwise empty phone I use fâ€¦ https://t.co/zx9WhQ1tNn\n[3] (en) Scan the QR code or copy the address below into your wallet to send some Ethereum to The Bitstream Donate Dogecoin to The Bitstream Scan the QR code or copy the address below into your wallet to send some Dogecoin to The Bitstream Donate Monero to The Bitstream Scan the QR code or copy the address below into your wallet to send some Monero to The Bitstream\n[4] (dan) Men i Dogecoins tilfælde er Elon Musks ord vigtigere end negative eller positive signaler. Jeg tror, at hvis Dogecoin modtages fra Starlink-projektet, vil udsigten til Dogecoin være lys, og det vil være en stor velsignelse~ [Kilde] Dogecoin gode nyheder Elon Musk Starlink Ukraine revitalisering markedspris prognose|Writer Dream Capitalist\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"Starlink military\" itself or its known variants (\"Starlink Ukraine\", \"satellite internet war\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Starlink and Dogecoin\",\n  \"description\": \"The cluster discusses the relationship between Starlink and Dogecoin, including financial transactions, exchanges, and related news.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Dogecoin Starlink\",\n    \"Binance Dogecoin\",\n    \"Bitstream Dogecoin\",\n    \"Dogecoin Ukraine\",\n    \"Starlink Dogecoin\",\n    \"Dogecoin donation\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 111,
+    "prompt_tokens": 787,
+    "total_tokens": 898,
+    "prompt_tokens_details": {
+      "cached_tokens": 113
+    }
+  },
+  "parsed": {
+    "label": "Starlink and Dogecoin",
+    "description": "The cluster discusses the relationship between Starlink and Dogecoin, including financial transactions, exchanges, and related news.",
+    "is_noise": false,
+    "search_terms": [
+      "Dogecoin Starlink",
+      "Binance Dogecoin",
+      "Bitstream Dogecoin",
+      "Dogecoin Ukraine",
+      "Starlink Dogecoin",
+      "Dogecoin donation"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": []
+  },
+  "seconds": 17.0
+}

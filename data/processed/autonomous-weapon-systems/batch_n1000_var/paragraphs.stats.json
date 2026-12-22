@@ -1,0 +1,45 @@
+{
+  "input": [
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/autonomous-weapon-systems/batch_n1000.jsonl.gz",
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/autonome-waffensysteme/batch_n200.jsonl.gz"
+  ],
+  "query": "autonomous weapon systems",
+  "variants": [
+    "autonome Waffensysteme"
+  ],
+  "keyword_regex": "(?<!\\w)autonomous\\W+weapon\\W+systems(?:s|es)?(?!\\w)|(?<!\\w)autonome\\W+waffensysteme(?:s|es)?(?!\\w)",
+  "docs": 1200,
+  "docs_per_query": {
+    "autonomous weapon systems": 1000,
+    "autonome Waffensysteme": 200
+  },
+  "docs_without_keyword_in_text": 2,
+  "paragraphs_split": 11264,
+  "paragraphs_junk": 45,
+  "paragraphs_selected": 4943,
+  "duplicates_dropped": 1010,
+  "paragraphs_saved": 3933,
+  "role_counts": {
+    "neighbor": 2060,
+    "keyword": 1873
+  },
+  "median_chars": 411,
+  "max_chars": 1500,
+  "languages": {
+    "en": 3291,
+    "deu": 624,
+    "ita": 7,
+    "en,de": 3,
+    "en,es": 2,
+    "fra": 2,
+    "eng": 2,
+    "jpn": 2
+  },
+  "params": {
+    "MIN_CHARS": 200,
+    "MAX_CHARS": 1500,
+    "MIN_KEEP": 40,
+    "MIN_ALPHA": 0.5,
+    "neighbors": 1
+  }
+}

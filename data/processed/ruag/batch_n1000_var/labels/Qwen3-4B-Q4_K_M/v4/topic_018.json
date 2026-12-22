@@ -1,0 +1,33 @@
+{
+  "topic": 18,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"RUAG\"\nKnown variants of the seed (already searched): \"RUAG MRO\", \"RUAG International\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nelement, logo, elemento, cartouche, variante, image, colour, text, corporate design, principle\n\n8 example paragraphs from the cluster (69 paragraphs in total, from 10 documents):\n[1] (en) Logo – versions The word and figurative marks The RAUG logo consists of a word mark and a figurative mark. Both elements form the logo's standard versions. In contrast to the word mark, the figurative mark can be used separately in individual cases.\n[2] (fra) Cartouche RUAG – Flexibilitét Le cartouche RUAG est l'élément de style le plus marquant de l'identité visuelle de RUAG. La variété des utilisations possibles permet de disposer d'un système graphique vivant tout en garantissant la reconnaissance de la marque dans tous les domaines de la communication.\n[3] (en) OUR DESIGN PRINCIPLE The RUAG design principle is consistently derived from the RUAG logo. It forms the visual framework and a system for the design of all company media. The RUAG element renders the dynamic quality of the RUAG logo into a design imagery and ensures a recognisable, distinctive and consistent brand look. The RUAG element is the bearer of both the brand logo and text information.\n[4] (deu) RUAG Element – Farbe, Füllung Das RUAG Element kann einfarbig, zweifarbig oder mit einem Bildmotiv eingesetzt werden. Einfarbig weisse Variante Der untere Teil kann mit einer Transparenz von 85% eingesetzt werden. Dann muss Text platziert werden.\n[5] (ita) Elemento RUAG - colore, riempimento L’elemento RUAG può essere impiegato con un colore solo, con due colori o con un soggetto. Variante bianca monocolore La parte inferiore può essere utilizzata con una trasparenza dell'85%. Il testo deve poi essere posizionato.\n[6] (en) Greyscale pictograms may be used for greyscale applications. The following pictograms are not part of the standard set and were considered for the RUAG season's greetings card. The card depicts RUAG's main fields: land, air and space.\n[7] (en) OUR BASIC ELEMENTS Five basic elements form the basis for our design and are the starting point for all design applications. 1. RUAG brandOur brand logo and slogan 2. Colour codeOur company colours 3. TypographyOur typography 4. Design principleOur design principle 5. Imagery and messageOur Imagery Download basic elements Here you will find more in-depth information.\n[8] (en) The images in the Product category are subdivided into the following sections: 1.1 Production and services These are all motifs that show the manufacturing of products or the delivery of services by RUAG (with or without people in the image). Here we differentiate between long-shot takes (entire product with lots of surroundings) and close-ups (product details, close to the person and product).\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"RUAG\" itself or its known variants (\"RUAG MRO\", \"RUAG International\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Corporate Design Elements\",\n  \"description\": \"The cluster focuses on the visual identity and design principles of RUAG, including logos, color schemes, and design elements used in corporate communication.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"RUAG logo\",\n    \"corporate design principles\",\n    \"elemento RUAG\",\n    \"RUAG color code\",\n    \"design imagery\",\n    \"brand identity visual elements\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 106,
+    "prompt_tokens": 1042,
+    "total_tokens": 1148,
+    "prompt_tokens_details": {
+      "cached_tokens": 112
+    }
+  },
+  "parsed": {
+    "label": "Corporate Design Elements",
+    "description": "The cluster focuses on the visual identity and design principles of RUAG, including logos, color schemes, and design elements used in corporate communication.",
+    "is_noise": false,
+    "search_terms": [
+      "corporate design principles",
+      "design imagery",
+      "brand identity visual elements"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "RUAG logo",
+      "elemento RUAG",
+      "RUAG color code"
+    ]
+  },
+  "seconds": 19.5
+}

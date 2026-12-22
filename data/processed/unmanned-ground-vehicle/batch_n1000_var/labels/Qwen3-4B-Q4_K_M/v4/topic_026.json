@@ -1,0 +1,32 @@
+{
+  "topic": 26,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"unmanned ground vehicle\"\nKnown variants of the seed (already searched): \"UGV\", \"Bodenroboter\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\npoints, tour, sampling, point, mislabeled, sampled, uav, visited, probability, number\n\n2 example paragraphs from the cluster (47 paragraphs in total, from 2 documents):\n[1] (en) The length of any path that visits three non-overlapping disks of radius r is at least 0.4786r. Thus when the MIS contains more than 3 disks, we get T*≧0.4786r. Therefore, for small E. The total cost of the method above is then bound by the cost of an optimal sampling algorithm. Specifically, let C* be the cost of the optimal algorithm for sampling the disks. Therefore, C*≧len(τ*)+N*·C_{g }where τ* is the optimal tour visiting all disks, and N* is the minimum number of sample locations such that each disk has at least one sample location.\n[2] (en) We present a distance metric based upon the notion of minimum-cost injective mappings between sets. Our function satisfies metric properties as long as the cost of the minimum mappings is derived from a semimetric, for which the triangle inequality is not necessarily satisfied. We show that the Jaccard distance (alternatively biotope, Tanimoto, or(More)\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"unmanned ground vehicle\" itself or its known variants (\"UGV\", \"Bodenroboter\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Disk Sampling and Tour Optimization\",\n  \"description\": \"The paragraphs discuss algorithms for optimizing the sampling and touring of multiple disks with minimum cost and probability constraints.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"disk sampling algorithm\",\n    \"minimum cost tour\",\n    \"non-overlapping disks\",\n    \"sample locations optimization\",\n    \"injective mappings distance\",\n    \"Jaccard distance metric\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 101,
+    "prompt_tokens": 666,
+    "total_tokens": 767,
+    "prompt_tokens_details": {
+      "cached_tokens": 114
+    }
+  },
+  "parsed": {
+    "label": "Disk Sampling and Tour Optimization",
+    "description": "The paragraphs discuss algorithms for optimizing the sampling and touring of multiple disks with minimum cost and probability constraints.",
+    "is_noise": false,
+    "search_terms": [
+      "disk sampling algorithm",
+      "minimum cost tour",
+      "non-overlapping disks",
+      "sample locations optimization",
+      "injective mappings distance",
+      "Jaccard distance metric"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": []
+  },
+  "seconds": 13.8
+}

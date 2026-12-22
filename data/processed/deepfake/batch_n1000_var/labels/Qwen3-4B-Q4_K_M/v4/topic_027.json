@@ -1,0 +1,33 @@
+{
+  "topic": 27,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"deepfake\"\nKnown variants of the seed (already searched): \"synthetic media\", \"Desinformation\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nkim, joo, joo ha, kim joo, th, sponsored, dubs, detect fakes, yoon, ai yoon\n\n8 example paragraphs from the cluster (94 paragraphs in total, from 8 documents):\n[1] (tha) นี่คือ จิม เมสกิเมน ลองจำหน้าตาของเขาให้ดี ๆ ก่อนที่จะมาดูว่าเขาเปลี่ยนเป็นใครบ้าง จอห์น มัลโควิช โคลิน เฟิร์ธ โรเบิร์ต เดอ นีโร ทอมมี ลี โจนส์ นิก ออฟเฟอร์แมน จอร์จ คลูนีย์ คริสโตเฟอร์ วัลเคน แอนโธนี ฮอปกินส์\n[2] (tha) ความน่าขนพองอยู่ที่แม้ว่าการใช้ Deepfake โดยมากจะเป็นไปในเชิงเสียดสีล้อเลียน หรือสร้างเป็นตัวอย่างเตือนให้ระวังถึงภัยของมัน แต่ว่าบางกรณีก็เลยเถอะไปถึงขนาดเจตนาให้ดูท่าเกิดเรื่องจริง พวกเราสามารถประสบพบเห็นการนำ Deepfake ไปใช้ประโยชน์สำหรับเพื่อการเมืองระหว่างชาติ ผ่านการบิดเบือนเนื้อหาเกี่ยวกับการบ้านการเมือง เศรษฐกิจ หรือเรื่องราวในประเทศต่างๆ\n[3] (tha) ---วิดีโอบารัค โอบามา ถูกปลอมการพูด ท่าทาง ด้วย Deepfake--- แม้ว่า Deepfake ดูจะเป็นเทคโนโลยีผู้ร้ายที่ถูกใช้เพื่อสร้างความบิดเบือน หลอกลวง หรือล่วงละเมิด แต่ในความเป็นจริงแล้ว Deepfake ก็สามารถนำมาสร้างประโยชน์ได้เช่นกัน อาทิ การใช้ Deepfake ในการหาเสียงของประธานาธิบดีคนล่าสุดของเกาหลีใต้ Yoon Suk-yeol (ยุน ซอก ยอน) ซึ่งในระหว่างการหาเสียงเพื่อชิงตำแหน่งประธานาธิบดีเกาหลีใต้นั้น เขาใช้วิธีหาเสียงด้วยเทคโนโลยี Deepfake ผ่านร่างอวตาร “AI Yoon” โดยเป็นการตอบคำถามต่าง ๆ ที่มีคนเข้ามาถามผ่านเว็บไซต์ส่วนตัว ผ่านร่างอวตารของเขาที่น้ำเสียง ท่าทาง เหมือนตัวจริงมาตอบคำถามสด ๆ ทุกประการ เป็นการใช้เทคโนโ …\n[4] (tha) เทคโนโลยีการตรวจจับ Deepfake เทคโนโลยี Deepfake ถูกพัฒนาขึ้นเรื่อย ๆ ยิ่งมีความเหมือนจริงและตรวจสอบยากขึ้น สำนักงานโครงการวิจัยขั้นสูงของกระทรวงกลาโหมสหรัฐ (DARPA) จึงต้องผลิตครื่องมือตรวจจับ Deepfake แบบอัตโนมัติ โดยจะสามารถประเมินความสมบูรณ์ของภาพถ่าย และวิดีโอโดยอัตโนมัติ เพื่อให้ข้อมูลแก่นักวิเคราะห์ รวมถึงเรียนรู้วิธีการสร้างเนื้อหาปลอม โดยโปรแกรมสามารถจับความไม่สอดคล้องกันของภาพและเสียงที่มีอยู่ได้\n[5] (tha) นายวลาดิสลาฟ ทุชคานอฟ หัวหน้านักวิทยาศาสตร์ข้อมูล แคสเปอร์สกี้ กล่าวว่า “Deepfake เป็นตัวอย่างสำคัญของเทคโนโลยีที่พัฒนาได้เร็วกว่าที่ผู้ใช้จะเข้าใจและสามารถจัดการความยุ่งยากได้ ด้วยเหตุนี้ deepfake จึงถูกมองว่าเป็นชุดเครื่องมือที่ใช้บิดเบือนข้อมูล เป็นความท้าทายสิ่งที่สังคมคิดว่าสามารถไว้วางใจได้”\n[6] (tha) ในปี 2565 ที่ผ่านมาพบว่า 66% ของผู้เชี่ยวชาญด้านความปลอดภัยทางไซเบอร์ประสบกับการโจมตีแบบ Deepfake ภายในองค์กรของตน ขณะที่นักวิจัยคาดการณ์ว่าภายในปี 2569 เนื้อหาออนไลน์มากถึง 90% อาจถูกสร้างขึ้นโดยการสังเคราะห์หรือปรุงแต่งใหม่โดยปราศจากความจริงอย่างยิ่งยวด\n[7] (tha) - สื่อที่แปล - แบรนด์ต่างๆสามารถใช้ผู้มีอิทธิพลในหลายภาษาได้ นี่คือตัวอย่างที่ยอดเยี่ยมของเดวิดเบ็คแฮม - ซึ่งอุปนิสัยของเขาจะดึงดูดความสนใจ แต่ข้อความนั้นได้รับการแปลอย่างถูกต้อง ในกรณีนี้พวกเขาใช้เสียงอื่น ๆ และเทคโนโลยี deepfake สำหรับการเคลื่อนไหวของปาก ... แต่พวกเขายังสามารถใช้ deepfake เพื่อแทนที่เสียงได้\n[8] (tha) Sponsored Ad ชมคลิป @siripatty มิจฉาชีพเดี๋ยวนี้ไปไกลแล้วเด้อ เปิดกล้องขยับแค่ปากบ่ได้ 55555555 #มิจฉาชีพ #จบตำรวจออนไลน์ #โหนกระแส #แก๊งคอลเซ็นเตอร์ #fyp ♬ เสียงต้นฉบับ - SiripattyTulyakul แต่แปลกตรงที่มีแค่ปากกับตาที่ขยับ ซึ่งไม่สอดคล้องกับรูปของใบหน้า นอกจากนี้ ผู้ใช้เฟซบุ๊ก \"Teerak Boonprecha\" หรือ พี่หลาม จิ๊กโก๋ไอที กูรูด้านไอทีชี่อดัง ก็ได้ออกมาแสดงความคิดเห็นเกี่ยวกับคลิปดังกล่าวด้วยเช่นกัน โดยได้เผยว่า \"ความก้าวหน้าของมิจฉาชีพคอลเซ็นเตอร์ ล่าสุดมาเป็นวิดีโอแชต ชวนเปิดกล้อง เปิดมาเป็นภาพตำรวจเลยจ้า แต่ตำรวจนั่งนิ่งเลยนะ ขยับแต่ปากพะงาบๆ มันคือ deepfake หรือ deepfake dubs ที่ทำให้ปากขยั …\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"deepfake\" itself or its known variants (\"synthetic media\", \"Desinformation\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Deepfake Technology and Its Implications\",\n  \"description\": \"The cluster discusses the use, detection, and impact of deepfake technology, including its applications in politics, media, and security.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"AI Yoon\",\n    \"detect fakes\",\n    \"deepfake dubs\",\n    \"th\",\n    \"kim joo\",\n    \"DARPA deepfake detection\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 107,
+    "prompt_tokens": 2109,
+    "total_tokens": 2216,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "parsed": {
+    "label": "Deepfake Technology and Its Implications",
+    "description": "The cluster discusses the use, detection, and impact of deepfake technology, including its applications in politics, media, and security.",
+    "is_noise": false,
+    "search_terms": [
+      "AI Yoon",
+      "detect fakes",
+      "th",
+      "kim joo"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "deepfake dubs",
+      "DARPA deepfake detection"
+    ]
+  },
+  "seconds": 41.4
+}

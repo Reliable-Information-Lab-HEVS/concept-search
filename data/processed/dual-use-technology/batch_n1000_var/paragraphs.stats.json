@@ -1,0 +1,53 @@
+{
+  "input": [
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/dual-use-technology/batch_n1000.jsonl.gz",
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/dual-use/batch_n200.jsonl.gz",
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/exportkontrolle/batch_n200.jsonl.gz",
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/double-usage/batch_n200.jsonl.gz"
+  ],
+  "query": "dual-use technology",
+  "variants": [
+    "Dual-Use",
+    "Exportkontrolle",
+    "double usage"
+  ],
+  "keyword_regex": "(?<!\\w)dual\\W+use\\W+technology(?:s|es)?(?!\\w)|(?<!\\w)dual\\W+use(?:s|es)?(?!\\w)|(?<!\\w)exportkontrolle(?:s|es)?(?!\\w)|(?<!\\w)double\\W+usage(?:s|es)?(?!\\w)",
+  "docs": 1596,
+  "docs_per_query": {
+    "dual-use technology": 1000,
+    "Dual-Use": 196,
+    "Exportkontrolle": 200,
+    "double usage": 200
+  },
+  "docs_without_keyword_in_text": 6,
+  "paragraphs_split": 14782,
+  "paragraphs_junk": 94,
+  "paragraphs_selected": 6843,
+  "duplicates_dropped": 560,
+  "paragraphs_saved": 6283,
+  "role_counts": {
+    "keyword": 3351,
+    "neighbor": 2932
+  },
+  "median_chars": 379,
+  "max_chars": 1500,
+  "languages": {
+    "en": 4382,
+    "deu": 1129,
+    "fra": 567,
+    "eng": 28,
+    "": 21,
+    "en,fr": 20,
+    "tha": 19,
+    "ita": 19,
+    "en,de": 14,
+    "pol": 12
+  },
+  "params": {
+    "MIN_CHARS": 200,
+    "MAX_CHARS": 1500,
+    "MIN_KEEP": 40,
+    "MIN_ALPHA": 0.5,
+    "neighbors": 1
+  }
+}

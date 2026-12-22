@@ -1,0 +1,33 @@
+{
+  "topic": 4,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"electronic identity\"\nKnown variants of the seed (already searched): \"E-ID\", \"identité électronique\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\ngesetz, identitat, vom, elektronische, damit, schweiz, dies, schweizer, staatlich, unternehmen\n\n8 example paragraphs from the cluster (136 paragraphs in total, from 24 documents):\n[1] (deu) Wenn du sämtliche Kritikpunkte und Fragen nachlesen möchtest, hat sie der Bund hier für dich zusammengefasst. Wie geht’s jetzt weiter? Der Gesetzentwurf wurde dem Parlament vorgelegt. Dieses muss ihn annehmen. Da sich im Vorfeld zahlreiche Interessengruppen gemeldet und die Vorlage kritisiert haben, dürfte wohl noch einiges an Arbeit auf die Verantwortlichen zukommen.\n[2] (deu) Die direkte Demokratie gehört zu den höchsten Gütern der Schweiz. Das Vertrauen in sie darf nicht länger durch unsichere und intransparente E-Voting-Systeme aufs Spiel gesetzt werden. Referendum Der geplante Kauf neuer Kampfjets ist ein Blankoscheck in der Höhe von 6 Milliarden Franken. Über die gesamte Lebensdauer kosten die Luxus-Kampfjets die Schweizer Bevölkerung gar ganze 24 Milliarden Franken. Das ist Geld, das schliesslich bei der Bildung oder bei der Bekämpfung des Klimawandels fehlen wird! Zusammen verhindern wir die Kampfjet-Milliarden!\n[3] (deu) Die 13-stellige AHV-Nummer (AHVN) wurde so konzipiert, dass sie umfassend eingesetzt werden kann. Sie ist eine nichtsprechende Nummer, lässt also keine Rückschlüsse auf die Person dahinter zu. Ohne Zugangsberechtigung zu Registern ist die Nummer nutzlos. Die AHVN ist weit verbreitet und bei der Bevölkerung akzeptiert, so dass sie sich als eindeutiger behördlicher Personenidentifikator eignet.\n[4] (en) de: Elektronische Reisepässe, Führerscheine, Visa oder Aufenthaltstitel – all das sind standardisierte eID-Dokumente. Wir bieten Lösungen, die aktuellste Mechanismen und Standards berücksichtigen. Sie wurden qualifiziert von akkreditierten Testlaboren und „compliance“-zertifiziert.\n[5] (deu) - Vorgesehen ist eine solche alternative Möglichkeit nur beim Sicherheitsniveau «niedrig», wobei der Bundesrat mit einer Verordnung noch Ausnahmen von dieser «Freiwilligkeit» vorsehen kann. - Bei den anderen Sicherheitsniveaus ist keine solche alternative Möglichkeit vorgesehen. Online-Dienste, welche die E-ID verwenden, können sich für jedes Sicherheitsniveau entscheiden.\n[6] (deu) Abbildung 2: Individuelle E-ID-Nummern pro Dienst Damit die Abfrage der AHVN13 für berechtigte Dienste dennoch möglich ist (vgl. Abbildung 1), sind weitere Massnahmen notwendig. Ein zusätzlicher Baustein in einem E-ID Ökosystem könnte auch die Einführung eines sektoriellen Identifikators sein, bei welchem mehrere berechtigte Dienste sich einen gemeinsamen Identifikator teilen. Die oben erwähnte Massnahme und weitere Vorschläge werden in zusätzlichen Artikeln vertieft betrachtet.\n[7] (deu) - Der Bund erklärt, bei der E-ID seien «die Vorschriften zum Datenschutz noch strenger als üblich». Inwiefern sind die Vorschriften strenger? Wie wird die Einhaltung dieser Vorschriften durch den Bund gewährleistet?\n[8] (deu) «Welche Äusserungen meinen Sie? Dass die E-ID von privaten Firmen herausgegeben wird. Oder die Aussage, dass die Nutzer ihre E-ID bei der UBS beziehen müssen. Solche Aussagen sind falsch. Wer eine E-ID will, muss diese beim Bund beantragen. Das Bundesamt für Polizei (Fedpol) gibt dann das Okay und übermittelt uns die Daten der Person. Diese Identitätsdaten müssen zudem beim Bund regelmässig aktualisiert werden. Der Staat alleine entscheidet, ob jemand eine E-ID beziehen kann oder nicht. Herausgabe und Datenhoheit liegen also beim Staat.»\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"electronic identity\" itself or its known variants (\"E-ID\", \"identité électronique\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Swiss Electronic Identity System\",\n  \"description\": \"The cluster discusses the Swiss electronic identity system, its implementation, legal framework, and implications for public services and data privacy.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"AHVN\",\n    \"E-ID Swiss\",\n    \"Bundesamt für Polizei\",\n    \"gesetz Schweiz\",\n    \"E-ID Schweiz\",\n    \"E-ID Verordnung\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 109,
+    "prompt_tokens": 1395,
+    "total_tokens": 1504,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "parsed": {
+    "label": "Swiss Electronic Identity System",
+    "description": "The cluster discusses the Swiss electronic identity system, its implementation, legal framework, and implications for public services and data privacy.",
+    "is_noise": false,
+    "search_terms": [
+      "AHVN",
+      "Bundesamt für Polizei",
+      "gesetz Schweiz"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "E-ID Swiss",
+      "E-ID Schweiz",
+      "E-ID Verordnung"
+    ]
+  },
+  "seconds": 27.2
+}

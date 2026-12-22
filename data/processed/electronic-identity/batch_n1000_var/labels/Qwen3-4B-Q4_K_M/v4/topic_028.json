@@ -1,0 +1,33 @@
+{
+  "topic": 28,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"electronic identity\"\nKnown variants of the seed (already searched): \"E-ID\", \"identité électronique\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\npassword, secret phrase, phrase, select, secret, click, new password, modes, continue, keys\n\n8 example paragraphs from the cluster (29 paragraphs in total, from 9 documents):\n[1] (en) Figure 2: Activation using eID number and document number 4. You will now be asked to create a password for the first time, as can be seen in Figure 3. Type in a new password and confirm the password by typing the new password again in the next text-field. Make sure that the new password contains both letters and numbers. Finally click on 'Apply' to log in.\n[2] (en) - If you entered your secret phrase or text response code correctly, the system will generate a new password for you. Please note that if your previous password had expired, you may need to wait 45 minutes before you can access your accounts again.\n[3] (en) This is how you create a copy of your key: - Open the menu OpenPGP - select Key management - find your key from the list - right-click your key - select Export keys to file - Click the button Export secret keys and choose where you want to save the copy of the keys. .\n[4] (en) Why doesn't my e-ID password work? This page shows some of the most common reasons an e-ID password will not work and how you can fix them. Changing your e-ID password. Your e-ID password must be changed every 60 days. Those wanting or needing to change their password should begin that process by reviewing the applicable rules for passwords.\n[5] (en) e-ID - Why doesn't my password work? Your password may be expired. (Have you changed your password in the last 365 days?) Have you changed your password in the last year? If not, your e-ID may have expired. But don't worry! Updating your password is easy. Instructions can be found here: e-ID - Changing your e-ID password\n[6] (en) CSSCurrent en:Update from v4.10.0 to v5.0.0 Important Update Notes Introduction of 'Security Modes' Until now users could decide between QUICK or the One-Time-Password mode in order to protect a Cryptshare Transfer. This update unifies these modes under the term 'Security Mode' and introduces the new mode 'Electronic Identity (eID)'.\n[7] (en) - Style #1 has only \"Username\" and \"Password\" fields, based on your version of Windows as in the above indicated login formats. - Style #2 has a \"User name\", \"Password,\" and Domain fields. This style login box permits inputting your e-ID in the \"User Name\" field and the JMUAD in the \"Domain\" field.\n[8] (en) If you are not yet familiar with encrypting a public key, please read the general instructions on encryption methods. If your private key is lost or becomes corrupted that will inevitably lead to no longer being able to access any material encrypted with it and the electronic identity connected to the key becoming unusable. For this reason, it is very important that you take very good care of your key. You should create a copy of all of your own keys immediately after creating them and store them in a safe location, such as a safety deposit box.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"electronic identity\" itself or its known variants (\"E-ID\", \"identité électronique\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Electronic Identity and Password Management\",\n  \"description\": \"The cluster focuses on the creation, management, and issues related to electronic identity and passwords.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"e-ID password\",\n    \"secret phrase\",\n    \"key management\",\n    \"security modes\",\n    \"public key encryption\",\n    \"password expiration\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 91,
+    "prompt_tokens": 1085,
+    "total_tokens": 1176,
+    "prompt_tokens_details": {
+      "cached_tokens": 113
+    }
+  },
+  "parsed": {
+    "label": "Electronic Identity and Password Management",
+    "description": "The cluster focuses on the creation, management, and issues related to electronic identity and passwords.",
+    "is_noise": false,
+    "search_terms": [
+      "secret phrase",
+      "key management",
+      "security modes",
+      "public key encryption",
+      "password expiration"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "e-ID password"
+    ]
+  },
+  "seconds": 19.3
+}

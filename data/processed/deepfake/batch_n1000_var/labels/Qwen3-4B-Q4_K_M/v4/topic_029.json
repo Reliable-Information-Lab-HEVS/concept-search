@@ -1,0 +1,33 @@
+{
+  "topic": 29,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"deepfake\"\nKnown variants of the seed (already searched): \"synthetic media\", \"Desinformation\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nawareness, educating, literacy, critically, educating public, critically evaluate, public awareness, education, existence potential, evaluate\n\n8 example paragraphs from the cluster (92 paragraphs in total, from 68 documents):\n[1] (en) Kumar Ritesh: Here are few steps that may mitigate some of the risk: Immediate and Continuous With the aim to educate voters on how to identify & verify authentic information, running a series of public awareness campaigns is one of the simplest and a must step.\n[2] (en) Moreover, reinforcing news literacy through educational initiatives contributes to audience empowerment. By providing individuals with the tools to critically analyze news sources and identify misleading or fabricated content, media professionals play a crucial role in fostering a more discerning and informed public.\n[3] (en) 3. Visualising Democracy is a project by the German Amadeu Antonio Foundation. Through workshops, training courses and educational materials, they present the challenges of dealing with social media and focus on ideas for positive uses.\n[4] (en) The Patriot Institute of Journalism and Arts (PIJA), Lance Magazine is a public-centric independent media organisation dedicated to fighting injustice, fostering social justice and community development through the telling and retelling of the marginalised-oriented stories.\n[5] (en) Educating people about the presence and possible risks of deepfake technology will help them become more discriminating online content consumers. By arming individuals with knowledge, we can all work together to battle false information.\n[6] (en) Public Awareness | Increased education and awareness about deepfakes may empower individuals to recognize and respond to manipulated content. | Deepfakes continue to pose significant challenges in multiple domains, influencing both individuals and society as a whole. To mitigate the risks associated with this technology, active efforts are required from governments, organizations, and individuals alike.\n[7] (en) In addition, public mindfulness crusades are pivotal in teaching clients about the presence of deepfakes and the potential damage they can cause. Media proficiency drives can engage people to evaluate the substance they experience internet, encouraging an insightful crowd that can oppose the impact of controlled media.\n[8] (en) User behavior is important because it can influence how people respond to deepfakes; for example, if users are more likely to share fake videos without verifying their authenticity, then this could allow deepfake videos to spread further afield. Similarly, media literacy is important because it can help people recognize the signs of a deepfake; training in identifying visual artifacts or discrepancies between audio and video signals can all aid in detecting deepfakes. Finally, public education is key as it allows users to be aware of the potential dangers posed by deepfakes and how they can go …\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"deepfake\" itself or its known variants (\"synthetic media\", \"Desinformation\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Deepfake Awareness and Education\",\n  \"description\": \"The cluster focuses on public awareness, education, and critical evaluation of deepfake technology and its potential risks.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"public awareness campaigns\",\n    \"media literacy programs\",\n    \"deepfake detection training\",\n    \"educational initiatives for deepfakes\",\n    \"critical evaluation of synthetic media\",\n    \"awareness workshops for deepfake risks\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 109,
+    "prompt_tokens": 945,
+    "total_tokens": 1054,
+    "prompt_tokens_details": {
+      "cached_tokens": 110
+    }
+  },
+  "parsed": {
+    "label": "Deepfake Awareness and Education",
+    "description": "The cluster focuses on public awareness, education, and critical evaluation of deepfake technology and its potential risks.",
+    "is_noise": false,
+    "search_terms": [
+      "public awareness campaigns",
+      "media literacy programs",
+      "educational initiatives for deepfakes"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "deepfake detection training",
+      "critical evaluation of synthetic media",
+      "awareness workshops for deepfake risks"
+    ]
+  },
+  "seconds": 18.6
+}

@@ -1,0 +1,34 @@
+{
+  "topic": 21,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"quantum key distribution\"\nKnown variants of the seed (already searched): \"QKD\", \"Quantenkommunikation\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nscholar crossref, google scholar, scholar, google, green version, green, crossref green, lett google, version, kim\n\n8 example paragraphs from the cluster (74 paragraphs in total, from 11 documents):\n[1] (en) **1976**, 22, 644–654. [Google Scholar] [CrossRef] [Green Version] - Sharbaf, M.S. Quantum cryptography: A new generation of information technology security system. In Proceedings of the 2009 Sixth International Conference on Information Technology: New Generations, Las Vegas, NV, USA, 27–29 April 2009; IEEE: Piscataway, NJ, USA, 2009; pp. 1644–1648. [Google Scholar]\n[2] (en) Immortal quantum particles 2019-06-27 – Decay is relentless in the macroscopic world: broken objects do not fit themselves back together again. However, other laws are valid in the quantum world: new research shows that so-called quasiparticles can decay and reorganize themselves again and are thus become virtually immortal. These are good prospects for the development of durable data memories.\n[3] (en) **2008**, 16, 19118–19126. [Google Scholar] [CrossRef] [PubMed][Green Version] - Herrero-Collantes, M.; Garcia-Escartin, J.C. Quantum random number generators. Rev. Mod. Phys. **2017**, 189, 015004. [Google Scholar] [CrossRef][Green Version] - Nielsen, M.; Chuang, I.L. Quantum Computation and Quantum Information, 2nd ed.; Cambridge University Press: Cambridge, UK, 2012. [Google Scholar]\n[4] (en) - CHEN, Yu-Ao, ZHANG, Qiang, CHEN, Teng-Yun, et al. An integrated space-to-ground quantum communication network over 4,600 kilometres. Nature, 2021, vol. 589, no 7841, p. 214-219. https://doi.org/10.1038/s41586-020-03093-8\n[5] (en) **2008**, 78, 012312. [Google Scholar] [CrossRef] - Oh, S.; Lee, S.; Lee, H.W. Fidelity of quantum teleportation through noisy channels. Phys. Rev. A **2002**, 66, 022316. [Google Scholar] [CrossRef] - Li, X.H.; Deng, F.G.; Zhou, H.Y. Efficient quantum key distribution over a collective noise channel. Phys. Rev. A\n[6] (en) **2021**, 15, 570–575. [Google Scholar] [CrossRef] - Zhong, X.; Wang, W.; Qian, L.; Lo, H.-K. Proof-of-principle experimental demonstration of twin-field quantum key distribution over optical channels with asymmetric losses. NPJ Quantum Inf.\n[7] (en) *Physical Review A***98**(6): 062323. doi:10.1103/PhysRevA.98.062323. Bibcode: 2018PhRvA..98f2323W. - ↑ Xu, Hai; Yu, Zong-Wen; Hu, Xiao-Long; Wang, Xiang-Bin (2020). \"Improved results for sending-or-not-sending twin-field quantun key distribution: breaking the absolute limit of repeaterless key rate\".\n[8] (deu) Sadly, the Joint Conference of EP2DS-23 and MSS-19, which had been scheduled for July 27th to 31st, 2020, had to be cancelled due to COVID-19 this year.Mehr Ct.qmat is a research association between the JMU Würzburg, the TU Dresden and five other renowned institutions, which concentrates on the development and understanding of novel quantum materials. It is a Cluster of Excellence funded by the Federal republic of Germany as well as by the German states.Mehr\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"quantum key distribution\" itself or its known variants (\"QKD\", \"Quantenkommunikation\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Quantum Communication and Security\",\n  \"description\": \"The cluster focuses on quantum cryptography, quantum key distribution, and related research in quantum communication and information security.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Quantum cryptography research\",\n    \"Quantum key distribution protocols\",\n    \"Quantum communication networks\",\n    \"Quantum random number generators\",\n    \"Quantum teleportation experiments\",\n    \"Green Version publications\",\n    \"CrossRef green version\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 113,
+    "prompt_tokens": 1366,
+    "total_tokens": 1479,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "parsed": {
+    "label": "Quantum Communication and Security",
+    "description": "The cluster focuses on quantum cryptography, quantum key distribution, and related research in quantum communication and information security.",
+    "is_noise": false,
+    "search_terms": [
+      "Quantum cryptography research",
+      "Quantum communication networks",
+      "Quantum random number generators",
+      "Quantum teleportation experiments",
+      "Green Version publications",
+      "CrossRef green version"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "Quantum key distribution protocols"
+    ]
+  },
+  "seconds": 27.5
+}

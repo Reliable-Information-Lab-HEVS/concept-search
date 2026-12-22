@@ -1,0 +1,33 @@
+{
+  "topic": 25,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"supply chain attack\"\nKnown variants of the seed (already searched): \"software supply chain\", \"Lieferkettenangriff\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nandroid, gigaset, smartphones, spinok, triada, german, cloudsek, apps, google play, apkpure\n\n8 example paragraphs from the cluster (52 paragraphs in total, from 23 documents):\n[1] (en) The attack happened earlier this month, the malware was deployed in the android devices of the German company. According to experts, various users reported cases of malware infections, complaining the devices were attacked with adwares that showed unwanted and intrusive ads. Most of the users reported their complaints on Google support forums. A German website published a list of these package names (unwanted popups) which were installed on the android devices.\n[2] (en) HexaPop Link 2248 was the most popular among the newly-identified SpinOk malware-infected apps, having five million downloads before its removal from Google Play, a report from CloudSEK revealed. Moreover, a million downloads each have been recorded for XM Studio's \"Macaron Match\" and \"Macaron Boom,\" Zhinuo Technology's \"Tiler Master,\" Bling Game's \"Jelly Connect,\" and XM Studio's \"Crazy Magic Ball.\"\n[3] (en) This means that right out of the door, these Android handsets were compromised well before they reached the hands of their customers, where with every subsequent use of the phone and its apps, it could have allowed hackers access to the phone’s contents and data and would also allow hackers to remotely execute code on the device.\n[4] (en) The DDoS Attacks and SpinOk Malware: Starting from June 3, CloudSEK was targeted by a wave of DDoS attacks. These attacks overwhelmed the company’s servers, rendering their website inaccessible to users. The timing of the attacks coincided with the publication of CloudSEK’s research on SpinOk, an Android malware. The research revealed that SpinOk had compromised 101 apps available on the Google Play Store. Disturbingly, 43 of these compromised apps remained active on the Play Store, with some having accumulated over 5 million downloads. It was estimated that approximately 30 million users coul …\n[5] (en) Jun 21, 2019 11:04 AM EDT Earlier this year, Forbes reported how a banking Trojan called Triada had been found on a bunch of brand new budget Android smartphones. Google has now confirmed that threat actors did, indeed, manage to compromise Android smartphones with the installation of a backdoor as part of a supply chain attack.\n[6] (en) APKPure, one of the largest alternative app stores, was the victim of a supply chain attack, threat actors compromised client version 3.17.18 to deliver malware. Multiple security experts discovered threat actors tampered with the APKPure client version 3.17.18 of the popular alternative third-party Android app store.\n[7] (en) Many supply chain attacks directly attack users. For example, the malware in thousands of phones from Transsion reached thousands of customers who were confused and concerned by the abnormal activity on their devices. This situation caused thousands of customers to lose faith in the organization and possibly go up to people they knew and ask them not to invest in the phones because of their personal experience.\n[8] (en) Download statistics indicate victims spanned geographically diverse regions, including the United States, China, India, France, Germany, and Russia. This highlights the global scale of the PyPI supply chain attack campaign, which has been ongoing for over a year.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"supply chain attack\" itself or its known variants (\"software supply chain\", \"Lieferkettenangriff\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Android Malware Infections\",\n  \"description\": \"The cluster discusses Android devices being infected with malware through supply chain attacks, including specific apps, companies, and security firms involved in the incidents.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Android malware\",\n    \"SpinOk malware\",\n    \"CloudSEK research\",\n    \"APKPure app store\",\n    \"Triada malware\",\n    \"German company malware\",\n    \"Google Play Store malware\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 114,
+    "prompt_tokens": 1140,
+    "total_tokens": 1254,
+    "prompt_tokens_details": {
+      "cached_tokens": 116
+    }
+  },
+  "parsed": {
+    "label": "Android Malware Infections",
+    "description": "The cluster discusses Android devices being infected with malware through supply chain attacks, including specific apps, companies, and security firms involved in the incidents.",
+    "is_noise": false,
+    "search_terms": [
+      "Android malware",
+      "SpinOk malware",
+      "CloudSEK research",
+      "APKPure app store",
+      "Triada malware",
+      "German company malware",
+      "Google Play Store malware"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": []
+  },
+  "seconds": 23.4
+}

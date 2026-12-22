@@ -1,0 +1,50 @@
+{
+  "input": [
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/swarm-drones/batch_n1000.jsonl.gz",
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/drohnenschwarm/batch_n200.jsonl.gz",
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/essaim-de-drones/batch_n200.jsonl.gz"
+  ],
+  "query": "swarm drones",
+  "variants": [
+    "Drohnenschwarm",
+    "essaim de drones"
+  ],
+  "keyword_regex": "(?<!\\w)swarm\\W+drones(?:s|es)?(?!\\w)|(?<!\\w)drohnenschwarm(?:s|es)?(?!\\w)|(?<!\\w)essaim\\W+de\\W+drones(?:s|es)?(?!\\w)",
+  "docs": 1400,
+  "docs_per_query": {
+    "swarm drones": 1000,
+    "Drohnenschwarm": 200,
+    "essaim de drones": 200
+  },
+  "docs_without_keyword_in_text": 19,
+  "paragraphs_split": 23748,
+  "paragraphs_junk": 74,
+  "paragraphs_selected": 4848,
+  "duplicates_dropped": 812,
+  "paragraphs_saved": 4036,
+  "role_counts": {
+    "neighbor": 2204,
+    "keyword": 1832
+  },
+  "median_chars": 387.0,
+  "max_chars": 1498,
+  "languages": {
+    "en": 2805,
+    "deu": 601,
+    "fra": 598,
+    "eng": 7,
+    "rus": 5,
+    "hin": 5,
+    "lvs": 3,
+    "jpn": 3,
+    "cmn": 3,
+    "en,hi": 2
+  },
+  "params": {
+    "MIN_CHARS": 200,
+    "MAX_CHARS": 1500,
+    "MIN_KEEP": 40,
+    "MIN_ALPHA": 0.5,
+    "neighbors": 1
+  }
+}

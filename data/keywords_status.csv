@@ -1,0 +1,51 @@
+rank,keyword,variants_de_fr,category,why_relevant,status,variants_used,docs_per_query
+1,counter-drone,Drohnenabwehr; lutte anti-drones; C-UAS,Drones,VBS 2026 strategic focus; Securiton mini-drone defence; ETH Research Program Security topic,done,Drohnenabwehr; lutte anti-drones; C-UAS,counter-drone: 1000; Drohnenabwehr: 200; lutte anti-drones: 200; C-UAS: 196
+2,GPS spoofing,GNSS jamming; GPS-Störung; brouillage GPS,Navigation / EW,ETH Research Program Security topic (GNSS robustness and alternatives),done,GNSS jamming; GPS-Störung; brouillage GPS,GPS spoofing: 1000; GNSS jamming: 200; GPS-Störung: 64; brouillage GPS: 199
+3,post-quantum cryptography,Post-Quanten-Kryptografie; cryptographie post-quantique,Cryptography,CYD research topic; e-ID research cooperation,done,Post-Quanten-Kryptografie; cryptographie post-quantique,post-quantum cryptography: 1000; Post-Quanten-Kryptografie: 198; cryptographie post-quantique: 196
+4,prompt injection,LLM jailbreak; adversarial attack AI,AI security,CYD research topic: security of AI and LLMs,done,LLM jailbreak; adversarial attack AI,prompt injection: 1000; LLM jailbreak: 91; adversarial attack AI: 3
+5,hybrid warfare,hybride Kriegsführung; guerre hybride,Conflict,CYD Conference 2025 theme; Armeebotschaft threat picture,done,hybride Kriegsführung; guerre hybride,hybrid warfare: 1000; hybride Kriegsführung: 199; guerre hybride: 199
+6,satellite security,Satellitensicherheit; sécurité des satellites,Space,CYD research topic; satellite hackathon; satcom security results,done,Satellitensicherheit; sécurité des satellites,satellite security: 1000; Satellitensicherheit: 9; sécurité des satellites: 84
+7,zero-knowledge proof,Zero-Knowledge-Beweis; preuve à divulgation nulle,Cryptography / e-ID,Swiss e-ID research cooperation 2026-2029,done,Zero-Knowledge-Beweis; preuve à divulgation nulle,zero-knowledge proof: 1000; Zero-Knowledge-Beweis: 200; preuve à divulgation nulle: 197
+8,IRIS-T SLM,IRIS-T; Luftverteidigung mittlerer Reichweite,Air defence,Rüstungsprogramm 2026; ESSI additional fire units,done,IRIS-T; Luftverteidigung mittlerer Reichweite,IRIS-T SLM: 1000; IRIS-T: 186; Luftverteidigung mittlerer Reichweite: 17
+9,dual-use technology,Dual-Use; Exportkontrolle; double usage,Policy / export,Innosuisse-armasuisse dual-use call 2026,done,Dual-Use; Exportkontrolle; double usage,dual-use technology: 1000; Dual-Use: 196; Exportkontrolle: 200; double usage: 200
+10,OSINT,open source intelligence; renseignement d'origine sources ouvertes,Intelligence,Long-Term Research Plan: intelligence methods,skipped (lower priority),,
+11,electronic identity,E-ID; identité électronique,e-ID,CYD research topic,done,E-ID; identité électronique,electronic identity: 1000; E-ID: 197; identité électronique: 200
+12,ransomware,Erpressungstrojaner; rançongiciel,Cyber threats,Critical infrastructure incidents (NCSC),skipped (lower priority),,
+13,critical infrastructure cyberattack,kritische Infrastruktur Cyberangriff,Cyber threats,NCSC incident reporting,skipped (lower priority),,
+14,SCADA security,industrial control system; ICS security,Cyber / OT,Critical infrastructure protection,done,industrial control system; ICS security,SCADA security: 1000; industrial control system: 199; ICS security: 197
+15,building automation security,Gebäudeautomation Sicherheit; KNX; BACnet,Cyber / OT,CYD hackathon on building automation,done,Gebäudeautomation Sicherheit; KNX; BACnet,building automation security: 1000; Gebäudeautomation Sicherheit: 10; KNX: 200; BACnet: 200
+16,ADS-B spoofing,ADS-B security; aircraft transponder,Aviation / EW,CYD satellite and aviation security research,done,ADS-B security; aircraft transponder,ADS-B spoofing: 167; ADS-B security: 199; aircraft transponder: 197
+17,vulnerability disclosure,responsible disclosure; zero-day,Cyber,CYD responsibly discloses security gaps,done,responsible disclosure; zero-day,vulnerability disclosure: 1000; responsible disclosure: 199; zero-day: 200
+18,binary code analysis,reverse engineering; Binärcode-Analyse,Cyber,A-VIPER project with US AFRL,done,reverse engineering; Binärcode-Analyse,binary code analysis: 1000; reverse engineering: 200; Binärcode-Analyse: 9
+19,deepfake,synthetic media; Desinformation,AI / disinformation,AI manipulation risks; hybrid threats,done,synthetic media; Desinformation,deepfake: 1000; synthetic media: 199; Desinformation: 200
+20,disinformation campaign,Desinformation; désinformation,Information warfare,Hybrid warfare,done,Desinformation; désinformation,disinformation campaign: 1000; Desinformation: 200
+21,data poisoning,training data poisoning,AI security,AI susceptibility to manipulation,done,training data poisoning,data poisoning: 1000; training data poisoning: 187
+22,quantum key distribution,QKD; Quantenkommunikation,Quantum,Quantum technology monitoring,done,QKD; Quantenkommunikation,quantum key distribution: 1000; QKD: 198; Quantenkommunikation: 200
+23,quantum computing threat,Quantencomputer; Q-Day,Quantum,Quantum technology monitoring,done,Quantencomputer; Q-Day,quantum computing threat: 1000; Quantencomputer: 200; Q-Day: 200
+24,graph analytics,Graphanalyse; knowledge graph intelligence,Data analytics,Cyber Start-up Challenge 2025 (Pometry),done,Graphanalyse; knowledge graph intelligence,graph analytics: 1000; Graphanalyse: 74; knowledge graph intelligence: 21
+25,electronic warfare,elektronische Kriegsführung; guerre électronique,EW,CER space priority in Long-Term Research Plan,done,elektronische Kriegsführung; guerre électronique,electronic warfare: 1000; elektronische Kriegsführung: 200; guerre électronique: 200
+26,military deception,Täuschung; Tarnung; decoy,Deception,NATO STO deception workshop Thun Jan 2026,done,Täuschung; Tarnung; decoy,military deception: 1000; Täuschung: 200; Tarnung: 200; decoy: 200
+27,loitering munition,Kamikaze-Drohne; munition rôdeuse,Drones,Drone threat picture,done,Kamikaze-Drohne; munition rôdeuse,loitering munition: 1000; Kamikaze-Drohne: 199; munition rôdeuse: 105
+28,FPV drone,FPV-Drohne; drone FPV,Drones,Drone threat picture,done,FPV-Drohne; drone FPV,FPV drone: 1000; FPV-Drohne: 198; drone FPV: 197
+29,swarm drones,Drohnenschwarm; essaim de drones,Drones / autonomy,Autonomy and robotics topic field,done,Drohnenschwarm; essaim de drones,swarm drones: 1000; Drohnenschwarm: 200; essaim de drones: 200
+30,autonomous weapon systems,LAWS; autonome Waffensysteme,Autonomy,Long-Term Research Plan,done,autonome Waffensysteme,autonomous weapon systems: 1000; autonome Waffensysteme: 200
+31,unmanned ground vehicle,UGV; Bodenroboter,Robotics,ELROB robotics challenge; Zentrum Unbemannte Systeme,done,UGV; Bodenroboter,unmanned ground vehicle: 1000; UGV: 193; Bodenroboter: 200
+32,hypersonic missile,Hyperschallwaffe; missile hypersonique,Weapons,Long-Term Research Plan,done,Hyperschallwaffe; missile hypersonique,hypersonic missile: 1000; Hyperschallwaffe: 200; missile hypersonique: 200
+33,F-35A,F-35; Kampfflugzeug,Air force,Armeebotschaft 2026 procurement,done,F-35; Kampfflugzeug,F-35A: 1000; F-35: 200; Kampfflugzeug: 200
+34,Patriot air defence,Patriot; Luftverteidigung grösserer Reichweite,Air defence,Swiss long-range air defence,done,Patriot; Luftverteidigung grösserer Reichweite,Patriot air defence: 1000; Patriot: 199; Luftverteidigung grösserer Reichweite: 111
+35,Skynex,Oerlikon Skynex; Rheinmetall Air Defence,Air defence,Short-range air defence procurement,done,Oerlikon Skynex; Rheinmetall Air Defence,Skynex: 1000; Oerlikon Skynex: 86; Rheinmetall Air Defence: 186
+36,European Sky Shield Initiative,ESSI,Air defence policy,Swiss participation 2026,done,ESSI,European Sky Shield Initiative: 1000; ESSI: 200
+37,Securiton,Securiton drone detection,Companies,Mini-drone defence supplier,done,Securiton drone detection,Securiton: 1000
+38,RUAG,RUAG MRO; RUAG International,Companies,Swiss defence industry,done,RUAG MRO; RUAG International,RUAG: 1000; RUAG MRO: 178; RUAG International: 171
+39,SICPA,SICPA security ink,Companies,Swiss security technology (pilot keyword),skipped (done in the pilot run),,
+40,Kudelski,Kudelski Security; Nagra,Companies,Swiss cybersecurity; Innosuisse chair,done,Kudelski Security; Nagra,Kudelski: 1000; Kudelski Security: 186; Nagra: 200
+41,Pilatus Aircraft,Pilatus PC-21,Companies,Swiss defence/aviation industry,done,Pilatus PC-21,Pilatus Aircraft: 1000; Pilatus PC-21: 197
+42,Kriegsmaterialgesetz,war material act; arms exports Switzerland,Policy / export,Swiss arms export debate,done,war material act; arms exports Switzerland,Kriegsmaterialgesetz: 758; war material act: 189; arms exports Switzerland: 26
+43,Swiss neutrality arms,Neutralität Waffenlieferung,Policy,Swiss security policy context,no data: 0 matches as exact phrase,,
+44,Starlink military,Starlink Ukraine; satellite internet war,Space,Satellite comms in conflict,done,Starlink Ukraine; satellite internet war,Starlink military: 50; Starlink Ukraine: 200; satellite internet war: 2
+45,satellite constellation,Satellitenkonstellation; LEO constellation,Space,Long-Term Research Plan topic field,done,Satellitenkonstellation; LEO constellation,satellite constellation: 1000; Satellitenkonstellation: 200; LEO constellation: 198
+46,wargaming,Kriegsspiel; simulation militaire,Simulation,Long-Term Research Plan: simulation and war gaming,done,Kriegsspiel; simulation militaire,wargaming: 1000; Kriegsspiel: 198; simulation militaire: 200
+47,SIGINT,signals intelligence; Funkaufklärung,Intelligence,Long-Term Research Plan,done,signals intelligence; Funkaufklärung,SIGINT: 1000; signals intelligence: 196; Funkaufklärung: 200
+48,secure messaging military,tactical communication; Threema,Communications,Protection in communication networks,done,tactical communication; Threema,secure messaging military: 9; tactical communication: 200; Threema: 200
+49,portable fuel cell soldier,Brennstoffzelle Soldat,Energy,EDA fuel cell project 2026,no data: 0 matches as exact phrase,,
+50,supply chain attack,software supply chain; Lieferkettenangriff,Cyber,Security of software and devices,done,software supply chain; Lieferkettenangriff,supply chain attack: 1000; software supply chain: 199; Lieferkettenangriff: 59

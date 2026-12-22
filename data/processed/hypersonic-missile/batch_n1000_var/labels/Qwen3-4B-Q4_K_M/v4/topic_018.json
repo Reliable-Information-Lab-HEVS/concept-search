@@ -1,0 +1,33 @@
+{
+  "topic": 18,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"hypersonic missile\"\nKnown variants of the seed (already searched): \"Hyperschallwaffe\", \"missile hypersonique\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\ncontent, contact, follow, author, provider, kindly, subscribe, business, article, defense spending\n\n8 example paragraphs from the cluster (53 paragraphs in total, from 52 documents):\n[1] (en) Not ready to buy yet? Download a free sample We are confident about the unique quality of our Company Profiles. However, we want you to make the most beneficial decision for your business, so we offer a free sample that you can download by submitting the below form\n[2] (en) An unexpected thing happens to Basha, he immediately enters one of the bars in Korça, here is what happened when he was walking on the sidewalk of the city CAREFUL! Meteorologists warn: Here's what the weather will be like on February 1st\n[3] (en) Disclosure: The Content is for informational purposes only; you should not construe any such information as investment, financial, or other advice. I/We have no business relationship with any company whose stock is mentioned in this article.\n[4] (en) Zamone “Z” Perez is a reporter at Military Times. He previously worked at Foreign Policy and Ufahamu Africa. He is a graduate of Northwestern University, where he researched international ethics and atrocity prevention in his thesis. He can be found on Twitter @zamoneperez.\n[5] (en) Topics: Arms Race • Ballistic missile • Hypersonic Missile • Intercontinental ballistic missiles • Missile Test • Missile testing • Missile Tests • North Korea Missile Test • Nuclear Capable Hypersonic Missile • Nuclear Capable Missile • UN Sanctions • US sanctions\n[6] (en) © 2024, GDC. © GDC and www.globaldefensecorp.com. Unauthorized use and/or duplication of this material without express and written permission from this site’s author and/or owner is strictly prohibited. Excerpts and links may be used, provided that full and clear credit is given to www.globaldefensecorp.com with appropriate and specific direction to the original content.\n[7] (en) Thanks for watching. This is World Conspiracy Daily Please post your comments below. Production: Hades Pictures Music By: Bobby Cole, Causmic, Kevin MacLeod Track: Powerful Nation, Epic Soul 60 Sec, High Line License: Royalty and CC Creative Commons Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 3.0\n[8] (en) Follow us everywhere and at any time. BulgarianMilitary.com has responsive design and you can open the page from any computer, mobile devices or web browsers. For more up-to-date news, follow our Google News, YouTube, Reddit, LinkedIn, Twitter and Facebook pages. Subscribe to our Newsletter and read our stories in News360App in AppStore or GooglePlay or in FeedlyApp in AppStore or GooglePlay. Our standards: Manifesto & ethical princliples\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"hypersonic missile\" itself or its known variants (\"Hyperschallwaffe\", \"missile hypersonique\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Hypersonic Missile Related Content\",\n  \"description\": \"The cluster contains paragraphs related to hypersonic missile topics, including articles, business information, and news about defense spending and missile testing.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Hypersonic Missile Testing\",\n    \"North Korea Missile Test\",\n    \"Nuclear Capable Hypersonic Missile\",\n    \"Ballistic Missile Arms Race\",\n    \"Missile Test\",\n    \"Global Defense Corp\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 113,
+    "prompt_tokens": 1009,
+    "total_tokens": 1122,
+    "prompt_tokens_details": {
+      "cached_tokens": 118
+    }
+  },
+  "parsed": {
+    "label": "Hypersonic Missile Related Content",
+    "description": "The cluster contains paragraphs related to hypersonic missile topics, including articles, business information, and news about defense spending and missile testing.",
+    "is_noise": false,
+    "search_terms": [
+      "North Korea Missile Test",
+      "Ballistic Missile Arms Race",
+      "Missile Test",
+      "Global Defense Corp"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "Hypersonic Missile Testing",
+      "Nuclear Capable Hypersonic Missile"
+    ]
+  },
+  "seconds": 19.5
+}

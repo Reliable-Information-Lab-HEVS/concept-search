@@ -1,0 +1,32 @@
+{
+  "topic": 45,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"prompt injection\"\nKnown variants of the seed (already searched): \"LLM jailbreak\", \"adversarial attack AI\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\namplifying, emails sent, malicious emails, decrease, copyright infringement, court case, court, big tech, case bing, infringement\n\n6 example paragraphs from the cluster (16 paragraphs in total, from 6 documents):\n[1] (en) From 2020 to 2023, will the number of malicious emails that are sent with an attachment or link, decrease? Will the DATA Act be passed? (TikTok) Will an engineer/researcher at one of big tech companies fall for a phishing type attack, leading to a massive breach?\n[2] (en) Will the Kids Online Safety Act be signed into law in 2023? Will Microsoft be the subject of a copyright infringement court case due to Bing in 2023? Will Google change its recently implemented \"infinite scrolling\" in its search results before 2024?\n[3] (en) From 2020 to 2023, will the number of malicious emails that are sent with an attachment or link, decrease? Will Microsoft be the subject of a copyright infringement court case due to Bing in 2023? Will an engineer/researcher at one of big tech companies fall for a phishing type attack, leading to a massive breach?\n[4] (en) Will relatively \"offline\" societies show signs of out-competing \"online\" societies by the end of 2027? Will Google change its recently implemented \"infinite scrolling\" in its search results before 2024?\n[5] (en) From 2020 to 2025, will there be a decrease in the number of malicious emails that are sent with an attachment or link? Will \"avatarism\" become a significantly notable movement by 2030? Will \"text-only\" sites see a 10% or more increase in web traffic in 2024?\n[6] (en) “It’s no exaggeration to say that the announcements (from Microsoft and Google) signal the biggest shift in search in 20 years,” Omnicom said. And you ? What do you think ? Do you think this measure will increase the user adoption rate of the new Bing?\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"prompt injection\" itself or its known variants (\"LLM jailbreak\", \"adversarial attack AI\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Malicious Email Trends and Legal Cases\",\n  \"description\": \"The cluster discusses trends in malicious emails, potential legal cases involving big tech companies, and related technological changes.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"malicious email trends\",\n    \"copyright infringement court cases\",\n    \"big tech legal disputes\",\n    \"phishing attacks big tech\",\n    \"DATA Act legislation\",\n    \"online safety legislation\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 105,
+    "prompt_tokens": 866,
+    "total_tokens": 971,
+    "prompt_tokens_details": {
+      "cached_tokens": 114
+    }
+  },
+  "parsed": {
+    "label": "Malicious Email Trends and Legal Cases",
+    "description": "The cluster discusses trends in malicious emails, potential legal cases involving big tech companies, and related technological changes.",
+    "is_noise": false,
+    "search_terms": [
+      "malicious email trends",
+      "copyright infringement court cases",
+      "big tech legal disputes",
+      "phishing attacks big tech",
+      "DATA Act legislation",
+      "online safety legislation"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": []
+  },
+  "seconds": 17.7
+}

@@ -1,0 +1,33 @@
+{
+  "topic": 56,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"GPS spoofing\"\nKnown variants of the seed (already searched): \"GNSS jamming\", \"GPS-Störung\", \"brouillage GPS\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nthousands dollars, tens hundreds, hundreds thousands, decades, dollars, tens, substantial financial, access high, resources access, inexpensive easy\n\n8 example paragraphs from the cluster (17 paragraphs in total, from 16 documents):\n[1] (en) Humphreys, for example, had to build his first spoofer from scratch in 2008, but notes that it can now be done with commercial hardware and software downloaded from the internet. Nor does it require much power. Satellite signals are very weak, about 20 watts from 20,000 miles away, so a one-watt transmitter on a hilltop, plane or drone is enough to spoof everything out to the horizon.\n[2] (en) While it would be reasonable to assume that someone in Putin’s position, with substantial financial resources and access to high-quality military technology, would have access to the equipment and knowledge necessary to make use of such a device, the technology has become surprisingly inexpensive and easy to access.\n[3] (en) (backup link) http://archive.is/alYYL ...he, during the preparation of Obsidian Hong Kong, raised money from Shanghai Enlightened players for offering not only access to recharging chamber with necessary keys, but also 300~400 L8 Power Cubes per player, which was substantively selling items:\n[4] (en) > using that example was to show how 'simple' and available the technology is > if a couple of students could do it with lab equipment that anyone can buy > (obviously you'd need deep pockets). > That it can \"so easily\" be spoofed (it's not a trivial hack to spoof and\n[5] (en) The practice of GPS spoofing isn't new to any extent of the imagination. Scientists and military strategists have known all along that this is possible. But while in previous decades GPS spoofing attacks required advanced knowledge to build and operate complex equipment that cost in the range of tens and hundreds of thousands of US dollars, this has changed in the past few years.\n[6] (en) • It's possible we've already seen the first fatality resulting from GPS jamming (the Scheibel engineer in South Korea), and jamming should be even easier than spoofing. And spoofing isn't very hard! Here's a report from a guy who did it relatively easily back in 2008: http://www.ne.anl.gov/capabilities/vat/pdfs/GPS-Spoofing-(2002-2003... I wonder how much cheaper and smaller that equipment is now.\n[7] (en) One reason: GPS spoofing and jamming have been around for years, but in the last couple of years the technologies required to make such attacks have evolved dramatically, mainly from software-defined radios and open-source spoofing software. And jammers have become a commodity, costing just $30.\n[8] (en) The practice of GPS spoofing isn’t new to any extent of the imagination. Scientists and military strategists have known all along that this is possible. But while in previous decades GPS spoofing attacks required advanced knowledge to build and operate complex equipment that cost in the range of tens and hundreds of thousands of US dollars, this has changed in the past few years.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"GPS spoofing\" itself or its known variants (\"GNSS jamming\", \"GPS-Störung\", \"brouillage GPS\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"GPS Spoofing Technology and Accessibility\",\n  \"description\": \"The cluster discusses the evolution of GPS spoofing technology, its decreasing cost, and accessibility to the public and military.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"GPS spoofing equipment\",\n    \"GNSS spoofing software\",\n    \"GPS jamming devices\",\n    \"GPS spoofing costs\",\n    \"GPS spoofing hardware\",\n    \"brouillage GPS techniques\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 110,
+    "prompt_tokens": 1098,
+    "total_tokens": 1208,
+    "prompt_tokens_details": {
+      "cached_tokens": 120
+    }
+  },
+  "parsed": {
+    "label": "GPS Spoofing Technology and Accessibility",
+    "description": "The cluster discusses the evolution of GPS spoofing technology, its decreasing cost, and accessibility to the public and military.",
+    "is_noise": false,
+    "search_terms": [
+      "GNSS spoofing software",
+      "GPS jamming devices"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "GPS spoofing equipment",
+      "GPS spoofing costs",
+      "GPS spoofing hardware",
+      "brouillage GPS techniques"
+    ]
+  },
+  "seconds": 22.2
+}

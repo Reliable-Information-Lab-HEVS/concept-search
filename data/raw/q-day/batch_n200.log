@@ -1,0 +1,13 @@
+2026-12-11 22:35:33,156 INFO query='Q-Day' mode=phrase languages=all excluded datasets=['stackv2-edu', 'starcoder', 'starcoder-extras']: 8768 matching documents (exact count)
+2026-12-11 22:35:33,162 INFO reachable ranks 1..8768; page size 20; 10 main sample positions
+2026-12-11 22:35:35,741 INFO page 0 (ranks 1-20): 20 hits, 20 new -> 20/200 docs
+2026-12-11 22:35:39,225 INFO page 43 (ranks 861-880): 20 hits, 20 new -> 40/200 docs
+2026-12-11 22:35:42,800 INFO page 87 (ranks 1741-1760): 20 hits, 20 new -> 60/200 docs
+2026-12-11 22:35:46,343 INFO page 131 (ranks 2621-2640): 20 hits, 20 new -> 80/200 docs
+2026-12-11 22:35:49,785 INFO page 175 (ranks 3501-3520): 20 hits, 20 new -> 100/200 docs
+2026-12-11 22:35:53,410 INFO page 219 (ranks 4381-4400): 20 hits, 20 new -> 120/200 docs
+2026-12-11 22:35:56,848 INFO page 263 (ranks 5261-5280): 20 hits, 20 new -> 140/200 docs
+2026-12-11 22:36:00,392 INFO page 307 (ranks 6141-6160): 20 hits, 20 new -> 160/200 docs
+2026-12-11 22:36:04,227 INFO page 351 (ranks 7021-7040): 20 hits, 20 new -> 180/200 docs
+2026-12-11 22:36:08,409 INFO page 395 (ranks 7901-7920): 20 hits, 20 new -> 200/200 docs
+2026-12-11 22:36:09,430 INFO run batch_n200 done: 200 docs saved to data/raw/q-day/batch_n200.jsonl.gz

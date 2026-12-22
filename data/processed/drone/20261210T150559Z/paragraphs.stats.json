@@ -1,0 +1,37 @@
+{
+  "input": "data/raw/drone/20261210T150559Z.jsonl.gz",
+  "query": "drone",
+  "keyword_regex": "(?<!\\w)drone(?:s|es)?(?!\\w)",
+  "docs": 1000,
+  "docs_without_keyword_in_text": 0,
+  "paragraphs_split": 21322,
+  "paragraphs_junk": 649,
+  "paragraphs_selected": 20561,
+  "duplicates_dropped": 1119,
+  "paragraphs_saved": 19442,
+  "role_counts": {
+    "keyword": 18569,
+    "neighbor": 873
+  },
+  "median_chars": 300.0,
+  "max_chars": 1500,
+  "languages": {
+    "en": 17941,
+    "ind": 1120,
+    "fra": 146,
+    "ita": 50,
+    "nld": 47,
+    "tur": 40,
+    "rus": 31,
+    "fil": 30,
+    "zsm": 16,
+    "bew": 12
+  },
+  "params": {
+    "MIN_CHARS": 200,
+    "MAX_CHARS": 1500,
+    "MIN_KEEP": 40,
+    "MIN_ALPHA": 0.5,
+    "neighbors": 1
+  }
+}

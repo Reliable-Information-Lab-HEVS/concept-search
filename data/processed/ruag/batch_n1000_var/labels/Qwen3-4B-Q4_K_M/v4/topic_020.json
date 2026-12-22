@@ -1,0 +1,33 @@
+{
+  "topic": 20,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"RUAG\"\nKnown variants of the seed (already searched): \"RUAG MRO\", \"RUAG International\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nbullet, rifle, caliber, hand grenade, grenade, meters, round, bullets, shooting, mm\n\n8 example paragraphs from the cluster (64 paragraphs in total, from 20 documents):\n[1] (en) Response:We will post and reply with any comments and answers. Question:What brand brass is used on this ammunition? I know they have used Hornady in a pinch and I’m not interested in that. Response:Norma brass was used in this ammo. Thank you visiting TargetSportsUSA.com\n[2] (en) Within Co. Monaghan, it is the 382nd largest townland Greaghnaroog borders the following other townlands: Curious to see who lived in Greaghnaroog in the past? Maybe even seeing scans of their handwritten census returns? Greaghnaroog was added to OpenStreetMap on 15 Nov 2015 by Stephen_Co_Antrim.\n[3] (en) Kansas Latest State to Target “Ghost Guns” This week, a Kansas lawmaker proposed a bill targeting 80% kits and receivers or so-called “ghost guns.” Kansas state Sen. Cindy Holscher introduced the bill after a shooting at Olathe East High School.\n[4] (en) The rifle was developed following the requirement for new weapons by the Pakistani military in 2015 to replace the Heckler & Koch G3 utilised by the military that had last been upgraded in 1983. During the trials using a variety of weapons, a G3 rifle was used as a benchmark to test against the competing weapons. The trials showed that the G3 outperformed against its competition in range, accuracy, and penetration.\n[5] (en) The cookie settings on this website are set to 'allow all cookies' to give you the very best experience. Please click Accept Cookies to continue to use the site. - Rifle holder for the safe storage of sporting rifles- Adjustable holding pressure from 40 mm stock width- Color: Blue- Material: Foam- Dimensions: height 135 mm, width: 220 mm, depth: 60 mm MEC / Centra RUAG / RWS\n[6] (en) The cookie settings on this website are set to 'allow all cookies' to give you the very best experience. Please click Accept Cookies to continue to use the site. Don't know what to buy for the Shooter in your life How about a Gift Voucher. Picture used is not the same as the voucher that will be received RUAG / RWS\n[7] (en) RUAG are now supplying first completely lead-free cartridge, which has...article posted by RUAG Advanced developments in present times hold risks in the military fiel...article posted by RUAG New RUAG Holding AG CEO Appointed\n[8] (en) As a result, RUAG Ammotec has actually succeeded in improving the ballistic coefficient of the full metal jacket bullet compared to a classic hollow point, boat tail long-range match bullet. The .375 Swiss P has a supersonic engagement range of over 1500 meters and the full metal jacket projectile produces 1500 joules, more than twice the energy of the .338 LM with 250 grains (16.3 grams) full metal jacket bullet at that range. The .375 Swiss P hard-core bullet, with a tungsten carbide penetrator in a cobalt alloy core, a closed base, and small open tip also impresses with its effective constr …\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"RUAG\" itself or its known variants (\"RUAG MRO\", \"RUAG International\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Firearms and Ammunition Technology\",\n  \"description\": \"The cluster focuses on firearms, ammunition, and related technologies, including bullets, rifles, and shooting-related products.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"375 Swiss P\",\n    \"lead-free cartridge\",\n    \"ballistic coefficient\",\n    \"hand grenade\",\n    \"shooting range\",\n    \"RUAG Advanced developments\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 102,
+    "prompt_tokens": 1136,
+    "total_tokens": 1238,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "parsed": {
+    "label": "Firearms and Ammunition Technology",
+    "description": "The cluster focuses on firearms, ammunition, and related technologies, including bullets, rifles, and shooting-related products.",
+    "is_noise": false,
+    "search_terms": [
+      "375 Swiss P",
+      "lead-free cartridge",
+      "ballistic coefficient",
+      "hand grenade",
+      "shooting range"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "RUAG Advanced developments"
+    ]
+  },
+  "seconds": 22.0
+}

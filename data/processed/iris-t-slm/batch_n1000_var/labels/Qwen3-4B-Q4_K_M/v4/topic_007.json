@@ -1,0 +1,33 @@
+{
+  "topic": 7,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"IRIS-T SLM\"\nKnown variants of the seed (already searched): \"IRIS-T\", \"Luftverteidigung mittlerer Reichweite\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nκαι, το, της, την, του, απο, με, να, για, τα\n\n8 example paragraphs from the cluster (80 paragraphs in total, from 23 documents):\n[1] (ell) Η υπουργός Άμυνας της Λετονίας Inara Murniece είπε ότι για τη χώρα της ήταν η «μεγαλύτερη στρατιωτική αγορά» από τότε που ανεξαρτητοποιήθηκε. «Η Λετονία διαθέτει επί του παρόντος το 2,3% του ΑΕΠ στις αμυντικές δαπάνες. Και έχουμε σχέδια να αυξήσουμε τον αμυντικό μας προϋπολογισμό στο 3% του ΑΕΠ τον επόμενο χρόνο», είπε.\n[2] (swe) Vapenkomponenterna är hämtade från Panzerhaubitze 2000-haubitsen. Boxer RCH 155 behåller också de flesta egenskaperna hos PzH 2000. Den tyska självgående haubitsen kan avfyra flera granater samtidigt.\n[3] (ell) Τα προηγμένα συστήματα αντιαεροπορικής άμυνας είναι σχεδιασμένα να προστατεύουν ολόκληρες πόλεις από αεροπορικές επιθέσεις. Οι ρωσικές αεροπορικές επιδρομές τη Δευτέρα στην Ουκρανία προκάλεσαν τον θάνατο 19 ανθρώπων και τον τραυματισμό περισσότερων από 100 και διακοπές σε δίκτυα ηλεκτροδότησης στη χώρα.\n[4] (ell) Η συμφωνία αυτή πραγματοποιήθηκε στο πλαίσιο προσχώρησης της στην ευρωπαϊκή πρωτοβουλία European Sky Shield initiative, στην οποία συμμετέχουν μέχρι σήμερα 20 χώρες. Η συγκεκριμένη πρωτοβουλία αφορά την κοινή προμήθεια συστημάτων αεράμυνας για τα μέλη του.\n[5] (ell) Diehl IRIS-T SLM Η δεύτερη επιλογή σε αυτή την κατηγορία είναι το IRIS-T SLS/SLM που όμως οι εκτοξευτές του δεν έχουν την ίδια δυνατότητα αυτονόνομης λειτουργίας αλλά λειτουργεί ως ενιαία πυροβολαρχία και είναι η επίγεια διαμόρφωση εκτόξευσης του γνωστού Α/Α πυραύλου μικρού βεληνεκούς που υπηρετεί στις τάξεις της Π.Α. IRIS-T.\n[6] (ell) Το σύστημα αεράμυνας μεσαίας εμβέλειας (SML) Iris-T έχει πλέον μια δημοφιλή βάση καταναλωτών σε όλη την Κεντρική και Ανατολική Ευρώπη. Στα τέλη Απριλίου, το Γερμανική Μπούντεσβερ έδωσε το σύστημα στην Ουκρανία. το δεύτερο από τα τέσσερα συστήματα που θα δοθούν στη χώρα εν μέσω ενός δαπανηρού πολέμου φθοράς. Πιο πρόσφατα, η Εσθονία και η Λετονία έχουν ξεκινήσει διαπραγματεύσεις με τον κατασκευαστή αρχικού εξοπλισμού, την Diehel Defence, για την από κοινού προμήθεια του συστήματος.\n[7] (ell) Από την GlobalData Μετά την παράδοση, οι δυνατότητες αεράμυνας της Σλοβενίας θα ενισχυθούν για την αντιμετώπιση απειλών από εχθρικά αεροσκάφη σε εμβέλεια έως 40 km και ύψος έως 20 km. Η Σλοβενία ακολουθεί τη Γερμανία, την Εσθονία και τη Λετονία ως η τέταρτη χώρα που συνήψε συμβόλαιο με την Diehl Defense για τα συστήματα IRIS-T SLM.\n[8] (ell) Είναι εξοπλισμένος με έναν ανιχνευτή υπέρυθρης απεικόνισης (IIR) για υψηλή ακρίβεια σε πεδία επιχειρήσεων όπου λειτουργούν συστήματα ηλεκτρονικού πολέμου, όπως αντίμετρα (ECM) και παρεμβολείς (jammers). Το πυραυλικό σύστημα αεράμυνας IRIS-T SLM μπορεί να καταστρέψει ένα ευρύ φάσμα απειλών, όπως βαλλιστικοί πύραυλοι, ρουκέτες, συμβατικοί πύραυλοι αέρος – εδάφους, πύραυλοι cruise, μη επανδρωμένα αεροσκάφη, ελικόπτερα και μαχητικά αεροσκάφη. Φωτογραφίες αρχείου\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"IRIS-T SLM\" itself or its known variants (\"IRIS-T\", \"Luftverteidigung mittlerer Reichweite\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Anti-air defense systems\",\n  \"description\": \"The cluster focuses on anti-air defense systems, particularly the IRIS-T SLM system and its deployment and capabilities in various European countries.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Diehl Defense IRIS-T SLM\",\n    \"Panzerhaubitze 2000\",\n    \"European Sky Shield initiative\",\n    \"anti-air warfare systems\",\n    \"medium-range air defense\",\n    \"IRIS-T SLS/SLM\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 123,
+    "prompt_tokens": 2667,
+    "total_tokens": 2790,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "parsed": {
+    "label": "Anti-air defense systems",
+    "description": "The cluster focuses on anti-air defense systems, particularly the IRIS-T SLM system and its deployment and capabilities in various European countries.",
+    "is_noise": false,
+    "search_terms": [
+      "Panzerhaubitze 2000",
+      "European Sky Shield initiative",
+      "anti-air warfare systems",
+      "medium-range air defense"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "Diehl Defense IRIS-T SLM",
+      "IRIS-T SLS/SLM"
+    ]
+  },
+  "seconds": 158.3
+}

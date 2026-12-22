@@ -1,0 +1,50 @@
+{
+  "input": [
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/sigint/batch_n1000.jsonl.gz",
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/signals-intelligence/batch_n200.jsonl.gz",
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/funkaufkl-rung/batch_n200.jsonl.gz"
+  ],
+  "query": "SIGINT",
+  "variants": [
+    "signals intelligence",
+    "Funkaufklärung"
+  ],
+  "keyword_regex": "(?<!\\w)sigint(?:s|es)?(?!\\w)|(?<!\\w)signals\\W+intelligence(?:s|es)?(?!\\w)|(?<!\\w)funkaufklarung(?:s|es)?(?!\\w)",
+  "docs": 1396,
+  "docs_per_query": {
+    "SIGINT": 1000,
+    "signals intelligence": 196,
+    "Funkaufklärung": 200
+  },
+  "docs_without_keyword_in_text": 3,
+  "paragraphs_split": 20570,
+  "paragraphs_junk": 136,
+  "paragraphs_selected": 11885,
+  "duplicates_dropped": 1961,
+  "paragraphs_saved": 9924,
+  "role_counts": {
+    "keyword": 6025,
+    "neighbor": 3899
+  },
+  "median_chars": 352.0,
+  "max_chars": 1500,
+  "languages": {
+    "en": 8828,
+    "deu": 739,
+    "fra": 134,
+    "rus": 39,
+    "spa": 35,
+    "por": 29,
+    "ind": 28,
+    "ces": 16,
+    "": 15,
+    "pol": 13
+  },
+  "params": {
+    "MIN_CHARS": 200,
+    "MAX_CHARS": 1500,
+    "MIN_KEEP": 40,
+    "MIN_ALPHA": 0.5,
+    "neighbors": 1
+  }
+}

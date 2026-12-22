@@ -1,0 +1,33 @@
+{
+  "topic": 5,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"F-35A\"\nKnown variants of the seed (already searched): \"F-35\", \"Kampfflugzeug\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\ncost, million, price, costs, program, expensive, problems, pentagon, delays, production\n\n8 example paragraphs from the cluster (368 paragraphs in total, from 102 documents):\n[1] (en) A better approach, in my opinion, is to keep aggressively asking the question until we can afford the answer or, as Ashton B. Carter, the Pentagon's acquisition, technology, and logistics chief, told the Senate Armed Services Committee in May. \" has to be affordable; and at the moment, ... it's not.\"\n[2] (en) “With this award, we see from a production perspective the most dramatic rate increases in the production line are now behind us,” Fick said. “This dramatic production rate increase has proven to be challenging for the supply chain, but the comparatively minor quantity changes across lots 12 through 14 should give it some breathing room as we move forward.”\n[3] (en) This isn’t your granddaddy’s bomb drop; it’s the future knocking hard, and since its unveiling through an exclusive report last Friday (March 8), it has sent ripples through the world of military strategy and arms control.\n[4] (en) Despite inflationary challenges and fluctuations in foreign exchange rates, the UK has managed to keep the initial procurement of the first tranche of F-35B jets within budget. Moreover, the per-unit cost of the aircraft has decreased significantly since 2014, though a marginal increase is expected for future lots.\n[5] (en) Defence sources have expressed concerns regarding the procurement of F-35s with some planes unable to take off from new aircraft carrierswww.telegraph.co.uk He made the fatal mistake of giving an honest answer to the question (we've not decided yet) with some background to the effect that clearly F-35Bs were required for the carrier, but that it would be silly to state that every one of the intended 138 aircraft to be bought would be the B-model.\n[6] (en) The F-35A variant comprises approximately 85 percent of the program of record. The F-35A unit price in LRIP-10, including aircraft, engine and fee, is roughly seven percent lower than the previous LRIP-9 contract. Over the past two procurement lots (LRIP-9 and 10), the price of the F-35A has dropped 12 percent.\n[7] (en) F-35 is the Pentagon’s most expensive project which has become a white elephant for the USAF. The Congress once suggested abandoning the project due to multiple revisions and over budgeting. But the advocates of the F-35 project succeeded in the survival of the F-35 by terming it the superiority of the USAF.\n[8] (en) But not everything is smooth sailing. Some pilots have reported difficulties with the F-35’s software systems, especially in the early phases of deployment. Software reliability issues and delays in transmitting data to the pilot’s helmet were a source of frustration in the program’s early years. Challenges have also been reported in integrating new systems and modifications that are still being implemented on the aircraft.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"F-35A\" itself or its known variants (\"F-35\", \"Kampfflugzeug\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"F-35A Program Challenges\",\n  \"description\": \"The cluster focuses on the challenges, costs, and production issues related to the F-35A military aircraft program.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Pentagon acquisition challenges\",\n    \"F-35A production delays\",\n    \"cost overruns in F-35 program\",\n    \"supply chain issues F-35\",\n    \"software reliability issues F-35\",\n    \"F-35A price reductions\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 127,
+    "prompt_tokens": 1071,
+    "total_tokens": 1198,
+    "prompt_tokens_details": {
+      "cached_tokens": 117
+    }
+  },
+  "parsed": {
+    "label": "F-35A Program Challenges",
+    "description": "The cluster focuses on the challenges, costs, and production issues related to the F-35A military aircraft program.",
+    "is_noise": false,
+    "search_terms": [
+      "Pentagon acquisition challenges"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "F-35A production delays",
+      "cost overruns in F-35 program",
+      "supply chain issues F-35",
+      "software reliability issues F-35",
+      "F-35A price reductions"
+    ]
+  },
+  "seconds": 49.9
+}

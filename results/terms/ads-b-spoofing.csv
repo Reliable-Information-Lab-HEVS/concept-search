@@ -1,0 +1,16 @@
+term,cluster,cluster_label,cluster_paragraphs,cluster_language,why
+SSR system,0,ADS-B Security and SSR Systems,112,en,rank 1 in cluster
+squawk code,1,Aircraft Transponder Codes and Operations,82,en,rank 1 in cluster
+FAA ADS-B risk mitigation,2,ADS-B Security and Integration Challenges,68,en,rank 1 in cluster
+Nachtfee time-base reference signal,3,ADS-B Security and Transponder Technology,43,en,rank 1 in cluster
+multilateration systems,4,Air Traffic Monitoring Systems,43,en,rank 1 in cluster
+secure ads-b authentication,5,ADS-B Security and Authentication,42,en,rank 1 in cluster
+MH370 search,6,MH370 Search and Security Issues,41,en,rank 1 in cluster
+GNSS spoofing,7,ADS-B Spoofing and GNSS Attacks,36,en,rank 1 in cluster
+DeepDroneIndicator,8,ADS-B spoofing and drone security,28,en,rank 1 in cluster
+aircraft position determination,9,ADS-B Positioning and Tracking,24,en,rank 1 in cluster
+UFO Reddit analysis,10,UFO Investigation and ADS-B Spoofing,22,en,rank 1 in cluster
+radio signal classification,11,ADS-B Spoofing Attacks and Detection,22,en,rank 1 in cluster
+SkyLine UAS BVLOS services,12,ADS-B Spoofing Detection for UAS,21,en,rank 1 in cluster
+ADS-B data reliability,13,ADS-B Data Security Issues,18,en,rank 1 in cluster
+RF data processing,14,ADS-B Spoofing and Signal Detection,15,en,rank 1 in cluster

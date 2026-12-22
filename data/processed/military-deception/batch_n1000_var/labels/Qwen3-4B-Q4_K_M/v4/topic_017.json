@@ -1,0 +1,33 @@
+{
+  "topic": 17,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"military deception\"\nKnown variants of the seed (already searched): \"Täuschung\", \"Tarnung\", \"decoy\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nretrieved, pg, retrieved october, new york, york, ny, york ny, october, isbn, google books\n\n8 example paragraphs from the cluster (67 paragraphs in total, from 25 documents):\n[1] (en) [xi] Carl von Clausewitz, On War trans. Michael Howard and Peter Paret, (Princeton, NJ: Princeton University Press, 1976), 202-203. [xii] John R. Boyd, A Discourse on Winning and Losing ed. Dr. Grant T. Hammond, (Maxwell, AL: Air University Press, 2018), 232-233, 299.\n[2] (en) - Parotti, Phillip (Winter 2004). \"Deceiving the Axis\". The Sewanee Review. 112 (1): vi, viii–xi. - Peake, Hayden B. (September 2010). \"The Intelligence Officer's Bookshelf\". Journal of the American Intelligence Professional. 54 (3): 42.\n[3] (en) - ^ a b c d e f g h Zu, Ryan. \"Three Kingdom Period: Zhu Geliang\". Rochester.edu. Rochester, NY: University of Rochester. Retrieved 5 October 2020. - ^ Leffman, David (6 February 2017). \"Empty City Stratagem\". David Leffman.com.\n[4] (en) 12 David Kilcullen, The Dragons and the Snakes: How the Rest Learned to Fight the West (New York: Oxford Press, 2020), 163. 13 Sun Tzu, The Art of War (New Delhi: Diamond Pocket Books, 2021), 6. 14 JP 5-0, IV-14.\n[5] (en) - ^ a b c d e Taylor, Alan (27 April 2016). \"Bamboo Bombers and Stone Tanks – Japanese Decoys Used in World War II\". The Atlantic. Boston, MA. - ^ a b c d e f g h Edwards, Jeff (27 September 2017). \"With Suicidal Courage, Commander Ernest Evans Took on 4 Japanese Battleships near Leyte, With 3 Destroyers\". War History Online.com. Alexandria, VA: Timera Media. Retrieved 17 November 2020.\n[6] (en) - ^ a b c Lloyd, Mark (4 December 2003). The Art of Military Deception. Pen and Sword. p. 38. ISBN 978-1-84468-010-8. Archived from the original on 27 October 2022. Retrieved 17 May 2023. - ^ Briggs, Asa; Clavin, Patricia (6 June 2014). Modern Europe, 1789-Present. Routledge. p. 171. ISBN 978-1-317-86849-1.\n[7] (en) 102. ^ a b c d e Taylor, Alan (27 April 2016). \"Bamboo Bombers and Stone Tanks—Japanese Decoys Used in World War II\". The Atlantic. Boston, MA. 103. ^ a b c d e f g h Edwards, Jeff (27 September 2017). \"With Suicidal Courage, Commander Ernest Evans Took on 4 Japanese Battleships near Leyte, With 3 Destroyers\". War History Alexandria, VA: Timera Media. Retrieved 17 November 2020.\n[8] (en) - Jones, Andy (1 January 2004). Proceedings of the 3rd European Conference on Information Warfare and Security. Academic Conferences Limited. p. 166. ISBN 978-0-9547096-2-4. - Lloyd, Mark (2003). The Art of Military Deception. Pen and Sword. pp. 126–127. ISBN 978-1-84468-010-8.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"military deception\" itself or its known variants (\"Täuschung\", \"Tarnung\", \"decoy\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Military Deception Techniques\",\n  \"description\": \"The cluster discusses military deception strategies, historical examples, and related concepts in military history and strategy.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Empty City Stratagem\",\n    \"Bamboo Bombers\",\n    \"JP 5-0, IV-14\",\n    \"Sun Tzu, The Art of War\",\n    \"Tarnung\",\n    \"York NY\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 110,
+    "prompt_tokens": 1335,
+    "total_tokens": 1445,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "parsed": {
+    "label": "Military Deception Techniques",
+    "description": "The cluster discusses military deception strategies, historical examples, and related concepts in military history and strategy.",
+    "is_noise": false,
+    "search_terms": [
+      "Empty City Stratagem",
+      "Bamboo Bombers",
+      "JP 5-0, IV-14",
+      "Sun Tzu, The Art of War",
+      "York NY"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "Tarnung"
+    ]
+  },
+  "seconds": 25.8
+}

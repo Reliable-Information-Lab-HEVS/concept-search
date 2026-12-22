@@ -1,0 +1,56 @@
+{
+  "query": "satellite constellation",
+  "n_paragraphs": 5250,
+  "n_topics": 31,
+  "outlier_share": 0.315,
+  "outlier_share_keyword": 0.318,
+  "outlier_share_neighbor": 0.312,
+  "params": {
+    "umap": {
+      "n_neighbors": 15,
+      "n_components": 5,
+      "min_dist": 0.0,
+      "metric": "cosine",
+      "random_state": 42
+    },
+    "hdbscan": {
+      "min_cluster_size": 26,
+      "min_samples": null
+    },
+    "attempts": [
+      {
+        "method": "eom",
+        "min_cluster_size": 52,
+        "n_topics": 3,
+        "largest_share": 0.802
+      },
+      {
+        "method": "eom",
+        "min_cluster_size": 26,
+        "n_topics": 31,
+        "largest_share": 0.118
+      }
+    ],
+    "vectorizer": {
+      "ngram_range": [
+        1,
+        2
+      ],
+      "min_df": 2
+    },
+    "removed_keyword_words": [
+      "constellation",
+      "constellationes",
+      "constellations",
+      "leo",
+      "leoes",
+      "leos",
+      "satellite",
+      "satellitees",
+      "satellitenkonstellation",
+      "satellitenkonstellationes",
+      "satellitenkonstellations",
+      "satellites"
+    ]
+  }
+}

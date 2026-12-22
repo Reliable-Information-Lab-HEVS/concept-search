@@ -1,0 +1,33 @@
+{
+  "topic": 0,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"hypersonic missile\"\nKnown variants of the seed (already searched): \"Hyperschallwaffe\", \"missile hypersonique\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nrussie, nord, vitesse, etats, etats unis, unis, armes, selon, chine, fois\n\n8 example paragraphs from the cluster (682 paragraphs in total, from 207 documents):\n[1] (fra) Et, puisque les institutions supranationales de l’Union Européenne ont commis l’imprudence d’un alignement total sur la politique de l’actuelle administration américaine, il devient urgent que la France procède à ce que j’appellerai, un peu ironiquement, une «Révision Générale de Politique Etrangère » (RGPE :)).Mais ce n’est pas seulement le gouvernement français qui doit réapprendre à compter d’abord sur lui-même. Dans chacun de nos secteurs professionnels, nous devons nous adapter au grand basculement géopolitique, à ce monde qui change à grande vitesse, en Amérique latine, en Afrique, en As …\n[2] (fra) Des photos mises en ligne sur le site internet de Rodong Sinmun, le journal officiel du Parti des travailleurs, au pouvoir, montrent le tir du missile, à l'aube, sous le regard du dirigeant nord-coréen Kim Jong Un entouré d'hommes en uniforme militaire.\n[3] (fra) \"Le missile de croisière hypersonique russe Zirkon, basé sur un porte-avions, est très cool ! Il sera utilisé contre de puissants groupes de combat de porte-avions ennemis ! USA, prenez garde\", a écrit un utilisateur.\n[4] (fra) Le concept du nouveau bombardier ainsi que ses paramètres techniques seraient déjà prêts. Le développement proprement dit doit démarrer en 2014 pour une entrée en service opérationnelle en 2025. Les travaux sont menés par le bureau d'études Tupolev et la production aura lieu à l'usine KAPO de Kazan.\n[5] (fra) Les premiers checks du missile hypersonique Tsirkon ont été lancés en décembre 2019, le missile lancé depuis la frégate Undertaking 22350 Admiral Gorshkov sur la mer de Barents contre une cible au sol à une portée de plus de 500 km.\n[6] (fra) La frégate de la marine à armement nucléaire russe a organisé des jeux de guerre avec un « lancement de missile hypersonique » dans l’Atlantique Ouest. L’amiral Gorshkov, armé de missiles Mach 9 Zircon « inarrêtables », a effectué un lancement « électronique » sur une « cible de surface ennemie » après avoir prétendument dévié de sa route et navigué vers les États-Unis .\n[7] (fra) Les forces russes ont utilisé le missile hypersonique “contre un bâtiment fixe”, à une “distance relativement proche”, a indiqué M. Kirby lors de son point de presse quotidien. “Il est difficile de savoir quelle était la justification exacte de cette action, mais elle pourrait très bien être liée à des problèmes d’inventaire et de performance des munitions guidées de précision, et nous devrons donc voir ce qu’il en est”, a-t-il dit.\n[8] (fra) La Force de défense nationale d’Afrique du Sud a démenti une information du service de presse russe Tass selon laquelle la marine de ce pays lancerait un missile hypersonique Tsirkon lors d’un exercice naval conjoint qui débutera la semaine prochaine et auquel participera également la Chine.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"hypersonic missile\" itself or its known variants (\"Hyperschallwaffe\", \"missile hypersonique\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Hypersonic Weapon Development\",\n  \"description\": \"The cluster focuses on the development, testing, and use of hypersonic missiles by various countries, including Russia, China, and the United States.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Zirkon missile\",\n    \"Tsirkon missile\",\n    \"Zircon hypersonic\",\n    \"Nord Korean missile\",\n    \"Russian hypersonic weapon\",\n    \"Chinese hypersonic missile\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 112,
+    "prompt_tokens": 1232,
+    "total_tokens": 1344,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "parsed": {
+    "label": "Hypersonic Weapon Development",
+    "description": "The cluster focuses on the development, testing, and use of hypersonic missiles by various countries, including Russia, China, and the United States.",
+    "is_noise": false,
+    "search_terms": [
+      "Zirkon missile",
+      "Tsirkon missile",
+      "Zircon hypersonic",
+      "Nord Korean missile",
+      "Russian hypersonic weapon"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "Chinese hypersonic missile"
+    ]
+  },
+  "seconds": 24.1
+}

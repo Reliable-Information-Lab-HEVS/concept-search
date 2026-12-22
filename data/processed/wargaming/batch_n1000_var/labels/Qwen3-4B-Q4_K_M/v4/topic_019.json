@@ -1,0 +1,33 @@
+{
+  "topic": 19,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"wargaming\"\nKnown variants of the seed (already searched): \"Kriegsspiel\", \"simulation militaire\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nnicosia, nicosia cyprus, headquartered, headquartered nicosia, publisher headquartered, enjoy titles, major gaming, titles major, offices, gaming platforms\n\n8 example paragraphs from the cluster (77 paragraphs in total, from 59 documents):\n[1] (en) The President building is of metal construction and is energy efficient as it uses a photo-voltaic system. It is one of the tallest buildings in Nicosia as its height reaches 75 metres. Facts & Figures\n[2] (en) “Our dedicated KR team has already dived into work at our sleek new space since February 1st,” the company said announcing the news. The new office is located at Cambridge B/D 11F, just a minute away from Gangnam Station.\n[3] (en) How many employees does Wargaming Group Limited have? WARGAMING GROUP LIMITED is located in Nicosia, Cyprus and is part of the Information Technology Services Industry. WARGAMING GROUP LIMITED has 400 employees at this location and generates $563.82 million in sales (USD). (Employees figure is estimated).\n[4] (en) One of the leaders in the free-to-play massively multiplayer online (MMO) gaming market, Wargaming is an international game developer and publisher headquartered in Cyprus. The company has more than 20 offices and development centers across the world and has shipped over 15 titles. Wargaming—which has about 4,500 employees and serves 180 million players—is perhaps best known for World of Tanks, a team-based massively multiplayer online action game dedicated to armored warfare of the mid-20th century which was released in 2010.\n[5] (en) Wargaming.net (also called Wargaming Group Limited or Wargaming) is a multinational video game company headquartered in Nicosia, Cyprus. They are best known for their award-winning online game World of Tanks.\n[6] (en) Wargaming has 3,945 employees. Who are Wargaming competitors? Competitors of Wargaming include Electronic Arts, Ubisoft and Blizzard Entertainment. Where is Wargaming headquarters? Wargaming headquarters is located at 105, Agion Omologiton Avenue, Nicosia.\n[7] (en) Speaking to Tanjug before the opening ceremony, Wargaming General Manager Nikola Stojanovic said the company currently had an 800-strong workforce in Serbia and that its Belgrade studio was the second-largest of the 15 it had worldwide.\n[8] (en) Wargaming is an award-winning free-to-play online game developer and publisher. Established in 1998, the company has more than 5,500 employees in multiple offices around the world. Over 200 million players enjoy Wargaming’s titles across all major gaming platforms, including the massively popular World of Tanks and World of Warships.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"wargaming\" itself or its known variants (\"Kriegsspiel\", \"simulation militaire\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Wargaming Company Information\",\n  \"description\": \"The cluster contains information about Wargaming, a multinational video game company headquartered in Nicosia, Cyprus, focusing on gaming platforms, titles, and offices.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Nicosia Cyprus headquarters\",\n    \"World of Tanks game\",\n    \"Wargaming Group Limited\",\n    \"agion omologiton avenue\",\n    \"massively multiplayer online games\",\n    \"free-to-play online game developer\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 122,
+    "prompt_tokens": 1018,
+    "total_tokens": 1140,
+    "prompt_tokens_details": {
+      "cached_tokens": 113
+    }
+  },
+  "parsed": {
+    "label": "Wargaming Company Information",
+    "description": "The cluster contains information about Wargaming, a multinational video game company headquartered in Nicosia, Cyprus, focusing on gaming platforms, titles, and offices.",
+    "is_noise": false,
+    "search_terms": [
+      "Nicosia Cyprus headquarters",
+      "World of Tanks game",
+      "agion omologiton avenue",
+      "massively multiplayer online games",
+      "free-to-play online game developer"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "Wargaming Group Limited"
+    ]
+  },
+  "seconds": 20.8
+}

@@ -1,0 +1,33 @@
+{
+  "topic": 3,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"deepfake\"\nKnown variants of the seed (already searched): \"synthetic media\", \"Desinformation\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nlearning fake, deep learning, artificial intelligence, artificial, intelligence, learning, term, deep, refers, person\n\n8 example paragraphs from the cluster (359 paragraphs in total, from 278 documents):\n[1] (en) This technology refers to the creation of manipulated visual content which is generated with the help of sophisticated artificial intelligence. This technology helps in yielding modified images and sounds which appear completely real. In most of the cases, a person in an image or video is replaced with another person.\n[2] (en) The law states that a “deep fake video” means a video created with artificial intelligence that, with the intent to deceive, appears to depict a real person performing an action that did not occur in reality,\n[3] (en) A user can then manipulate these motions to puppeteer a target person as if controlling a digital marionette. This can create faked videos of people nodding, gesticulating, reacting, and more. Full Body/Scene Synthesis\n[4] (en) Synthetic Face Control The patent describes how Apple can apply AI to a reference image to adjust a human face’s expression and bearing in subtle and overt ways. The picture of a smiling person could become a photo of someone frowning or sticking their tongue out. It could theoretically be used to produce enough images strung together to mimic someone talking in a film. Apple makes a point in the patent that the technology can change and alter an existing image, but doesn’t produce the images from scratch in the way OpenAI’s DALL-E, Midjourney, and other platforms operate. Like those tools, ho …\n[5] (en) Understanding Deepfake Technology Deepfake technology has developed rapidly in recent years, evolving from simple digital edits to incredibly lifelike video alterations. This technology works by analyzing existing photos or videos of a person, capturing their facial features and expressions, and then using this information to create a new video that blends the real and the artificial almost seamlessly.\n[6] (en) What is Deepfake? Deepfake is a term that combines \"deep learning\" and \"fake.\" It refers to a method of creating fake technological products in the form of audio, images, or even video, using sophisticated artificial intelligence (AI).\n[7] (en) GAO-20-379SP Fast Facts A deepfake is a video, photo, or audio recording that seems real but has been manipulated with artificial intelligence technologies. Deepfakes are usually pornographic and disproportionately victimize women. However, deepfakes can also be used to influence elections or incite civil unrest.\n[8] (en) Understanding Deepfake Technology It refers to the use of artificial intelligence (AI) and machine learning algorithms to manipulate or alter digital content, primarily images and videos. By leveraging advanced algorithms, deepfake software can generate highly realistic and convincing synthetic media that often portrays individuals saying or doing things they never actually did. The term \"deepfake\" is derived from the combination of \"deep learning\" and \"fake.\"\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"deepfake\" itself or its known variants (\"synthetic media\", \"Desinformation\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Deepfake Technology and AI Manipulation\",\n  \"description\": \"The cluster discusses the use of artificial intelligence and deep learning to create manipulated visual content, including fake videos and images that appear real.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"synthetic media\",\n    \"deep learning\",\n    \"artificial intelligence\",\n    \"face manipulation\",\n    \"deepfake video\",\n    \"AI-generated content\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 103,
+    "prompt_tokens": 1012,
+    "total_tokens": 1115,
+    "prompt_tokens_details": {
+      "cached_tokens": 110
+    }
+  },
+  "parsed": {
+    "label": "Deepfake Technology and AI Manipulation",
+    "description": "The cluster discusses the use of artificial intelligence and deep learning to create manipulated visual content, including fake videos and images that appear real.",
+    "is_noise": false,
+    "search_terms": [
+      "deep learning",
+      "artificial intelligence",
+      "face manipulation",
+      "AI-generated content"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "synthetic media",
+      "deepfake video"
+    ]
+  },
+  "seconds": 19.3
+}

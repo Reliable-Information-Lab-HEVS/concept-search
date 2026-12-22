@@ -1,0 +1,33 @@
+{
+  "topic": 12,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"graph analytics\"\nKnown variants of the seed (already searched): \"Graphanalyse\", \"knowledge graph intelligence\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nurika, appliance, yarcdata, cray, psc, urika appliance, data discovery, unknown relationships, supercomputing, yarcdata urika\n\n8 example paragraphs from the cluster (63 paragraphs in total, from 22 documents):\n[1] (en) Headquartered in Seattle, Washington, Cray employs over 1000 people worldwide, with additional research and manufacturing facilities in Minnesota, Texas and Wisconsin and many sales and service locations around the world.\n[2] (en) Introducing the Cray Urika-GX agile analytics platform. This high-performance data analytics appliance helps you accelerate insight, multiply productivity, uncover your data’s hidden opportunities — and get big value from big data.\n[3] (en) The phrase high performance computing was, without surprise, found everywhere last week. However, increasingly, we were seeing another moniker pop up with far more frequency—high performance analytics. While SAS was first to game in snapping up the term for its own in-memory analytics push, everyone from IDC to IBM and now Convey is snatching up the catch-all umbrella name for big data power.\n[4] (en) These techniques have been long used by the government and are coming into wider commercial use. Sherlock will focus on extending the domain of applicability of these techniques to a wide range of scientific research projects.\n[5] (en) The Urika big data analytics appliance is designed for real-time data discovery using graph analytics to deliver simplified integration with business intelligence (BI) and visualization tools. It integrates with a broad array of enterprise interfaces, including W3C industry standards SPARQL and RDF, JDBC (Java DataBase Connectivity), JSON (Java Script Object Notation), and Apache Jena. Additionally, users can interact with Urika using a variety of current and emerging third-party visualization and BI tools, including Centrifuge Visual Network Analytics, and TIBCO Spotfire. Performance improvem …\n[6] (en) • Actionable intelligence: QinetiQ North America (QNA) delivers \"actionable intelligence\" to government customers interested in identifying threats through the detection of non-obvious patterns of relationships in big data. Graph analytics were the obvious approach, for which QinetiQ uses a purpose-built graph analytics appliance running graph-optimized hardware and a graph database. It interacts with the appliance through the industry standard interface RDF/SPARQL, as defined by the Worldwide Web Consortium (W3C).\n[7] (en) The Urika-GD appliance solves this with a schema-free, in-memory graph analytics database. You can add structured, semistructured and unstructured data as you ingest it. The system’s powerful graph processing engine will bring your growing set of data relationships to the surface in response to your queries.\n[8] (en) Sherlock enables large-scale, rapid graph analytics through massive multithreading, a shared address space, sophisticated memory optimizations, a productive user environment, and support for heterogeneous applications -- all packaged as an enterprise-ready appliance. \"Sherlock provides researchers with a uniquely powerful tool for doing complex analytics on big data, expanding the capability to address problems of societal importance,\" says Nystrom.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"graph analytics\" itself or its known variants (\"Graphanalyse\", \"knowledge graph intelligence\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Graph Analytics in Supercomputing\",\n  \"description\": \"The cluster discusses graph analytics applications in supercomputing, focusing on tools, appliances, and their use in data discovery and analysis.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Cray Urika-GX\",\n    \"Urika appliance\",\n    \"Sherlock graph analytics\",\n    \"yarcdata urika\",\n    \"graph database appliance\",\n    \"SPARQL graph analytics\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 112,
+    "prompt_tokens": 1044,
+    "total_tokens": 1156,
+    "prompt_tokens_details": {
+      "cached_tokens": 111
+    }
+  },
+  "parsed": {
+    "label": "Graph Analytics in Supercomputing",
+    "description": "The cluster discusses graph analytics applications in supercomputing, focusing on tools, appliances, and their use in data discovery and analysis.",
+    "is_noise": false,
+    "search_terms": [
+      "Cray Urika-GX",
+      "Urika appliance",
+      "yarcdata urika",
+      "graph database appliance"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "Sherlock graph analytics",
+      "SPARQL graph analytics"
+    ]
+  },
+  "seconds": 20.1
+}

@@ -1,0 +1,33 @@
+{
+  "topic": 20,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"FPV drone\"\nKnown variants of the seed (already searched): \"FPV-Drohne\", \"drone FPV\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nmount, gopro, gopro mount, mounts, gopro camera, dji gopro, gopro dji, strap, mount gopro, attach\n\n8 example paragraphs from the cluster (86 paragraphs in total, from 12 documents):\n[1] (en) With its high-definition camera and real-time transmission, you’ll be able to capture stunning aerial footage and share it with whoever you want, whenever you want. Imagine soaring over a mountain range, racing along a coastline, or inspecting a construction site from above. The possibilities are endless.\n[2] (en) The most popular way is to put a GoPro (or similar camera) on the drone with a 3D printed TPU mount. You can also use an FPV camera system like the Runcam Split or Caddx Tarsier, that can record HD videos at the same time.\n[3] (en) Q2. Can I mount a GoPro on iFlight Cinewhoop drones? A2. Yes, iFlight Cinewhoop drones are often compatible with lightweight action cameras like GoPro, making them perfect for capturing high-quality aerial footage.\n[4] (en) There's not much else going on with the camera itself. There are two control buttons on the back, Record and Mode. You can use the on-camera controls, or connect to the GoPro smartphone app. Mounting clips are included for GoPro accessories, and is an adjustable clip. You'll need a Torx T9 screwdriver to attach it—this is a camera for folks who own a toolbox. Media is saved on microSDXC cards, there's a small card slot on the side of the camera.\n[5] (en) In conclusion, the combination of an FPV drone and a GoPro Hero 12 offers unparalleled capabilities for capturing stunning aerial footage. Whether you’re a professional videographer looking to take your work to the next level or a hobbyist seeking an exhilarating flying experience, this setup is sure to impress. With the immersive flying experience of an FPV drone and the high-quality video recording of the GoPro Hero 12, the sky is truly the limit.\n[6] (en) Once you have it, remove the propellers from the DJI FPV drone and locate the GoPro mount at the bottom of the drone. Then, slide the strap mount onto the drone mount until it clicks into place. Next, secure the strap by sliding it through the loops on the mount and tighten it so that it’s snug enough to hold the GoPro in place.\n[7] (en) 1. PolarPro GoPro Mount If you are looking for the best GoPro mounts for your DJI FPV drone, look no further than the PolarPro GoPro Mount. This mount is designed specifically for the DJI FPV drone and offers a secure and stable mounting solution for your GoPro camera. With a lightweight design and easy installation process, the PolarPro GoPro Mount is perfect for capturing stunning aerial footage without adding any unnecessary weight or bulk to your drone.\n[8] (en) But if you manage somehow to add a GoPro to the DJI FPV drone, that’s a beautiful thing. The drone’s gravity center should remain stable (minimal risk of tumbling), it has enough power to lift it and still benefit from a decent flight time, and it would be a massive improvement in video quality.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"FPV drone\" itself or its known variants (\"FPV-Drohne\", \"drone FPV\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"FPV Drone Camera Mounting\",\n  \"description\": \"The cluster discusses mounting cameras like GoPro on FPV drones for aerial footage capture.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"GoPro DJI FPV mount\",\n    \"FPV drone camera attachment\",\n    \"mount gopro drone\",\n    \"straps for FPV drone\",\n    \"DJI FPV drone camera mount\",\n    \"FPV drone gopro mount\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 112,
+    "prompt_tokens": 1108,
+    "total_tokens": 1220,
+    "prompt_tokens_details": {
+      "cached_tokens": 116
+    }
+  },
+  "parsed": {
+    "label": "FPV Drone Camera Mounting",
+    "description": "The cluster discusses mounting cameras like GoPro on FPV drones for aerial footage capture.",
+    "is_noise": false,
+    "search_terms": [
+      "GoPro DJI FPV mount",
+      "mount gopro drone"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "FPV drone camera attachment",
+      "straps for FPV drone",
+      "DJI FPV drone camera mount",
+      "FPV drone gopro mount"
+    ]
+  },
+  "seconds": 20.7
+}

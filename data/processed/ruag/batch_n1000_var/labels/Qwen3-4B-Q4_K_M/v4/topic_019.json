@@ -1,0 +1,33 @@
+{
+  "topic": 19,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"RUAG\"\nKnown variants of the seed (already searched): \"RUAG MRO\", \"RUAG International\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\naeronave, aeronaves, sistemas, suica, seus, empresa, stanag, desenvolvimento, pelo, eles\n\n8 example paragraphs from the cluster (64 paragraphs in total, from 14 documents):\n[1] (por) A companhia Aernnova projetará a fuselagem média no supersônico AS2 da Aerion, enquanto a GKN Aerospace será responsável pela empenagem e pelos sistemas de fiação elétrica e interconexão. Um primeiro voo da aeronave supersônica está previsto para 2024.\n[2] (por) Conteúdo externo O seguinte conteúdo vem de parceiros externos. Nós não podemos garantir que esse conteúdo seja exibido sem barreiras. (Arquivo) Hackers infectaram com um software espião os sistemas da principal empresa de defesa e indústria aeroespacial suíça(afp_tickers)\n[3] (por) A Sikorsky, empresa da Lockheed Martin, formalmente respondeu à convocação do programa de competição “Schwerer Transporthubschrauber” (STH) da Força Aérea Alemã. A Sikorsky espera oferecer o mais moderno helicóptero de carga pesada em produção, o CH-53K King Stallion, em resposta à solicitação oficial de propostas, que é esperada para o próximo trimestre.\n[4] (tha) กองทัพเรือเมียนมาร์ ได้นำเรือดำน้ำ UMS Minye Theinkhathu เข้าร่วมพิธีในวาระครบรอบ 73 ปีของกองทัพเรือเมียนาร์ที่จัดขึ้นเมื่อเร็ว ๆ นี้ พร้อมกับเรือคอร์แวตปราบเรือดำน้ำ เรือเร็วโจมตีติดอาวุธปล่อยนำวิถี และเรือยกพลขึ้นบกแบบใหม่\n[5] (por) A RUAG Austrália concluiu os reparos dos primeiros componentes dos aviões de caça F/A-18F Super Hornet da Real Força Aérea Australiana (RAAF). Especificamente, as instalações de Airport West da RUAG na Austrália realizaram testes extensivos, diagnóstico de falhas e reparo especializado na Unidade de Força Auxiliar (APU) da aeronave, enquanto o Centro de Excelência Hidráulico da empresa em Bayswater e Amberley executou reparos de componentes hidráulicos nos conjuntos de freio do trem de pouso principal e nas articulações hidráulicas, tudo pela primeira vez. Esses reparos levaram ao retorno ao s …\n[6] (por) De acordo com a matéria “Ruag zieht die Notbremse” do jornal suíço “Tages-Anzeiger”, datada de 31 de março de 2016, a empresa suíça RUAG suspendeu os fornecimentos do contrato de 2013 para aeronaves de transporte de passageiros turboprop Dornier Do 228NG para a Força Aérea da Venezuela, por causa da falta de pagamentos do lado venezuelano.\n[7] (por) Soluções de proteção da RUAG Defense A RUAG possui um rico pedigree na produção e desenvolvimento de sistemas de armas e sistemas de proteção. Na foto, há um sistema de proteção SidePRO-LASSO instalado no XA-188 no Afeganistão.\n[8] (por) A RUAG Aviation anunciou a entrega do terceiro avião turboélice de transporte Dornier 228 da nova série de produção para a New Central Airservice (NCA) do Japão. A operadora japonesa já é um cliente de Dornier 228. Juntamente com a trading japonesa Sojitz Aerospace Corporation (SOASCO), a NCA esteve presente para receber oficialmente o novo Dornier 228 no local de produção do fabricante (OEM) em Oberpfaffenhofen, na Alemanha. Este novo avião expande a frota NCA para seis aeronaves do modelo.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"RUAG\" itself or its known variants (\"RUAG MRO\", \"RUAG International\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Aeronautical Manufacturing and Defense\",\n  \"description\": \"The cluster focuses on aeronautical manufacturing, defense systems, and related industries involving RUAG and its partners.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"aeronave supersônica\",\n    \"sistema de proteção SidePRO-LASSO\",\n    \"programa STH\",\n    \"CH-53K King Stallion\",\n    \"Dornier 228NG\",\n    \"RUAG Austrália\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 123,
+    "prompt_tokens": 1365,
+    "total_tokens": 1488,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "parsed": {
+    "label": "Aeronautical Manufacturing and Defense",
+    "description": "The cluster focuses on aeronautical manufacturing, defense systems, and related industries involving RUAG and its partners.",
+    "is_noise": false,
+    "search_terms": [
+      "aeronave supersônica",
+      "sistema de proteção SidePRO-LASSO",
+      "programa STH",
+      "CH-53K King Stallion",
+      "Dornier 228NG"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "RUAG Austrália"
+    ]
+  },
+  "seconds": 27.3
+}

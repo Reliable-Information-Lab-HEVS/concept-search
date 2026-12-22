@@ -1,0 +1,33 @@
+{
+  "topic": 15,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"satellite constellation\"\nKnown variants of the seed (already searched): \"Satellitenkonstellation\", \"LEO constellation\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nsavi, wood, pp, lloyd, vol, lloyd wood, thesis, phd, ieee, vol pp\n\n8 example paragraphs from the cluster (78 paragraphs in total, from 17 documents):\n[1] (en) - M.-M. Burlacu, Performance Analysis and Routing in Nanosatellite Constellations: Models and Applications for Remote Regions, PhD thesis, ch. 4, Université de Haute Alsace, December 2010. - H. Bedon, C. Negron, J. Llantoy, C. M. Nieto and C. O. Asma, Preliminary Internetworking Simulation of the QB50 Cubesat Constellation, IEEE Latin-American Conference on Communications (LATCOM), Bogota, Colombia, November 2010.\n[2] (en) - H. M. Bedón Monzón, Contribution to the improvement of communication services in nanosatellite constellations using delay and disruption tolerant networking based architectures, PhD dissertation, Universidad Politécnica de Madrid, 2016.\n[3] (en) The 29 December snapshot of SaVi, available from: - can be used properly on Mac OS X (see notes in BUGS file) - adds a sunlight day/night terminator to the Coverage panel, which is very useful when showing sun-synchronous orbits (in the DMC and RapidEye scripts).\n[4] (en) Red Hat Linux Click URL instructions: Right-click on ad, choose \"Copy Link\", then paste here → (This may not be possible with some types of ads) You seem to have CSS turned off. Please don't fill out this field.\n[5] (en) Drawing satellite networks - plot scripts for ns-2 at Surrey | at SourceForge These scripts allow you to draw topologies of satellite constellation networks with intersatellite links and paths taken by traffic on unprojected or polar\n[6] (deu) SaVi Satellite Constellation Visualization Transfinite Visualyse Professional Quellen Sauter, Luke M. (2002): ”Satellite Constellation design for Mid-Course Ballistic Missile Intercept”, United States Air Force Academy Larson, W. J.; Wertz, J. R. (Hrsg.): Space Mission Analysis and Design. 3. edition, 8. printing. Microcosm Press u. a., El Segundo CA u. a. 2006, ISBN 0-7923-5901-1 (Space Technology Library).\n[7] (en) - Supporting group applications via satellite constellations with multicast, Lloyd Wood, Haitham Cruickshank and Zhili Sun, Sixth IEE Conference on Telecommunications (ICT '98), Edinburgh, March 1998.\n[8] (en) SaVi - satellite constellation visualization. Simulate Iridium, Globalstar, O3b, Sirius Radio, GPS, Galileo and other systems, modify them, or design your own. Uses Tcl/Tk and Unix libraries; 3D viewing option requires Geomview running on X Window.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"satellite constellation\" itself or its known variants (\"Satellitenkonstellation\", \"LEO constellation\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Satellite Constellation Research\",\n  \"description\": \"The cluster focuses on research and simulation of satellite constellations, including academic theses, technical papers, and visualization tools.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"SaVi satellite constellation visualization\",\n    \"nanosatellite constellation research\",\n    \"QB50 cubesat constellation simulation\",\n    \"Lloyd Wood satellite communication\",\n    \"Satellite constellation design for missile intercept\",\n    \"ns-2 satellite network scripts\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 120,
+    "prompt_tokens": 1061,
+    "total_tokens": 1181,
+    "prompt_tokens_details": {
+      "cached_tokens": 115
+    }
+  },
+  "parsed": {
+    "label": "Satellite Constellation Research",
+    "description": "The cluster focuses on research and simulation of satellite constellations, including academic theses, technical papers, and visualization tools.",
+    "is_noise": false,
+    "search_terms": [
+      "nanosatellite constellation research",
+      "QB50 cubesat constellation simulation",
+      "Lloyd Wood satellite communication",
+      "ns-2 satellite network scripts"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "SaVi satellite constellation visualization",
+      "Satellite constellation design for missile intercept"
+    ]
+  },
+  "seconds": 24.0
+}

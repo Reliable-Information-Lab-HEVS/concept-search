@@ -1,0 +1,33 @@
+{
+  "topic": 10,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"binary code analysis\"\nKnown variants of the seed (already searched): \"reverse engineering\", \"Binärcode-Analyse\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nsecond world, soviet, captured, cans, rocket, alien, german, british, alien technology, american\n\n8 example paragraphs from the cluster (59 paragraphs in total, from 13 documents):\n[1] (en) - Jerry can: British and American forces noticed that the Germans had gasoline cans with an excellent design. They reverse-engineered copies of those cans. The cans were popularly known as \"Jerry cans\".\n[2] (en) • Also during the Second World War, British scientists analyzed and defeated a series of increasingly sophisticated radio navigation systems being used by the German Luftwaffe to perform guided bombing missions at night. The British countermeasures to this system were so effective that in some cases German aircraft were led by signals to land at RAF bases, believing they were back in German territory.\n[3] (en) • K-13/R-3S missile (NATO reporting name AA-2 Atoll), a Soviet reverse-engineered copy of the AIM-9 Sidewinder, was made possible after a Taiwanese AIM-9B hit a Chinese MiG-17 without exploding in September 1958.[32] The missile became lodged within the airframe, and the pilot returned to base with what Soviet scientists would describe as a university course in missile development.\n[4] (en) • K-13/R-3S missile (NATO reporting name AA-2 Atoll), a Soviet reverse-engineered copy of the AIM-9 Sidewinder, was made possible after a Taiwanese AIM-9B hit a Chinese MiG-17 without exploding. The missile became lodged within the airframe, and the pilot returned to base with what Russian scientists would describe as a university course in missile development.\n[5] (en) Reverse-engineering for military applications Reverse engineering is often used by military in order to copy other nations' technology, devices or information, or parts of which, have been obtained by regular troops in the fields or by intelligence operations. It was often used during the Second World War and the Cold War. Well-known examples from World War II and later include:\n[6] (en) - SCR-584 radar: copied by USSR after the Second World War. Known in the form a few modifications - СЦР-584, Бинокль-Д. - V-2 rocket: Technical documents for the V2 and related technologies were captured by the Western Allies at the end of the war. The American side focused their reverse engineering efforts via operation Paperclip, which led to the development of the PGM-11 Redstone rocket. The Soviet side used captured German engineers to reproduce technical documents and plans, and work from captured hardware in order to make their clone of the rocket, the R-1. Thus began the postwar Soviet  …\n[7] (en) In 2017, the New York Times revealed that the US government had been secretly funding a program to investigate UFO sightings called the Advanced Aerospace Threat Identification Program. The program was established in 2007 and ran until 2012, with a budget of $22 million. Although the program did not specifically investigate the reverse engineering of alien technology, it did collect data on unidentified aerial phenomena.\n[8] (en) Reverse engineering has been done for many centuries, almost as long as people have been creating things. Sometimes, reverse engineering is done with the purpose of improving on an existing creation while other instances of reverse engineering involve stealing technology. The latter has especially been the case with weapons throughout the history of warfare.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"binary code analysis\" itself or its known variants (\"reverse engineering\", \"Binärcode-Analyse\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Military Technology Reverse Engineering\",\n  \"description\": \"The cluster discusses military technology reverse engineering, including examples from World War II, the Cold War, and UFO investigations.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Second World War military technology\",\n    \"Soviet reverse engineering projects\",\n    \"UFO investigation programs\",\n    \"V-2 rocket technical documents\",\n    \"RAF countermeasures against German Luftwaffe\",\n    \"American Paperclip program\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 116,
+    "prompt_tokens": 1138,
+    "total_tokens": 1254,
+    "prompt_tokens_details": {
+      "cached_tokens": 114
+    }
+  },
+  "parsed": {
+    "label": "Military Technology Reverse Engineering",
+    "description": "The cluster discusses military technology reverse engineering, including examples from World War II, the Cold War, and UFO investigations.",
+    "is_noise": false,
+    "search_terms": [
+      "Second World War military technology",
+      "UFO investigation programs",
+      "V-2 rocket technical documents",
+      "RAF countermeasures against German Luftwaffe",
+      "American Paperclip program"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "Soviet reverse engineering projects"
+    ]
+  },
+  "seconds": 22.0
+}

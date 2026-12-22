@@ -1,0 +1,33 @@
+{
+  "topic": 66,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"GPS spoofing\"\nKnown variants of the seed (already searched): \"GNSS jamming\", \"GPS-Störung\", \"brouillage GPS\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nhespanha, joao, joao hespanha, girls, athletic, secure electrical, electrical, injury, suggests, way protect\n\n6 example paragraphs from the cluster (12 paragraphs in total, from 6 documents):\n[1] (en) Last year, the council of the Dept. of Cybernetics decided to reduce the number of PCs in both computer labs from 30 to 20. In each computer lab, we thus have 10 seats without computers which are popular among students who bring their own notebooks and who also appreciate free space on their desks. The …read more\n[2] (en) “There is the possibility,” Hespanha said, “that someone will hack the system and cause a catastrophic failure.” How It Can Work “The power-supply system is a distributed system, so measurements are being made in many places,\" Hespanha explained. “If one of them starts to give erratic or unexpected measurements — a sudden current surge or a voltage drop — you should be able to determine whether those measurements make sense.”\n[3] (en) Testing suggests that Hespanha’s system would be resistant to attack and remain effective even if one-third of the sensor nodes were compromised. “That would allow for a much more autonomous system; that’s the next big step,” said Hespanha. “This is an enabling technology that will be needed to make a lot of this control come online. And it will be needed soon, because the system gets more complex all the time and is therefore more susceptible to attack.”\n[4] (en) EurekAlert! - Breaking News in #tokenguy3 years ago Toward a secure electrical grid Professor João Hespanha suggests a way to protect autonomous grids from potentially crippling GPS spoofing attacks. Fewer injuries in girls' sports when high schools have athletic trainers\n[5] (en) Toward a secure electrical gridProfessor João Hespanha suggests a way to protect autonomous grids from potentially crippling GPS spoofing attacks. Fewer injuries in girls' sports when high schools have athletic trainersAvailability of a full-time certified athletic trainer in high school reduces overall and recurrent injury rates in girls who play on the soccer or basketball team, according to a study published in Injury Epidemiology.\n[6] (en) EurekAlert! - Breaking News Toward a secure electrical gridProfessor João Hespanha suggests a way to protect autonomous grids from potentially crippling GPS spoofing attacks. Fewer injuries in girls' sports when high schools have athletic trainersAvailability of a full-time certified athletic trainer in high school reduces overall and recurrent injury rates in girls who play on the soccer or basketball team, according to a study published in Injury Epidemiology.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"GPS spoofing\" itself or its known variants (\"GNSS jamming\", \"GPS-Störung\", \"brouillage GPS\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Secure Grid Protection\",\n  \"description\": \"The cluster discusses methods to protect autonomous grids from GPS spoofing attacks and related topics like injury prevention in girls' sports.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Joao Hespanha secure grid\",\n    \"autonomous grid protection\",\n    \"GPS spoofing defense\",\n    \"girls' sports injury prevention\",\n    \"athletic trainer high school\",\n    \"secure electrical grid\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 110,
+    "prompt_tokens": 972,
+    "total_tokens": 1082,
+    "prompt_tokens_details": {
+      "cached_tokens": 120
+    }
+  },
+  "parsed": {
+    "label": "Secure Grid Protection",
+    "description": "The cluster discusses methods to protect autonomous grids from GPS spoofing attacks and related topics like injury prevention in girls' sports.",
+    "is_noise": false,
+    "search_terms": [
+      "Joao Hespanha secure grid",
+      "autonomous grid protection",
+      "girls' sports injury prevention",
+      "athletic trainer high school",
+      "secure electrical grid"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "GPS spoofing defense"
+    ]
+  },
+  "seconds": 20.0
+}

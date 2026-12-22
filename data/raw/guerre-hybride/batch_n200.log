@@ -1,0 +1,13 @@
+2026-12-11 22:05:12,729 INFO query='guerre hybride' mode=phrase languages=all excluded datasets=['stackv2-edu', 'starcoder', 'starcoder-extras']: 2502 matching documents (exact count)
+2026-12-11 22:05:12,737 INFO reachable ranks 1..2502; page size 20; 10 main sample positions
+2026-12-11 22:05:14,029 INFO page 0 (ranks 1-20): 20 hits, 20 new -> 20/200 docs
+2026-12-11 22:05:16,374 INFO page 12 (ranks 241-260): 20 hits, 20 new -> 40/200 docs
+2026-12-11 22:05:19,071 INFO page 25 (ranks 501-520): 20 hits, 20 new -> 60/200 docs
+2026-12-11 22:05:21,635 INFO page 37 (ranks 741-760): 20 hits, 20 new -> 80/200 docs
+2026-12-11 22:05:23,984 INFO page 50 (ranks 1001-1020): 20 hits, 20 new -> 100/200 docs
+2026-12-11 22:05:26,600 INFO page 63 (ranks 1261-1280): 20 hits, 20 new -> 120/200 docs
+2026-12-11 22:05:29,398 INFO page 75 (ranks 1501-1520): 20 hits, 20 new -> 140/200 docs
+2026-12-11 22:05:32,105 INFO page 88 (ranks 1761-1780): 20 hits, 20 new -> 160/200 docs
+2026-12-11 22:05:34,894 INFO page 100 (ranks 2001-2020): 20 hits, 20 new -> 180/200 docs
+2026-12-11 22:05:37,969 INFO page 113 (ranks 2261-2280): 20 hits, 20 new -> 200/200 docs
+2026-12-11 22:05:38,986 INFO run batch_n200 done: 200 docs saved to data/raw/guerre-hybride/batch_n200.jsonl.gz

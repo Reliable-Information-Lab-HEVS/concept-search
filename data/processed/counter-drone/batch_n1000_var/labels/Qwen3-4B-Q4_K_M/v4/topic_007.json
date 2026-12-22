@@ -1,0 +1,32 @@
+{
+  "topic": 7,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"counter-drone\"\nKnown variants of the seed (already searched): \"Drohnenabwehr\", \"lutte anti-drones\", \"C-UAS\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nfortem, fortem technologies, skydome, dronehunter, communication systems, trueview, fifa, utah, trueview radar, security defense\n\n8 example paragraphs from the cluster (97 paragraphs in total, from 27 documents):\n[1] (en) Fortem noted its technologies are designed to secure military bases from drone attacks and mitigate adverse effects to local communities. Adam Robertson, chief technology officer at Fortem, said the firm“™s DroneHunter system along with the SkyDome tool work together to repel attacks from unmanned aerial vehicles.\n[2] (en) PLEASANT GROVE & KAWASAKI - March 23, 2021 -- Fortem Technologies, Inc., a leader in airspace security and defense for detecting and defeating dangerous drones, announced today that Toshiba Infrastructure Systems & Solutions (hereafter Toshiba) has invested $15 million USD in the company and that they have formed a strategic business alliance. The two companies will integrate their highly complementary systems and expand sales around the world. The Fortem SkyDome® System is a...Read This Release\n[3] (deu) Fortem Technologies wird zum Schutz der FIFA Fußball-Weltmeisterschaft ausgewählt 21.07.2022 | 09:01 Pleasant Grove, Utah und Doha, Katar (ots/PRNewswire) - Die Fortem-Lösung für Luftraumsicherheit und -verteidigung wird in das Kommando- und Kontrollsystem des katarischen Innen- und Sicherheitsministeriums integriert, um ein Höchstmaß an Schutz vor den ständig zunehmenden Drohnenbedrohungen zu gewährleisten.\n[4] (en) Fortem noted its technologies are designed to secure military bases from drone attacks and mitigate adverse effects to local communities. Adam Robertson, chief technology officer at Fortem, said the firmâ€™s DroneHunter system along with the SkyDome tool work together to repel attacks from unmanned aerial vehicles.\n[5] (en) US-based Fortem Technologies has launched its new world-first radar-based autonomous interceptor drone, the DroneHunter F700. In recognition of the ever-growing need for evolution in the counter-drone technology sector, Fortem Technologies has created the counter-drone F700, calling it a ‘safe, effective deterrent’.\n[6] (en) Precision cueing makes is possible for SkyDome to send a threatening object’s coordinates to any system, enabling a wide range of C-UAS solutions. DroneHunter the leader in drone interceptor technology, is an example of what is possible with precision cueing and deep integration.\n[7] (en) Join Fortem VP of Solutions Gary Watson and counter drone expert DJ Smith, Technical Surveillance Agent for the Virginia State Police, as they walk through effective legal measures and discuss which steps are not yet legal.\n[8] (en) “The Government of Qatar understands the importance of providing comprehensive security from the ground to the air for the FIFA World Cup matches and beyond,” said Timothy Bean, CEO of Fortem Technologies. “We are thrilled to be able to partner with Smart Communication Systems to provide the best counter-drone security to ensure the safety of players, sports fans, and everyone involved in putting together one of the most viewed global events in decades.”\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"counter-drone\" itself or its known variants (\"Drohnenabwehr\", \"lutte anti-drones\", \"C-UAS\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Counter-Drone Technology\",\n  \"description\": \"The cluster focuses on technologies and systems designed to detect and neutralize drone threats, including products like DroneHunter and SkyDome, and their applications in security and defense.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"DroneHunter F700\",\n    \"SkyDome radar\",\n    \"Fortem Technologies\",\n    \"TrueView radar\",\n    \"FIFA drone security\",\n    \"Utah drone defense\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 118,
+    "prompt_tokens": 1119,
+    "total_tokens": 1237,
+    "prompt_tokens_details": {
+      "cached_tokens": 122
+    }
+  },
+  "parsed": {
+    "label": "Counter-Drone Technology",
+    "description": "The cluster focuses on technologies and systems designed to detect and neutralize drone threats, including products like DroneHunter and SkyDome, and their applications in security and defense.",
+    "is_noise": false,
+    "search_terms": [
+      "DroneHunter F700",
+      "SkyDome radar",
+      "Fortem Technologies",
+      "TrueView radar",
+      "FIFA drone security",
+      "Utah drone defense"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": []
+  },
+  "seconds": 58.7
+}

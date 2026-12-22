@@ -1,0 +1,33 @@
+{
+  "topic": 6,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"SIGINT\"\nKnown variants of the seed (already searched): \"signals intelligence\", \"Funkaufklärung\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nexperience, engineering, requirements, skills, analysis, technical, systems, knowledge, techniques, collection\n\n8 example paragraphs from the cluster (236 paragraphs in total, from 64 documents):\n[1] (en) - Provide value assessments based on collection and reporting trends - Derive network knowledge of the collection environment to meet the customer’s strategic and mission prioritized needs - Partner with system engineers to design, integrate, and deploy additional system capabilities to further the system’s mission performance\n[2] (en) • Able to effectively manage ad hoc projects in addition to regular job duties.\n[3] (en) (1) a detailed and extensive technical expertise and application of engineering principles, concepts, theory, and practice; (2) project and/or program leadership including organizing, planning, scheduling, and coordinating workloads to meet established project deadlines or milestones;\n[4] (en) Conduct technical studies, analyses, and evaluations: Evaluate technical mission needs, analyze system performance data, and make recommendations to support decision-makers. Maintain extensive interaction with the Intelligence Community: Collaborate effectively with representatives from various intelligence organizations, including military services, Second and Third Party customers, and vendors.\n[5] (en) - Master the analysis and interpretation of SIGINT data for decision-making at the managerial level. - Learn the legal and ethical considerations associated with SIGINT activities. - Explore emerging technologies and trends in the SIGINT field.\n[6] (en) Must have one (1) year of experience installing, maintaining, and testing SIGINT systems. Must have a minimum of two (2) years of experience in: Conducting integration, test, and deployment activities in support of SIGINT systems/subsystems, FOPs, and/or equivalent type SIGINT applications and technologies in a Linux environment.\n[7] (en) The candidate will be responsible for supporting a software design, development, integration and testing within an existing software process. The candidate will implement software changes to develop new capabilities, enhance existing capabilities, and resolve issues with existing capabilities. The software development environment is based on agile methodologies, so the ideal candidate will have experience working in a fast-paced environment. Familiarity with continuous integration models, unit test development, and automated regression testing approaches is highly desirable. In addition to wor …\n[8] (en) - Disseminate and utilize SIGINT information. - Provide training and development for SIGINT personnel. Frequently Asked Questions (FAQ’s) For Communication Signals Intelligence Superintendent What does a Communications Signals Intelligence Superintendent do?\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"SIGINT\" itself or its known variants (\"signals intelligence\", \"Funkaufklärung\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"SIGINT Operations and Technical Expertise\",\n  \"description\": \"The cluster focuses on technical aspects of signals intelligence operations, including system integration, analysis, and personnel training.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"technical analysis of signals intelligence\",\n    \"SIGINT system integration and deployment\",\n    \"signals intelligence personnel training\",\n    \"SIGINT data interpretation techniques\",\n    \"intelligence community collaboration\",\n    \"signals intelligence technical requirements\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 109,
+    "prompt_tokens": 906,
+    "total_tokens": 1015,
+    "prompt_tokens_details": {
+      "cached_tokens": 112
+    }
+  },
+  "parsed": {
+    "label": "SIGINT Operations and Technical Expertise",
+    "description": "The cluster focuses on technical aspects of signals intelligence operations, including system integration, analysis, and personnel training.",
+    "is_noise": false,
+    "search_terms": [
+      "intelligence community collaboration"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "technical analysis of signals intelligence",
+      "SIGINT system integration and deployment",
+      "signals intelligence personnel training",
+      "SIGINT data interpretation techniques",
+      "signals intelligence technical requirements"
+    ]
+  },
+  "seconds": 18.7
+}

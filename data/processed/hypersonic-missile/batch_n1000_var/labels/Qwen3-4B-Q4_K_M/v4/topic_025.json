@@ -1,0 +1,33 @@
+{
+  "topic": 25,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"hypersonic missile\"\nKnown variants of the seed (already searched): \"Hyperschallwaffe\", \"missile hypersonique\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nmalaysia, saudi, market, growth, arabia, saudi arabia, defense companies, companies, investments, investing\n\n8 example paragraphs from the cluster (38 paragraphs in total, from 9 documents):\n[1] (en) One prominent case study is the joint research project between the United States and Australia. Recognizing the strategic importance of hypersonic capabilities, both countries established a collaborative effort to develop advanced hypersonic systems for defense purposes. This partnership has facilitated knowledge sharing, resource pooling, and technological advancements that can potentially enhance their respective military capabilities while fostering stronger diplomatic ties.\n[2] (en) The FOO Fighter program underscores the collaborative efforts between industry and government entities in advancing cutting-edge technologies to enhance the nation's defense capabilities against emerging threats.\n[3] (en) International partnerships also enhance India’s credibility as a defense technology leader. By engaging with other nations, India can participate in joint exercises, share intelligence, and develop interoperable systems that strengthen collective security. This collaborative approach not only bolsters India’s defense capabilities but also fosters diplomatic relations with key allies.\n[4] (en) International defense companies with expertise in hypersonic missile development and manufacturing will continue to play a significant role in this market. However, the Saudi government’s focus on economic diversification and indigenous defense industry development will drive increased collaboration and technology transfer initiatives.\n[5] (en) The Malaysian government has recognized the importance of international collaborations in acquiring and developing hypersonic missile technologies. Partnerships with leading global defense companies and technology providers have facilitated access to cutting-edge hypersonic missile systems and expertise. These collaborations have enabled technology transfer and capacity building, contributing to the growth of Malaysia’s domestic Hypersonics Missiles capabilities.\n[6] (en) China has made substantial investments in research and development to develop indigenous hypersonic missile technologies. The country recognizes the strategic importance of hypersonic missiles in achieving rapid and precise strikes against potential adversaries. China’s pursuit of hypersonic missile capabilities aligns with its goal of maintaining a credible deterrence posture and bolstering its national security. Chinese defense companies, in collaboration with research institutes and universities, have been actively involved in the development and enhancement of hypersonic missile systems to …\n[7] (en) Investors play a crucial role in shaping the future landscape of defense systems. Investing in hypersonic missile stocks not only positions investors at the forefront of emerging technologies but also offers early adopters the chance to reap significant rewards as their value increases over time.\n[8] (en) The global Hypersonic Missile Market is expected to grow significantly in the future, owing to rising demand for the product, increased awareness of the product, and major expenditures to improve product efficiency and close the demand-supply gap in the market.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"hypersonic missile\" itself or its known variants (\"Hyperschallwaffe\", \"missile hypersonique\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Hypersonic Missile Market and Collaborations\",\n  \"description\": \"The cluster discusses international collaborations, market growth, and defense industry developments related to hypersonic missile technology.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"hypersonic missile market growth\",\n    \"defense companies hypersonic development\",\n    \"Saudi Arabia hypersonic investments\",\n    \"Malaysia hypersonic technology\",\n    \"hypersonic missile collaborations\",\n    \"China hypersonic missile R&D\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 112,
+    "prompt_tokens": 963,
+    "total_tokens": 1075,
+    "prompt_tokens_details": {
+      "cached_tokens": 118
+    }
+  },
+  "parsed": {
+    "label": "Hypersonic Missile Market and Collaborations",
+    "description": "The cluster discusses international collaborations, market growth, and defense industry developments related to hypersonic missile technology.",
+    "is_noise": false,
+    "search_terms": [
+      "defense companies hypersonic development",
+      "Saudi Arabia hypersonic investments",
+      "Malaysia hypersonic technology"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "hypersonic missile market growth",
+      "hypersonic missile collaborations",
+      "China hypersonic missile R&D"
+    ]
+  },
+  "seconds": 18.9
+}

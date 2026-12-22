@@ -1,0 +1,13 @@
+2026-12-11 22:58:21,247 INFO query='RUAG MRO' mode=phrase languages=all excluded datasets=['stackv2-edu', 'starcoder', 'starcoder-extras']: 766 matching documents (exact count)
+2026-12-11 22:58:21,251 INFO reachable ranks 1..766; page size 20; 10 main sample positions
+2026-12-11 22:58:22,928 INFO page 0 (ranks 1-20): 20 hits, 20 new -> 20/200 docs
+2026-12-11 22:58:25,457 INFO page 3 (ranks 61-80): 20 hits, 20 new -> 40/200 docs
+2026-12-11 22:58:27,944 INFO page 7 (ranks 141-160): 20 hits, 20 new -> 60/200 docs
+2026-12-11 22:58:30,604 INFO page 11 (ranks 221-240): 20 hits, 20 new -> 80/200 docs
+2026-12-11 22:58:33,012 INFO page 15 (ranks 301-320): 20 hits, 20 new -> 100/200 docs
+2026-12-11 22:58:35,578 INFO page 19 (ranks 381-400): 20 hits, 20 new -> 120/200 docs
+2026-12-11 22:58:37,832 INFO page 23 (ranks 461-480): 20 hits, 20 new -> 140/200 docs
+2026-12-11 22:58:40,275 INFO page 27 (ranks 541-560): 20 hits, 20 new -> 160/200 docs
+2026-12-11 22:58:43,010 INFO page 31 (ranks 621-640): 20 hits, 20 new -> 180/200 docs
+2026-12-11 22:58:45,531 INFO page 35 (ranks 701-720): 20 hits, 20 new -> 200/200 docs
+2026-12-11 22:58:46,546 INFO run batch_n200 done: 200 docs saved to data/raw/ruag-mro/batch_n200.jsonl.gz

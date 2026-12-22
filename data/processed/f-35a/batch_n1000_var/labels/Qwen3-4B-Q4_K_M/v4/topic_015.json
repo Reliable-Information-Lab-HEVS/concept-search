@@ -1,0 +1,32 @@
+{
+  "topic": 15,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"F-35A\"\nKnown variants of the seed (already searched): \"F-35\", \"Kampfflugzeug\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nkit, scale, sheet, draw, decals, tamiya, model, detailed, kits, shipping\n\n8 example paragraphs from the cluster (139 paragraphs in total, from 54 documents):\n[1] (en) About the Company Founded in January 2012, Furball Aero-Design's goal is to provide the enthusiast/ modeler with most accurate, well researched, and interesting decal sets available on the market. Their decal sets will always be jammed packed with multiple markings options and provide the modeler with the best value bar none. Each decal set is printed to the highest quality standards by the Hobby Industry's leading decal printer, Cartograf of Italy.\n[2] (en) Disclaimer: We don’t host ANY of these image files. We never store the image file in our host. We just links to many other sites out there. If you need to remove any file, please contact original image uploader.\n[3] (dan) Log ind og opdater din profil for at se personaliserede job. Vi bygger bro med stærke vidensmedier, relevante events, nærværende netværk og Teknologiens Jobfinder, hvor vi forbinder kandidater og virksomheder. Kalvebod Brygge 33. 1560 København V Adm. direktør Christina Blaagaard Collignon Chefredaktør Trine Reitz Bjerregaard\n[4] (en) The price includes free US shipping. Texas residents pay 8.25% state sales tax. International shipping is only $7.50 extra. UK customers: Caracal Models is working on a solution that will allow you to pay for UK VAT (Value Added Tax) at the time of purchase. Until this is in place, you will have to pay VAT on delivery.\n[5] (en) Before Comment , please connect your tongue to your brain Visit me here : https://twitter.com/MiliterDunia Other Videos : ----✪ Terrible Technology Of Stealth Fighter F-35, NightMare For Russian ----SR-71Supersonic Blackbird With Terrible Technology (Nightmare TO Russian) Contact US Here :\n[6] (en) Highly Detailed Engines: The engines of the F-35A Lightning are a work of art. The level of detail is remarkable, with intricate parts and a stunning level of realism. Finely Detailed Cockpit and Gear Cabin:\n[7] (en) This video shows you assembling the pieces out of the box and how wonderfully this rig goes together without any glue. TAMIYA 1/48 Lockheed Martin F-35A Lightning II test build These images show the model assembled but unpainted by Tamiya. They wanted to emphasize the details by applying black panel lines to the assembled model to show the panel lines and high-end details in depth.\n[8] (en) The F-35A/B stencilling sheet in this set is also available separately as a Caracal Models Basics item (CDB48005). The recommended kit is the Meng and Kitty Hawk F-35A kits in 1/48 scale. SOLD OUT! We sold out our entire print run of this very popular sheet. Please check our resellers (such as Sprue Brothers in the US, and Hannants in the UK) to check if they have any in stock.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"F-35A\" itself or its known variants (\"F-35\", \"Kampfflugzeug\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"F-35A Model Kits\",\n  \"description\": \"The cluster is about model kits and decal sets for the F-35A Lightning II aircraft, focusing on detailed modeling and product information.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"1/48 scale F-35A model kit\",\n    \"TAMIYA F-35A decal set\",\n    \"Caracal Models F-35A stenciling sheet\",\n    \"Meng and Kitty Hawk F-35A kit\",\n    \"F-35A detailed model assembly\",\n    \"F-35A model decal set\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 154,
+    "prompt_tokens": 1123,
+    "total_tokens": 1277,
+    "prompt_tokens_details": {
+      "cached_tokens": 117
+    }
+  },
+  "parsed": {
+    "label": "F-35A Model Kits",
+    "description": "The cluster is about model kits and decal sets for the F-35A Lightning II aircraft, focusing on detailed modeling and product information.",
+    "is_noise": false,
+    "search_terms": [],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "1/48 scale F-35A model kit",
+      "TAMIYA F-35A decal set",
+      "Caracal Models F-35A stenciling sheet",
+      "Meng and Kitty Hawk F-35A kit",
+      "F-35A detailed model assembly",
+      "F-35A model decal set"
+    ]
+  },
+  "seconds": 42.2
+}

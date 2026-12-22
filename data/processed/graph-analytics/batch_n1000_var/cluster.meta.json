@@ -1,0 +1,57 @@
+{
+  "query": "graph analytics",
+  "n_paragraphs": 5037,
+  "n_topics": 26,
+  "outlier_share": 0.426,
+  "outlier_share_keyword": 0.422,
+  "outlier_share_neighbor": 0.431,
+  "params": {
+    "umap": {
+      "n_neighbors": 15,
+      "n_components": 5,
+      "min_dist": 0.0,
+      "metric": "cosine",
+      "random_state": 42
+    },
+    "hdbscan": {
+      "min_cluster_size": 25,
+      "min_samples": null
+    },
+    "attempts": [
+      {
+        "min_cluster_size": 50,
+        "n_topics": 3,
+        "largest_share": 0.866
+      },
+      {
+        "min_cluster_size": 25,
+        "n_topics": 26,
+        "largest_share": 0.06
+      }
+    ],
+    "vectorizer": {
+      "ngram_range": [
+        1,
+        2
+      ],
+      "min_df": 2
+    },
+    "removed_keyword_words": [
+      "analytics",
+      "analyticses",
+      "analyticss",
+      "graph",
+      "graphanalyse",
+      "graphanalysees",
+      "graphanalyses",
+      "graphes",
+      "graphs",
+      "intelligence",
+      "intelligencees",
+      "intelligences",
+      "knowledge",
+      "knowledgees",
+      "knowledges"
+    ]
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "topic": 4,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"Starlink military\"\nKnown variants of the seed (already searched): \"Starlink Ukraine\", \"satellite internet war\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nminister, representative, office, license, fedorov, representative office, transformation, operator, operator license, digital transformation\n\n8 example paragraphs from the cluster (24 paragraphs in total, from 15 documents):\n[1] (en) An hour ago, the minister of digital transformation Mykhailo Fedorov announced that Starlink has a representative office in Ukraine on his official channel. Work on the representative office registration began on April 19 and ended on the 27th.\n[2] (en) According to the data of Apptopia, a data research company, Starlink has approximately 150,000 active daily users in Ukraine. This makes Ukraine one of the largest markets for the company. So opening a representative office was a logical step for it. Mykhailo Fedorov announced this on April 19.\n[3] (en) \"The company has just been entered in the Register of Providers of Electronic Communications Networks and Services at number 1. The SpaceX representative office will soon start active work in Ukraine!\" said Fedorov.\n[4] (en) Photo: Vinnitsa City Council Starlink satellite terminals provide unlimited and unhindered data transmission from anywhere in Ukraine The company was entered in the Register of providers of electronic communication networks and services under the first number.\n[5] (en) Starlink Ukraine has been granted operator status. This was announced by Minister of Digital Transformation Mykhailo Fedorov. \"The company has just been entered in the Register of Providers of Electronic Communications Networks and Services at No. 1,\" he said. According to Fedorov, the SpaceX representative office will soon start active work in Ukraine.\n[6] (en) This week, the Minister of Digital Transformation of Ukraine, Mykhailo Fedorov, reported that Starlink Ukraine has been granted an operator license. Starlink Ukraine LLC was added to the Register of Providers of Electronic Communications Networks and Services of Ukraine.\n[7] (en) The Starlink Ukraine company has been granted an operating license in Ukraine. Ukraine’s Deputy Prime Minister/Minister of Digital Transformation Mykhailo Fedorov announced this in a statement, the CFTS portal reports, citing the Interfax Ukraine news agency.\n[8] (en) Starlink Ukraine LLC At the end of April, ‘Starlink Ukraine’, a representative office of SpaceX, was registered in Ukraine. According to the Ukrainian edition of “Obozrevatel” (Observer), this office will help provide services to Ukrainian users.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"Starlink military\" itself or its known variants (\"Starlink Ukraine\", \"satellite internet war\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Starlink in Ukraine\",\n  \"description\": \"The cluster discusses Starlink's operations, licensing, and activities in Ukraine, including the establishment of a representative office and digital transformation initiatives.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Starlink Ukraine representative office\",\n    \"Mykhailo Fedorov digital transformation\",\n    \"Starlink operator license Ukraine\",\n    \"Register of Providers of Electronic Communications Networks and Services\",\n    \"Fedorov Starlink Ukraine\",\n    \"Starlink Ukraine LLC\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 123,
+    "prompt_tokens": 922,
+    "total_tokens": 1045,
+    "prompt_tokens_details": {
+      "cached_tokens": 113
+    }
+  },
+  "parsed": {
+    "label": "Starlink in Ukraine",
+    "description": "The cluster discusses Starlink's operations, licensing, and activities in Ukraine, including the establishment of a representative office and digital transformation initiatives.",
+    "is_noise": false,
+    "search_terms": [
+      "Mykhailo Fedorov digital transformation",
+      "Starlink operator license Ukraine",
+      "Register of Providers of Electronic Communications Networks and Services"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "Starlink Ukraine representative office",
+      "Fedorov Starlink Ukraine",
+      "Starlink Ukraine LLC"
+    ]
+  },
+  "seconds": 20.0
+}

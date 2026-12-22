@@ -1,0 +1,34 @@
+{
+  "topic": 5,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"swarm drones\"\nKnown variants of the seed (already searched): \"Drohnenschwarm\", \"essaim de drones\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\ncats, hal, alfa, alpha, warrior, hunter, air teaming, teaming, prototype, territory\n\n8 example paragraphs from the cluster (57 paragraphs in total, from 33 documents):\n[1] (en) Last week, NDTV reported that a team comprised of members from Hindustan Aeronautics and a Bengaluru-based start-up NewSpace Research and Technologies are developing their first attack swarm drone prototype: the Air-Launched Flexible Asset (Swarm) or ALFA-S. The ALFA-S prototype could be ready in two years.\n[2] (en) SOURCE: RAUNAK KUNDE / NEWS BEAT / IDRW.ORG Bengaluru-based Newspace Research and Technologies Pvt Ltd is developing Ultra Small Guided Bomb (USGB) that can be used from the Unmanned Aerial Vehicle for Precision targeting capabilities.\n[3] (en) This eliminates the risk of their being shot down, captured and held hostage.Instead, the CATS concept of operations involves manned aircraft functioning as airborne controllers of lethal, unmanned kill vehicles that swarm in numbers into enemy air space and overwhelm hostile defences.The concept was presented by HAL to the IAF at the end of 2019. Top air force planners were interested enough to request an oversight role in the project. The first step agreed upon is the development of a “proof of concept”, or an initial working prototype.While the IAF is likely to offer funding at a later stag …\n[4] (en) - The first prototype will be developed for tests within the next four years. The HAPS Unmanned Aerial Vehicle (UAV) will fly in the stratosphere with cutting edge aerospace development. i.The project is mentored under MoD’s Innovations for Defence Excellence (iDEX) initiative, and is supported by the armed forces and Hindustan Aeronautics Limited (HAL) , which will be the lead prototype development partner.\n[5] (en) Being designed with HAL by Newspace Research and Technologies, a Bengaluru-based start-up, the ALFA-S is said to be a unique drone. The drones are housed on a unique carrier, mounted on a Jaguar fighter bomber. The carrier separates from the Jaguar, glides for approximately 100-plus kilometers before releasing the propeller-powered swarm drones which engage their targets.\n[6] (en) The Alpha launcher can glide for 75 to 100 kms to the hostile territory and when it reached the release point, the swarm drones come out and propels itself to around 150 kms! CATS INFINITY HIGH ALTITUDE PSEUDO SATELLITE\n[7] (en) Also Read, Decoding HAL CATS Program - It will also be armed with the ALFA-S swarm drones. It will feature an internal weapons bay and reach a maximum speed of Mach 0.9. The Combat Air Teaming System (CATS) will consist of the CATS Warrior loyal wingman, the CATS Hunter air-launched cruise missile, the CATS Air-Launched Flexible Asset Swarm (ALFA-S) loitering munitions, and the CATS Infinity pseudo satellite, which will act as an interface between the satellite and the loyal wingman.\n[8] (en) Other than unmanned combat vehicles, the main fighter aircraft will be integrated with armed drones— CATS Hunter and CATS Alpha. CATS Alpha is a glider that will be able to carry four, eight, 16 or 24 ‘swarm drones’. The Alpha can glide 50 to 100 kilometers into enemy territory and carry out a swarm drone attack with multiple armed UAVs.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"swarm drones\" itself or its known variants (\"Drohnenschwarm\", \"essaim de drones\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Swarm Drone Technology and Development\",\n  \"description\": \"The cluster discusses the development and operational concepts of swarm drone systems, including prototypes, integration with manned aircraft, and military applications.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"ALFA-S prototype\",\n    \"CATS program\",\n    \"HAL CATS\",\n    \"swarm drone prototype\",\n    \"Combat Air Teaming System\",\n    \"Drohnenschwarm prototype\",\n    \"essaim de drones\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 117,
+    "prompt_tokens": 1160,
+    "total_tokens": 1277,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "parsed": {
+    "label": "Swarm Drone Technology and Development",
+    "description": "The cluster discusses the development and operational concepts of swarm drone systems, including prototypes, integration with manned aircraft, and military applications.",
+    "is_noise": false,
+    "search_terms": [
+      "ALFA-S prototype",
+      "CATS program",
+      "HAL CATS",
+      "swarm drone prototype",
+      "Combat Air Teaming System"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "Drohnenschwarm prototype",
+      "essaim de drones"
+    ]
+  },
+  "seconds": 23.9
+}

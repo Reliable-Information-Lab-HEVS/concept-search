@@ -1,0 +1,33 @@
+{
+  "topic": 2,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"Patriot air defence\"\nKnown variants of the seed (already searched): \"Patriot\", \"Luftverteidigung grösserer Reichweite\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\niran, saudi, iraq, iranian, arabia, saudi arabia, middle east, yemen, middle, tehran\n\n8 example paragraphs from the cluster (380 paragraphs in total, from 131 documents):\n[1] (en) But it also introduces a political and diplomatic complication for the Trump administration, accused by critics of coddling the Saudis even after the murder last year of dissident writer Jamal Khashoggi by Saudi agents. Many in Congress now question the decades-old US-Saudi security alliance and oppose major new arms sales to the kingdom.\n[2] (en) “Due to operational security, we will not discuss timelines or location of forces, the Pentagon said. USS Arlington is a San Antonio-class ship that transports US marines, amphibious vehicles, conventional landing craft and rotary aircraft with the capability to support amphibious assault, special operations or expeditionary warfare missions.\n[3] (en) According to the Wall Street Journal: U.S. and Saudi officials didn’t anticipate a strike from inside Iran, officials said, rather than through one of its proxy forces or elite military units. Saudi and U.S. focus had been largely on the kingdom’s southern border with Yemen, where Riyadh has been fighting Iranian-backed Houthi rebels in Yemen’s civil war, the officials said. The attacks, however, originated from Iranian territory in the northern Persian Gulf, …\n[4] (en) Maj Gen Ghika’s comments came amid dramatically heightened tensions in the Middle East. The US in recent days has ordered the USS Abraham Lincoln aircraft carrier strike group to the Gulf region, plus four B-52 bombers.\n[5] (en) On 25 March 2018, the Houthis fired a total of seven missiles, with three of them aimed at Riyadh, including at least one Burkan-2H. One Egyptian citizen was killed in the incident, the first casualty in the capital since the start of Saudi involvement in the Yemeni conflict. Saudi sources claimed that he was killed by debris from an intercepted Houthi missile, but this is disputed, with analysis of videos from the scene appearing to show a Saudi Patriot missile malfunctioning and crashing into a residential neighbourhood. The remaining four missiles targeted airports and military installation …\n[6] (en) The US Government is deploying a Patriot air defence battery and additional troops to Saudi Arabia to beef up security in the country following a recent attack on oil fields. Earlier this month, Saudi Arabia’s oil facilities were targeted by drone and cruise missile attacks.\n[7] (en) Mark Esper has authorized the deployment of two fighter squadrons, an air expeditionary wing, two Patriot batteries and a Terminal High Altitude Area Defense system (THAAD) to Saudi territory. Although not officially announced, it is expected the fighter squadrons will be F-15s.\n[8] (en) The new administration is much more critical of Riyadh than its predecessor, which pushed for essentially selling the kingdom whatever it wanted. One way Biden might try to pressure Riyadh over the Yemen conflict is withholding any sale of additional jet fighter-bombers and accompanying munitions while authorising the sale of additional Patriot air defence missile systems to help defend the Saudi kingdom against Houthi ballistic missile and drone strikes, which have become increasingly more deadly.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"Patriot air defence\" itself or its known variants (\"Patriot\", \"Luftverteidigung grösserer Reichweite\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Middle East Security Tensions\",\n  \"description\": \"The cluster focuses on security tensions and military deployments in the Middle East, particularly involving Saudi Arabia and Iran.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Saudi Arabia security alliance\",\n    \"Patriot missile system deployment\",\n    \"Middle East military tensions\",\n    \"Yemen conflict security\",\n    \"Iran-Saudi security relations\",\n    \"Houthi missile attacks\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 108,
+    "prompt_tokens": 1094,
+    "total_tokens": 1202,
+    "prompt_tokens_details": {
+      "cached_tokens": 122
+    }
+  },
+  "parsed": {
+    "label": "Middle East Security Tensions",
+    "description": "The cluster focuses on security tensions and military deployments in the Middle East, particularly involving Saudi Arabia and Iran.",
+    "is_noise": false,
+    "search_terms": [
+      "Saudi Arabia security alliance",
+      "Middle East military tensions",
+      "Yemen conflict security",
+      "Iran-Saudi security relations",
+      "Houthi missile attacks"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "Patriot missile system deployment"
+    ]
+  },
+  "seconds": 23.3
+}

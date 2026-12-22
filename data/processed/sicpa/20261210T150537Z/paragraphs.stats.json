@@ -1,0 +1,37 @@
+{
+  "input": "data/raw/sicpa/20261210T150537Z.jsonl.gz",
+  "query": "SICPA",
+  "keyword_regex": "(?<!\\w)sicpa(?:s|es)?(?!\\w)",
+  "docs": 1000,
+  "docs_without_keyword_in_text": 117,
+  "paragraphs_split": 28744,
+  "paragraphs_junk": 6099,
+  "paragraphs_selected": 3658,
+  "duplicates_dropped": 533,
+  "paragraphs_saved": 3125,
+  "role_counts": {
+    "keyword": 1690,
+    "neighbor": 1435
+  },
+  "median_chars": 369,
+  "max_chars": 1500,
+  "languages": {
+    "en": 2324,
+    "fra": 334,
+    "por": 82,
+    "rus": 65,
+    "spa": 62,
+    "deu": 48,
+    "eng": 28,
+    "als": 27,
+    "tur": 26,
+    "ita": 23
+  },
+  "params": {
+    "MIN_CHARS": 200,
+    "MAX_CHARS": 1500,
+    "MIN_KEEP": 40,
+    "MIN_ALPHA": 0.5,
+    "neighbors": 1
+  }
+}

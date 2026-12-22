@@ -1,0 +1,32 @@
+{
+  "topic": 18,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"Kudelski\"\nKnown variants of the seed (already searched): \"Kudelski Security\", \"Nagra\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nshares, opentv, offer, shareholders, tender, class, tender offer, class shares, share, proposal\n\n8 example paragraphs from the cluster (69 paragraphs in total, from 21 documents):\n[1] (en) LodgeNet Interactive says it is filing for Chapter 11 bankruptcy protection as part of a plan to sell itself to investment firm Colony Capital for $60 million. The Sioux Falls, S.D., company said it will form a partnership with pay-TV provider DirecTV.\n[2] (en) An ordinary distribution of CHF 0.30 per bearer shares and of CHF 0.03 per registered share will be paid on April 9, 2015 upon presentation of coupon No 14 and 15. Coupon No 14 of CHF 0.20 per bearer share and of CHF 0.02 per registered share is not subject to withholding tax as it is funded from the capital contribution reserve. Coupon No 15 of CHF 0.10 per bearer share and of CHF 0.01 per registered share out of retained earnings is subject to withholding tax.\n[3] (en) Kudelski currently owns 13.4 percent of OpenTV’s Class A shares. In February, it attempted to buy the remaining shares for $1.35 per share, but Kudelski ended up pulling its bid in June after a committee set up by OpenTV’s board rejected the offer. OpenTV said its board of directors wasn’t expressing an opinion on whether shareholders should accept Kudelski’s offer.\n[4] (en) The deal, launched on Monday as an all-cash tender offer, offers OpenTV shareholders $1.55 per share for the 108 million outstanding shares that Kudelski does not already own. The offer represents a 17 percent premium to OpenTV's Friday closing price of $1.33. It expires on November 6.\n[5] (en) conclusion after careful consideration, including a thorough review of OpenTV's business and prospects, and other factors, with its independent financial advisor, UBS. At the time, Kudelski said it continued to firmly believe that its proposal would deliver superior value to OpenTV shareholders relative to other options currently available to them as stockholders of OpenTV as a stand-alone entity, and said it would advocate through its board representation that OpenTV substantially increase its investment in next-generation solutions, mainly organically but also potentially through acquisition …\n[6] (en) Kudelski Group sends letter to OpenTV shareholders Today Kudelski Group sent a letter to OpenTV’s shareholders in support of its effort to buy all of the remaining shares it doesn’t already own. On Oct. 5, Kudelski made an all-cash tender offer of $1.55 per share to OpenTV shareholders for the 94 million outstanding shares that Kudelski doesn’t already own.\n[7] (en) OpenTV said the offer was \"not in the best interests of the company and its stockholders.\" The board's special committee reached the conclusion in conjunction with financial advisor UBS Securities. Switzerland-based Kudelski owns Nagravision, a supplier of conditional-access systems, as well as other digital TV technology firms.\n[8] (en) Discovery wants Kudelski out of OpenTV Merchant banking firm Discovery Group, the largest independent shareholder of Open TV, has hit back at Kudelski Group’s assessment of the interactive TV group, proposing that Open TV repurchase Kudelski’s Group 32% stake.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"Kudelski\" itself or its known variants (\"Kudelski Security\", \"Nagra\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Shareholder Tender Offers\",\n  \"description\": \"The cluster focuses on shareholder tender offers, share classes, and corporate buyouts involving companies like OpenTV and Kudelski.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"tender offer OpenTV\",\n    \"class shares acquisition\",\n    \"shareholder buyout proposal\",\n    \"Nagravision tender offer\",\n    \"shareholder proposal OpenTV\",\n    \"tender offer for shares\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 113,
+    "prompt_tokens": 1162,
+    "total_tokens": 1275,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "parsed": {
+    "label": "Shareholder Tender Offers",
+    "description": "The cluster focuses on shareholder tender offers, share classes, and corporate buyouts involving companies like OpenTV and Kudelski.",
+    "is_noise": false,
+    "search_terms": [
+      "tender offer OpenTV",
+      "class shares acquisition",
+      "shareholder buyout proposal",
+      "Nagravision tender offer",
+      "shareholder proposal OpenTV",
+      "tender offer for shares"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": []
+  },
+  "seconds": 26.8
+}

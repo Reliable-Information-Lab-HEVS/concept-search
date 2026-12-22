@@ -1,0 +1,33 @@
+{
+  "topic": 37,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"prompt injection\"\nKnown variants of the seed (already searched): \"LLM jailbreak\", \"adversarial attack AI\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nazure, shields, azure studio, microsoft, studio, hallucinations, safety features, tools protect, model content, microsoft introduced\n\n8 example paragraphs from the cluster (20 paragraphs in total, from 12 documents):\n[1] (en) Availability and Licensing Available under the MIT license, developers can access the Phi-3.5-Vision-Instruct model via Microsoft's Azure AI Studio and Hugging Face. Developed with Microsoft's Responsible AI Standard, it has undergone rigorous safety testing, including reinforcement learning from human feedback, ensuring a responsible and secure deployment.\n[2] (en) Another tool, Groundedness detection, identifies text-based hallucinations, which occur when a model confidently generates outputs that misalign with common sense or lack grounding data. This feature detects 'ungrounded material' in text to support the quality of LLM outputs.\n[3] (en) Earlier this year, Microsoft released an open automation framework for red teaming generative AI systems, called the Python Risk Identification Toolkit for generative AI (PyRIT), that can aid AI developers in testing their systems against potential attacks and discover new vulnerabilities.\n[4] (en) Sarah Bird, Microsoft’s chief product officer for responsible AI, said such attacks are “a unique challenge and threat.” The new security is designed to detect suspicious inputs and block them in real time, he said. Microsoft is also introducing a feature that alerts users when a model makes false statements or produces incorrect feedback.\n[5] (en) Microsoft has unveiled groundbreaking advancements in Azure AI to enhance the security and reliability of generative AI applications. In response to the escalating challenges posed by prompt injection attacks, where AI systems are manipulated to perform unintended actions, Microsoft has introduced innovative tools to safeguard against such threats.\n[6] (en) One key aspect of the safety features is the detection of potential vulnerabilities in AI models hosted on the Azure platform. By implementing a system that evaluates prompts for prompt injection attacks and hateful content, customers can simulate potential attacks and assess the outcomes. This proactive approach can help prevent issues such as generative AI controversies caused by unintended responses, as seen in past incidents involving explicit fakes of celebrities and historically inaccurate images.\n[7] (en) 1. Prompt Shields The integrity of AI systems is significantly jeopardized by prompt injection attacks, enabling malicious actors to manipulate AI to generate undesirable outcomes. In response to this challenge, Microsoft has introduced Prompt Shields, an advanced solution that identifies and neutralizes both direct and indirect prompt injection attacks in real-time.\n[8] (en) Microsoft adds tools to protect Azure AI from threats such as prompt injection, as well as to give developers the capabilities to ensure generative AI apps are more resilient to model and content manipulation attacks.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"prompt injection\" itself or its known variants (\"LLM jailbreak\", \"adversarial attack AI\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"AI Security and Prompt Injection\",\n  \"description\": \"The cluster discusses Microsoft's efforts to detect and prevent prompt injection attacks on AI systems, focusing on security features, safety testing, and tools for AI developers.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Prompt Shields\",\n    \"Azure AI Studio\",\n    \"Microsoft Responsible AI\",\n    \"PyRIT\",\n    \"Prompt Injection Attacks\",\n    \"Safety Features Azure\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 107,
+    "prompt_tokens": 954,
+    "total_tokens": 1061,
+    "prompt_tokens_details": {
+      "cached_tokens": 114
+    }
+  },
+  "parsed": {
+    "label": "AI Security and Prompt Injection",
+    "description": "The cluster discusses Microsoft's efforts to detect and prevent prompt injection attacks on AI systems, focusing on security features, safety testing, and tools for AI developers.",
+    "is_noise": false,
+    "search_terms": [
+      "Prompt Shields",
+      "Azure AI Studio",
+      "Microsoft Responsible AI",
+      "PyRIT",
+      "Safety Features Azure"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "Prompt Injection Attacks"
+    ]
+  },
+  "seconds": 19.0
+}

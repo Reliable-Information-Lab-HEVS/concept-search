@@ -1,0 +1,33 @@
+{
+  "topic": 5,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"FPV drone\"\nKnown variants of the seed (already searched): \"FPV-Drohne\", \"drone FPV\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nregulations, laws, legal, rules, observer, line sight, visual line, sight, safety, visual\n\n8 example paragraphs from the cluster (229 paragraphs in total, from 93 documents):\n[1] (en) Keep your focus on the drone and avoid any obstacles. It’s advised to fly your drone in an open and unobstructed area, avoiding any populated places. Try out different flight modes such as manual, sports, and cinema to gain a better understanding of how your drone performs in different settings.\n[2] (en) - Fly in open spaces: It’s crucial to avoid flying in tight spaces or areas to ensure a better experience when flying without goggles. Choose an open space to have a clear view of the drone. - Watch the battery levels: It’s essential to keep a close eye on the battery level of the drone when flying without goggles. There is no visual indication or warning when the battery level is low.\n[3] (en) Maintain Visual Line of Sight (VLOS): Better Navigation Maintain a clear visual line of sight with your photography drone at all times during flight, ensuring optimal navigation and control. This allows you to monitor its position, avoid obstacles, and react promptly if needed. Avoid flying beyond your line of sight, as it increases the risk of collisions or losing control of the drone camera, compromising the quality of your aerial photography.\n[4] (en) 9. Make sure your drone is equipped with the appropriate safety features, such as propeller guards and emergency shut-off switches. 10. Keep your drone away from power lines and other hazardous areas.\n[5] (en) FPV drones are legal to fly as long as there is a visual observer who can see the drone in their line of sight. Furthermore, some drones need to be registered, so we recommend that you always check the FAA rules before setting out.\n[6] (en) Be sure to familiarize yourself with local and federal drone regulations, and always fly in safe and open spaces. With these basic tips in mind, you can start exploring the incredible capabilities of the DJI FPV Drone Combo and experience the exhilaration of flight like never before.\n[7] (en) Drones whose total weight is below 2 kilograms don’t need a pre-authorization from the said government bodies. However, the FPV drones should only be flown on properties that are registered as private and they should not fly beyond 200 feet above ground.\n[8] (en) Safety First: Safety is our top priority. Our pilots adhere to all regulations and guidelines to ensure a safe and successful aerial videography session. Collaborative Approach: We work closely with you to understand your vision and goals, tailoring our FPV drone services to match your creative aspirations.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"FPV drone\" itself or its known variants (\"FPV-Drohne\", \"drone FPV\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"FPV Drone Regulations and Safety\",\n  \"description\": \"The cluster discusses regulations, safety practices, and visual line of sight requirements for FPV drones.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"visual line of sight drone regulations\",\n    \"FPV drone safety guidelines\",\n    \"drone flight rules\",\n    \"safety features for FPV drones\",\n    \"regulations for FPV drone operation\",\n    \"drone line of sight requirements\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 114,
+    "prompt_tokens": 973,
+    "total_tokens": 1087,
+    "prompt_tokens_details": {
+      "cached_tokens": 116
+    }
+  },
+  "parsed": {
+    "label": "FPV Drone Regulations and Safety",
+    "description": "The cluster discusses regulations, safety practices, and visual line of sight requirements for FPV drones.",
+    "is_noise": false,
+    "search_terms": [
+      "visual line of sight drone regulations",
+      "drone flight rules",
+      "safety features for FPV drones",
+      "drone line of sight requirements"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "FPV drone safety guidelines",
+      "regulations for FPV drone operation"
+    ]
+  },
+  "seconds": 19.3
+}

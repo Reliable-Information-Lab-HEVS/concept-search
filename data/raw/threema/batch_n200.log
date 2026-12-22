@@ -1,0 +1,13 @@
+2026-12-11 23:10:54,461 INFO query='Threema' mode=all languages=all excluded datasets=['stackv2-edu', 'starcoder', 'starcoder-extras']: 39476 matching documents (exact count)
+2026-12-11 23:10:54,487 INFO reachable ranks 1..10000; page size 20; 10 main sample positions
+2026-12-11 23:10:56,161 INFO page 0 (ranks 1-20): 20 hits, 20 new -> 20/200 docs
+2026-12-11 23:10:58,921 INFO page 50 (ranks 1001-1020): 20 hits, 20 new -> 40/200 docs
+2026-12-11 23:11:01,400 INFO page 100 (ranks 2001-2020): 20 hits, 20 new -> 60/200 docs
+2026-12-11 23:11:04,004 INFO page 150 (ranks 3001-3020): 20 hits, 20 new -> 80/200 docs
+2026-12-11 23:11:06,451 INFO page 200 (ranks 4001-4020): 20 hits, 20 new -> 100/200 docs
+2026-12-11 23:11:09,172 INFO page 250 (ranks 5001-5020): 20 hits, 20 new -> 120/200 docs
+2026-12-11 23:11:11,786 INFO page 300 (ranks 6001-6020): 20 hits, 20 new -> 140/200 docs
+2026-12-11 23:11:14,284 INFO page 350 (ranks 7001-7020): 20 hits, 20 new -> 160/200 docs
+2026-12-11 23:11:16,524 INFO page 400 (ranks 8001-8020): 20 hits, 20 new -> 180/200 docs
+2026-12-11 23:11:18,934 INFO page 450 (ranks 9001-9020): 20 hits, 20 new -> 200/200 docs
+2026-12-11 23:11:19,957 INFO run batch_n200 done: 200 docs saved to data/raw/threema/batch_n200.jsonl.gz

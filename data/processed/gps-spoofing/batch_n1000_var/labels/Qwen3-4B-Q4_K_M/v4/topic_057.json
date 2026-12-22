@@ -1,0 +1,33 @@
+{
+  "topic": 57,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"GPS spoofing\"\nKnown variants of the seed (already searched): \"GNSS jamming\", \"GPS-Störung\", \"brouillage GPS\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\niphone, iphone location, location iphone, location settings, settings iphone, location grindr, grindr, changing location, change iphone, change location\n\n8 example paragraphs from the cluster (16 paragraphs in total, from 9 documents):\n[1] (en) As you can see, this method is way more complicated than simply using iPhone location changer which only requires a few clicks. Part 3. Tips for Ensuring a Seamless Location Spoofing Experience While location spoofing can open up a world of possibilities, it's crucial to ensure a smooth and trouble-free experience. Here are a few tips to optimize your location spoofing endeavors:\n[2] (en) - Security Testing: - Location Protection: Considerations of Change Location: While changing your location on an iPhone may seem tempting, it is crucial to consider the legal and ethical implications. Here are a few important points to keep in mind:- Terms of Service Violations: Changing your location may violate the terms of service for certain apps and services, potentially leading to account suspension or termination.\n[3] (en) - Part 1: Is There Any Risk of Changing GPS Location on iPhone - Part 2: How to Spoof Location on iPhone via Virtual Location Tool - Part 3: How to Spoof Your Location on iPhone with NordVPN - Part 4: How to Spoof iPhone Location with iTools\n[4] (en) You might occasionally need to alter or forge your iPhone’s GPS position. GPS location spoofing applications may be a useful tool if you want to investigate location-based features in apps, safeguard your privacy, or access regional content. You may change the GPS coordinates on your iPhone with these applications, which essentially changes your virtual position. Here is how to change location on iPhone using spoofing applications.\n[5] (en) Configure Your Desired Location: Within the app, you should be able to select any geographical location where you want to appear. Activate the Spoofing Function: Follow the app’s instructions to enable GPS spoofing. Many of these applications provide a simple one-click solution to change your location.\n[6] (en) Table of Contents For various reasons, such as privacy, area restrictions, etc., you may wish to change the location settings on your iPhone in order to fake the position for GPS spoofing. Here we list a few reasons why you may want to do a change on iPhone's location settings.\n[7] (en) In this article, we'll explore various ways that allow you to spoof your GPS location on Grindr, broadening your possibilities for connecting with others. The answer is YES! If you find the need to fake your location on Grindr, it remains entirely feasible. You can change your Grindr location using GPS spoofing tools available for both iPhone and Android devices. These tools enable you to modify your geolocation, presenting a different location within your Grindr app.\n[8] (en) You can have a fake GPS location on iPhone, this is just the perfect good news for someone. It is possible to deceive your phone into thinking it’s in a different location and thus will it be for apps on the phone as well. This modification will provide you access to stuff that was previously unavailable in your real location. A virtual location will be created on your phone while you are chilling in your home or workplace. This article is the perfect read for you to find out exactly how to change GPS location on my phone.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"GPS spoofing\" itself or its known variants (\"GNSS jamming\", \"GPS-Störung\", \"brouillage GPS\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"iPhone Location Spoofing\",\n  \"description\": \"The cluster discusses methods and considerations for changing GPS location on iPhone devices, including tools, risks, and ethical implications.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"iPhone location changer\",\n    \"virtual location tool\",\n    \"Grindr location spoofing\",\n    \"iPhone GPS spoofing app\",\n    \"location settings change\",\n    \"iPhone location spoofing tools\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 106,
+    "prompt_tokens": 1111,
+    "total_tokens": 1217,
+    "prompt_tokens_details": {
+      "cached_tokens": 120
+    }
+  },
+  "parsed": {
+    "label": "iPhone Location Spoofing",
+    "description": "The cluster discusses methods and considerations for changing GPS location on iPhone devices, including tools, risks, and ethical implications.",
+    "is_noise": false,
+    "search_terms": [
+      "iPhone location changer",
+      "virtual location tool",
+      "Grindr location spoofing",
+      "location settings change",
+      "iPhone location spoofing tools"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "iPhone GPS spoofing app"
+    ]
+  },
+  "seconds": 22.3
+}

@@ -1,0 +1,32 @@
+{
+  "topic": 9,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"F-35A\"\nKnown variants of the seed (already searched): \"F-35\", \"Kampfflugzeug\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nturkey, korea, south, south korea, korean, norway, italy, united kingdom, netherlands, kingdom\n\n8 example paragraphs from the cluster (187 paragraphs in total, from 90 documents):\n[1] (en) - Royal Netherlands Air Force – 1 operational, 2 in use for testing, 8 on order, 34+ additional planned - Royal Norwegian Air Force – 7 operational and used for training of Norwegian pilots in the US, 9 delivered to Norway for testing and integration, with 36 additional planned with a total of 52 planned\n[2] (en) This contract combines purchases for the Air Force ($21,849,430; 0.6 percent); Navy ($2,213,825; 0.1 percent); Marine Corps ($3,879,316; 0.1 percent); international partner nations ($2,072,714,031; 56.1 percent); and FMS countries ($1,592,405,522; 43.1 percent). The Naval Air Systems Command, Patuxent River, Maryland, is the contracting activity. Copyright © 2003-2017 deagel.com website. All rights reserved.\n[3] (en) F-15 Silent Eagle Rejected by South KoreaBy: Bennett Rieser - September 24, 2013 Reuters via the CS Monitor reported today that South Korea has voted down a bid from Boeing to sell the country 60 F-15 Silent Eagles in favor of starting the process again to get a better fighter.\n[4] (en) The U.S. Defense Advanced Research Projects Agency (Darpa) is soliciting proposals from industry for a vertical takeoff and landing experimental aircraft (VTOL X-plane) that would demonstrate “radical” improvements over the current state of VTOL flight. In late February, Darpa issued a broad agency announcement seeking proposals by May 1.\n[5] (en) - Italian Air Force (F-35A: 6 on order, 60 planned; F-35B: 15 planned) - Italian Navy (F-35B: 15 planned) - Royal Netherlands Air Force (F-35A: 2 in testing, 8 ordered, 37 total planned) - Royal Navy - Royal Air Force (F-35B: 4 delivered and in testing, 14 ordered, 48 planned)\n[6] (en) NEW YORK – This week’s news that the Cabinet of Prime Minister Shinzo Abe approved the procurement of an additional 63 F-35A and 42 F-35B short take-off and vertical landing (STOVL) fifth-generation Lightning II stealth fighter jets has made international headlines. Japan is now slated to become the world’s second-largest operators of the F-35 following the United States.\n[7] (en) The RoKAF, which last year received the last of the 40 F-35As ordered in September 2014, has decided to ground its F-35A fleet pending the results of an investigation into the cause of incident. The service declared initial operational capability for the F-35A in December 2019, and an order for 20 additional aircraft is expected to be placed this year. The strike aircraft could give Seoul a strategic edge by being able to penetrate Pyongyang’s air defences, leaving it vulnerable to surgical air strikes. Gabriel Dominguez reporting for MON\n[8] (en) The F-35 program has suppliers in 45 states and directly and indirectly employs more than 130,000 people, building and sustaining a highly skilled workforce critical to national security and economic prosperity. Additionally, thousands more are employed in the F-35 partner countries, which include the United Kingdom, Italy, the Netherlands, Turkey, Canada, Australia, Denmark and Norway.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"F-35A\" itself or its known variants (\"F-35\", \"Kampfflugzeug\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"F-35A Global Deployment\",\n  \"description\": \"The cluster discusses the global deployment and acquisition of F-35A stealth fighter jets by various countries, including Turkey, South Korea, Norway, Italy, the Netherlands, and the United Kingdom.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"F-35A international partners\",\n    \"F-35A deployment countries\",\n    \"F-35A global acquisition\",\n    \"F-35A operational status\",\n    \"F-35A international partners list\",\n    \"F-35A deployment in south korea\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 146,
+    "prompt_tokens": 1266,
+    "total_tokens": 1412,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "parsed": {
+    "label": "F-35A Global Deployment",
+    "description": "The cluster discusses the global deployment and acquisition of F-35A stealth fighter jets by various countries, including Turkey, South Korea, Norway, Italy, the Netherlands, and the United Kingdom.",
+    "is_noise": false,
+    "search_terms": [],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "F-35A international partners",
+      "F-35A deployment countries",
+      "F-35A global acquisition",
+      "F-35A operational status",
+      "F-35A international partners list",
+      "F-35A deployment in south korea"
+    ]
+  },
+  "seconds": 51.2
+}

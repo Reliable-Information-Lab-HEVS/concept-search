@@ -1,0 +1,33 @@
+{
+  "topic": 20,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"electronic identity\"\nKnown variants of the seed (already searched): \"E-ID\", \"identité électronique\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nlicence, driver licence, driver, documentary verification, documentary, photo, dvs, birth, license, match\n\n8 example paragraphs from the cluster (40 paragraphs in total, from 28 documents):\n[1] (en) - The clients’ documents are also uploaded in the soft form and then matched against the templates available in the database. If they are matched, then verification is completed. Otherwise, the scanner will reject the request.\n[2] (en) 2. Document Capture An individual is asked to take pictures of their identity documents, such as passports, driver’s licenses or national ID cards, using their smartphone or webcam. The captured images are then processed for verification.\n[3] (en) In video verification or video identification, which is a complement to document verification, the customer’s document issued by a government or public administration (ID card, driver’s license, etc.) is compared while the image of the customer is recorded in real time and captured to leave a record of it during the same recording. The possibilities of fraud are reduced to a minimum and, in addition, layers of security can be added, such as active proof of life or assistance by a video agent specialized in identity fraud, in which the user collaborates with small movements in front of the came …\n[4] (en) 1. Documentary verification 2. Non-documentary verification Documentary verification Verification systems use electronic means to check the photos on a client’s documents to determine whether the documents are authentic. Examples of such documents are a driver’s license, passport, or another state identification document. They also check the details on the identification documents, such as name and date of birth, to ensure they are valid.\n[5] (en) Electronic Identity Verification is a process by which you can ensure that clients are providing your organisation with information associated with the identity of a real person. The service may verify the authenticity of physical identity documents such as a driver’s licence, passport, birth or citizenship certificate, and utility data (known as documentary verification), or may verify identity information against authoritative sources such as a credit bureau, police or government data, and electoral roll data (non-documentary verification).\n[6] (en) Photos of a driver’s license, passport or other state ID documents are electronically checked to determine its authenticity. Another purpose is to establish the validity of the document’s details such as names and date of birth. A real time photo of the customer is then compared to the photo on the ID using electronic identity verification software. This can be done remotely.\n[7] (en) DVS propose new changes to driver licence verifications Different kinds of Australian DVS checks can be performed in a background mode, e.g. driver’s licence checks (all states); Medicare card checks; Australian Passport checks; and Visa checks as part of an electronic identity check.\n[8] (en) First AML will perform biometric checks during the electronic identity verification process. These checks involve the use of video to capture liveliness, requesting the client to supply evidence via voice and physical movement.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"electronic identity\" itself or its known variants (\"E-ID\", \"identité électronique\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Electronic Identity Verification\",\n  \"description\": \"The cluster discusses processes and methods for verifying the authenticity and validity of identity documents using electronic means.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"documentary verification\",\n    \"driver licence verification\",\n    \"DVS checks\",\n    \"biometric checks\",\n    \"photo verification\",\n    \"electronic identity check\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 94,
+    "prompt_tokens": 1020,
+    "total_tokens": 1114,
+    "prompt_tokens_details": {
+      "cached_tokens": 113
+    }
+  },
+  "parsed": {
+    "label": "Electronic Identity Verification",
+    "description": "The cluster discusses processes and methods for verifying the authenticity and validity of identity documents using electronic means.",
+    "is_noise": false,
+    "search_terms": [
+      "documentary verification",
+      "driver licence verification",
+      "DVS checks",
+      "biometric checks",
+      "photo verification"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "electronic identity check"
+    ]
+  },
+  "seconds": 19.3
+}

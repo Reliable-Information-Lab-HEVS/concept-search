@@ -1,0 +1,33 @@
+{
+  "topic": 24,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"GPS spoofing\"\nKnown variants of the seed (already searched): \"GNSS jamming\", \"GPS-Störung\", \"brouillage GPS\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\npof, step, spoofer free, tap, zip, location step, search, location pof, icon, button\n\n8 example paragraphs from the cluster (38 paragraphs in total, from 25 documents):\n[1] (en) - Tap on it, and a red pin will turn up on the address. - Subsequently, touch the blue tab on the incoming screen. - You can then select the apps on which you want to fake GPS location on this iPhone/iPad.\n[2] (en) Step 2: In the next window, you will be able to locate your actual current position. If the coordinates are not set right, click on the “Center On” icon to show your accurate location. Step 3: Activate the “Teleporting mode” by clicking on the corresponding option (the third option in the upper right corner). In the search bar, type the location you want to visit virtually. Then, click on the “Go” option.\n[3] (en) Figure 3:Connect to your Phone Step 3: Change the GPS Location After the device is connected, in the user interface, there are several modes to choose from. Choose the desired mode, and pick a location that you want to fake, the application search tool is advanced and will suggest locations as you type.\n[4] (en) Step 5: Activate the spoofing mode in the app to change your GPS location. Manual Location Setting (in some apps, not necessarily Facebook Dating): Step 1: Open the app settings. Step 2: Find and open the location settings.\n[5] (en) As will become obvious, you need a GPS spoofing app as well, but there are a number of free ones available including Fake GPS Location and Fake GPS Location Spoofer Free. Get one installed and launch it to set up the necessary permissions and configuration settings.\n[6] (en) 2. Launch the GPS spoofing software and set your desired location. 3. Open a web browser and log into your POF account. 4. Go to your profile settings and change your zip code to the zip code of the location you set in the GPS spoofing software.\n[7] (en) There are many GPS spoofing apps available on the Google Play Store, but we recommend using Fake GPS Location Spoofer Free. It’s easy to use and doesn’t require any configuration. To get started, open the app and search for the location you want to teleport to. Once you’ve found it, tap on the “Set Location” button. You may need to enable Mock Locations in your phone’s Developer Options first.\n[8] (en) First, you'll need to install a GPS spoofing app — we recommend Fake GPS GO Location Spoofer Free. To do that, you can either search for the app by name on Google Play, or you can use the link below to jump to it. Tap on \"Install\" to download and install it.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"GPS spoofing\" itself or its known variants (\"GNSS jamming\", \"GPS-Störung\", \"brouillage GPS\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"GPS Location Spoofing Tools\",\n  \"description\": \"The paragraphs discuss methods and tools for faking GPS locations on mobile devices.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Fake GPS Location Spoofer Free\",\n    \"GPS spoofing app\",\n    \"Mock Locations\",\n    \"POF\",\n    \"zip code spoofing\",\n    \"brouillage GPS\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 98,
+    "prompt_tokens": 1026,
+    "total_tokens": 1124,
+    "prompt_tokens_details": {
+      "cached_tokens": 120
+    }
+  },
+  "parsed": {
+    "label": "GPS Location Spoofing Tools",
+    "description": "The paragraphs discuss methods and tools for faking GPS locations on mobile devices.",
+    "is_noise": false,
+    "search_terms": [
+      "Fake GPS Location Spoofer Free",
+      "Mock Locations",
+      "POF",
+      "zip code spoofing"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "GPS spoofing app",
+      "brouillage GPS"
+    ]
+  },
+  "seconds": 19.9
+}

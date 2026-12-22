@@ -1,0 +1,33 @@
+{
+  "topic": 26,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"hypersonic missile\"\nKnown variants of the seed (already searched): \"Hyperschallwaffe\", \"missile hypersonique\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\narrw, air force, launched rapid, stratofortress, response weapon, rapid response, agm air, heath collins, heath, force\n\n8 example paragraphs from the cluster (38 paragraphs in total, from 24 documents):\n[1] (en) The AMG-183A would initially be carried by an even older bomber, the B-52, and could eventually equip the F-15 Eagle, offering a mix of slower but high-capacity and fast but low-capacity options for battlefield commanders.\n[2] (en) Seven previous flights involving the Mach 5-plus, boost-glide AGM-183A were captive-carriage missions conducted with the bomber. “The ARRW programme has been pushing boundaries since its inception and taking calculated risks to move this important capability forward,” armament directorate programme executive officer Brigadier General Heath Collins notes. “While not launching was disappointing, the recent test provided invaluable information to learn from and continue ahead.”\n[3] (en) On the beginning of flight tests of the first prototype of the American promising hypersonic aeroballistic missile ARRW (Air-launched Rapid Response Weapon) reported at the beginning of March this year. Previously, a mock rocket participated in the tests..\n[4] (en) Illustration shows rendering of missile released from a B-52H Stratofortress off the Southern California coast. (Lockheed Martin ) Communications about the weapon test’s objective remain somewhat vague, stating that the test provided “valuable, unique data” to assist “a range of hypersonic programs.”\n[5] (en) Artist's concept of a hypersonic missile The US Air Force's new hypersonic missile took to the air for the first time as an AGM-183A Air Launched Rapid Response Weapon (ARRW) went aloft on June 12th from Edwards Air Force Base, California. Strapped under the wing of a B-52 Stratofortress bomber, the engine-less prototype was not dropped, but was equipped with sensors to record drag and vibrations on the vehicle and the aircraft.\n[6] (en) In conclusion, the successful test of the ARRW hypersonic missile by the U.S. Air Force, set against North Korea's hypersonic missile tests, signifies a critical juncture in modern military strategy and technology.\n[7] (en) The \"captive carry flight test\" evaluates an unarmed AGM-183A Air-Launched Rapid Response Weapon (ARRW) during flight and shows that the Air Force is dangerously behind the development curve of hypersonic missiles amid an arms race between China and Russia.\n[8] (en) The Air Force just took a major step towards fielding a hypersonic weapon with the final captive-carry test of its AGM-183A Air-launched Rapid Response Weapon (ARRW) from a B-52 Stratofortress... Watch never-before-seen footage of a US hypersonic missile slamming into its target\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"hypersonic missile\" itself or its known variants (\"Hyperschallwaffe\", \"missile hypersonique\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Hypersonic Weapon Development\",\n  \"description\": \"The cluster discusses the development and testing of hypersonic weapons, specifically the AGM-183A and its integration with bombers like the B-52.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"AGM-183A\",\n    \"B-52 Stratofortress\",\n    \"captive-carry test\",\n    \"Air-Launched Rapid Response Weapon\",\n    \"hypersonic missile test\",\n    \"heath collins\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 126,
+    "prompt_tokens": 1033,
+    "total_tokens": 1159,
+    "prompt_tokens_details": {
+      "cached_tokens": 118
+    }
+  },
+  "parsed": {
+    "label": "Hypersonic Weapon Development",
+    "description": "The cluster discusses the development and testing of hypersonic weapons, specifically the AGM-183A and its integration with bombers like the B-52.",
+    "is_noise": false,
+    "search_terms": [
+      "AGM-183A",
+      "B-52 Stratofortress",
+      "captive-carry test",
+      "Air-Launched Rapid Response Weapon",
+      "heath collins"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "hypersonic missile test"
+    ]
+  },
+  "seconds": 20.9
+}

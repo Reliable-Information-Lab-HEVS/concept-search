@@ -1,0 +1,46 @@
+{
+  "query": "disinformation campaign",
+  "n_paragraphs": 4791,
+  "n_topics": 19,
+  "outlier_share": 0.257,
+  "outlier_share_keyword": 0.236,
+  "outlier_share_neighbor": 0.282,
+  "params": {
+    "umap": {
+      "n_neighbors": 15,
+      "n_components": 5,
+      "min_dist": 0.0,
+      "metric": "cosine",
+      "random_state": 42
+    },
+    "hdbscan": {
+      "min_cluster_size": 47,
+      "min_samples": null
+    },
+    "attempts": [
+      {
+        "min_cluster_size": 47,
+        "n_topics": 19,
+        "largest_share": 0.157
+      }
+    ],
+    "vectorizer": {
+      "ngram_range": [
+        1,
+        2
+      ],
+      "min_df": 2
+    },
+    "removed_keyword_words": [
+      "campaign",
+      "campaignes",
+      "campaigns",
+      "desinformation",
+      "desinformationes",
+      "desinformations",
+      "disinformation",
+      "disinformationes",
+      "disinformations"
+    ]
+  }
+}

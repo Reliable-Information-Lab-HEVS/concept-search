@@ -1,0 +1,33 @@
+{
+  "topic": 29,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"supply chain attack\"\nKnown variants of the seed (already searched): \"software supply chain\", \"Lieferkettenangriff\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nccleaner, avast, talos, tech firms, cisco talos, sep, tool ccleaner, cisco, talos researchers, million users\n\n8 example paragraphs from the cluster (40 paragraphs in total, from 26 documents):\n[1] (en) ISMG, \"Trojanized CCleaner Investigation: Lucky Break, Backup Server Reveals Secondary Malware Hit Intel, VMware, Fujitsu and Others\" By Jeremy Kirk, 26 SEP 2017: https://www.govinfosecurity.com/trojanized-ccleaner-investigation-lucky-break-a-10332\n[2] (en) - Stolen, signed certificates or malicious apps - Pre-installed malware on devices These types of attacks can occur over long stretches of time or instantaneously. For example, a corrupt download of the popular PC utility CCleaner was downloaded more than 2.27 million times and hackers took six months to reveal the extent of their infiltration.\n[3] (en) At least that’s what we’ve been trained to think. Cisco researchers exposed one of these sneaky incursions earlier this week. The hacking operation sabotaged CCleaner, a popular piece of computer cleaning software distributed by Avast, a Czech antivirus firm. (Morphisec, an Israeli cybersecurity startup, had discovered the compromise too.)\n[4] (en) The 32-bit versions of \"CCleaner v 5.33.6162\" and \"CCleaner Cloud v 1.07.3191\" were found to contain malware. It was distributed from August 15, 2017 to September 12, 2017. According to Talos, CCleaner with malware had a valid digital signature by Symantec issued Piriform.\n[5] (en) CCleaner, Avast's popular PC tool that has been downloaded some two billion times, has been compromised in a supply-chain attack to deliver malware to unsuspecting victims. Researchers from Cisco's...\n[6] (en) Remember the CCleaner incident owned by Avast a security company itself? CCleaner is a computer cleanup tool which was compromised by hackers for months. The software updates users were downloading, had been tainted with malware backdoor. Meaning it was injected by malware which exposed millions of computers. This is an example of a digital supply chain attack where trusted software is infected by malicious code.\n[7] (en) In another infamous incident, the ubiquitous computer cleaning tool CCleaner had been compromised for more than a month by hackers. Avast, which owns CCleaner, has tainted the software updates users are downloading with a malware backdoor. Millions of computers were exposed, and this incident reinforced the threat of so-called digital supply chain attacks, in which trusted, widely distributed software is actually infected.\n[8] (en) Turla, linked to Russia's FSB security agency, hacked Iranian tools and infrastructure to mask its attacks on the UK, US and Middle East ESET researchers attribute sophisticated MS SQL Server backdoor tool to China's Winnti Group, also known as APT17 Avast reveals details of new attempted supply-chain attack just two years after CCleaner compromise\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"supply chain attack\" itself or its known variants (\"software supply chain\", \"Lieferkettenangriff\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Malware in Trusted Software\",\n  \"description\": \"The cluster discusses incidents where popular software tools were compromised to deliver malware, highlighting the threat of supply chain attacks.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"CCleaner malware\",\n    \"Avast software compromise\",\n    \"Talos researchers\",\n    \"digital supply chain attack\",\n    \"Cisco Talos investigation\",\n    \"malware in software updates\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 106,
+    "prompt_tokens": 1084,
+    "total_tokens": 1190,
+    "prompt_tokens_details": {
+      "cached_tokens": 116
+    }
+  },
+  "parsed": {
+    "label": "Malware in Trusted Software",
+    "description": "The cluster discusses incidents where popular software tools were compromised to deliver malware, highlighting the threat of supply chain attacks.",
+    "is_noise": false,
+    "search_terms": [
+      "CCleaner malware",
+      "Avast software compromise",
+      "Talos researchers",
+      "Cisco Talos investigation",
+      "malware in software updates"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "digital supply chain attack"
+    ]
+  },
+  "seconds": 21.9
+}

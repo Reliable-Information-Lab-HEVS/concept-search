@@ -1,0 +1,33 @@
+{
+  "topic": 22,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"quantum computing threat\"\nKnown variants of the seed (already searched): \"Quantencomputer\", \"Q-Day\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nquestions, president cto, experience, candidate, impact, analyst, let look, impact cryptography, cryptography probably, candidates\n\n8 example paragraphs from the cluster (32 paragraphs in total, from 13 documents):\n[1] (en) - How much of my data is at risk? (Which data has the potential to be captured by an adversary) - How sensitive is that data? (What is the value of the data and the impact if it fell into the wrong hands)\n[2] (en) A worthy goal no doubt, but one that also publicizes the schemes for other criminals to copy. Whether this is a risk worth taking is hard to gauge. Have something to add to this story? Share it in the comments.\n[3] (en) Who is most at risk and how we should implement PQC? William: Asymmetric cryptographic systems are most at risk, implying that today’s public key infrastructure that form the basis of almost all of our security infrastructure would be compromised. That being said, the level of risk may be different depending on the data to be protected – for instance, a life insurance policy that will be valid for many years to come; a smart city that is built for our next generation. Similarly, the financial system, both centralized and decentralized, may have different vulnerabilities. For this reason, post- …\n[4] (en) By Intrinsic ID You’ve probably been hearing a lot lately about the quantum-computing threat to cryptography. If so, you probably also have a lot of questions about what this “quantum threat” is and how it will impact your cryptographic solutions. Let’s take a look at some of the most common questions about quantum computing and its impact on cryptography\n[5] (en) - What is your experience with post-quantum cryptography? - Can you discuss the potential impact of Grover's algorithm on search-based cryptographic systems? - How would you approach assessing the quantum computing threat landscape for a company?\n[6] (en) Intrinsic ID PUFs: An Antidote to Post-Quantum Uncertainty You’ve probably been hearing a lot lately about the quantum-computing threat to cryptography. If so, you probably also have a lot of questions about what this “quantum threat” is and how it will impact your cryptographic solutions. Let’s take a look at some of the most common questions about quantum computing and its impact on cryptography.\n[7] (en) ADM: Is there any particular aspect of post-quantum computing that your survey examined? Hollebeek: The survey focused very much on gauging awareness and strategies for the coming post-quantum environment. The industry studies are telling us that, to be fully protected, businesses must begin to address the quantum computing threat today. But how much do enterprises even know about Post Quantum Cryptography (PQC)? How should they prepare? And what steps should they take?\n[8] (en) Intro to Crypto4A President & CTO - Part 1 Intro to Crypto4A President & CTO - Part 2 Intro to Brad Ritchie, Principal Software Architect What is Crypto4A doing that is so important? How is Crypto4A different than other security offerings? The importance of strong entropy Addressing the quantum computing threat\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"quantum computing threat\" itself or its known variants (\"Quantencomputer\", \"Q-Day\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Quantum Computing and Cryptography Threats\",\n  \"description\": \"The cluster discusses the potential impact of quantum computing on cryptography, particularly post-quantum cryptography and the need for businesses to prepare for the quantum computing threat.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"post-quantum cryptography impact\",\n    \"quantum computing threat landscape\",\n    \"PQC preparation strategies\",\n    \"Grover's algorithm impact\",\n    \"quantum threat to cryptography\",\n    \"post-quantum security solutions\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 124,
+    "prompt_tokens": 1067,
+    "total_tokens": 1191,
+    "prompt_tokens_details": {
+      "cached_tokens": 112
+    }
+  },
+  "parsed": {
+    "label": "Quantum Computing and Cryptography Threats",
+    "description": "The cluster discusses the potential impact of quantum computing on cryptography, particularly post-quantum cryptography and the need for businesses to prepare for the quantum computing threat.",
+    "is_noise": false,
+    "search_terms": [
+      "post-quantum cryptography impact",
+      "PQC preparation strategies",
+      "Grover's algorithm impact",
+      "quantum threat to cryptography",
+      "post-quantum security solutions"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "quantum computing threat landscape"
+    ]
+  },
+  "seconds": 21.4
+}

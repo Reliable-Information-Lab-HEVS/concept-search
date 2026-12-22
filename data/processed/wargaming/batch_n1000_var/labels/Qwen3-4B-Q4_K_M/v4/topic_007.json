@@ -1,0 +1,33 @@
+{
+  "topic": 7,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"wargaming\"\nKnown variants of the seed (already searched): \"Kriegsspiel\", \"simulation militaire\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nbelarus, russia belarus, russia, ukraine, studio, ukrainian, invasion ukraine, lesta, burkatovskiy, russian\n\n8 example paragraphs from the cluster (189 paragraphs in total, from 55 documents):\n[1] (en) News that the World of Tanks creative director was fired over voicing support for Russia’s invasion into Ukraine is the latest in a series of updates and ceasing of sales from tech companies and game developers.\n[2] (eng) On December 30, 2022, Nikolai Katselapov, the chief business development officer was added to the list of \"organisations and individuals involved in terrorist activities\" by Belarus KGB. According to PC Gamer, the list \"has long been used as a political bludgeon\" by Belarus.\n[3] (en) \"We will be completing the operational transition with all due speed while remaining in full compliance with all laws and ensuring the ongoing safety and support of our employees,\" said the firm in a statement on LinkedIn.\n[4] (en) *This article has been supplied free of charge by Clare Lunawolf in hopes to help bring awareness to the Ukraine situation* If you'd like to help Ukraine and rock some Robot Merch in solidarity. We have a Ukrainian flag design of our logo available on T-shirts and all sorts. The Stickers are overpriced as all profits from our shop are going to Sunflowers of Peace who create medical supply backpacks for those on the front lines. Enjoying our work? Give us a follow everywhere and tell a friend! PLAY, OBEY, CONSUME.\n[5] (en) The playing company Wargaming will leave the markets of Russia and Belarus. Although it was founded in Minsk in 1998, since then has become more international, and the headquarters moved to Cyprus. The publishing house has 5 thousand employees hired, incl. through the absorption of different small European developers teams. Those employees who will affect the new decision, promised to pay compensation.\n[6] (en) \"Effective March 31 the company transferred its live games business in Russia and Belarus to the local management of Lesta Studio which is no longer affiliated with Wargaming,\" the press release continued. It sounds as though Wargaming will hand its Russian-facing business over to those based in the St. Petersburg office with immediate effect.\n[7] (en) It all started with a now-deleted Facebook post by Burkatovskiy in which he signaled his support of “the operation of the Armed Forces of the Russian Federation, the DPR [Donetsk People's Republic] and the LPR [Luhansk People's Republic].” It was soon afterwards that Burkatovskiy posted that he had “broke up with the VG,” many considering it to mean he had parted ways with Wargaming and World of Tanks.\n[8] (en) — Chris Taylor (@DeathBot9) May 24, 2018 On Twitter, the news was broken by animator Tim Borrelli, and confirmed by Wargaming employees such as Michael Schorr. Just heard that the entire Wargaming Seattle office just shut down. 160ish people affected. Is there a hashtag to help people? #WGJobs?\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"wargaming\" itself or its known variants (\"Kriegsspiel\", \"simulation militaire\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Wargaming and geopolitical tensions\",\n  \"description\": \"The cluster discusses Wargaming's business decisions, employee actions, and geopolitical implications related to Russia, Belarus, and Ukraine.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Russia Belarus Ukraine conflict\",\n    \"Lesta Studio\",\n    \"Burkatovskiy\",\n    \"World of Tanks\",\n    \"Wargaming layoffs\",\n    \"Ukrainian flag logo\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 110,
+    "prompt_tokens": 1086,
+    "total_tokens": 1196,
+    "prompt_tokens_details": {
+      "cached_tokens": 113
+    }
+  },
+  "parsed": {
+    "label": "Wargaming and geopolitical tensions",
+    "description": "The cluster discusses Wargaming's business decisions, employee actions, and geopolitical implications related to Russia, Belarus, and Ukraine.",
+    "is_noise": false,
+    "search_terms": [
+      "Russia Belarus Ukraine conflict",
+      "Lesta Studio",
+      "Burkatovskiy",
+      "World of Tanks",
+      "Ukrainian flag logo"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "Wargaming layoffs"
+    ]
+  },
+  "seconds": 21.3
+}

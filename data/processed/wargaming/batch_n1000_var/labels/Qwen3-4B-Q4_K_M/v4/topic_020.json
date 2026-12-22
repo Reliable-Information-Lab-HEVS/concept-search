@@ -1,0 +1,33 @@
+{
+  "topic": 20,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"wargaming\"\nKnown variants of the seed (already searched): \"Kriegsspiel\", \"simulation militaire\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nкислыи, bloomberg, млн, виктор, виктор кислыи, году, беларуси, кислого, млрд, человек\n\n8 example paragraphs from the cluster (70 paragraphs in total, from 24 documents):\n[1] (rus) «Но для людей в Беларуси и России Перестройка была не так давно. Они помнят это действительно хорошо, — говорит он. — О, и вы хотите поговорить о потенциально неловкой ситуации? В прошлом году, когда все эти события произошли в Крыму, у нас были студии в Киеве и Москве».\n[2] (rus) «Британские самолеты — обязательный элемент любой авиационной игры. И в небесах World of Warplanes уже совсем скоро появятся Spitfire, Blenheim F, Javelin и другие крылатые легенды Королевских ВВС», — сообщил Влад Белозеров, директор по глобальному оперированию проекта.\n[3] (rus) История компании насчитывает уже 11 лет. Днём основания компании мы считаем день числа Pi — 14 марта 2007 года. Первыми нашими проектами были различные казуальные игры, распространяемые по системе «try and buy». В то время одним из самых крупных издателей была компания Alawar, расположенная в Новосибирске.\n[4] (rus) По оценкам Bloomberg, общий доход Wargaming в 2015 году составил около $590 млн. В середине 2014 года за популяризацию Белоруссии через компьютерные игры и личный вклад в развитие этой индустрии на родине В.Кислый был награжден государственной наградой — медалью «За трудовые заслуги». Согласно официальному положению о награде, она присуждается гражданам, в том числе, за полезные изобретения и рационализаторские предложения.\n[5] (rus) Я слышал обвинения в том, что Wargaming бессмысленно швыряют деньги на ветер (по слухам вечеринка в Минске стоила больше трех миллионов долларов). Но мне кажется, что Wargaming тратит свои деньги разумнее всех в индустрии. Больше всего виргинских оффшоров в сфере ИТ из Беларуси связано с Lunarbell managment inc с оборотным капиталом 185,943,020) частью Wargaming.llp, как и с самой Wargaming. Wargaming. разработчик компьютерных игр. Акционеры - Виктор Кислый (38,5), его отец Владимир Кислый (25,5), Николай Кацелапов (17) и Иван Михневич (17).Верно ли мое предположение, что вы будете с ним как-т …\n[6] (rus) По словам представителей компании, в 2011 году Wargaming.net вышла на Кипрскую фондовую биржу, чтобы обеспечить себе устойчивый рост в регулируемой среде; соответствовать мировым стандартам учета и ведения бизнеса. Присутствие на бирже позволило компании создать поле для дальнейших потенциальных операций со своими корпоративными правами на рынке.\n[7] (rus) Сам Кислый подсчеты составителей Bloomberg Billionaires Index комментировать отказался, заверив, что никогда не пытался считать собственные деньги, а образ жизни ведет «очень скромный». В разговоре с корреспондентом Bloomberg основатель компании, в игровых проектах которой зарегистрировано более 100 млн человек, заверил, что Wargaming не намерена останавливаться на достигнутом.\n[8] (rus) Почему так произошло? Когда и почему Wargaming переехала на Кипр? Выпускник физфака БГУ и сын ученого с юности увлекался компьютерными играми и в 1998 году вместе с друзьями основал Wargaming. Первый офис располагался в квартире, где Виктор Кислый жил с братом Евгением. Компания разработала несколько игр, прежде чем не выстрелила в 2010 году с World of Tanks.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"wargaming\" itself or its known variants (\"Kriegsspiel\", \"simulation militaire\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Wargaming Company and Its Influence\",\n  \"description\": \"The cluster discusses the Wargaming company, its operations, influence in gaming industry, and related events in Belarus and Russia.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Виктор Кислыи\",\n    \"World of Warplanes\",\n    \"Wargaming.net\",\n    \"Беларуси\",\n    \"Lunarbell managment inc\",\n    \"Kipr\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 115,
+    "prompt_tokens": 1470,
+    "total_tokens": 1585,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "parsed": {
+    "label": "Wargaming Company and Its Influence",
+    "description": "The cluster discusses the Wargaming company, its operations, influence in gaming industry, and related events in Belarus and Russia.",
+    "is_noise": false,
+    "search_terms": [
+      "Виктор Кислыи",
+      "World of Warplanes",
+      "Беларуси",
+      "Lunarbell managment inc",
+      "Kipr"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "Wargaming.net"
+    ]
+  },
+  "seconds": 30.6
+}

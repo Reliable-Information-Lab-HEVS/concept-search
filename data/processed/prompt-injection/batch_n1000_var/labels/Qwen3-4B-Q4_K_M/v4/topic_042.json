@@ -1,0 +1,32 @@
+{
+  "topic": 42,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"prompt injection\"\nKnown variants of the seed (already searched): \"LLM jailbreak\", \"adversarial attack AI\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\namused, chatgpt judge, cases invented, cites fake, lawyer cites, invented chatgpt, fake cases, judge amused, lawyer, invented\n\n8 example paragraphs from the cluster (18 paragraphs in total, from 17 documents):\n[1] (en) - ChatGPT should include inline tips - 30th May 2023 - Lawyer cites fake cases invented by ChatGPT, judge is not amused - 27th May 2023 - llm, ttok and strip-tags - CLI tools for working with ChatGPT and other LLMs - 18th May 2023\n[2] (en) More recent articles - ChatGPT should include inline tips - 30th May 2023 - Lawyer cites fake cases invented by ChatGPT, judge is not amused - 27th May 2023 - llm, ttok and strip-tags - CLI tools for working with ChatGPT and other LLMs - 18th May 2023\n[3] (en) Well, there is one difference between what Opera does and what Mozilla could do. We could do it much better. More recent articles - ChatGPT should include inline tips - 30th May 2023 - Lawyer cites fake cases invented by ChatGPT, judge is not amused - 27th May 2023\n[4] (en) Sounds like the perfect use case for Google App Engine, with its offline task queues and one-click deployment. More recent articles - ChatGPT should include inline tips - 30th May 2023 - Lawyer cites fake cases invented by ChatGPT, judge is not amused - 27th May 2023\n[5] (en) - Lawyer cites fake cases invented by ChatGPT, judge is not amused - 27th May 2023 - llm, ttok and strip-tags - CLI tools for working with ChatGPT and other LLMs - 18th May 2023 - Delimiters won't save you from prompt injection - 11th May 2023\n[6] (en) More recent articles - Lawyer cites fake cases invented by ChatGPT, judge is not amused - 27th May 2023 - llm, ttok and strip-tags - CLI tools for working with ChatGPT and other LLMs - 18th May 2023 - Delimiters won't save you from prompt injection - 11th May 2023\n[7] (en) The SIG is open to all, so I encourage anyone with an interest in Python’s web programming capabilities to sign up and get involved. More recent articles - ChatGPT should include inline tips - 30th May 2023\n[8] (en) I haven't seen many projects release pre-calculated embeddings like this, it's an interesting initiative. Link 2023-11-23 YouTube: Intro to Large Language Models: Andrej Karpathy is an outstanding educator, and this one hour video offers an excellent technical introduction to LLMs.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"prompt injection\" itself or its known variants (\"LLM jailbreak\", \"adversarial attack AI\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"LLM Misuse in Legal Contexts\",\n  \"description\": \"The cluster discusses how legal professionals are using AI models like ChatGPT in ways that may be considered unethical or misleading, including the use of fake cases and the reaction of judges.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"fake cases invented by ChatGPT\",\n    \"lawyer cites fake cases\",\n    \"judge is not amused\",\n    \"invented chatgpt cases\",\n    \"llm misuse in legal contexts\",\n    \"cases invented by AI models\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 131,
+    "prompt_tokens": 1085,
+    "total_tokens": 1216,
+    "prompt_tokens_details": {
+      "cached_tokens": 114
+    }
+  },
+  "parsed": {
+    "label": "LLM Misuse in Legal Contexts",
+    "description": "The cluster discusses how legal professionals are using AI models like ChatGPT in ways that may be considered unethical or misleading, including the use of fake cases and the reaction of judges.",
+    "is_noise": false,
+    "search_terms": [
+      "fake cases invented by ChatGPT",
+      "lawyer cites fake cases",
+      "judge is not amused",
+      "invented chatgpt cases",
+      "llm misuse in legal contexts",
+      "cases invented by AI models"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": []
+  },
+  "seconds": 23.1
+}

@@ -1,0 +1,33 @@
+{
+  "topic": 12,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"quantum computing threat\"\nKnown variants of the seed (already searched): \"Quantencomputer\", \"Q-Day\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\ncanadian, canada, conference, cyber risk, advisor, toronto, cyber security, risk management, international, cyber\n\n8 example paragraphs from the cluster (44 paragraphs in total, from 34 documents):\n[1] (en) - \"Quantum Security\", Global Risk in Financial Institute-Lunch Seminar, Toronto, ON, May 8, 2016 - \"Update on the Quantum Threat, Mitigation, and Relevant Timelines\", ICMC 2016 International Cryptographic Module Conference, Ottawa, ON, May 20, 2016.\n[2] (en) - Identification of potential threat actors and estimation of the time until they can access quantum technology. - Description of boundaries involving partner interconnected systems. - Risk determination that considers time required to fix prior to assets becoming vulnerable to quantum threats.\n[3] (en) Cyber security insight Canadian research institutions heavily rely on the cyber infrastructure, whether at the institutional or national level, to conduct research, store data, and run experiments. This reliance, especially during the COVID-19 pandemic, has increased the vulnerability of Canadian institutions, that are at a higher risk of losing valuable research through cyber-attacks or attempts by threat actors to infiltrate Canadian cyber infrastructure. You can help protect your research and your institution by considering the following tips provided by the Canadian Centre for Cyber Securi …\n[4] (en) This technical overview will help you understand the different cryptographic solutions that are out there, along with their respective strengths and weaknesses, so you know exactly what you’re dealing with when it comes to choosing what works best for your organization.\n[5] (en) Quantum Computing has serious implications to cyber security. Companies must get themselves prepared to safeguard their data not only today, but also for the future when the Q-Day arrives. The commercial launch of IronCAP X will be in the fall of 2019. IronCAP X is free for individual users and will be available for $99.95 per user/year for businesses. For more information and a live demonstration of IronCAP X please contact 01 Communique at <email-pii>.\n[6] (en) This technical overview will help you understand the different cryptographic solutions that are out there, along with their respective strengths and weaknesses, so you know exactly what you’re dealing with when it comes to choosing the solution that works best for your organization. Read your whitepaper You might also like Quantum Computing Threat: How to Keep Ahead Secure Update Propagation via Set-Homomorphic Signatures\n[7] (en) The report was issued in Canada on July 7, 2021, titled Canadian National Quantum Readiness, describing the guidelines and best practices to develop new software to stop the quantum computing threat. The report says that the encryption technology will become obsolete one day which is securing the financial systems of Canada today. The financial data that bears Canada’s economy will certainly become at risk of cybercrime if we do nothing about it.\n[8] (en) Quantum-Safe Cryptography Please Fill Out Form to Request Document Required Fields* A turnkey solution for Internet of Things (IoT) device manufacturers, government agencies, and other organizations to combat the quantum computing threat.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"quantum computing threat\" itself or its known variants (\"Quantencomputer\", \"Q-Day\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Quantum Computing Threat and Cybersecurity\",\n  \"description\": \"The cluster discusses the potential risks of quantum computing to cybersecurity, including threats to encryption, risk management strategies, and the need for quantum-safe solutions.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"quantum-safe cryptography\",\n    \"quantum computing threat mitigation\",\n    \"Canadian cyber security risk\",\n    \"quantum computing impact on encryption\",\n    \"quantum threat to financial systems\",\n    \"quantum computing risk management\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 120,
+    "prompt_tokens": 1058,
+    "total_tokens": 1178,
+    "prompt_tokens_details": {
+      "cached_tokens": 112
+    }
+  },
+  "parsed": {
+    "label": "Quantum Computing Threat and Cybersecurity",
+    "description": "The cluster discusses the potential risks of quantum computing to cybersecurity, including threats to encryption, risk management strategies, and the need for quantum-safe solutions.",
+    "is_noise": false,
+    "search_terms": [
+      "quantum-safe cryptography",
+      "Canadian cyber security risk",
+      "quantum computing impact on encryption",
+      "quantum threat to financial systems",
+      "quantum computing risk management"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "quantum computing threat mitigation"
+    ]
+  },
+  "seconds": 21.1
+}

@@ -1,0 +1,33 @@
+{
+  "topic": 33,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"satellite security\"\nKnown variants of the seed (already searched): \"Satellitensicherheit\", \"sécurité des satellites\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nsurvey, network, survey network, public key, cryptography, studymode, key infrastructure, aerial, sensor, issue\n\n7 example paragraphs from the cluster (15 paragraphs in total, from 7 documents):\n[1] (en) A survey of security issues in wireless sensor networks yong wang university of nebraska - lincoln • the number of sensor nodes in a sensor network can be. Network security is a connectivity between a main office and a satellite one a secure network is to define what security means to your.\n[2] (en) The most vulnerable earth segment component was found to be the earth station network, security submit documents a survey of satellite. The purpose of this vsat site survey form is to ensure that proposed satellite pay special attention to the environmental condition and security. Cyber security solutions tailored for satellite communications not all network security is (the global state of information security survey 2015, cio. A survey paper on security protocols of wireless sensor networks as internet or satellite communication issue in network security. Survey: consumers lack confidence in …\n[3] (en) A Survey on Satellite Network Security1 2.1 Satellite network system model3 2.2 Security Requirements5 3. Threats and Vulnerabilities in Satellite System6 4. Solutions to Attacks in Satellite Network7\n[4] (en) Study on Security of 5G and Satellite Converged Communication Network YAN Xincheng1,2, TENG Huiyun2, PING Li2, JIANG Zhihong2, ZHOU Na1, 2 (1. State Key Laboratory of Mobile Network and Mobile Multimedia Technology, Shenzhen 518055, China;\n[5] (en) Please use this identifier to cite or link to this item: Title: Using blockchain technology for the IoT and satellite security Authors: Kaeselitz, Ted Keywords: Engineering::Electrical and electronic engineering::Wireless communication systems\n[6] (en) A Survey on Satellite Network Security Only available on StudyMode • Topic: Cryptography, Public key infrastructure, Public-key cryptography • Pages : 21 (7131 words ) • Download(s) : 142 • Published : April 10, 2011\n[7] (en) A Survey on Satellite Network Security Only available on StudyMode • Topic: Cryptography, Public key infrastructure, Public-key cryptography • Pages : 21 (7131 words ) • Download(s) : 138 • Published : April 10, 2011\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"satellite security\" itself or its known variants (\"Satellitensicherheit\", \"sécurité des satellites\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Satellite Network Security\",\n  \"description\": \"The cluster focuses on security challenges and solutions in satellite communication networks, including wireless sensor networks and cryptographic methods.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"wireless sensor network security\",\n    \"blockchain technology satellite security\",\n    \"public key infrastructure satellite\",\n    \"satellite network threat analysis\",\n    \"5G satellite converged communication security\",\n    \"satellite communication cyber security\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 109,
+    "prompt_tokens": 943,
+    "total_tokens": 1052,
+    "prompt_tokens_details": {
+      "cached_tokens": 118
+    }
+  },
+  "parsed": {
+    "label": "Satellite Network Security",
+    "description": "The cluster focuses on security challenges and solutions in satellite communication networks, including wireless sensor networks and cryptographic methods.",
+    "is_noise": false,
+    "search_terms": [
+      "wireless sensor network security",
+      "public key infrastructure satellite",
+      "satellite network threat analysis",
+      "5G satellite converged communication security",
+      "satellite communication cyber security"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "blockchain technology satellite security"
+    ]
+  },
+  "seconds": 18.5
+}

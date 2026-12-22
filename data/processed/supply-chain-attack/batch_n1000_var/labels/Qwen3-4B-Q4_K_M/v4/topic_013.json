@@ -1,0 +1,33 @@
+{
+  "topic": 13,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"supply chain attack\"\nKnown variants of the seed (already searched): \"software supply chain\", \"Lieferkettenangriff\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nfinancial, loss, losses, financial losses, reputation, legal, reputational, fines, reputational damage, damage\n\n8 example paragraphs from the cluster (79 paragraphs in total, from 32 documents):\n[1] (en) As the security breach was of such a high level, the organization realized that it needed to implement greater security. Of course, they would also have to check the entire system for any more security threats. This solution would be costly for the company and would deal them a massive blow financially. Not to mention they had lost the trust of thousands of customers at once.\n[2] (en) They can lead to significant financial losses, damage an organization’s reputation, and erode trust within the blockchain community. Additionally, their sophistication and indirect approach make them challenging to detect and mitigate.\n[3] (en) 4- Energy and Utilities Energy and utilities companies are often targeted because they are critical to the infrastructure of a country and their systems can have far-reaching consequences if they are compromised.\n[4] (en) For these customers, the hack wasn't just a breach—it was a fundamental betrayal of trust. The very systems they relied on for secure IT management were turned against them, compromising sensitive data and potentially national security. The intrusion was not a mere inconvenience but posed real-world risks to the operations and integrity of these organizations.\n[5] (en) 5. Reputational damage When supply chain attacks affect the quality and reliability of an organization’s products or services, the outcome can severely damage its reputation, resulting in lost customer or vendor trust and loyalty.\n[6] (en) Understanding the direct financial impact of a supply chain attack includes examining the following costs: - Customer reviews - Crisis management - Work interruption While compliance violations have a financial impact, they also include operational costs. A supply chain attack often occurs when a company does not install a security update or does not effectively monitor security.\n[7] (en) What is the impact of a supply chain attack? A supply chain attack can have far-reaching consequences for organisations involved. Here are some of the potential impacts: - Financial losses: An attack can bring direct costs (such as legal fees and system remediation) and indirect costs (loss of revenue due to disruption or reduced trust) to every member of the chain. You may also face fines if the attack leads to a breach, due to non-compliance to the likes of GDPR.\n[8] (en) - Operational Disruption: By compromising critical systems, supply chain attacks can disrupt business operations, leading to downtime, loss of productivity, and financial losses. - Reputation Damage: Organizations vulnerable to supply chain attacks risk damaging their reputation, leading to a loss of trust among customers, partners, and stakeholders.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"supply chain attack\" itself or its known variants (\"software supply chain\", \"Lieferkettenangriff\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Supply Chain Attack Impacts\",\n  \"description\": \"The cluster focuses on the various impacts of supply chain attacks, including financial losses, reputational damage, legal consequences, and operational disruptions.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"financial losses from supply chain attacks\",\n    \"reputational damage from supply chain attacks\",\n    \"legal consequences of supply chain attacks\",\n    \"operational disruption due to supply chain attacks\",\n    \"reputational harm from supply chain attacks\",\n    \"Lieferkettenangriff effects\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 130,
+    "prompt_tokens": 961,
+    "total_tokens": 1091,
+    "prompt_tokens_details": {
+      "cached_tokens": 116
+    }
+  },
+  "parsed": {
+    "label": "Supply Chain Attack Impacts",
+    "description": "The cluster focuses on the various impacts of supply chain attacks, including financial losses, reputational damage, legal consequences, and operational disruptions.",
+    "is_noise": false,
+    "search_terms": [
+      "financial losses from supply chain attacks",
+      "reputational damage from supply chain attacks",
+      "legal consequences of supply chain attacks",
+      "operational disruption due to supply chain attacks",
+      "reputational harm from supply chain attacks"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "Lieferkettenangriff effects"
+    ]
+  },
+  "seconds": 21.3
+}

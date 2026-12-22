@@ -1,0 +1,33 @@
+{
+  "topic": 9,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"Pilatus Aircraft\"\nKnown variants of the seed (already searched): \"Pilatus PC-21\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nretrieved, flight international, archived, international, retrieved march, august, october, press release, march, release\n\n8 example paragraphs from the cluster (74 paragraphs in total, from 17 documents):\n[1] (en) - \"PC-21 set to revolutionise training for air forces.\" Flight International, 22 July 2002. - \"Swiss air force poised to acquire six PC-21s.\" Flight International, 13 September 2005. - Wastnage, Justin. \"Pilatus aims for half of trainer sales with PC-21.\" Flight International, 7 May 2002.\n[2] (en) - Fricker 1962, pp. 100–101. - Moxon, Julian. \"Austria ready to modernise.\" Flight International, 27 October 1999. - \"The Austrian Air Force - In the Past and Today.\" Austrian Armed Forces, Retrieved: 20 March 2016.\n[3] (en) - \"Strapping in and Bailing out, Navy and Air Force Joint Acquisition of Aircraft\", AF research - \"Department of Defense Selected Acquisition Reports\", Deagel, 2007 - USAF. \"80th Flying Training Wing\". Retrieved 24 October 2009.\n[4] (en) - Sarsfield, Kate (16 November 2015). \"NBAA: Pilatus marks flight of second PC-24 and upgrades PC-12NG\". Las Vegas: Flightglobal. Retrieved 21 February 2016. - \"Hartzell Introduces 5-Blade Carbon Fiber Propellers for PC-12 Fleet\" (Press release). Las Vegas: Hartzell Propeller. 17 November 2015. Retrieved 21 February 2016.\n[5] (en) - \"Accident Report No 2011-016: Pilatus Aircraft Ltd, PC-9(M), 265, Crumlin East, Cornamona, Connemara, Co. Galway, 12 October 2009.\" aaiu.ie. Retrieved: 9 November 2012. - \"Air Force plane crashes at Victorian airbase.\" ABC News. Retrieved: 9 November 2012. - \"Air Force planes cleared to fly again.\" ABC News. Retrieved: 9 November 2012. - Jackson 2003, pp. 455–456. |Wikimedia Commons has media related to Pilatus PC-9.|\n[6] (en) - \"Personnel Figures\". Pilatus Aircraft. Retrieved 30 August 2012. - Pilatus Aircraft Ltd - Chronicle - Avaition Week & Space Technology: 60. 23 October 2013. - Jerram, Mike. Pilatus PC-24 is a Jet. Air International, Vol. 84, No. 1, January 2013. p. 17.\n[7] (en) - Roa, Nithin. \"Batting for defence.\" Archived 2016-03-06 at the Wayback Machine Tata Group, October 2014. - \"Pilatus PC-12 Service Bulletin No 25-014, see section 1C(3).\" Archived 2012-04-03 at the Wayback Machine Pilatus Aircraft, Retrieved: 6 October 2011.\n[8] (en) - \"PC-6: The World's Leading STOL.\" Archived 2016-03-29 at the Wayback Machine Pilatus Aircraft, Retrieved: 17 March 2016. - \"PV-6 Turbo Porter: Anywhere, Anytime, in any Environment.\" Archived 2015-05-13 at the Wayback Machine Pilatus Aircraft, Retrieved: 19 March 2016.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"Pilatus Aircraft\" itself or its known variants (\"Pilatus PC-21\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Pilatus Aircraft Training and Operations\",\n  \"description\": \"The cluster contains information about Pilatus Aircraft, focusing on training, operations, and related news articles, press releases, and technical documents.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"PC-21 training aircraft\",\n    \"Pilatus PC-9 accident report\",\n    \"Pilatus PC-24 jet\",\n    \"Pilatus STOL aircraft\",\n    \"Pilatus aircraft press releases\",\n    \"Pilatus aircraft service bulletins\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 129,
+    "prompt_tokens": 1282,
+    "total_tokens": 1411,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "parsed": {
+    "label": "Pilatus Aircraft Training and Operations",
+    "description": "The cluster contains information about Pilatus Aircraft, focusing on training, operations, and related news articles, press releases, and technical documents.",
+    "is_noise": false,
+    "search_terms": [
+      "PC-21 training aircraft",
+      "Pilatus PC-9 accident report",
+      "Pilatus PC-24 jet",
+      "Pilatus STOL aircraft"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "Pilatus aircraft press releases",
+      "Pilatus aircraft service bulletins"
+    ]
+  },
+  "seconds": 28.2
+}

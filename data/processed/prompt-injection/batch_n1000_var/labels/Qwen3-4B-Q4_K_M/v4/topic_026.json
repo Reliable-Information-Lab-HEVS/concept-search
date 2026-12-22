@@ -1,0 +1,32 @@
+{
+  "topic": 26,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"prompt injection\"\nKnown variants of the seed (already searched): \"LLM jailbreak\", \"adversarial attack AI\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nguardrails, aporia, nemo, watch, leakage prevention, aporia guardrails, nvidia nemo, delivers, hallucinations, hallucination detection\n\n8 example paragraphs from the cluster (27 paragraphs in total, from 17 documents):\n[1] (en) Gandalf AI Alternatives - WhyLabs LLM Security: Equips users with the tools and frameworks necessary to maintain the safety and reliability of LLM deployments, particularly in operational settings. - Lasso Security: Provides comprehensive solutions tailored for LLMs, encompassing security evaluations, threat analysis, and specialized training modules.\n[2] (en) \"Many companies are grappling with AI failures in production, facing issues like hallucinations, security vulnerabilities, and unpredictable behavior, which current solutions have failed to address effectively,\" said Anand Kannappan, CEO of Patronus AI. \"The Patronus API delivers a reliable solution to these challenges, offering cutting-edge models, such as our Lynx hallucination detection model, and a flexible, usage-based pricing structure. Now, developers can test and safeguard their AI systems with the most accurate guardrails available, without significant research and compute investments …\n[3] (en) Information and Evidence. Guardrails can be put in place for fact checking, detecting hallucinations, making sure the response does not contain incorrect or misrepresented information, does not consider irrelevant information, the response is supported by evidence.\n[4] (en) Jump to Section Aporia vs Nvidia/NeMo Aporia’s multiSLM Detection Engine Security and reliability Aporia vs Nvidia/NeMo: Hallucination Detection Accuracy vs Latency Aporia outperforms NeMo, GPT-4o, and GPT-3.5 in both hallucination detection accuracy and latency.\n[5] (en) Using Guardrails & Model Constraints Imposing rule-based constraints on LLM outputs can prevent unintended behavior, even if an LLM prompt injection attempt succeeds. Rule-Based Guardrails: Establish clear rules that restrict the model’s ability to output harmful or unsafe content.\n[6] (en) No matter your industry or your product Guardrails proactively safeguards your AI app in real time. With AI Guardrails you gain: - Hallucinations mitigation - Prompt injection prevention - Data leakage prevention - Prompt leakage prevention - Off-topic detection - Profanity prevention - LLM cost tracking Aporia Guardrails are designed to help you navigate AI risks in product management.\n[7] (en) Fortunately, there is a solution to this problem: LLM guardrails. What Are LLM Guardrails? A key part of any modern large language model (LLM) application, LLM guardrails allow you to protect your application from potentially harmful inputs, and block damaging outputs before they’re seen by a user. As LLM jailbreak attempts become more common and more sophisticated, having a robust guardrails approach is critical.\n[8] (en) Designing for Trust Learn how to design trustworthy experiences in the world of AI. Watch a demo of an AI prompt injection attack and learn about setting up guardrails to protect the system. AI Show: LLM Evaluations in Azure AI Studio\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"prompt injection\" itself or its known variants (\"LLM jailbreak\", \"adversarial attack AI\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"AI Security and Guardrails\",\n  \"description\": \"The cluster discusses AI security measures, particularly guardrails and their role in preventing hallucinations, prompt injection, and data leakage in large language models.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"guardrails AI security\",\n    \"hallucination detection models\",\n    \"aporia guardrails\",\n    \"nemo security\",\n    \"data leakage prevention\",\n    \"LLM security frameworks\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 111,
+    "prompt_tokens": 1047,
+    "total_tokens": 1158,
+    "prompt_tokens_details": {
+      "cached_tokens": 114
+    }
+  },
+  "parsed": {
+    "label": "AI Security and Guardrails",
+    "description": "The cluster discusses AI security measures, particularly guardrails and their role in preventing hallucinations, prompt injection, and data leakage in large language models.",
+    "is_noise": false,
+    "search_terms": [
+      "guardrails AI security",
+      "hallucination detection models",
+      "aporia guardrails",
+      "nemo security",
+      "data leakage prevention",
+      "LLM security frameworks"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": []
+  },
+  "seconds": 20.8
+}

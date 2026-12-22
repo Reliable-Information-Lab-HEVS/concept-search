@@ -1,0 +1,32 @@
+{
+  "topic": 24,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"hypersonic missile\"\nKnown variants of the seed (already searched): \"Hyperschallwaffe\", \"missile hypersonique\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nmarket, players, global market, trends, analysis, growth, key, corporation, competitive, pvt\n\n8 example paragraphs from the cluster (39 paragraphs in total, from 8 documents):\n[1] (en) By End User Key Market Players General Dynamics Corporation, Aerojet Rocketdyne Holdings Inc, The Boeing Company, Raytheon Company, Thales Group, Lockheed Martin Corporation, Northrop Grumman Corporation, Brahmos Aerospace Pvt. Ltd., SAAB SA,, Dynetics Inc.\n[2] (en) Meanwhile, aespa's 'Savage' has attained an impressive number of sales in the first week in the United States, and so the album is projected to debut on the upcoming Billboard 200 ... With almost 18,000 units sold in the US in its first week, aespa's 'Savage' is expected to debut at number 23 on Billboard 200.\n[3] (en) - What countries currently have or are in the process of developing hypersonic missiles? - Which are the companies and organizations involved in the development of hypersonic missile technology? - How will the development of hypersonic missiles affect defense systems?\n[4] (en) - To analyze the manufacturers of Hypersonic Missile Market, with profile, main business, news, sales, price, revenue, and market share - To display the competitive situation among the top manufacturers in Global, with sales, revenue, and Hypersonic Missile Market share\n[5] (en) As per a recent market analysis by Fortune Business Insights Pvt Ltd, The Hypersonic Missile Market Size research examines the competitive environment on a national, regional, and international level as well as market sizes, segmentation, growth, and market share. The impact of Hypersonic Missile Market participants, supply chain optimization, and trade rules are all examined in the study. Recent trends, opportunities analysis, a strategic market growth analysis, product introductions, shifting market dynamics, and technological breakthroughs are all covered in the report.\n[6] (en) Top Companies Leading the Way In the field of hypersonic missile technology, three companies stand out as leaders pushing advancements in this area. Company 1 has a strong track record in hypersonic missile research and development. Notable products and partnerships include [example 1] and [example 2]. Their financial performance remains robust, reflecting their market position.\n[7] (en) - The report provides detailed hypersonic missile market analysis based on competitive intensity and how the competition will take shape in coming years. Questions answered in the hypersonic missile market research report:\n[8] (en) However, it is assumed that some contract data is not publicly available due to the sensitivity of the work being performed. Key Issues Addressed What are hypersonic missiles and how do they function? What countries currently have or are in the process of developing hypersonic missiles? Which are the companies and organizations involved in the development of hypersonic missile technology? How will the development of hypersonic missiles affect defense systems? What is the current status of hypersonic missile technology? Key Topics Covered: 1. Executive Summary 3. United States 4. The Rest Of\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"hypersonic missile\" itself or its known variants (\"Hyperschallwaffe\", \"missile hypersonique\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Hypersonic Missile Market Analysis\",\n  \"description\": \"The cluster focuses on market analysis, competitive landscape, and key players in the hypersonic missile industry.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"hypersonic missile market analysis\",\n    \"hypersonic missile competitive landscape\",\n    \"hypersonic missile key players\",\n    \"hypersonic missile technology development\",\n    \"hypersonic missile market growth\",\n    \"hypersonic missile industry players\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 110,
+    "prompt_tokens": 1054,
+    "total_tokens": 1164,
+    "prompt_tokens_details": {
+      "cached_tokens": 118
+    }
+  },
+  "parsed": {
+    "label": "Hypersonic Missile Market Analysis",
+    "description": "The cluster focuses on market analysis, competitive landscape, and key players in the hypersonic missile industry.",
+    "is_noise": false,
+    "search_terms": [],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "hypersonic missile market analysis",
+      "hypersonic missile competitive landscape",
+      "hypersonic missile key players",
+      "hypersonic missile technology development",
+      "hypersonic missile market growth",
+      "hypersonic missile industry players"
+    ]
+  },
+  "seconds": 20.0
+}

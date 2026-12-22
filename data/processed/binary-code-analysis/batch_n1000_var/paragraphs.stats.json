@@ -1,0 +1,49 @@
+{
+  "input": [
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/binary-code-analysis/batch_n1000.jsonl.gz",
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/reverse-engineering/batch_n200.jsonl.gz",
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/bin-rcode-analyse/batch_n200.jsonl.gz"
+  ],
+  "query": "binary code analysis",
+  "variants": [
+    "reverse engineering",
+    "Binärcode-Analyse"
+  ],
+  "keyword_regex": "(?<!\\w)binary\\W+code\\W+analysis(?:s|es)?(?!\\w)|(?<!\\w)reverse\\W+engineering(?:s|es)?(?!\\w)|(?<!\\w)binarcode\\W+analyse(?:s|es)?(?!\\w)",
+  "docs": 1209,
+  "docs_per_query": {
+    "binary code analysis": 1000,
+    "reverse engineering": 200,
+    "Binärcode-Analyse": 9
+  },
+  "docs_without_keyword_in_text": 4,
+  "paragraphs_split": 29746,
+  "paragraphs_junk": 626,
+  "paragraphs_selected": 6971,
+  "duplicates_dropped": 1937,
+  "paragraphs_saved": 5034,
+  "role_counts": {
+    "keyword": 2982,
+    "neighbor": 2052
+  },
+  "median_chars": 337.0,
+  "max_chars": 1499,
+  "languages": {
+    "en": 4963,
+    "deu": 29,
+    "rus": 16,
+    "hun": 7,
+    "nld": 7,
+    "fra": 6,
+    "spa": 2,
+    "cmn": 2,
+    "jpn": 2
+  },
+  "params": {
+    "MIN_CHARS": 200,
+    "MAX_CHARS": 1500,
+    "MIN_KEEP": 40,
+    "MIN_ALPHA": 0.5,
+    "neighbors": 1
+  }
+}

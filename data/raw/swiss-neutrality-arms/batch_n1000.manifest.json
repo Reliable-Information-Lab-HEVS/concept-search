@@ -1,0 +1,22 @@
+{
+  "run_id": "batch_n1000",
+  "params": {
+    "query": "Swiss neutrality arms",
+    "n_docs": 1000,
+    "languages": [],
+    "mode": "phrase",
+    "exclude_datasets": [
+      "stackv2-edu",
+      "starcoder",
+      "starcoder-extras"
+    ]
+  },
+  "started_utc": "2026-12-11T22:04:16.515795+00:00",
+  "status": "done",
+  "pages_done": [],
+  "failures": [],
+  "count": 0,
+  "count_languages": [],
+  "docs_saved": 0,
+  "sampled_ranks": []
+}

@@ -1,0 +1,13 @@
+2026-12-11 22:01:47,054 INFO query='Post-Quanten-Kryptografie' mode=phrase languages=all excluded datasets=['stackv2-edu', 'starcoder', 'starcoder-extras']: 333 matching documents (exact count)
+2026-12-11 22:01:47,060 INFO reachable ranks 1..333; page size 20; 10 main sample positions
+2026-12-11 22:01:48,786 INFO page 0 (ranks 1-20): 20 hits, 20 new -> 20/200 docs
+2026-12-11 22:01:51,315 INFO page 1 (ranks 21-40): 20 hits, 20 new -> 40/200 docs
+2026-12-11 22:01:53,732 INFO page 3 (ranks 61-80): 20 hits, 20 new -> 60/200 docs
+2026-12-11 22:01:56,632 INFO page 5 (ranks 101-120): 20 hits, 20 new -> 80/200 docs
+2026-12-11 22:01:59,390 INFO page 6 (ranks 121-140): 20 hits, 20 new -> 100/200 docs
+2026-12-11 22:02:01,892 INFO page 8 (ranks 161-180): 20 hits, 20 new -> 120/200 docs
+2026-12-11 22:02:04,476 INFO page 10 (ranks 201-220): 20 hits, 20 new -> 140/200 docs
+2026-12-11 22:02:06,943 INFO page 11 (ranks 221-240): 20 hits, 20 new -> 160/200 docs
+2026-12-11 22:02:09,735 INFO page 13 (ranks 261-280): 20 hits, 20 new -> 180/200 docs
+2026-12-11 22:02:12,649 INFO page 15 (ranks 301-320): 20 hits, 20 new -> 200/200 docs
+2026-12-11 22:02:13,686 INFO run batch_n200 done: 200 docs saved to data/raw/post-quanten-kryptografie/batch_n200.jsonl.gz

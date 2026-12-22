@@ -1,0 +1,4 @@
+2026-12-11 22:28:04,792 INFO query='Binärcode-Analyse' mode=phrase languages=all excluded datasets=['stackv2-edu', 'starcoder', 'starcoder-extras']: 9 matching documents (exact count)
+2026-12-11 22:28:04,798 INFO reachable ranks 1..9; page size 9; 1 main sample positions
+2026-12-11 22:28:06,408 INFO page 0 (ranks 1-9): 9 hits, 9 new -> 9/200 docs
+2026-12-11 22:28:07,443 INFO run batch_n200 done: 9 docs saved to data/raw/bin-rcode-analyse/batch_n200.jsonl.gz

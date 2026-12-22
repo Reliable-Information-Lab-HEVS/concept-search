@@ -1,0 +1,13 @@
+2026-12-11 22:39:44,191 INFO query='Täuschung' mode=all languages=all excluded datasets=['stackv2-edu', 'starcoder', 'starcoder-extras']: 171574 matching documents (exact count)
+2026-12-11 22:39:44,199 INFO reachable ranks 1..10000; page size 20; 10 main sample positions
+2026-12-11 22:39:45,632 INFO page 0 (ranks 1-20): 20 hits, 20 new -> 20/200 docs
+2026-12-11 22:39:48,218 INFO page 50 (ranks 1001-1020): 20 hits, 20 new -> 40/200 docs
+2026-12-11 22:39:50,640 INFO page 100 (ranks 2001-2020): 20 hits, 20 new -> 60/200 docs
+2026-12-11 22:39:53,449 INFO page 150 (ranks 3001-3020): 20 hits, 20 new -> 80/200 docs
+2026-12-11 22:39:56,183 INFO page 200 (ranks 4001-4020): 20 hits, 20 new -> 100/200 docs
+2026-12-11 22:39:58,710 INFO page 250 (ranks 5001-5020): 20 hits, 20 new -> 120/200 docs
+2026-12-11 22:40:01,230 INFO page 300 (ranks 6001-6020): 20 hits, 20 new -> 140/200 docs
+2026-12-11 22:40:03,537 INFO page 350 (ranks 7001-7020): 20 hits, 20 new -> 160/200 docs
+2026-12-11 22:40:05,787 INFO page 400 (ranks 8001-8020): 20 hits, 20 new -> 180/200 docs
+2026-12-11 22:40:08,832 INFO page 450 (ranks 9001-9020): 20 hits, 20 new -> 200/200 docs
+2026-12-11 22:40:09,849 INFO run batch_n200 done: 200 docs saved to data/raw/t-uschung/batch_n200.jsonl.gz

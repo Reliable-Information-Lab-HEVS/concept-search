@@ -1,0 +1,53 @@
+{
+  "query": "Kudelski",
+  "n_paragraphs": 5907,
+  "n_topics": 38,
+  "outlier_share": 0.298,
+  "outlier_share_keyword": 0.252,
+  "outlier_share_neighbor": 0.371,
+  "params": {
+    "umap": {
+      "n_neighbors": 15,
+      "n_components": 5,
+      "min_dist": 0.0,
+      "metric": "cosine",
+      "random_state": 42
+    },
+    "hdbscan": {
+      "min_cluster_size": 29,
+      "min_samples": null
+    },
+    "attempts": [
+      {
+        "method": "eom",
+        "min_cluster_size": 59,
+        "n_topics": 10,
+        "largest_share": 0.63
+      },
+      {
+        "method": "eom",
+        "min_cluster_size": 29,
+        "n_topics": 38,
+        "largest_share": 0.09
+      }
+    ],
+    "vectorizer": {
+      "ngram_range": [
+        1,
+        2
+      ],
+      "min_df": 2
+    },
+    "removed_keyword_words": [
+      "kudelski",
+      "kudelskies",
+      "kudelskis",
+      "nagra",
+      "nagraes",
+      "nagras",
+      "security",
+      "securityes",
+      "securitys"
+    ]
+  }
+}

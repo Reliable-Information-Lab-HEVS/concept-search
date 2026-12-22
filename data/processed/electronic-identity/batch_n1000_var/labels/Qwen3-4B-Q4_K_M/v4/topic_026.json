@@ -1,0 +1,32 @@
+{
+  "topic": 26,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"electronic identity\"\nKnown variants of the seed (already searched): \"E-ID\", \"identité électronique\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\naai, eduroam, educational, distance learning, institution, roaming, education, courses, laptop, students\n\n8 example paragraphs from the cluster (32 paragraphs in total, from 16 documents):\n[1] (en) |Authorized guests||Other authorized users of Information Technology resources may include (but are not limited to) conference attendees, prospective students, and users of university public domain resources. IDs can be requested through the respective host departments.|\n[2] (en) Eduroam (education roaming) is the secure, world-wide roaming access service developed for the international research and education community. It allows students, researchers and staff from participating institutions to obtain Internet connectivity across campus and when visiting other participating institutions by simply opening their laptop.\n[3] (en) In order to provide you with access to services, the necessary level of security and quality of services within the system, at the time of accessing a service in the AAI@EduHr system, we may forward some of your personal data to the service. You can find the exact list of data that we forward to each individual service at the address:\n[4] (en) Maseno University Wifi, Eduroam, derived from “education roaming” is an international roaming service for users in research, higher education and further education. It provides researchers, teachers and students easy and secure network access when visiting an institution other than their own.\n[5] (en) • What is eduroam? As end-user you will only be able to use eduroam if your institution provides electronic identity (e.g. account for network access). You (or your network administrator) will have to configure your computer to enable eduroam access.\n[6] (en) - screen sharing - public chat between participants - file sharing Entering the eduMeet virtual room is possible directly via the virtual room link. The role of moderator can be obtained by employees from publicly funded institutions from the science field and higher education system according to the classification of the Ministry of Science and Education after applying via an electronic identity from the AAI@EduHr system.\n[7] (en) - user support via e-mail. Online courses in the CARNet Moodle system, which are available to users and which users can create themselves, can only be used for educational purposes. The Moodle system is open to users from the academic and research community who have an electronic identity in the AAI@EduHr system and to students and teachers of primary and secondary schools in the Republic of Croatia who have an electronic identity within the HUSO system. Phone: +385 1 6661 616\n[8] (en) AAI@EduHr stands for Authentication and Authorization Infrastructure Research and Higher Education in Croatia. AAI forms the foundation of an electronic identity management system that was designed as a place where data on a person's electronic identity could be stored for personal reference and for use by applications requesting identity information.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"electronic identity\" itself or its known variants (\"E-ID\", \"identité électronique\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Education Roaming and Electronic Identity\",\n  \"description\": \"The cluster discusses electronic identity systems and roaming services in education and research contexts.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Eduroam\",\n    \"AAI@EduHr\",\n    \"distance learning\",\n    \"institution\",\n    \"roaming\",\n    \"educational\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 93,
+    "prompt_tokens": 1010,
+    "total_tokens": 1103,
+    "prompt_tokens_details": {
+      "cached_tokens": 113
+    }
+  },
+  "parsed": {
+    "label": "Education Roaming and Electronic Identity",
+    "description": "The cluster discusses electronic identity systems and roaming services in education and research contexts.",
+    "is_noise": false,
+    "search_terms": [
+      "Eduroam",
+      "AAI@EduHr",
+      "distance learning",
+      "institution",
+      "roaming",
+      "educational"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": []
+  },
+  "seconds": 18.8
+}

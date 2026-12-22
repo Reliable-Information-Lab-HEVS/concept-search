@@ -1,0 +1,33 @@
+{
+  "topic": 21,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"zero-knowledge proof\"\nKnown variants of the seed (already searched): \"Zero-Knowledge-Beweis\", \"preuve à divulgation nulle\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nexample, waldo example, applied kid, using waldo, kid cryptography, simple example, simple, simple explanation, explanation using, shamir identity\n\n8 example paragraphs from the cluster (60 paragraphs in total, from 21 documents):\n[1] (en) The thread followed by these notes is to develop and explain the notion of provable security and its usage for the design of secure protocols. Know, oh my children, that very long ago, in the eastern city of baghdad, there lived an old man named ali baba. Technion mit hebrew university haifa, israel cambridge, ma 029. You can attach the key with your link, which will allow anyone who has the link to access it, or send the key separately. As we all work to build the best team in the modern workforce, a protocol officer can be one of the most important members you never knew you needed.\n[2] (en) Mathematics in blockchain - sigma agreement OR Proof& Signature sigma Protocol extension --OR proof Mathematics in blockchain -sigma Deal with the Fiat-Shamir Transformation sigma Deal with the Fiat-Shamir Transformation\n[3] (en) Fiat-Shamir ID protocol (ZK Proof of knowledge of square root modulo n) • System parameter: n=pq, • Public identity: v v = s2 mod n • Private authenticator: s • Protocol (repeat t times) • A: picks random r in Zn*, sends x=r2 mod n to B\n[4] (en) Zero Knowledge Proofs: letвЂ™s go ahead and give a вЂrealвЂ™ example of a (slightly insane) zero knowledge ***** A simple example of a commitment can be Some open problems Up: A Whirlwind Tour of Previous: Zero-knowledge proofs Zero knowledge example Fiat-Shamir proof of identity. 1. A trusted center chooses n=pq, and\n[5] (en) Zero knowledge example Fiat-Shamir proof of identity. What is a Zero-knowledge Proof? game to provide an example; BTCManager.com is not a financial project and does not provide any investment services or, Interactive and Zero Knowledge Proofs Example: Interactive and Zero Knowledge Proofs How do we know Ali Baba's protocol is a zeroВknowledge proof?.\n[6] (en) So, I am gonna to describe a Zero Knowledge Proof protocol as a story of two friends, in an setting which we can all relate to. Zero knowledge proofs Like in any story, before we meet the protagonists, we have to set the scene. The backdrop of a zero knowledge proof story is the following.\n[7] (en) - A gentle introduction to zero-knowledge proofs with applications to cryptography - How to construct zero-knowledge proof systems for NP - An efficient non-interactive statistical zero-knowledge proof system for quasi-safe prime products\n[8] (en) External links * [http://www.wisdom.weizmann.ac.il/~naor/PUZZLES/waldo.html Applied Kid Cryptography] &ndash; A simple explanation of zero-knowledge proofs using Where's Waldo? as an example * [http://www.wisdom.weizmann.ac.il/~oded/gmw1.html How to construct zero-knowledge proof systems for NP]\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"zero-knowledge proof\" itself or its known variants (\"Zero-Knowledge-Beweis\", \"preuve à divulgation nulle\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Zero-Knowledge Proofs in Cryptography\",\n  \"description\": \"The cluster discusses zero-knowledge proofs, their cryptographic applications, and examples like the Fiat-Shamir protocol and the 'Where's Waldo?' analogy.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Fiat-Shamir protocol\",\n    \"Applied Kid Cryptography\",\n    \"Where's Waldo? example\",\n    \"Non-interactive statistical zero-knowledge proof\",\n    \"Quasi-safe prime products\",\n    \"Zero-knowledge proof example\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 127,
+    "prompt_tokens": 1094,
+    "total_tokens": 1221,
+    "prompt_tokens_details": {
+      "cached_tokens": 121
+    }
+  },
+  "parsed": {
+    "label": "Zero-Knowledge Proofs in Cryptography",
+    "description": "The cluster discusses zero-knowledge proofs, their cryptographic applications, and examples like the Fiat-Shamir protocol and the 'Where's Waldo?' analogy.",
+    "is_noise": false,
+    "search_terms": [
+      "Fiat-Shamir protocol",
+      "Applied Kid Cryptography",
+      "Where's Waldo? example",
+      "Quasi-safe prime products"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "Non-interactive statistical zero-knowledge proof",
+      "Zero-knowledge proof example"
+    ]
+  },
+  "seconds": 22.8
+}

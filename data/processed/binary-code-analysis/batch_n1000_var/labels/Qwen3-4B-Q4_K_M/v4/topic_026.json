@@ -1,0 +1,32 @@
+{
+  "topic": 26,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"binary code analysis\"\nKnown variants of the seed (already searched): \"reverse engineering\", \"Binärcode-Analyse\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nbinnavi, good luck, luck, pointers, ready, main interests, interests performance, hey, performance algorithms, saturday\n\n8 example paragraphs from the cluster (36 paragraphs in total, from 16 documents):\n[1] (en) Anyway, design is taking place nowadays. This is your time for suggesting new features and ideas. Big good luck SmartPointer In C++ Wednesday, March 3rd, 2010 Smart pointers, the way I see it, are there to help you with, eventually, two things: saving memory and auto-destruction. There are plenty kinds of smart pointers and only one type of a dumb pointer ;) I am going talk about the one that keeps a reference count to the data. To me they are one of the most important and useful classes I have used in my code. Also the AutoResource class I posted about, here, is another type of a smart pointe …\n[2] (en) Win32 Kernel Debugging with BinNavi 2010-07-29 by Hi everyone, we – that would be Andy and Felix – are student interns at zynamics in Bochum. We both study IT-Security at the University of Bochum in our 8th semester and have both been with the company for several years now.\n[3] (en) This is a major update that includes lots of new features, libraries, and tools, as well as improvements and bug fixes to the existing code. The following small demo showcases the modern BAP look and feel.\n[4] (en) Screenshot of BinNavi 3.0: Highlighting all uses of the local variable Buffer If you are already a customer of a zynamics product and you would like to get your hands on the BinNavi 3.0 beta, please send an email to <email-pii>.\n[5] (en) Hey all, My main interests are performance and binary code analysis algorithms. Big good luck SmartPointer In C++ Wednesday, March 3rd, 2010 Smart pointers, the way I see it, are there to help you with, eventually, two things: saving memory and auto-destruction. There are plenty kinds of smart pointers and only one type of a dumb pointer 😉 I am going talk about the one that keeps a reference count to the data. To me they are one of the most important and useful classes I have used in my code. Also the AutoResource class I posted about, here, is another type of a smart pointer. I fell in love w …\n[6] (en) A * a = new A[3]; delete a; // BUGBUG So in our case a leak happens in the following code: int*a = new int[100]; delete a; New Project – ReviveR Saturday, September 25th, 2010 Hey all, My main interests are performance and binary code analysis algorithms. Big good luck diStorm3 is Ready Monday, August 16th, 2010 diStorm3 is ready for the masses! :) Check it out now at its new google page. Good luck!\n[7] (en) And how to do it in 64 bits: New Project – ReviveR Saturday, September 25th, 2010 Hey all, My main interests are performance and binary code analysis algorithms. Big good luck diStorm3 is Ready Monday, August 16th, 2010\n[8] (en) Oh dear Java, a love begins :( P.S - I think that the beauty is that I know to use high level languages when I have to, with all due respect to me and low level. New Project – ReviveR Saturday, September 25th, 2010\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"binary code analysis\" itself or its known variants (\"reverse engineering\", \"Binärcode-Analyse\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Binary Code Analysis and Smart Pointers\",\n  \"description\": \"The cluster discusses binary code analysis, smart pointers in C++, and related tools and techniques.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"smart pointers C++\",\n    \"BinNavi\",\n    \"performance algorithms\",\n    \"diStorm3\",\n    \"ReviveR\",\n    \"memory management techniques\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 97,
+    "prompt_tokens": 1192,
+    "total_tokens": 1289,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "parsed": {
+    "label": "Binary Code Analysis and Smart Pointers",
+    "description": "The cluster discusses binary code analysis, smart pointers in C++, and related tools and techniques.",
+    "is_noise": false,
+    "search_terms": [
+      "smart pointers C++",
+      "BinNavi",
+      "performance algorithms",
+      "diStorm3",
+      "ReviveR",
+      "memory management techniques"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": []
+  },
+  "seconds": 23.4
+}

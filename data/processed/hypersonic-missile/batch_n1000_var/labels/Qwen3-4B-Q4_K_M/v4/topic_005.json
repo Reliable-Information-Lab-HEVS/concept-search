@@ -1,0 +1,32 @@
+{
+  "topic": 5,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"hypersonic missile\"\nKnown variants of the seed (already searched): \"Hyperschallwaffe\", \"missile hypersonique\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nfinancial times, financial, august, low orbit, circled, spacecraft, caught, surprise, orbit, space capability\n\n8 example paragraphs from the cluster (191 paragraphs in total, from 102 documents):\n[1] (en) \"The only way I could confirm it would be to reveal intelligence information, and I can’t do that,\" Hyten told reporters in Omaha Aug. 1. \"But I can tell you that from open source information, the Chinese government and the Chinese military are conducting very aggressive testing of hypersonic glide capabilities,\" Hyten said.\n[2] (en) The article in the British business and finance daily, citing several sources with knowledge of the test, indicates that Beijing launched a nuclear-capable missile in August that circled the Earth in low orbit before descending towards its failed target. More than 32 kilometers according to three sources.\n[3] (en) China denied the report saying instead it was a routine spacecraft check. Soon after the Financial Times report was published, the Pentagon announced it held three “successful” tests on hypersonic weapon component prototype that will inform the development of new weapons.\n[4] (en) The New York Times even dismissed the technology as a hoax. “Hypersonic Superweapons Are a Mirage, New Analysis Says,” the newspaper reported in January 2021. DONATEDonations tax deductible to the full extent allowed by law.\n[5] (en) China to test hypersonic missile in surprise US orbit in August, Financial Times reports | Economie China tested a nuclear-capable hypersonic missile last August in an unprecedented test conducted around the world, showing capability and technological advances that surprised US intelligence, according to financial timesCiting five anonymous sources.\n[6] (en) Over the weekend, a report appeared in the Financial Times – via a leak from an anonymous US official – which claimed that in August, China had tested a nuclear-capable hypersonic missile which had orbited the entire world.\n[7] (en) Austin told a press conference in Tbilisi, one of his stops on a tour of the Black Sea region, that the US would monitor China’s hi-tech weapon development, although he did not say whether he believed the report in the Financial Times that the Asian super power had tested a hypersonic missile in August that circled the globe through low-orbit space.\n[8] (en) Category: International / World Current Affairs As per report of financial times, China tested a nuclear-capable hypersonic missile in August 2021, demonstrating an advanced space capability. Findings of the report As per report, launch of the missile was kept secret by China. The missile circled the world before cruising towards its target. However, it missed its mark by about 24 miles. ..\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"hypersonic missile\" itself or its known variants (\"Hyperschallwaffe\", \"missile hypersonique\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Hypersonic Weapon Testing\",\n  \"description\": \"The cluster discusses reports and analyses of hypersonic missile tests, focusing on China's capabilities and their impact on US intelligence and space technology.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"hypersonic glide capabilities\",\n    \"low orbit missile test\",\n    \"space capability demonstration\",\n    \"financial times report\",\n    \"nuclear-capable missile test\",\n    \"unprecedented hypersonic test\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 111,
+    "prompt_tokens": 980,
+    "total_tokens": 1091,
+    "prompt_tokens_details": {
+      "cached_tokens": 118
+    }
+  },
+  "parsed": {
+    "label": "Hypersonic Weapon Testing",
+    "description": "The cluster discusses reports and analyses of hypersonic missile tests, focusing on China's capabilities and their impact on US intelligence and space technology.",
+    "is_noise": false,
+    "search_terms": [
+      "hypersonic glide capabilities",
+      "low orbit missile test",
+      "space capability demonstration",
+      "financial times report",
+      "nuclear-capable missile test",
+      "unprecedented hypersonic test"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": []
+  },
+  "seconds": 19.2
+}

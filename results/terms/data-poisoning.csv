@@ -1,0 +1,16 @@
+term,cluster,cluster_label,cluster_paragraphs,cluster_language,why
+angriffe auf kI-systeme,20,Data Poisoning in AI Systems,25,de,foreign-language cluster
+backdoor attack,0,Data Poisoning Attacks in Machine Learning,468,en,rank 1 in cluster
+data validation techniques,1,Data Poisoning Defense Strategies,298,en,rank 1 in cluster
+AI security challenges,2,AI Security Threats and Mitigation,230,en,rank 1 in cluster
+prompt injection,3,LLM Security Risks,195,en,rank 1 in cluster
+byzantine-resilient training,4,Machine Learning Data Poisoning,154,en,rank 1 in cluster
+model inversion attacks,5,Data Poisoning and Model Bias,144,en,rank 1 in cluster
+AI model theft,6,AI Security Threats,81,en,rank 1 in cluster
+artificial immune systems,7,AI Security Threats,69,en,rank 1 in cluster
+backdoor attacks in machine learning,8,Backdoor Attacks in Machine Learning,67,en,rank 1 in cluster
+Nightshade tool,9,Artists' Data Protection Tools,67,en,rank 1 in cluster
+fine-tuning backdoors,10,LLM Data Poisoning and Security,64,en,rank 1 in cluster
+browser extension ad clicker,11,Data Manipulation Techniques,63,en,rank 1 in cluster
+cyber poison attacks,13,Data Poisoning Attacks,44,en,rank 1 in cluster
+artistic data manipulation,14,Artistic Data Poisoning and AI Ethics,41,en,rank 1 in cluster

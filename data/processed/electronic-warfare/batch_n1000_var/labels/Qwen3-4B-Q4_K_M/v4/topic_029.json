@@ -1,0 +1,33 @@
+{
+  "topic": 29,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"electronic warfare\"\nKnown variants of the seed (already searched): \"elektronische Kriegsführung\", \"guerre électronique\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nspectrum monitoring, observer, monitoring, transportable, electro optic, hoc, ruggedized, ad hoc, spectrum management, sites\n\n8 example paragraphs from the cluster (37 paragraphs in total, from 16 documents):\n[1] (en) Our Electro-Optic Countermeasures group undertakes research and development (R&D) in technologies and techniques to understand, detect and defeat electro-optic threats. This work includes electro-optic system design, performance prediction and testing of missile warners and missile seekers, and signal processing and algorithm development.\n[2] (en) • Simulate electronic support measures, counter measures and electronic protection - Use our spectrum monitoring and surveillance system LS OBSERVER for: - Ruggedized mobile, portable, transportable and fixed spectrum monitoring and surveillance units are available. - Our solutions provide: - Why use LS OBSERVER? - Safe, highly reliable, resilient and cost-efficient indoor and outdoor networks - SPECTRAmil supports the military in:\n[3] (en) The Communication and Information Technologies engages in tactical radios, tactical area communication systems, avionic, satellite and naval communication systems and public safety communication systems.\n[4] (en) - Multiple measurement applications to meet specific measurement needs - Ability to transport measurements from the field to the lab for further analysis with Keysight’s 89600 VSA software Devices in the series can be configured as a cable and antenna analyzer (CAT), vector network analyzer (VNA), spectrum analyzer or an all-in-one combination analyzer.\n[5] (en) In today’s rapidly evolving wireless landscape, modern radar, electronic warfare, and signal intelligence systems are generating, processing, and recording wide signal bandwidths at a broad range of frequencies. Test engineers need flexible tools that can provide adaptability in electronic warfare and 5G and other new signal types so they can respond to emerging threats. The LibertyGT family of software-defined synthetic instruments (SDSI) brings a modular and flexible COTS solution to real-time RF testing to threat response applications.\n[6] (en) We can integrate these units on all kinds of platforms: - Naval and maritime units - Aircrafts, drones and UAVs - Sheltered electronic warfare operation centers (EWOC) Our solutions provide: - Enough spectrum and bandwidth for communication and non-communication networks\n[7] (en) LS telcom provides focused technological system solutions and consulting services to achieve EM environment dominance. The Military’s Automated Spectrum Management and Electronic Warfare System The integrated net-centric system for operational and strategic spectrum management, mission planning and electronic warfare, to establish spectrum superiority.\n[8] (en) Its electronic warfare solutions include ground, shipborne and airborne electronic warfare equipment, anti-drone protection equipment, electronic warfare training programs, and direction finders and monitoring systems.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"electronic warfare\" itself or its known variants (\"elektronische Kriegsführung\", \"guerre électronique\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Electronic Warfare Systems and Solutions\",\n  \"description\": \"The cluster focuses on technologies, systems, and solutions related to electronic warfare, including spectrum monitoring, communication systems, and electronic countermeasures.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"spectrum monitoring and surveillance\",\n    \"electro-optic countermeasures\",\n    \"LS OBSERVER\",\n    \"military automated spectrum management\",\n    \"electronic warfare training programs\",\n    \"electronic warfare equipment\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 116,
+    "prompt_tokens": 976,
+    "total_tokens": 1092,
+    "prompt_tokens_details": {
+      "cached_tokens": 119
+    }
+  },
+  "parsed": {
+    "label": "Electronic Warfare Systems and Solutions",
+    "description": "The cluster focuses on technologies, systems, and solutions related to electronic warfare, including spectrum monitoring, communication systems, and electronic countermeasures.",
+    "is_noise": false,
+    "search_terms": [
+      "spectrum monitoring and surveillance",
+      "electro-optic countermeasures",
+      "LS OBSERVER",
+      "military automated spectrum management"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "electronic warfare training programs",
+      "electronic warfare equipment"
+    ]
+  },
+  "seconds": 19.2
+}

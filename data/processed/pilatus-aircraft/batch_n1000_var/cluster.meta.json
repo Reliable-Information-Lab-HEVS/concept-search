@@ -1,0 +1,50 @@
+{
+  "query": "Pilatus Aircraft",
+  "n_paragraphs": 3387,
+  "n_topics": 14,
+  "outlier_share": 0.181,
+  "outlier_share_keyword": 0.158,
+  "outlier_share_neighbor": 0.202,
+  "params": {
+    "umap": {
+      "n_neighbors": 15,
+      "n_components": 5,
+      "min_dist": 0.0,
+      "metric": "cosine",
+      "random_state": 42
+    },
+    "hdbscan": {
+      "min_cluster_size": 33,
+      "min_samples": null
+    },
+    "attempts": [
+      {
+        "method": "eom",
+        "min_cluster_size": 33,
+        "n_topics": 14,
+        "largest_share": 0.397
+      }
+    ],
+    "vectorizer": {
+      "ngram_range": [
+        1,
+        2
+      ],
+      "min_df": 2
+    },
+    "removed_keyword_words": [
+      "21",
+      "21es",
+      "21s",
+      "aircraft",
+      "aircraftes",
+      "aircrafts",
+      "pc",
+      "pces",
+      "pcs",
+      "pilatus",
+      "pilatuses",
+      "pilatuss"
+    ]
+  }
+}

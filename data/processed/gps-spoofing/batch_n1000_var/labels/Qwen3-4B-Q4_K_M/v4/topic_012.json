@@ -1,0 +1,33 @@
+{
+  "topic": 12,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"GPS spoofing\"\nKnown variants of the seed (already searched): \"GNSS jamming\", \"GPS-Störung\", \"brouillage GPS\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\ndrone, qihoo, fly zone, lin, chinese, huang, sending, broadcasting slightly, slightly powerful, fly\n\n8 example paragraphs from the cluster (60 paragraphs in total, from 38 documents):\n[1] (en) In Lin’s presentation she shows how she was able to trick a smartphone into thinking it was in a different location. In addition she writes how this method could be used to trick the phone into changing it’s time, as many smartphones will periodically refresh the clock accuracy by using GPS satellites. She also shows how she was able to bypass a DJI drones forbidden area no fly zone policy. DJI drones come with a feature where the engines will not power up if the on board GPS detects that it is in a no drone fly zone. By spoofing the GPS she was able to get the drone to power up inside a no fl …\n[2] (en) hi everyone , We’ve done an endurance test on our hexacopter drone using pixhawk orange cube. I’ve used herelink for telemetry and have set the destination of about 4km from the launch site. The drone reached the destination point and then the communication link between drone and GCS was like up and down when it came midway the communication was lost\n[3] (en) The efficiency of the communication link between a UAV and the GCS is a key aspect in military applications, delivery services, and search and rescue operations. All the communication between the UAVs and ground station controller typically use the Wi-Fi network, which is vulnerable to security breaches. The use of an unencrypted Wi-Fi to communicate and control UAVs allows any individual to connect and hack.\n[4] (en) At this point, two people behind me start speculating that a better way of doing this would be using an SDR to fake satellite signals – they saw last year’s talk by the two Chinese researchers and think it would be an easy matter to build something similar.\n[5] (en) Hijack Drones by Spoofing GPS The same principles behind GPS spoofing enable attackers to remotely hijack drones and seize control. By continually manipulating the drone’s perceived location, hackers can redirect its flight path and essentially pilot it to a destination of their choice.\n[6] (en) GPS spoofing is one of the most threatening and dangerous hacking attacks on drones. As you know, GPS spoofing is one of the most threatening and dangerous hacking attacks on drones. Drones rely on GPS to determine their location and navigate accordingly. Therefore, if hackers can confuse it by sending fake signals, they can do things like crash or take pictures without the drone knowing what is happening.\n[7] (en) Wanna hack a drone? Possible with geo-location spoofing! Geo-location or GPS spoofing can be seen as an attempt to deceive a GPS receiver by broadcasting a slightly more powerful signal than that received from the GPS satellites, structured to resemble a set of normal GPS signals. These spoofed signals, however, are modified in such a way as to cause the receiver to determine its position to be somewhere other than where it actually is, specifically somewhere determined by the attacker (Wikipedia).\n[8] (en) The Multi-robot Systems Group demonstrated results of the development of new technologies for aerial robots in Temešvár, South Bohemia. During the practical flight demonstrations, the group demonstrated a technology which prevents hostile takeover of control over the drone in the form of GPS spoofing. GPS Spoofing is an intelligent form of jamming where a drone …read more\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"GPS spoofing\" itself or its known variants (\"GNSS jamming\", \"GPS-Störung\", \"brouillage GPS\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"GPS Spoofing and Drone Security\",\n  \"description\": \"The cluster discusses GPS spoofing techniques used to manipulate drone navigation and security vulnerabilities in drone communication.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"drone no fly zone\",\n    \"geo-location spoofing\",\n    \"UAV communication security\",\n    \"fly zone bypass\",\n    \"Chinese researchers GPS spoofing\",\n    \"DJI drone security\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 105,
+    "prompt_tokens": 1139,
+    "total_tokens": 1244,
+    "prompt_tokens_details": {
+      "cached_tokens": 120
+    }
+  },
+  "parsed": {
+    "label": "GPS Spoofing and Drone Security",
+    "description": "The cluster discusses GPS spoofing techniques used to manipulate drone navigation and security vulnerabilities in drone communication.",
+    "is_noise": false,
+    "search_terms": [
+      "drone no fly zone",
+      "geo-location spoofing",
+      "UAV communication security",
+      "fly zone bypass",
+      "DJI drone security"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "Chinese researchers GPS spoofing"
+    ]
+  },
+  "seconds": 68.2
+}

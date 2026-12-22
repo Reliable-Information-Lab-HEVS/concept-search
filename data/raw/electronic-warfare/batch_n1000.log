@@ -1,0 +1,13 @@
+2026-12-11 22:37:21,538 INFO query='electronic warfare' mode=phrase languages=all excluded datasets=['stackv2-edu', 'starcoder', 'starcoder-extras']: 593792 matching documents (exact count)
+2026-12-11 22:37:21,544 INFO reachable ranks 1..10000; page size 100; 10 main sample positions
+2026-12-11 22:37:24,246 INFO page 0 (ranks 1-100): 100 hits, 100 new -> 100/1000 docs
+2026-12-11 22:37:27,592 INFO page 10 (ranks 1001-1100): 100 hits, 100 new -> 200/1000 docs
+2026-12-11 22:37:31,109 INFO page 20 (ranks 2001-2100): 100 hits, 100 new -> 300/1000 docs
+2026-12-11 22:37:34,208 INFO page 30 (ranks 3001-3100): 100 hits, 100 new -> 400/1000 docs
+2026-12-11 22:37:37,273 INFO page 40 (ranks 4001-4100): 100 hits, 100 new -> 500/1000 docs
+2026-12-11 22:37:40,468 INFO page 50 (ranks 5001-5100): 100 hits, 100 new -> 600/1000 docs
+2026-12-11 22:37:43,447 INFO page 60 (ranks 6001-6100): 100 hits, 100 new -> 700/1000 docs
+2026-12-11 22:37:46,250 INFO page 70 (ranks 7001-7100): 100 hits, 100 new -> 800/1000 docs
+2026-12-11 22:37:49,560 INFO page 80 (ranks 8001-8100): 100 hits, 100 new -> 900/1000 docs
+2026-12-11 22:37:53,064 INFO page 90 (ranks 9001-9100): 100 hits, 100 new -> 1000/1000 docs
+2026-12-11 22:37:54,079 INFO run batch_n1000 done: 1000 docs saved to data/raw/electronic-warfare/batch_n1000.jsonl.gz

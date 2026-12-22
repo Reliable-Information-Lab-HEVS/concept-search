@@ -1,0 +1,33 @@
+{
+  "topic": 17,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"F-35A\"\nKnown variants of the seed (already searched): \"F-35\", \"Kampfflugzeug\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nudara, tempur, pesawat, angkatan, angkatan udara, jet tempur, tahun, pertahanan, pesawat tempur, adalah\n\n8 example paragraphs from the cluster (137 paragraphs in total, from 18 documents):\n[1] (ind) Varian Program Joint Strike Fighter didirikan untuk mengantikan pesawat tempur lama, dengan biaya pengembangan, produksi, dan operasi yang relatif kecil. Ini dicapai dengan membuat pesawat tempur dengan tiga varian, yang masing-masing memiliki kesamaan 80%. Ketiga varian tersebut adalah:\n[2] (ind) Kelompok Jepang memiliki tugas untuk mengelas tail and fuselage dan komponen lainnya dan melakukan pengujian untuk memastikan stealthiness pesawat. Pesawat pertama yang dipamerkan di pabrik Komaki Minami, akan menjalani uji terbang di Jepang mulai pertengahan Juni dan kemudian dipindahkan ke A.S. untuk pengujian tambahan dan pelatihan percontohan.\n[3] (ind) Pameran Dirgantara Avalon juga akan melihat debut publik dari jet tempur Boeing EA-18G milik Angkatan Udara Australia untuk peperangan elektronik, serta akuisisi beberapa alutsista terbaru lainnya. Diadakan di Bandara International Avalon yang ada di dekat Melbourne, Pameran Dirgantara Australia akan berlangsung dari hari Selasa tanggal 28 Februari hingga hari Minggu 5 Maret 2017.\n[4] (ind) Hal ini langsung direspon oleh CEO Lockheed Martin, Marillyn Hewson. Dengan menyatakan bahwa pihak nya berada dalam rencana yang sejalan dengan presiden Donald Trump, ia menyebut bahwa kedepannya kedua belah pihak (Angkatan Udara Amerika Serikat atau USAF dan Lockheed Martin) berusaha untuk mengkondisikan agar harga per unit bisa diturunkan hingga level dibawah 100 juta Dollar AS.\n[5] (khm) កងទ័ពអាកាសរបស់សហរដ្ឋអាមេរិក បានចូលរួមធ្វើលំហាត់សាកល្បងទៅលើយន្តហោះចម្បាំង F-35A ដោយការទម្លាក់គ្រាប់បែកនុយក្លេអែរ B61-12 ក្លែងក្លាយកាលពីខែសីហា ប៉ុន្តែ វីដេអូទើបតែត្រូវបានគេបញ្ចេញកាលពីពេលថ្មីៗនេះ។ មន្ទីរពិសោធន៍ជាតិ Sandia និងមន្ទីរពិសោធន៍ជាតិ Los Alamos រួមជាមួយនឹងកងទ័ពអាកាសអាមេរិក កាលពីថ្ងៃទី25សីហា បានប្រើប្រាស់យន្តហោះចម្បាំង F-35A ដើម្បីធ្វើលំហាត់ទម្លាក់គ្រាប់បែកនុយក្លេអែរក្លែងក្លាយ B61-12 ដែលមានរូបរាង និងទម្លន់ស្មើនឹងគ្រាប់បែកនុយក្លេអែរពិត ប៉ុន្តែវាមិនមានរំសេវ សារធាតុវិទ្យុសកម្ម ឬឧបករណ៍អេឡិចត្រូនិកនោះទេ។ ការសាកល្បងនេះត្រូវបានធ្វើឡើងនៅឯទីលាន Tonopah ដែលស្ថិតក្នុងតំបន់ពិសោធន៍និងហ្វឹកហាត់យោធា Nev …\n[6] (ind) Republik Korea dan pemerintah AS secara resmi menandatangani Surat Penawaran dan Penerimaan untuk pembelian 40 jet tempur F-35A pada September 2014 di bawah program FMS Pentagon. Total biaya akuisisi diperkirakan sekitar USD $ 7 miliar. Semua Empat puluh ROKAF F-35A akan dirakit di fasilitas produksi Lockheed Martin di Fort Worth.\n[7] (ind) Meski begitu, media AS yang lain, Bussiness Insider telah memposting analisis Kepala Staf Angkatan Udara AS Dan Flatley, yang menunjukkan bahwa sistem pertahanan udara Rusia dapat menyebabkan F-35 mendarat.\n[8] (ind) Menurut Kementerian Pertahanan Korea Selatan, kementerian berencana untuk menghabiskan 32 triliun won selama periode lima tahun ini atau naik 30 persen dari periode lima tahun sebelumnya. Program dari kementerian itu mencakup pembelian F-35A, rudal surface-to-surface yang dipandu, peningkatan sistem rudal pertahanan udara Patriot dan memperkuat aset lainnya dengan kemampuan pengawasan dan serangan.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"F-35A\" itself or its known variants (\"F-35\", \"Kampfflugzeug\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"F-35A Fighter Jet Programs\",\n  \"description\": \"The cluster contains information about the F-35A fighter jet, its variants, development, testing, and military programs involving various countries.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Joint Strike Fighter program\",\n    \" stealth aircraft development\",\n    \"Angkatan Udara Australia\",\n    \"Kementerian Pertahanan Korea Selatan\",\n    \"Lockheed Martin production facilities\",\n    \"F-35A test flights\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 125,
+    "prompt_tokens": 1901,
+    "total_tokens": 2026,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "parsed": {
+    "label": "F-35A Fighter Jet Programs",
+    "description": "The cluster contains information about the F-35A fighter jet, its variants, development, testing, and military programs involving various countries.",
+    "is_noise": false,
+    "search_terms": [
+      "Joint Strike Fighter program",
+      "stealth aircraft development",
+      "Angkatan Udara Australia",
+      "Kementerian Pertahanan Korea Selatan",
+      "Lockheed Martin production facilities"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "F-35A test flights"
+    ]
+  },
+  "seconds": 66.1
+}

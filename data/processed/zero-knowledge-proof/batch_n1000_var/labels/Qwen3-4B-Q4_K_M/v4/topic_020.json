@@ -1,0 +1,32 @@
+{
+  "topic": 20,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"zero-knowledge proof\"\nKnown variants of the seed (already searched): \"Zero-Knowledge-Beweis\", \"preuve à divulgation nulle\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nzkrypto, oh, voting, ok, cbdc, korea, election, ceo, bank korea, elections\n\n8 example paragraphs from the cluster (61 paragraphs in total, from 18 documents):\n[1] (en) Secure and private voting systems are crucial for democratic processes. Mina’s ZKP technology can provide a robust framework for secure and verifiable voting systems. By ensuring the privacy of individual votes while allowing for public audits, Mina’s technology can contribute to more transparent and trustworthy elections.\n[2] (en) Additionally, it is noteworthy that Zkrypto is participating in the research on the Central Bank Digital Currency (CBDC) that the Bank of Korea is preparing to introduce. According to CEO Oh, Zkrypto provided a privacy solution for the first phase of the CBDC simulation tests conducted by the Bank of Korea and continues to be involved in related research.\n[3] (en) Polling applications need to store the votes of the user in centralized storage solutions which creates the threat of data privacy and vote manipulation resulting in the lack of trust and authenticity in the voting system.\n[4] (en) Cho Seung-rae, a member of the Democratic Party of Korea who visited zkrypto's exhibition booth at the CES site, showed interest, saying, \"We should review it with the Election Commission to see if it can be used in actual elections.\"\n[5] (en) Zero-Knowledge Proof Research Society founded...\"Research to create an international standard\" \"We will open source our findings\" The Zero-Knowledge Proof Research Society held its founding ceremony at the Korea Science and Technology Hall in Gangnam-gu, Seoul on the 24th and announced its future research plans.\n[6] (en) Oh emphasized, \"It's a technology that allows proving the truth of information while preserving privacy. Hence, it can be applied in domains where trust and privacy are essential.\" He cited examples such as the Bank of Korea's Central Bank Digital Currency (CBDC) and its integration into elections as instances where zero-knowledge proof could be beneficial.\n[7] (en) The system that overcomes these blind spots of online voting is GK Voting. In a public blockchain environment, zero-knowledge proof technology is used to ensure secret voting and prevent vote manipulation. Zero-knowledge proof is a technology that can verify data validity without disclosing personal information. This resolves the dilemma of having to give up either fair and transparent vote verification or flawless secret voting.\n[8] (en) In order to increase the reliability of the system so-called zero knowledge proofs can be used. They are used to let computers prove they are following the protocol, which guarantees correctness, and indirectly voter privacy as well.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"zero-knowledge proof\" itself or its known variants (\"Zero-Knowledge-Beweis\", \"preuve à divulgation nulle\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Zero-Knowledge Proof Applications\",\n  \"description\": \"The cluster discusses the use of zero-knowledge proof technology in secure voting systems, CBDC development, and election transparency.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"zkrypto cbdc korea\",\n    \"gk voting zero knowledge\",\n    \"elections privacy technology\",\n    \"zero knowledge proofs voting\",\n    \"bank of korea cbdc\",\n    \"ceo oh zkrypto\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 113,
+    "prompt_tokens": 967,
+    "total_tokens": 1080,
+    "prompt_tokens_details": {
+      "cached_tokens": 121
+    }
+  },
+  "parsed": {
+    "label": "Zero-Knowledge Proof Applications",
+    "description": "The cluster discusses the use of zero-knowledge proof technology in secure voting systems, CBDC development, and election transparency.",
+    "is_noise": false,
+    "search_terms": [
+      "zkrypto cbdc korea",
+      "gk voting zero knowledge",
+      "elections privacy technology",
+      "zero knowledge proofs voting",
+      "bank of korea cbdc",
+      "ceo oh zkrypto"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": []
+  },
+  "seconds": 20.3
+}

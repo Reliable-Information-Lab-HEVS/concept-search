@@ -1,0 +1,33 @@
+{
+  "topic": 37,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"wargaming\"\nKnown variants of the seed (already searched): \"Kriegsspiel\", \"simulation militaire\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nstrategische, teilnehmer, simuliert, business, business wargame, markt, business wargames, unternehmen, methode, reaktionen\n\n7 example paragraphs from the cluster (43 paragraphs in total, from 7 documents):\n[1] (deu) Die Methode „Wargaming“ beinhaltet darüber hinaus auch die intellektuelle Auseinandersetzung mit einer ausgeplanten Problemlösung, in dem die Entscheidung simuliert einem rational oder auch irrational handelnden Opponenten vorgelegt wird, um Stärken und Schwächen einer Entscheidung besser erkennen zu können.\n[2] (deu) - Ableitung von Chancen für das eigene Unternehmen - Erkennen von Marktveränderungen durch bspw. neue Marktteilnehmer - Risikobewertung von M&A-Aktivitäten Vorteile eines Business Wargames Pros Wargaming Arten\n[3] (deu) Kenntnisse über Spieler und ihre Bedürfnisse Spielverfolgung und Spieledesign Lösung Wargaming hat eine neuartige Enterprise Data-Plattform implementiert, die so skaliert werden kann, dass große Mengen an Spieledaten gespeichert und zugehörige Management-KPIs sowie Schnittstellen für Datenanalysen hergestellt werden können.\n[4] (deu) Wann können Wargaming-Ansätze angewandt werden? Die Methode eignet sich besonders, um strategische Zusammenhänge im Unternehmen zu erkennen und zu verstehen. In einem Business Wargame werden unternehmerische Entscheidungen bezüglich ihrer Zukunftsfähigkeit hinterfragt.\n[5] (deu) Dienstag, 12.11.2013 / 13:05 Grossbritannien testet Banken mit Cyber-\"Kriegsspiel\" In einer breit angelegten Übung müssen britische Banken ihre Abwehrbereitschaft gegen Cyber-Angriffe beweisen. Die Notenbank des Landes, das Finanzministerium sowie die Finanzaufsicht wollen mit einem Testszenario namens \"Waking Shark II\" ermitteln, wie die Institute im Notfall die Versorgung von Geldautomaten sicherstellen und wie sie untereinander sowie mit den Behörden kommunizieren.\n[6] (en) Business wargaming uncovers the future dynamics of an industry by focusing on actions and counteractions between the focal firm and its competitors. It supplies possible answers on the actions and innovations current and future competitors might use to gain an advantage. The game book or playbook is typically used to set the context and. Get this from a library! Business Wargaming für Mergers & Acquisitions: Systematischer Einsatz im Strategie- und Akquisitionsprozess. [Jan-Philipp Büchler] -- Das essential bietet, basierend auf einer systematischen Beschreibung von Einsatzmöglichkeiten und Fa …\n[7] (deu) Internationale Führungskräfte der Finanzbranche halten ein “Kriegsspiel” ab, das den Zusammenbruch der globalen Finanzmärkte simuliert. Müssen wir uns Sorgen machen? Hochrangige internationale Bankenvertreter und Organisationen trafen sich letzten Monat zu einer globalen “Kriegsspiel”-Übung, bei der der Zusammenbruch des globalen Finanzsystems simuliert wurde. Die Simulationsübung erinnert an das “Event 201”, die Pandemie-Simulationsübung, die kurz vor dem weltweiten Auftreten von COVID-19 stattfand.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"wargaming\" itself or its known variants (\"Kriegsspiel\", \"simulation militaire\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Business Wargaming in Strategy\",\n  \"description\": \"The cluster discusses the use of business wargaming as a strategic tool for simulating business scenarios and decision-making in complex environments.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"strategische Entscheidungsanalyse\",\n    \"unternehmerische Entscheidungssimulation\",\n    \"marktveränderungen simulieren\",\n    \"business wargame design\",\n    \"wargaming für m&a\",\n    \"kriegsspiel für strategische planung\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 128,
+    "prompt_tokens": 1186,
+    "total_tokens": 1314,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "parsed": {
+    "label": "Business Wargaming in Strategy",
+    "description": "The cluster discusses the use of business wargaming as a strategic tool for simulating business scenarios and decision-making in complex environments.",
+    "is_noise": false,
+    "search_terms": [
+      "strategische Entscheidungsanalyse",
+      "unternehmerische Entscheidungssimulation",
+      "marktveränderungen simulieren",
+      "business wargame design"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "wargaming für m&a",
+      "kriegsspiel für strategische planung"
+    ]
+  },
+  "seconds": 26.9
+}

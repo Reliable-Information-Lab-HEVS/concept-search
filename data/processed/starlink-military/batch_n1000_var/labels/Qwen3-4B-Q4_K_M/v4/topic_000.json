@@ -1,0 +1,33 @@
+{
+  "topic": 0,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"Starlink military\"\nKnown variants of the seed (already searched): \"Starlink Ukraine\", \"satellite internet war\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nукраіні, компаніі, що, та, представництво, компаніі spacex, федоров, представництво компаніі, це, компанія\n\n8 example paragraphs from the cluster (161 paragraphs in total, from 68 documents):\n[1] (ell) Άρθρα με την ετικέτα SpaceX SpaceX Ο Διεθνής Διαστημικός Σταθμός (ISS) θα έχει… πολυκοσμία σε λίγες ημέρες, όταν το πλήρωμά του θα υποδεχθεί τέσσερις αστροναύτες από την Axiom Space, μια νεοφυή επιχείρηση με έδρα το Χιούστον των ΗΠΑ, η οποία μετράει αντίστροφα για την πρώτη…\n[2] (ukr) Серед причин, що спонукають українців повертатися, Музичук назвав і те, що в Україні залишилася їхня робота, власність, родина. “Тому така тенденція є. І, звичайно, для України це хороший знак, бо, незважаючи на те, що йде війна і відбуваються активні бойові дії, зокрема, на сході України, питання запуску економіки і питання розвитку послуг малого бізнесу для держави є надзвичайно актуальним”, – зауважив речник Нацгвардії.\n[3] (rus) 26 апреля 2022 Экипаж первой частной миссии на Международную космическую станцию успешно вернулся на Землю. 22 апреля 2022 Американская частная космическая компания Илона Маска SpaceX вывела на орбиту очередную партию интернет-спутников Starlink.\n[4] (rus) Ранее сообщалось, что американская компания SpaceX потребовала от Федерального управления гражданской авиации США реституцию в размере 175 миллионов долларов за непредставление данных по анализу траектории столкновения перед запуском Starlink Group 427 в августе 2022 года. Space Exploration Technologies Corporation (SpaceX) — американская компания в области космических технологий. Генеральный директор — Илон Маск.Источник: www.gazeta.ru\n[5] (ukr) Українське представництво компанії SpaceX — Starlink Ukraine — отримало ліцензію оператора. Про це повідомив міністр цифрової трансформації Михайло Федоров у своєму телеграм-каналі. Ключові факти - Компанію внесли до Реєстру постачальників електронних комунікаційних мереж та послуг за номером 1. Для загального доступу Реєстр закритий із 24.02.2022 до завершення воєнного стану в Україні.\n[6] (ukr) За даними компанії Apptopia, щодня Starlink в Україні має близько 150 000 активних користувачів. Про це повідомив міністр цифрової трансформації Михайло Федоров у своїх соцмережах. Наприкінці квітня Starlink Ukraine, як представництво компанії SpaceX, було зареєстровано в Україні. Підписуйтесь на наш Telegram-канал Все, що ви хотіли знати про Starlink, і не знали, як спитати Користуватися Starlink […]\n[7] (ukr) Вже через тиждень він отримав відповідь, а ще за тиждень в Україну доставили перші 500 станцій Starlink з безкоштовною прошивкою. Наразі в Україні встановлено більше 10 тисяч станцій. 27 квітня в Україні зареєстрували офіційне представництво компанії SpaceX Ілона Маска, яке отримало назву Starlink Ukraine.\n[8] (ukr) Про це міністр написав у Мережі 27 квітня. \"Starlink Ukraine (\"Старлінк Юкрейн\") як представництво компанії SpaceX щойно зареєстровано в Україні!\" – йдеться в короткому повідомленні. Нагадаємо, в середині квітня Федоров повідомив, що Starlink розпочав роботу над відкриттям представництва в Україні.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"Starlink military\" itself or its known variants (\"Starlink Ukraine\", \"satellite internet war\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Starlink in Ukraine\",\n  \"description\": \"The cluster discusses the deployment and operations of Starlink in Ukraine, including its use by the Ukrainian military and civilian infrastructure.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Starlink Ukraine\",\n    \"SpaceX Ukraine\",\n    \"Starlink military deployment\",\n    \"Starlink Ukraine representative\",\n    \"Starlink Ukraine license\",\n    \"Starlink Ukraine operations\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 104,
+    "prompt_tokens": 1820,
+    "total_tokens": 1924,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "parsed": {
+    "label": "Starlink in Ukraine",
+    "description": "The cluster discusses the deployment and operations of Starlink in Ukraine, including its use by the Ukrainian military and civilian infrastructure.",
+    "is_noise": false,
+    "search_terms": [
+      "SpaceX Ukraine"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "Starlink Ukraine",
+      "Starlink military deployment",
+      "Starlink Ukraine representative",
+      "Starlink Ukraine license",
+      "Starlink Ukraine operations"
+    ]
+  },
+  "seconds": 38.6
+}

@@ -1,0 +1,50 @@
+{
+  "input": [
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/electronic-identity/batch_n1000.jsonl.gz",
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/e-id/batch_n200.jsonl.gz",
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/identit-lectronique/batch_n200.jsonl.gz"
+  ],
+  "query": "electronic identity",
+  "variants": [
+    "E-ID",
+    "identité électronique"
+  ],
+  "keyword_regex": "(?<!\\w)electronic\\W+identity(?:s|es)?(?!\\w)|(?<!\\w)e\\W+id(?:s|es)?(?!\\w)|(?<!\\w)identite\\W+electronique(?:s|es)?(?!\\w)",
+  "docs": 1397,
+  "docs_per_query": {
+    "electronic identity": 1000,
+    "E-ID": 197,
+    "identité électronique": 200
+  },
+  "docs_without_keyword_in_text": 8,
+  "paragraphs_split": 14018,
+  "paragraphs_junk": 317,
+  "paragraphs_selected": 6901,
+  "duplicates_dropped": 1215,
+  "paragraphs_saved": 5686,
+  "role_counts": {
+    "keyword": 3150,
+    "neighbor": 2536
+  },
+  "median_chars": 335.0,
+  "max_chars": 1498,
+  "languages": {
+    "en": 4618,
+    "fra": 726,
+    "deu": 140,
+    "por": 41,
+    "ita": 39,
+    "en,de": 18,
+    "nld": 16,
+    "en,fr": 12,
+    "spa": 11,
+    "en,id": 10
+  },
+  "params": {
+    "MIN_CHARS": 200,
+    "MAX_CHARS": 1500,
+    "MIN_KEEP": 40,
+    "MIN_ALPHA": 0.5,
+    "neighbors": 1
+  }
+}

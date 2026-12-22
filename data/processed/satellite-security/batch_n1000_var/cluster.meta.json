@@ -1,0 +1,59 @@
+{
+  "query": "satellite security",
+  "n_paragraphs": 2233,
+  "n_topics": 39,
+  "outlier_share": 0.402,
+  "outlier_share_keyword": 0.381,
+  "outlier_share_neighbor": 0.416,
+  "params": {
+    "umap": {
+      "n_neighbors": 15,
+      "n_components": 5,
+      "min_dist": 0.0,
+      "metric": "cosine",
+      "random_state": 42
+    },
+    "hdbscan": {
+      "min_cluster_size": 11,
+      "min_samples": null
+    },
+    "attempts": [
+      {
+        "min_cluster_size": 22,
+        "n_topics": 2,
+        "largest_share": 0.878
+      },
+      {
+        "min_cluster_size": 11,
+        "n_topics": 39,
+        "largest_share": 0.119
+      }
+    ],
+    "vectorizer": {
+      "ngram_range": [
+        1,
+        2
+      ],
+      "min_df": 2
+    },
+    "removed_keyword_words": [
+      "des",
+      "deses",
+      "dess",
+      "satellite",
+      "satellitees",
+      "satellitensicherheit",
+      "satellitensicherheites",
+      "satellitensicherheits",
+      "satellites",
+      "satelliteses",
+      "satellitess",
+      "securite",
+      "securitees",
+      "securites",
+      "security",
+      "securityes",
+      "securitys"
+    ]
+  }
+}

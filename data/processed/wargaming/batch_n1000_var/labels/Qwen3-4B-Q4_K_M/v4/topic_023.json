@@ -1,0 +1,33 @@
+{
+  "topic": 23,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"wargaming\"\nKnown variants of the seed (already searched): \"Kriegsspiel\", \"simulation militaire\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\ntaylor, gas, gas powered, powered games, powered, chris taylor, chris, day studios, dungeon siege, dungeon\n\n8 example paragraphs from the cluster (65 paragraphs in total, from 32 documents):\n[1] (en) After a string of cancelled projects, a severe staff reduction and a failed Kickstarter campaign, the situation looked very dire for Dungeon Siege and Supreme Commander developer, Gas Power Games, as well as the studio’s chief, Chris Taylor.\n[2] (en) Wargaming is hiring a UX designer for its growing Warsaw studio regarding a “new, yet unannounced AAA F2P PC game aimed at Western audience.” The new project may possibly be a new IP and not a sequel, but the details for it are very scarce.\n[3] (en) It looks like you're new here. If you want to get involved, click one of these buttons! Wargaming has announced the successful acquisition of Gas-Powered Games, creators of the Dungeon Siege series. The company will join other recent acquisitions by Wargaming in its continuing effort to become a multi-platform gaming specialist.\n[4] (en) How much did wargaming pay for Day 1 Studios? ^ “Wargaming acquires Day 1 Studios for $20M to move into console games”. 29 January 2013. Retrieved 20 April 2019. ^ “Wargaming opens mobile publishing division”.\n[5] (en) Until now, Taylor had been heading up a studio in Seattle for Wargaming, although there’s no information on what he’s actually been worked on yet. Taylor is best known for his work in the real-time strategy genre, so many assumed he was putting together an RTS for Wargaming, perhaps based in its \"World of\" universe, but it’s all baseless speculation. Taylor hasn’t specified what’s next, and has said that he’ll be making games, just not for a AAA company.\n[6] (en) Taylor told GamesBeat the reason why he decided to part ways with Wargaming: Between Gas Powered Games and Wargaming, it was an eighteen-year stretch and I wore myself out and didn’t realize it. I’ve decided i need to take a few months off, regroup, and recharge before I dive into my next thing.\n[7] (en) Following Gas Powered Games' failed Kickstarter project Wildman, Wargaming.net picked up the developer behind Games like Dungeon Siege, Supreme Commander and Demigod. \"Gas Powered Games' heritage and development pedigree shows us just how valuable an addition Chris and his company will make to the Wargaming family,\" said Victor Kislyi, CEO of Wargaming. \"Gas Powered Games has a long track record of providing incredibly engaging AAA gaming experiences and we can't wait to start working with them.\"\n[8] (rus) Wargaming идет на консолиКомпания Wargaming, один из ведущих разработчиков и издателей на рынке free-to-play MMO, сообщила о покупке американского разработчика консольных игр Day 1 Studios. Сумма сделки составила 20 миллионов долларов США. Приобретение студии позволит компании приступить к созданию своего первого консольного проекта.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"wargaming\" itself or its known variants (\"Kriegsspiel\", \"simulation militaire\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Video Game Development Acquisitions\",\n  \"description\": \"The cluster focuses on video game development studios and their acquisitions by Wargaming, including Gas Powered Games and Day 1 Studios.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Gas Powered Games\",\n    \"Day 1 Studios\",\n    \"Dungeon Siege\",\n    \"Chris Taylor\",\n    \"Wargaming acquisitions\",\n    \"console game development\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 104,
+    "prompt_tokens": 1096,
+    "total_tokens": 1200,
+    "prompt_tokens_details": {
+      "cached_tokens": 113
+    }
+  },
+  "parsed": {
+    "label": "Video Game Development Acquisitions",
+    "description": "The cluster focuses on video game development studios and their acquisitions by Wargaming, including Gas Powered Games and Day 1 Studios.",
+    "is_noise": false,
+    "search_terms": [
+      "Gas Powered Games",
+      "Day 1 Studios",
+      "Dungeon Siege",
+      "Chris Taylor",
+      "console game development"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "Wargaming acquisitions"
+    ]
+  },
+  "seconds": 21.4
+}

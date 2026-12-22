@@ -1,0 +1,32 @@
+{
+  "topic": 5,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"RUAG\"\nKnown variants of the seed (already searched): \"RUAG MRO\", \"RUAG International\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nsatelliten, europaischen, osterreich, rakete, europaische, wien, raumfahrt, tragerraketen, space austria, nutzlastverkleidungen\n\n8 example paragraphs from the cluster (185 paragraphs in total, from 58 documents):\n[1] (deu) Mit der Ariane 6 entwickelt die europäische Raumfahrtindustrie derzeit eine neue Familie von wettbewerbsfähigen, vielseitigen Trägerraketen, die für Europa einen autonomen Zugang zum Weltraum in den kommenden drei Jahrzehnten sicherstellen und gleichzeitig die führende Wettbewerbsposition der Ariane im kommerziellen Markt erhalten soll. Die zwei Versionen der Ariane 6 (A62 und A64) werden in der Lage sein, sowohl leichte als auch schwere Satelliten zu transportieren und somit den Anforderungen des Satellitenmarktes in optimaler Weise entsprechen. Der Erstflug der Ariane 6 ist für das Jahr 2020 …\n[2] (deu) Faltbarer Hitzeschild soll Missionen zu Monden und Planeten erleichtern Washington. 15. September 2018. Die Nasa testet einen neuen Hitzeschild aus Karbontextilien, der sich wie ein Regenschirm vor einem landenden Raumschiff entfaltet. Dadurch werde es möglich, auch Raketen für den Start zu verwenden, die einen kleineren Durchmesser als der Hitzeschild selbst haben und damit größere Nutzlasten zu befördern, betonte die US-Raumfahrtbehörde.\n[3] (deu) ORF Es handelt sich dabei um die zweite Generation der Iridium-Telekommunikationssatelliten namens „Iridium NEXT“, die unter anderem weltweiten Breitband-Internetzugang ermöglichen sollen. Die erste Generation wurde 1998 in Betrieb genommen und ermöglichte die Sprach- und Datenübermittlung, auch in abgelegenen Gebieten. Nun werden diese alten Satelliten sukzessive ausgetauscht.\n[4] (deu) Um auch danach eine möglichst lückenlose Fortführung der Meteorologie- und Klimaforschung aus rund 800 km Höhe über der Erde gewährleisten zu können, wurde bereits mit der Entwicklung der nächsten Generation von MetOp Satelliten begonnen.\n[5] (deu) Dieser Orbiter wird zur Untersuchung der Oberfläche und der inneren Zusammensetzung des Planeten um den Merkur kreisen. Seine Solarpaneele werden durch einen Positioniermechanismus bewegt, der ebenfalls von RUAG Space in der Schweiz entwickelt und gebaut wurde.\n[6] (deu) Noch mehr Hitze Später in diesem Jahr soll die europäische Ariane-6-Rakete erstmals den Orbit erreichen. Sie soll wesentlich günstigere Starts als die aktuell stärkste europäische Trägerrakete, Ariane 5, erlauben. RUAG Space entwickelt derzeit die Thermalisolation für den Antrieb der Rakete. Sie muss extremer Hitze von bis zu 1500 Grad Celsius standhalten.\n[7] (deu) Weltraumminister Andreas Reichhardt (rechts) eröffnete die neue Produktionshalle von RUAG Space, gemeinsam mit Urs Breitmeier (CEO RUAG) und Andreas Geisler (Leiter Raumfahrtagentur der FFG). (Bild: RUAG Space, Martin Steiger.)\n[8] (deu) Die Internationale Raumstation ISS habe mittlerweile weit mehr als die Hälfte ihrer geplanten Lebenszeit hinter sich. Das Lunar Orbital Platform-Gateway solle als neue Raumstation im All fungieren. Das Gateway besteht, so wie auch die ISS, aus einzelnen Modulen. Europa werde unter anderem ein Multizweck-Nutzungsmodul namens ESPRIT beisteuern. Das Modul soll Auftankmöglichkeiten bieten sowie eine allgemeine Infrastruktur für die Station und Telekommunikation. Für das europäische ESPRIT-Modul wird RUAG Space Strukturen und Thermalsubsysteme entwickeln. RUAG Space wurde dafür von Airbus Defence a …\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"RUAG\" itself or its known variants (\"RUAG MRO\", \"RUAG International\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Space and Satellite Technology\",\n  \"description\": \"The cluster focuses on space exploration, satellite technology, and related aerospace developments in Europe.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"space austria\",\n    \"traileraketen\",\n    \"satelliten\",\n    \"raumfahrt\",\n    \"metop satelliten\",\n    \"esprit module\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 98,
+    "prompt_tokens": 1375,
+    "total_tokens": 1473,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "parsed": {
+    "label": "Space and Satellite Technology",
+    "description": "The cluster focuses on space exploration, satellite technology, and related aerospace developments in Europe.",
+    "is_noise": false,
+    "search_terms": [
+      "space austria",
+      "traileraketen",
+      "satelliten",
+      "raumfahrt",
+      "metop satelliten",
+      "esprit module"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": []
+  },
+  "seconds": 26.3
+}

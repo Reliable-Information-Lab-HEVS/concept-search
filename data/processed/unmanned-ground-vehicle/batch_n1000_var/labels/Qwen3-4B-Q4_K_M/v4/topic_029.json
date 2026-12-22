@@ -1,0 +1,33 @@
+{
+  "topic": 29,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"unmanned ground vehicle\"\nKnown variants of the seed (already searched): \"UGV\", \"Bodenroboter\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nnavigation, path trajectory, highway, freely, assisted, accurate, mechanism, lidar, optimised, obstacles\n\n8 example paragraphs from the cluster (45 paragraphs in total, from 24 documents):\n[1] (spa) El VAE dispone de cámaras 3D y sistema de láser radar (LIDAR) que le permiten mapear el terreno en el cual se desplaza y, a través de un sistema de inteligencia artificial, resolver por dónde debe moverse para sortear los obstáculos que tenga en su ruta.\n[2] (en) While the system has been developed as an enabler for unmanned autonomous platforms it’s also applicable to manned platforms, providing situational awareness and navigation without GNSS. By taking an artificial intelligence approach to the localisation problem the system is very tolerant to changing environments.\n[3] (en) The multimodal sensor suite consists of a high definition LIDAR (light detection and ranging) system, a wide dynamic range camera, a short wave infrared camera, four situational awareness cameras, 12 short range radar systems (providing 360° close-view) and three long range radar systems. The military grade global navigation satellite system (GNSS) along with map registration software technology ensures the operation of the system without a satellite signal where a global positioning system (GPS) navigation system is blocked or denied.\n[4] (en) The aircraft require human guidance during takeoff, but while aloft they become autonomous for both navigation and target-locating tasks. The Porsche -- the same “Sting” vehicle entered by Georgia Tech in the DARPA Urban Challenge -- is fully autonomous.\n[5] (en) - Accurate environmental mapping – The UGV must provide crucial intelligence that reveals a high-resolution, and real-time look at what's waiting around the turns of the abandoned mine or bends in the trail.\n[6] (en) Newsletter Subscription Tuesday, March 31, 2015 Charles River Analytics Develops Monocular Unmanned Leader-Follower • MULE-F autonomously tracks and follows a designated pedestrian operator Charles River Analytics, a developer of intelligent systems solutions, has developed a compact system that autonomously tracks and follows a designated pedestrian operator. The system is known as MULE-F, or the Monocular Unmanned Leader-Follower. MULE-F enables an unmanned ground vehicle (UGV) to follow an operator on foot autonomously.\n[7] (en) The UGV can move freely but doesn’t maintain an obstacle map of its environment. The UGV may implement an obstacle detection system and can use this information to prevent collisions. The lack of a map allows the use of less powerful computers and sensors but prevents the robot from being able to reliably navigate around obstacles or generate paths that avoid previously encountered obstacles. Navigation decisions are made with only the current information visible to the robot's sensors.\n[8] (en) Equipped with a USB camera, the Raspberry Pi 4B/5 offers seamless real-time video streaming with low latency, empowering users to capture moments and monitor the robot's status through a web application in real time. The visual system, featuring a 2DOF high-torque pan-tilt and a 5-megapixel camera with a 160° wide-angle lens, enables expansive views and facilitates various AI machine vision functions. Moreover, the UGV Rover encourages exploration and innovation with its open-source codebase, extensive tutorials, and compatibility with cross-platform remote control. Picatinny rails and spare i …\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"unmanned ground vehicle\" itself or its known variants (\"UGV\", \"Bodenroboter\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Unmanned Ground Vehicle Navigation\",\n  \"description\": \"The cluster focuses on the navigation and obstacle avoidance systems of unmanned ground vehicles.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"navigation system for UGV\",\n    \"obstacle avoidance mechanism\",\n    \"LIDAR-based path trajectory\",\n    \"autonomous navigation without GNSS\",\n    \"situational awareness cameras\",\n    \"Bodenroboter navigation\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 106,
+    "prompt_tokens": 1132,
+    "total_tokens": 1238,
+    "prompt_tokens_details": {
+      "cached_tokens": 114
+    }
+  },
+  "parsed": {
+    "label": "Unmanned Ground Vehicle Navigation",
+    "description": "The cluster focuses on the navigation and obstacle avoidance systems of unmanned ground vehicles.",
+    "is_noise": false,
+    "search_terms": [
+      "obstacle avoidance mechanism",
+      "LIDAR-based path trajectory",
+      "autonomous navigation without GNSS",
+      "situational awareness cameras"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "navigation system for UGV",
+      "Bodenroboter navigation"
+    ]
+  },
+  "seconds": 21.4
+}

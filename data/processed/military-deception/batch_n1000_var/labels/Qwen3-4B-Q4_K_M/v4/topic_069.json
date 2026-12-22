@@ -1,0 +1,33 @@
+{
+  "topic": 69,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"military deception\"\nKnown variants of the seed (already searched): \"Täuschung\", \"Tarnung\", \"decoy\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nmaschine, unternehmen, verringern, reduziert, entwickelt, bae systems, bae, signaturen, thermischen, reduzieren\n\n2 example paragraphs from the cluster (19 paragraphs in total, from 2 documents):\n[1] (deu) Bodenüberwachungsradare sind offensichtlich eine zusätzliche Bedrohung, aber ihre Verbreitung ist im Vergleich zum Mk 1 Eyeball mit seinen optischen Geräten und Wärmebildsystemen minimal. Letztere sind nicht mehr auf Fahrzeuge beschränkt, sondern werden von abmontierten Soldaten häufig in Form von leichten tragbaren Geräten eingesetzt.\n[2] (deu) Die HIG 4.0-Trousers wurde unter Berücksichtigung der IR-Tarnung entwickelt. Durch Optimierung des Schnitts, Reduzierung der Außennähte und Verwendung spezieller Materialien werden die IR-Signaturen auf ein Minimum reduziert. Die HIG Trousers ist eine extrem strapazierfähige und hochwertige Kälteschutzhose, die sich für alle Aktivitäten bei Temperaturen bis -20°C eignet. Das wasserabweisende Außenmaterial machen diese Multifunktionshose unabhängig von Witterungsverhältnissen.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"military deception\" itself or its known variants (\"Täuschung\", \"Tarnung\", \"decoy\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Military Deception and Camouflage\",\n  \"description\": \"The cluster discusses military deception techniques, including thermal signature reduction and camouflage development for military gear.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"IR-Tarnung\",\n    \"HIG 4.0-Trousers\",\n    \"thermischen Signaturen\",\n    \"bae systems\",\n    \"signaturen reduzieren\",\n    \"military camouflage\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 107,
+    "prompt_tokens": 702,
+    "total_tokens": 809,
+    "prompt_tokens_details": {
+      "cached_tokens": 118
+    }
+  },
+  "parsed": {
+    "label": "Military Deception and Camouflage",
+    "description": "The cluster discusses military deception techniques, including thermal signature reduction and camouflage development for military gear.",
+    "is_noise": false,
+    "search_terms": [
+      "HIG 4.0-Trousers",
+      "thermischen Signaturen",
+      "bae systems",
+      "signaturen reduzieren",
+      "military camouflage"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "IR-Tarnung"
+    ]
+  },
+  "seconds": 14.5
+}

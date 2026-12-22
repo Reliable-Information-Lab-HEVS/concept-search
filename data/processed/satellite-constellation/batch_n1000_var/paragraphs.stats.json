@@ -1,0 +1,50 @@
+{
+  "input": [
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/satellite-constellation/batch_n1000.jsonl.gz",
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/satellitenkonstellation/batch_n200.jsonl.gz",
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/leo-constellation/batch_n200.jsonl.gz"
+  ],
+  "query": "satellite constellation",
+  "variants": [
+    "Satellitenkonstellation",
+    "LEO constellation"
+  ],
+  "keyword_regex": "(?<!\\w)satellite\\W+constellation(?:s|es)?(?!\\w)|(?<!\\w)satellitenkonstellation(?:s|es)?(?!\\w)|(?<!\\w)leo\\W+constellation(?:s|es)?(?!\\w)",
+  "docs": 1398,
+  "docs_per_query": {
+    "satellite constellation": 1000,
+    "Satellitenkonstellation": 200,
+    "LEO constellation": 198
+  },
+  "docs_without_keyword_in_text": 3,
+  "paragraphs_split": 12256,
+  "paragraphs_junk": 295,
+  "paragraphs_selected": 6193,
+  "duplicates_dropped": 943,
+  "paragraphs_saved": 5250,
+  "role_counts": {
+    "keyword": 2763,
+    "neighbor": 2487
+  },
+  "median_chars": 366.5,
+  "max_chars": 1497,
+  "languages": {
+    "en": 4577,
+    "deu": 625,
+    "en,th": 22,
+    "eng": 7,
+    "": 4,
+    "en,hi": 4,
+    "en,de": 4,
+    "jpn": 2,
+    "azj": 2,
+    "rus": 2
+  },
+  "params": {
+    "MIN_CHARS": 200,
+    "MAX_CHARS": 1500,
+    "MIN_KEEP": 40,
+    "MIN_ALPHA": 0.5,
+    "neighbors": 1
+  }
+}

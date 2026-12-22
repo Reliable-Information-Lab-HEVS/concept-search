@@ -1,0 +1,33 @@
+{
+  "topic": 2,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"military deception\"\nKnown variants of the seed (already searched): \"Täuschung\", \"Tarnung\", \"decoy\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nantique, duck, collectors, antique duck, carved, vintage, carvers, carving, folk, mason\n\n8 example paragraphs from the cluster (241 paragraphs in total, from 30 documents):\n[1] (en) In these days ducks were an important source of food for early families. Many for the commercial hunters also sold at market. The folks would go into town and sell the days hunt often by the pair. The ducks were also shipped in barrels by rail to larger centers. In early days it was common in all the upscale restaurant to order a wild duck dinner or in some areas geese, swans, even shorebirds.\n[2] (en) They were carved sometime around 1915-1917, shortly after he began carving and have held their aesthetics and shape for over a century. It’s believed that this is because America’s history continues to go on and on. Even though we’re a relatively young country, our rich heritage becomes valuable at an accelerated rate.\n[3] (en) Widely used in industry and agriculture to counteract damage from insects, the pheromone system has proved highly effective in protecting precious artifacts, vintage clothing and fabrics in historic buildings, theatres, palaces and stately homes across the UK.\n[4] (en) - “Carving Workshop” Visitors can explore the original workshop of legendary carver R. Madison Mitchell exactly as it appeared during his lifetime. The museum also offers carving demonstrations on weekends, plus carving classes on Monday mornings. Contact the museum prior to attending your first class; each class costs $25.\n[5] (en) - Wildfowler Decoys For duck hunters who hunted between 1930 and 1980 especially, Wildfowler decoys are the first that come to mind, and they continue to be viewed with a certain nostalgia. - Wood Carvings\n[6] (en) What To Look For in Antique Duck Decoys When you go shopping for antique duck decoys, it's important to know what exactly to look for. Different factors such as who carved it or the history behind it can greatly affect the value of the decoy. Knowing what to look for will help you make a better purchasing decision, saving you money and possible heartache on your next antique duck decoy shopping trip.\n[7] (en) Two such carvers were the brothers Lem and Steve Ward From Crisfield, Maryland. They were born in the 1890's and ran a small barber shop in their town. Their passion was carving decoys and they made these in between doing haircuts. Interestingly, their customers did not seem to mind the wood shavings on the floor. In fact, they took a keen interest in the duck or goose decoys the brothers were carving. In time, word of the quality of the Ward decoys spread and visiting sportsmen started to visit their shop. These were industrialists and professional people and they tended to want ornaments rat …\n[8] (en) Early European settlers quickly adopted the Native Americans‘ decoy tactics, carving crude duck and goose decoys out of wood. In his famous 1748 book \"A Natural History of Birds\", English naturalist George Edwards noted the use of wooden decoys by French hunters in Canada.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"military deception\" itself or its known variants (\"Täuschung\", \"Tarnung\", \"decoy\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Antique Duck Decoys and Carving\",\n  \"description\": \"The cluster focuses on antique duck decoys, their carving history, and related cultural and industrial contexts.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"antique duck decoys\",\n    \"carving decoys\",\n    \"vintage duck decoy\",\n    \"folk carvers\",\n    \"Täuschung\",\n    \"carved decoy\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 108,
+    "prompt_tokens": 1092,
+    "total_tokens": 1200,
+    "prompt_tokens_details": {
+      "cached_tokens": 118
+    }
+  },
+  "parsed": {
+    "label": "Antique Duck Decoys and Carving",
+    "description": "The cluster focuses on antique duck decoys, their carving history, and related cultural and industrial contexts.",
+    "is_noise": false,
+    "search_terms": [
+      "antique duck decoys",
+      "carving decoys",
+      "folk carvers"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "vintage duck decoy",
+      "Täuschung",
+      "carved decoy"
+    ]
+  },
+  "seconds": 20.4
+}

@@ -1,0 +1,13 @@
+2026-12-11 22:46:22,367 INFO query='LAWS' mode=all languages=all excluded datasets=['stackv2-edu', 'starcoder', 'starcoder-extras']: 112942137 matching documents (exact count)
+2026-12-11 22:46:22,374 INFO reachable ranks 1..10000; page size 20; 10 main sample positions
+2026-12-11 22:46:24,554 INFO page 0 (ranks 1-20): 20 hits, 20 new -> 20/200 docs
+2026-12-11 22:46:28,138 INFO page 50 (ranks 1001-1020): 20 hits, 20 new -> 40/200 docs
+2026-12-11 22:46:31,520 INFO page 100 (ranks 2001-2020): 20 hits, 20 new -> 60/200 docs
+2026-12-11 22:46:34,702 INFO page 150 (ranks 3001-3020): 20 hits, 20 new -> 80/200 docs
+2026-12-11 22:46:38,344 INFO page 200 (ranks 4001-4020): 20 hits, 20 new -> 100/200 docs
+2026-12-11 22:46:41,943 INFO page 250 (ranks 5001-5020): 20 hits, 20 new -> 120/200 docs
+2026-12-11 22:46:45,445 INFO page 300 (ranks 6001-6020): 20 hits, 20 new -> 140/200 docs
+2026-12-11 22:46:48,786 INFO page 350 (ranks 7001-7020): 20 hits, 20 new -> 160/200 docs
+2026-12-11 22:46:52,378 INFO page 400 (ranks 8001-8020): 20 hits, 20 new -> 180/200 docs
+2026-12-11 22:46:56,335 INFO page 450 (ranks 9001-9020): 20 hits, 20 new -> 200/200 docs
+2026-12-11 22:46:57,360 INFO run batch_n200 done: 200 docs saved to data/raw/laws/batch_n200.jsonl.gz

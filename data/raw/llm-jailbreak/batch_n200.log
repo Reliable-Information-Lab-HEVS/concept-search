@@ -1,0 +1,8 @@
+2026-12-11 22:03:29,594 INFO query='LLM jailbreak' mode=phrase languages=all excluded datasets=['stackv2-edu', 'starcoder', 'starcoder-extras']: 93 matching documents (exact count)
+2026-12-11 22:03:29,618 INFO reachable ranks 1..93; page size 20; 5 main sample positions
+2026-12-11 22:03:31,432 INFO page 0 (ranks 1-20): 20 hits, 20 new -> 20/200 docs
+2026-12-11 22:03:33,903 INFO page 1 (ranks 21-40): 20 hits, 20 new -> 40/200 docs
+2026-12-11 22:03:36,516 INFO page 2 (ranks 41-60): 20 hits, 20 new -> 60/200 docs
+2026-12-11 22:03:39,134 INFO page 3 (ranks 61-80): 20 hits, 20 new -> 80/200 docs
+2026-12-11 22:03:42,035 INFO page 4 (ranks 81-100): 13 hits, 13 new -> 93/200 docs
+2026-12-11 22:03:43,086 INFO run batch_n200 done: 93 docs saved to data/raw/llm-jailbreak/batch_n200.jsonl.gz

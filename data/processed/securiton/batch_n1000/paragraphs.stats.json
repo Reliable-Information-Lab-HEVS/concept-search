@@ -1,0 +1,43 @@
+{
+  "input": [
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/securiton/batch_n1000.jsonl.gz"
+  ],
+  "query": "Securiton",
+  "variants": [],
+  "keyword_regex": "(?<!\\w)securiton(?:s|es)?(?!\\w)",
+  "docs": 1000,
+  "docs_per_query": {
+    "Securiton": 1000
+  },
+  "docs_without_keyword_in_text": 22,
+  "paragraphs_split": 12472,
+  "paragraphs_junk": 330,
+  "paragraphs_selected": 3441,
+  "duplicates_dropped": 659,
+  "paragraphs_saved": 2782,
+  "role_counts": {
+    "keyword": 1440,
+    "neighbor": 1342
+  },
+  "median_chars": 391.0,
+  "max_chars": 1499,
+  "languages": {
+    "en": 1743,
+    "deu": 380,
+    "rus": 141,
+    "fra": 69,
+    "slk": 53,
+    "spa": 48,
+    "en,de": 37,
+    "en,pt": 31,
+    "bos": 26,
+    "hun": 25
+  },
+  "params": {
+    "MIN_CHARS": 200,
+    "MAX_CHARS": 1500,
+    "MIN_KEEP": 40,
+    "MIN_ALPHA": 0.5,
+    "neighbors": 1
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "topic": 30,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"zero-knowledge proof\"\nKnown variants of the seed (already searched): \"Zero-Knowledge-Beweis\", \"preuve à divulgation nulle\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\ncontext, citation context, context citation, citation, modulo, polynomial time, log, appropriate, probabilistic polynomial, roots modulo\n\n3 example paragraphs from the cluster (40 paragraphs in total, from 3 documents):\n[1] (en) 289 | Digitalized Signatures and Public Key Functions as Intractable as Factoring - Rabin - 1979 (Show Context) Citation Context ... square in the ring Z q l . But we show how the prover can find the one equal to r modulo q l . The prover finds in polynomial time the two square roots r 1 and r 2 of x modulo q l by using [2], [6], =-=[26]-=- or [27] to find the square roots modulo q and then lifting these solutions up to solutions modulo q l . Without loss of generality, suppose r 1 j r (mod q l ) and r 2 j \\Gammar (mod q l ). Then there... |\n[2] (en) ## References SHOWING 1-10 OF 46 REFERENCES Proofs that yield nothing but their validity and a methodology of cryptographic protocol design - Computer Science27th Annual Symposium on Foundations of Computer Science (sfcs 1986)\n[3] (en) 26 | Demonstrating that a public predicate can be satisfied without revealing any information about how - Chaum - 1987 (Show Context) Citation Context ...ttention, however, has been paid to the practicality of these proofs. It is known, for example, that, under certain cryptographic assumptions, all problems in NP have zero-knowledge proofs [19], [8], =-=[10]-=-. Although these proofs can be performed with probabilistic polynomial time provers who have the appropriate trapdoor information, these proofs may involve a transformation to a circuit or to an NP-co... |\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"zero-knowledge proof\" itself or its known variants (\"Zero-Knowledge-Beweis\", \"preuve à divulgation nulle\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Zero-Knowledge Proofs in Cryptography\",\n  \"description\": \"The cluster discusses cryptographic protocols and proofs related to zero-knowledge proofs, focusing on their theoretical foundations and practical implementations.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"probabilistic polynomial time proofs\",\n    \"roots modulo q l\",\n    \"circuit-based zero-knowledge\",\n    \"NP-complete problems with zero-knowledge proofs\",\n    \"trapdoor information in cryptography\",\n    \"square roots modulo q\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 118,
+    "prompt_tokens": 810,
+    "total_tokens": 928,
+    "prompt_tokens_details": {
+      "cached_tokens": 121
+    }
+  },
+  "parsed": {
+    "label": "Zero-Knowledge Proofs in Cryptography",
+    "description": "The cluster discusses cryptographic protocols and proofs related to zero-knowledge proofs, focusing on their theoretical foundations and practical implementations.",
+    "is_noise": false,
+    "search_terms": [
+      "probabilistic polynomial time proofs",
+      "roots modulo q l",
+      "circuit-based zero-knowledge",
+      "NP-complete problems with zero-knowledge proofs",
+      "trapdoor information in cryptography",
+      "square roots modulo q"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": []
+  },
+  "seconds": 17.6
+}

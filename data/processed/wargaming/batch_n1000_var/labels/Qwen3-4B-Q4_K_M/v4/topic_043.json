@@ -1,0 +1,33 @@
+{
+  "topic": 43,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"wargaming\"\nKnown variants of the seed (already searched): \"Kriegsspiel\", \"simulation militaire\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nкомпаніі, що, білорусі, та, росіі, компанія, та білорусі, росіі та, lesta, мир\n\n8 example paragraphs from the cluster (39 paragraphs in total, from 14 documents):\n[1] (ukr) Обидві компанії працюють над структурним та фінансовим розділенням. З вересня для білоруських та російських гравців запустять окремий клієнт гри, до якого можна буде перенести акаунт. Підписуйтесь на LIGA.Tech в Telegram: головні новини світу технологій\n[2] (rus) Петербургская студия Lesta Studio, купившая российские активы разработчика World of Tanks, переименует игру в «Мир танков». Новый владелец бизнеса заявил, что игры компании останутся в России, но под другими названиями.\n[3] (ukr) Зокрема, співробітникам Wargaming, «якщо вони відчувають себе в небезпеці», нібито можуть запропонувати тимчасову релокацію за кордон як мінімум на кілька тижнів. Також повідомляється, що співробітники EPAM можуть написати заяву на переїзд в Польщу або Литву. Однак, розглядати цю заяву будуть «протягом деякого часу».\n[4] (rus) Белорусская компания Wargaming закрыла подразделение в Харькове. Об этом сообщает сайт AIN. В компании подчеркнули, что ключевые сотрудники из 50 человек, которые работали в харьковском офисе, смогут устроиться в другие подразделения Wargaming в Минске и Киеве. Как сообщает сайт AIN, руководство студии решило изменить структуру работы веб-департамента «с целью достижения максимальной эффективности разработки, интеграции и оптимизации его работы».\n[5] (rus) Компания Wargaming объявила об уходе из России и Беларуси, однако все их проекты будут доступны под управлением другой студии. Судя по официальному заявлению компании, их игры (World of Tanks, World of Warships и другие) переданы студии Lesta Studio, которая продолжит поддержку данных продуктов в РФ и Беларуси.\n[6] (ukr) Адамос Саввідес, Head of Global Payments компанії Wargaming Наразі, компанія GlobalMoney активно працює над технічною інтеграцією з іншими мобільними операторами. Міжнародна платіжна система вже понад 10 років на ринку. Основна частина проєктів компанії сфокусована на роботі з операторами мобільного зв’язку, торговими мережами, банками та іншими фінансовими установами. В рамках системи електронних грошей GlobalMoney створено понад 80% українських електронних гаманців. Серед партнерів компанії GlobalMoney – банки ПриватБанк, Монобанк, банк Альянс, Альфа-Банк, ПУМБ; оператори Київстар, Vodafone, …\n[7] (rus) Разработчик World of Tanks, World of Warships и других многопользовательских военных игр, объявила об уходе из России и Белоруссии, сообщает РБК. Компания Wargaming еще 31 марта передала свой игровой бизнес руководству Lesta Studio, которая больше не связана с Wargaming. Там также пообещали пользователям из двух стран сохранение доступа к играм «в течение переходного периода»:\n[8] (rus) Российская студия Lesta Games намеревается в следующем году инвестировать 100-150 млн долларов на развитие игры «Мир танков», «Мир кораблей», «Танки блиц» и новых проектов — такой информацией поделился представитель компании с «Коммерсантом». Lesta Games стала отвечать за World of Tanks, World of Tanks Blitz и World of Warships после ухода компании Wargaming из России и Беларуси.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"wargaming\" itself or its known variants (\"Kriegsspiel\", \"simulation militaire\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Wargaming company operations and restructuring\",\n  \"description\": \"The cluster discusses the operations, restructuring, and international presence of the Wargaming company, including its transition to other studios and changes in business structure.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Wargaming restructuring\",\n    \"Lesta Studio\",\n    \"World of Tanks\",\n    \"компанія Wargaming\",\n    \"Мир танков\",\n    \"разделение бизнеса\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 118,
+    "prompt_tokens": 1568,
+    "total_tokens": 1686,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "parsed": {
+    "label": "Wargaming company operations and restructuring",
+    "description": "The cluster discusses the operations, restructuring, and international presence of the Wargaming company, including its transition to other studios and changes in business structure.",
+    "is_noise": false,
+    "search_terms": [
+      "Lesta Studio",
+      "World of Tanks",
+      "Мир танков",
+      "разделение бизнеса"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "Wargaming restructuring",
+      "компанія Wargaming"
+    ]
+  },
+  "seconds": 33.0
+}

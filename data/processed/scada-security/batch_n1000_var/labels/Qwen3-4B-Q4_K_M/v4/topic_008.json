@@ -1,0 +1,33 @@
+{
+  "topic": 8,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"SCADA security\"\nKnown variants of the seed (already searched): \"industrial control system\", \"ICS security\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nsubscribe, join, comment, article, muse, downloads, articles, honeypot, learn, free\n\n8 example paragraphs from the cluster (101 paragraphs in total, from 83 documents):\n[1] (en) - 138,545 total downloads - last updated 6/22/2016 - Latest version: 0.3.2 DEPRECATED: use package without \"-signed\". DotNetty is a port of netty framework. It is an asynchronous event-driven network application framework for rapid development of maintainable high performance protocol servers and clients.\n[2] (en) Before you take the Certification Exam you can take this mock test for practice. Still Have Questions? No Problem, Here's A List Of Our Most Frequently Asked Questions (FAQ). What is this? Is it just a power point presentation?\n[3] (en) Tsunami 2004 essay can you imagine a giant wave big enough to fill a tank 16 kilometers wide, 16 kilometers high and more than 11 kilometers long, and a 90 magnitude earthquake, killing more than 250,000 people in a single day. Short paragraph on tsunami category: essays, paragraphs and articles on february 24, 2014 by ankita mitra tsunami is a japanese word meaning very tall tidal or harbor waves. Short english essay on tsunami admin june 22, 2018 essays in english leave a comment 543 views december 26, 2004 was deadly trembler day in the history of mankind.\n[4] (en) - Radio/TV Transmitter Sites Learn more about this product! Read our brochures and other supporting documents! How does the Model LTN regulate voltage? - The Model LTN incorporates a highly efficient constant voltage isolation transformer that produces a steady output voltage over a wide range of input voltages. Even in severe brownout conditions, the Model LTN delivers regulated voltage to within +/-3% without using battery power.\n[5] (en) WCICSS - World Congress on Industrial Control Systems Automation Information on IEEE's Technology Navigator. Start your Research Here! Automation-related Conferences, Publications, and Organizations. Researchpaper Proces Automation Versus Power System\n[6] (en) Efficiently secure critical infrastructure systems Author: Pascal Ackerman Publisher: Packt Publishing Ltd Your one-step guide to understanding industrial cyber security, its control systems, and its operations. About This Book Learn about endpoint protection such as anti-malware implementation, updating, monitoring, and sanitizing user workloads and mobile devices Filled with practical examples to help you secure critical infrastructure systems efficiently A step-by-step guide that will teach you the techniques and methodologies of building robust infrastructure systems Who This Book Is For I …\n[7] (en) Industrial Control Systems (ICS) Security Working Group Initiatives Open Peer Reviews |Initiative Details||Close Date| There are no working drafts at this time. Thanks for your interest! Your request to join Industrial Control Systems (ICS) Security has been recorded. Someone will be in touch with you soon with more instructions. Industrial Control Systems (ICS) Security Working Group Downloads No downloads currently available.\n[8] (en) Tweet of the Week Worth Reading Articles Didn’t flag anything this week Critical Intelligence’s ICS Security Event Calendar Updates - Dreamlab’s Certified SCADA Security Architect Course, Aug 27 – 30 in Chile\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"SCADA security\" itself or its known variants (\"industrial control system\", \"ICS security\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Industrial Control Systems Security\",\n  \"description\": \"The cluster contains information about security measures, certifications, and resources related to industrial control systems.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"SCADA security course\",\n    \"ICS security certification\",\n    \"critical infrastructure protection\",\n    \"DotNetty framework\",\n    \"honeypot detection\",\n    \"Dreamlab Certified SCADA Security Architect\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 101,
+    "prompt_tokens": 1114,
+    "total_tokens": 1215,
+    "prompt_tokens_details": {
+      "cached_tokens": 112
+    }
+  },
+  "parsed": {
+    "label": "Industrial Control Systems Security",
+    "description": "The cluster contains information about security measures, certifications, and resources related to industrial control systems.",
+    "is_noise": false,
+    "search_terms": [
+      "critical infrastructure protection",
+      "DotNetty framework",
+      "honeypot detection"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "SCADA security course",
+      "ICS security certification",
+      "Dreamlab Certified SCADA Security Architect"
+    ]
+  },
+  "seconds": 36.4
+}

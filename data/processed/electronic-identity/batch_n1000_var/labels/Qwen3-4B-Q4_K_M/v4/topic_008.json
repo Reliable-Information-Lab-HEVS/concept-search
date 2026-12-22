@@ -1,0 +1,33 @@
+{
+  "topic": 8,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"electronic identity\"\nKnown variants of the seed (already searched): \"E-ID\", \"identité électronique\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nchip, polycarbonate, cards, gemalto, laser, arabia, spanish card, engraved, embedded, passports\n\n8 example paragraphs from the cluster (82 paragraphs in total, from 52 documents):\n[1] (en) Electronic ID cards have been booming for years. Electronic passports have long been standard worldwide, and more and more countries are issuing chip-issued identity cards. Experts consider electronic ID cards to be one of the most important technologies of the future. In order to put electronic ID cards into practice, the operator must implement the desired functions on the ID chip.\n[2] (en) - Additionally, the Citizen Card allows to reduce the number of interactions with the main Public Instances. The key enabler to the electronic use of the Citizen Card has been the introduction of the Zetes multiplatform Middleware, currently freely downloadable on the official government website (www.cartaodecidadao.pt).\n[3] (en) Laser-engraved ghost image Window Lock is designed for laser-engraved polycarbonate documents such as national identity cards and passport datapages. The technology is based on a sophisticated laser ablation personalization process on a metallic foil, which is integrated into a transparent window.\n[4] (en) The security of the company's operations currently meets the requirements of both Visa and MasterCard. In addition to different card and identification products, the wide range of products offered by Gemalto AB includes card readers and their associated ancillary products.\n[5] (en) Article 31 of the draft states that each citizen will only have one electronic identity card to carry out administrative procedures, public administrative services and perform other transactions and activities according to the needs of the citizen.\n[6] (en) Additionally, citizens can integrate various personal documents into the electronic identity application, such as ID cards, driver’s licenses, and health insurance cards. Furthermore, citizens can perform financial transactions, including paying bills and social insurance and health insurance fees, through their electronic identity accounts.\n[7] (de) de: Die ersten diesem Gesetz entsprechenden elektronischen Ausweise, also Chipkarten, mit denen sich elektronische Unterschriften erzeugen lassen, sind seit letzter Woche auf dem Markt. en: The first electronic identity cards, in other words smart cards with which electronic signatures can be produced, have been on the market since last week.\n[8] (en) At the same time, citizens can perform financial transactions through their electronic identity accounts such as paying electricity and water bills, paying social insurance and health insurance, etc. Conditions for registering an electronic identity account\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"electronic identity\" itself or its known variants (\"E-ID\", \"identité électronique\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Electronic Identity Systems\",\n  \"description\": \"The cluster discusses electronic identity cards, passports, and related security technologies, including chip-based cards, laser engraving, and government programs.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"chip card security\",\n    \"laser-engraved polycarbonate documents\",\n    \"Gemalto products\",\n    \"Spanish national identity card\",\n    \"electronic identity account\",\n    \"Zetes middleware\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 110,
+    "prompt_tokens": 929,
+    "total_tokens": 1039,
+    "prompt_tokens_details": {
+      "cached_tokens": 113
+    }
+  },
+  "parsed": {
+    "label": "Electronic Identity Systems",
+    "description": "The cluster discusses electronic identity cards, passports, and related security technologies, including chip-based cards, laser engraving, and government programs.",
+    "is_noise": false,
+    "search_terms": [
+      "chip card security",
+      "laser-engraved polycarbonate documents",
+      "Gemalto products",
+      "Spanish national identity card",
+      "Zetes middleware"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "electronic identity account"
+    ]
+  },
+  "seconds": 18.3
+}

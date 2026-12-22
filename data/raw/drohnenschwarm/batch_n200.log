@@ -1,0 +1,13 @@
+2026-12-11 22:44:44,136 INFO query='Drohnenschwarm' mode=all languages=all excluded datasets=['stackv2-edu', 'starcoder', 'starcoder-extras']: 350 matching documents (exact count)
+2026-12-11 22:44:44,143 INFO reachable ranks 1..350; page size 20; 10 main sample positions
+2026-12-11 22:44:44,886 INFO page 0 (ranks 1-20): 20 hits, 20 new -> 20/200 docs
+2026-12-11 22:44:46,592 INFO page 1 (ranks 21-40): 20 hits, 20 new -> 40/200 docs
+2026-12-11 22:44:48,390 INFO page 3 (ranks 61-80): 20 hits, 20 new -> 60/200 docs
+2026-12-11 22:44:50,722 INFO page 5 (ranks 101-120): 20 hits, 20 new -> 80/200 docs
+2026-12-11 22:44:52,677 INFO page 7 (ranks 141-160): 20 hits, 20 new -> 100/200 docs
+2026-12-11 22:44:54,659 INFO page 9 (ranks 181-200): 20 hits, 20 new -> 120/200 docs
+2026-12-11 22:44:56,491 INFO page 10 (ranks 201-220): 20 hits, 20 new -> 140/200 docs
+2026-12-11 22:44:58,247 INFO page 12 (ranks 241-260): 20 hits, 20 new -> 160/200 docs
+2026-12-11 22:45:00,140 INFO page 14 (ranks 281-300): 20 hits, 20 new -> 180/200 docs
+2026-12-11 22:45:02,035 INFO page 16 (ranks 321-340): 20 hits, 20 new -> 200/200 docs
+2026-12-11 22:45:03,056 INFO run batch_n200 done: 200 docs saved to data/raw/drohnenschwarm/batch_n200.jsonl.gz

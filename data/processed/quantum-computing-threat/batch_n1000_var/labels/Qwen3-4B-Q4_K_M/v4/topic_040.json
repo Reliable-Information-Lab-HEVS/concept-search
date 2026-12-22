@@ -1,0 +1,33 @@
+{
+  "topic": 40,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"quantum computing threat\"\nKnown variants of the seed (already searched): \"Quantencomputer\", \"Q-Day\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nbob, alice, ja, ding, bob ja, gut, warum, regeln, hey, warum schwer\n\n2 example paragraphs from the cluster (16 paragraphs in total, from 2 documents):\n[1] (deu) - Was ist ein Quantencomputer? - Wofür sind Quantencomputer gut? - Und warum dich das interessieren sollte. - Einfach erklärt. Was ist ein Quantencomputer? Bob: Hey Alice, was ist denn ein Quantencomputer?\n[2] (deu) Herr Ariel, vergangene Woche haben Sie und Ihr Team einen Minisatelliten ins All geschickt. Was ist so besonders an ihm? Wir testen mit ihm ein paar Technologien, die mit der Quantenkommunikation zu tun haben. Aber zuerst sollte ich vielleicht ein paar Dinge über Quantencomputer sagen.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"quantum computing threat\" itself or its known variants (\"Quantencomputer\", \"Q-Day\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Quantum Computing and Communication\",\n  \"description\": \"The cluster discusses quantum computers, quantum communication, and related concepts in a conversational and educational context.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Quantencomputer\",\n    \"Quantenkommunikation\",\n    \"Bob Alice Quantum Computing\",\n    \"Quantencomputer explained\",\n    \"Quantencomputer benefits\",\n    \"Quantencomputer applications\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 103,
+    "prompt_tokens": 576,
+    "total_tokens": 679,
+    "prompt_tokens_details": {
+      "cached_tokens": 112
+    }
+  },
+  "parsed": {
+    "label": "Quantum Computing and Communication",
+    "description": "The cluster discusses quantum computers, quantum communication, and related concepts in a conversational and educational context.",
+    "is_noise": false,
+    "search_terms": [
+      "Quantenkommunikation",
+      "Bob Alice Quantum Computing"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "Quantencomputer",
+      "Quantencomputer explained",
+      "Quantencomputer benefits",
+      "Quantencomputer applications"
+    ]
+  },
+  "seconds": 12.5
+}

@@ -1,0 +1,16 @@
+term,cluster,cluster_label,cluster_paragraphs,cluster_language,why
+Kaseya VSA,1,Supply Chain Cyber Attacks,235,de,foreign-language cluster
+SolarWinds Orion,0,SolarWinds Supply Chain Attack,981,en,rank 1 in cluster
+North Korean hackers 3CX,2,Software Supply Chain Compromise,203,en,rank 1 in cluster
+Kaseya VSA ransomware,3,Ransomware Supply Chain Attacks,157,en,rank 1 in cluster
+malicious npm package,4,Malicious Package Distribution,136,en,rank 1 in cluster
+third-party security risks,5,Supply Chain Security Threats,134,en,rank 1 in cluster
+third-party cyber attack,6,Supply Chain Vulnerabilities,112,en,rank 1 in cluster
+Securing Salesforce 2023,7,Software Supply Chain Security,94,en,rank 1 in cluster
+Software Bill of Materials,8,Supply Chain Security and SBOMs,89,en,rank 1 in cluster
+malware injection into software,9,Supply Chain Attack Mechanics,85,en,rank 1 in cluster
+Lazarus Group,10,Lazarus Group and Supply Chain Attacks,83,en,rank 1 in cluster
+Git server vulnerability,11,Supply Chain Vulnerabilities,80,en,rank 1 in cluster
+malicious code injection,12,Supply Chain Cyberattacks,80,en,rank 1 in cluster
+financial losses from supply chain attacks,13,Supply Chain Attack Impacts,79,en,rank 1 in cluster
+zero trust architecture,14,Zero Trust and Privileged Access Security,78,en,rank 1 in cluster

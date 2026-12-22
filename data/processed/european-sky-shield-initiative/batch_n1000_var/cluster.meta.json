@@ -1,0 +1,53 @@
+{
+  "query": "European Sky Shield Initiative",
+  "n_paragraphs": 4461,
+  "n_topics": 19,
+  "outlier_share": 0.285,
+  "outlier_share_keyword": 0.239,
+  "outlier_share_neighbor": 0.332,
+  "params": {
+    "umap": {
+      "n_neighbors": 15,
+      "n_components": 5,
+      "min_dist": 0.0,
+      "metric": "cosine",
+      "random_state": 42
+    },
+    "hdbscan": {
+      "min_cluster_size": 44,
+      "min_samples": null
+    },
+    "attempts": [
+      {
+        "method": "eom",
+        "min_cluster_size": 44,
+        "n_topics": 19,
+        "largest_share": 0.159
+      }
+    ],
+    "vectorizer": {
+      "ngram_range": [
+        1,
+        2
+      ],
+      "min_df": 2
+    },
+    "removed_keyword_words": [
+      "essi",
+      "essies",
+      "essis",
+      "european",
+      "europeanes",
+      "europeans",
+      "initiative",
+      "initiativees",
+      "initiatives",
+      "shield",
+      "shieldes",
+      "shields",
+      "sky",
+      "skyes",
+      "skys"
+    ]
+  }
+}

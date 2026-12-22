@@ -1,0 +1,33 @@
+{
+  "topic": 11,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"FPV drone\"\nKnown variants of the seed (already searched): \"FPV-Drohne\", \"drone FPV\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nterbang, satu, kontrol, ke, rp, simulator, tentang, kamera, helikopter, bawah\n\n8 example paragraphs from the cluster (116 paragraphs in total, from 18 documents):\n[1] (ind) Ini menawarkan pengalaman penerbangan imersif yang diharapkan pilot, serta kemampuan untuk menangkap rekaman epik berkualitas tinggi. DJI FPV telah memasukkan beberapa keunggulan terbesar dari drone tradisional dan menerapkannya pada sistem FPV ini.\n[2] (ind) Badan pesawat yang lebih panjang memberi ruang untuk dua orang, karena saya yakin betul kegembiraan terbang harus dibagi. Namun, untuk pencari dengan performa maksimal, saya juga membuat satu tempat duduk dengan badan pesawat yang lebih pendek (100E) mendekati 100P asli.\n[3] (ind) Siapa yang akan menang? Tidak peduli seberapa kuat masing-masing helikopter serang dalam menghadapi drone, kecepatannya akan sangat cepat teknologi evolusi yang terakhir menciptakan ancaman yang semakin serius bagi penerbangan tentara Rusia. Saat ini kita dapat mengidentifikasi setidaknya dua bidang yang harus dipikirkan dengan matang oleh pengembang senjata dalam negeri.\n[4] (ind) Sebelumnya dilaporkan bahwa drone darat Hedgehog beroda dan tetap dapat bergerak meskipun dibalik. Awalnya dibuat sebagai alat untuk mengirimkan alat peledak ke posisi musuh, jadi dibuat semurah mungkin. Saat ini, ia mampu mengirimkan muatan dengan berat hingga 5 kg dalam jarak hingga 5 kilometer. Kedepannya, mereka berencana menambah beban menjadi 10 kg. Berlangganan dan ikuti terus berita terkini dan peristiwa terpenting hari ini.\n[5] (tha) เหล็ก ความเร็วลม ความชื้นในอากาศ และ GPS รวมถึงกล้องความละเอียด 14 เมกะพิกเซลที่สามารถเป็นดวงตาให้ผู้ใช้ผ่านแว่น FPV และ Parrot Bebop2 FPV Drone ที่พัฒนาเพื่อให้ใช้กับ Smartphone หรือ Table ซึ่งจะแสดงภาพบนหน้าจอ Smartphone หรือ Tablet ขณะบังคับ มีระบบบินขึ้นและลงจอดเองที่ทำได้ง่ายเพียงแค่กดปุ่มเดียว สามารถทรงตัวนิ่งๆ อยู่กลางอากาศได้ โดยที่ไม่ต้องมีคนบังคับ เคลื่อนไหวได้อย่างอิสระ และสามารถบินผาดโผนตีลังกาได้ ในกรณีอยู่กลางแจ้งสามารถบินกลับมาจุดเริ่มต้นได้ตามพิกัดของ GPS มีกล้องในตัว มุมภาพกว้าง 180 ( ภาพไม่โค้งจนผิดเพี้ยน ) และ ระบบกันสั่นสะเทือน ที่นิ่งจนสามารถใช้แทนเครนกล้องหรือดอลลี่ได้เลย …\n[6] (ind) 4. The Drone Racing League Simulator The Drone Racing League Simulator adalah simulator resmi dari Drone Racing League (DRL), yang merupakan liga balap drone FPV terbesar di dunia. Dengan grafik yang memukau dan trek yang menantang, simulator ini memungkinkan Anda untuk merasakan sensasi balapan drone FPV seolah-olah Anda berada di dalamnya. Dengan mode latihan yang disesuaikan, Anda dapat meningkatkan keterampilan Anda secara bertahap dan bersaing dengan para pilot terbaik di dunia.\n[7] (ind) Transmitter dan Receiver Transmitter dan receiver digunakan untuk mengontrol drone FPV. Kamu harus membeli transmitter dan receiver yang dapat bekerja pada frekuensi yang sama. Kamu dapat membeli transmitter dan receiver dengan harga mulai dari Rp. 500.000 hingga Rp. 2.000.000 tergantung dari merek dan spesifikasi.\n[8] (ind) Manuver: Drone FPV dapat bergerak dengan kecepatan tinggi dan melakukan manuver tanpa batas, sedangkan drone biasa cenderung memiliki penerbangan yang lebih stabil dan terkontrol. Perakitan: Drone FPV sering memerlukan perakitan dan pengujian DIY (Do It Yourself) sebelum terbang, sementara drone biasa biasanya siap terbang langsung dari kotaknya.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"FPV drone\" itself or its known variants (\"FPV-Drohne\", \"drone FPV\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"FPV Drone Technology and Racing\",\n  \"description\": \"The cluster discusses FPV drones, their technology, racing, and related accessories.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"FPV drone racing simulator\",\n    \"FPV drone racing league\",\n    \"FPV drone components\",\n    \"FPV drone flying techniques\",\n    \"FPV drone control systems\",\n    \"terbang\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 102,
+    "prompt_tokens": 1501,
+    "total_tokens": 1603,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "parsed": {
+    "label": "FPV Drone Technology and Racing",
+    "description": "The cluster discusses FPV drones, their technology, racing, and related accessories.",
+    "is_noise": false,
+    "search_terms": [
+      "terbang"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "FPV drone racing simulator",
+      "FPV drone racing league",
+      "FPV drone components",
+      "FPV drone flying techniques",
+      "FPV drone control systems"
+    ]
+  },
+  "seconds": 28.2
+}

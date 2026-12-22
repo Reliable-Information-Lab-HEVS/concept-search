@@ -1,0 +1,33 @@
+{
+  "topic": 37,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"zero-knowledge proof\"\nKnown variants of the seed (already searched): \"Zero-Knowledge-Beweis\", \"preuve à divulgation nulle\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nleaders, founder ceo, supply chain, architects, cios, cios ctos, adi, cloud architects, enterprise cloud, ctos\n\n8 example paragraphs from the cluster (32 paragraphs in total, from 18 documents):\n[1] (en) Relation among risk of governance, consensus and fork and chain splits Future risk related to blockchain Limitation and solutions of blockchain Internet of things and increase of auditor’s scope Accounting challenges of stable and privacy coins\n[2] (en) Companies interested should submit abstracts that answer four questions: What is the proposed work attempting to accomplish; how is it done today, and what are the limitations; who will care and what will the impact be if the work is successful; and how much will it cost, and how long will it take?\n[3] (en) Want further depth? Maybe this video can help: We Want You We are looking for individuals who are keen to join our group of talented project contributors. You are someone who: - has an immense interest in blockchain-related technology\n[4] (en) If you’re eager to jump into that future right now, we’re here to help! Our blockchain development team will guide you through the entire process, from advising you on how blockchain and related technologies work to building a platform that not only safeguards your users’ privacy but also provides your business and its customers with financial benefits. No need to wait any longer — contact us to start working on your project right away!\n[5] (en) \u0007 Recall the three parts of a zero-knowledge proof, what the concept solves, the security breakthrough, and the non-financial benefits. \u0007 Recognize how blockchain provenance affects supply chain and the paradigm shift from the push supply chain to the pull demand chain as well as the benefits of decentralized file storage and prediction markets.\n[6] (en) - Add value to your organization, create opportunities for career growth and earn CPE credit - Characteristics of bitcoin blockchain - Zero-knowledge proof - Blockchain provenance affects a supply chain\n[7] (en) Adi Ben-Ari on blockchain and zero-knowledge proof Adi Ben-Ari is the founder and CEO of Applied Blockchain, a team of blockchain and zero-knowledge proof architects and developers based in London and Porto, and a Gartner’s Global Top 20 Blockchain Consulting Firm 2017 and 2018.\n[8] (en) • Module 4: Prerequisites for Implementation and Solving Various Issues • Questions & Answers • Bonus Material • Additional Lectures Enjoy unlimited access to complimentary lectures and more practical blockchain knowledge\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"zero-knowledge proof\" itself or its known variants (\"Zero-Knowledge-Beweis\", \"preuve à divulgation nulle\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Blockchain and Zero-Knowledge Proof in Enterprise\",\n  \"description\": \"The cluster discusses blockchain technology, zero-knowledge proofs, supply chain management, and related enterprise applications.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"blockchain supply chain\",\n    \"blockchain provenance\",\n    \"zero-knowledge proof architects\",\n    \"enterprise cloud\",\n    \"Applied Blockchain\",\n    \"Adi Ben-Ari\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 104,
+    "prompt_tokens": 948,
+    "total_tokens": 1052,
+    "prompt_tokens_details": {
+      "cached_tokens": 121
+    }
+  },
+  "parsed": {
+    "label": "Blockchain and Zero-Knowledge Proof in Enterprise",
+    "description": "The cluster discusses blockchain technology, zero-knowledge proofs, supply chain management, and related enterprise applications.",
+    "is_noise": false,
+    "search_terms": [
+      "blockchain supply chain",
+      "blockchain provenance",
+      "enterprise cloud",
+      "Applied Blockchain",
+      "Adi Ben-Ari"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "zero-knowledge proof architects"
+    ]
+  },
+  "seconds": 19.0
+}

@@ -1,0 +1,22 @@
+{
+  "run_id": "batch_n200",
+  "params": {
+    "query": "Brennstoffzelle Soldat",
+    "n_docs": 200,
+    "languages": [],
+    "mode": "phrase",
+    "exclude_datasets": [
+      "stackv2-edu",
+      "starcoder",
+      "starcoder-extras"
+    ]
+  },
+  "started_utc": "2026-12-11T22:11:33.586874+00:00",
+  "status": "done",
+  "pages_done": [],
+  "failures": [],
+  "count": 0,
+  "count_languages": [],
+  "docs_saved": 0,
+  "sampled_ranks": []
+}

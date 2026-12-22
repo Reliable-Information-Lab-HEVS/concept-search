@@ -1,0 +1,7 @@
+2026-12-11 22:36:50,097 INFO query='Graphanalyse' mode=all languages=all excluded datasets=['stackv2-edu', 'starcoder', 'starcoder-extras']: 75 matching documents (exact count)
+2026-12-11 22:36:50,102 INFO reachable ranks 1..75; page size 20; 4 main sample positions
+2026-12-11 22:36:51,046 INFO page 0 (ranks 1-20): 20 hits, 20 new -> 20/200 docs
+2026-12-11 22:36:52,997 INFO page 1 (ranks 21-40): 20 hits, 20 new -> 40/200 docs
+2026-12-11 22:36:55,096 INFO page 2 (ranks 41-60): 20 hits, 20 new -> 60/200 docs
+2026-12-11 22:36:57,392 INFO page 3 (ranks 61-80): 15 hits, 15 new -> 75/200 docs
+2026-12-11 22:36:58,412 INFO run batch_n200 done: 75 docs saved to data/raw/graphanalyse/batch_n200.jsonl.gz

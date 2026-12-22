@@ -1,0 +1,33 @@
+{
+  "topic": 35,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"satellite security\"\nKnown variants of the seed (already searched): \"Satellitensicherheit\", \"sécurité des satellites\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\ncounty, bureau, gis, section, division, detention, law enforcement, enforcement division, police, enforcement\n\n8 example paragraphs from the cluster (14 paragraphs in total, from 9 documents):\n[1] (en) Bachelor’s Degree in Computer Science, Information Systems, GIS or related field, with at least seven years of GIS experience. Seven or more years’ experience in system development and database techniques and practices. Advanced GIS technical knowledge. Experience in developing, managing, and validating GIS data using ESRI software, maintaining geospatial standards. Leadership abilities and interpersonal skills and abilities to express ideas in a clear and concise fashion, and display effective problem-solving techniques. Knowledge and experience in client and server technology, web developmen …\n[2] (en) S3's clients include school districts such as Washington, D.C., and Fairfax County, Va., state and federal government agencies, police departments and companies. But there are plenty of individual customers, too - people interested in keeping tabs on new teenage drivers, Alzheimer's patients, philandering spouses.\n[3] (en) D. Working cooperatively with the public, other law enforcement and governmental agencies, employees shall strive to improve the quality of life for all residents and visitors to Monmouth County About the Law Enforcement Division\n[4] (en) S3's clients include school districts such as the District and Fairfax County, state and federal government agencies, police departments and companies. But there are plenty of individual customers, too -- people interested in keeping tabs on new teenage drivers, Alzheimer's patients, philandering spouses.\n[5] (en) The Division consists of an Administration Section, Special Services Bureau, Training Bureau, Warrant/Fugitive Section, a Criminal Investigation Bureau, a Court Operations and Satellite Security Section, a Canine Unit, a Records Bureau, and a Transportation/Detention Bureau, which oversees the implementation of youth detention transportation services to Middlesex County.\n[6] (en) The Sheriff’s Office Law Enforcement Division, under the direction of Undersheriff Darryl Breckenridge, Sr. is comprised of 132 sworn officers and 27 civilian employees. The Division consists of an Administration Section, Special Services Bureau, Training Bureau, Warrant/Fugitive Section, a Criminal Investigation Bureau, a Court Operations and Satellite Security Section, a Canine Unit, a Records Bureau, and a Transportation/Detention Bureau which oversees the youth detention transportation services to Middlesex County. More information on each of these organizational components can be viewed b …\n[7] (en) The MoD engages routinely with the Cabinet Office and other Government departments across a range of resilience preparedness issues and takes part in the national exercise programme to exercise the cross-Government response to a range of emergencies.\n[8] (en) Since the decree contains the registration numbers of the objects, through these numbers Our Money managed to establish what kind of property it is and who owns it. We were very surprised when we saw the list of employees of the SBU, the prosecutor’s office, the police, other government agencies or local governments and their relatives, which are listed below.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"satellite security\" itself or its known variants (\"Satellitensicherheit\", \"sécurité des satellites\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Law Enforcement and GIS Security\",\n  \"description\": \"The cluster focuses on law enforcement divisions, satellite security, and GIS technology in government and public sectors.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Court Operations and Satellite Security Section\",\n    \"GIS technical knowledge\",\n    \"youth detention transportation services\",\n    \"Special Services Bureau\",\n    \"geospatial standards\",\n    \"Middlesex County law enforcement\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 105,
+    "prompt_tokens": 1047,
+    "total_tokens": 1152,
+    "prompt_tokens_details": {
+      "cached_tokens": 118
+    }
+  },
+  "parsed": {
+    "label": "Law Enforcement and GIS Security",
+    "description": "The cluster focuses on law enforcement divisions, satellite security, and GIS technology in government and public sectors.",
+    "is_noise": false,
+    "search_terms": [
+      "GIS technical knowledge",
+      "youth detention transportation services",
+      "Special Services Bureau",
+      "geospatial standards",
+      "Middlesex County law enforcement"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "Court Operations and Satellite Security Section"
+    ]
+  },
+  "seconds": 20.0
+}

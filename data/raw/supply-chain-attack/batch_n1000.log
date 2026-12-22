@@ -1,0 +1,13 @@
+2026-12-11 23:11:51,656 INFO query='supply chain attack' mode=phrase languages=all excluded datasets=['stackv2-edu', 'starcoder', 'starcoder-extras']: 60714 matching documents (exact count)
+2026-12-11 23:11:51,662 INFO reachable ranks 1..10000; page size 100; 10 main sample positions
+2026-12-11 23:11:54,383 INFO page 0 (ranks 1-100): 100 hits, 100 new -> 100/1000 docs
+2026-12-11 23:11:58,130 INFO page 10 (ranks 1001-1100): 100 hits, 100 new -> 200/1000 docs
+2026-12-11 23:12:01,591 INFO page 20 (ranks 2001-2100): 100 hits, 100 new -> 300/1000 docs
+2026-12-11 23:12:05,054 INFO page 30 (ranks 3001-3100): 100 hits, 100 new -> 400/1000 docs
+2026-12-11 23:12:08,338 INFO page 40 (ranks 4001-4100): 100 hits, 100 new -> 500/1000 docs
+2026-12-11 23:12:11,513 INFO page 50 (ranks 5001-5100): 100 hits, 100 new -> 600/1000 docs
+2026-12-11 23:12:14,552 INFO page 60 (ranks 6001-6100): 100 hits, 100 new -> 700/1000 docs
+2026-12-11 23:12:17,638 INFO page 70 (ranks 7001-7100): 100 hits, 100 new -> 800/1000 docs
+2026-12-11 23:12:20,724 INFO page 80 (ranks 8001-8100): 100 hits, 100 new -> 900/1000 docs
+2026-12-11 23:12:24,092 INFO page 90 (ranks 9001-9100): 100 hits, 100 new -> 1000/1000 docs
+2026-12-11 23:12:25,140 INFO run batch_n1000 done: 1000 docs saved to data/raw/supply-chain-attack/batch_n1000.jsonl.gz

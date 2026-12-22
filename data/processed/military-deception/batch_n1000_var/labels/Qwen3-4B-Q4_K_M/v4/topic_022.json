@@ -1,0 +1,33 @@
+{
+  "topic": 22,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"military deception\"\nKnown variants of the seed (already searched): \"Täuschung\", \"Tarnung\", \"decoy\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nchannel, plurality, signals, signal, data, quantum, true, transmission, multi, open\n\n4 example paragraphs from the cluster (56 paragraphs in total, from 4 documents):\n[1] (en) - JTRS waveform : Within the Joint Tactical Radio System, compatibility with a waveform includes the software-defined radio not only to emulate a given frequency range and modulation, but encryption, medium-sharing technique for multiple access, and electronic protection\n[2] (en) Decoy-state QKD using non-coherent-state sources Decoy state QKD protocols with non-coherent-state sources have also been analyzed. Passive decoy state protocol, where the decoy states are prepared passively, is proposed as a parametric down-conversion source.[14][15]\n[3] (en) 17. The open-air communication system as defined in 18. The open-air communication system as defined in 19. The open-air communication system as defined in a channel descrambler including an identical scrambling key as used by the transmitter channel scrambler, the channel descrambler for reorganizing the scrambled packets into the proper channel assignments for the at least one true data signal and the plurality of decoy data signals; and\n[4] (en) In secure quantum communication protocols, a set of single qubits prepared using 2 or more mutually unbiased bases or a set of n-qubit $$(n\\ge 2)$$ ( n ≥ 2 ) entangled states of a particular form are usually used to form a verification string which is subsequently used to detect traces of eavesdropping. The qubits that form a verification string are referred to as decoy qubits, and there exists a large set of different quantum states that can be used as decoy qubits. In the absence of noise, any choice of decoy qubits provides equivalent security. In this paper, we examine such equivalence for …\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"military deception\" itself or its known variants (\"Täuschung\", \"Tarnung\", \"decoy\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Quantum Communication and Signal Security\",\n  \"description\": \"The cluster discusses quantum communication protocols, signal security, and related technical concepts such as decoy states, transmission, and data scrambling.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"quantum communication protocols\",\n    \"decoy qubits\",\n    \"signal scrambling techniques\",\n    \"secure transmission methods\",\n    \"non-coherent-state sources\",\n    \"multi-base quantum states\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 110,
+    "prompt_tokens": 802,
+    "total_tokens": 912,
+    "prompt_tokens_details": {
+      "cached_tokens": 118
+    }
+  },
+  "parsed": {
+    "label": "Quantum Communication and Signal Security",
+    "description": "The cluster discusses quantum communication protocols, signal security, and related technical concepts such as decoy states, transmission, and data scrambling.",
+    "is_noise": false,
+    "search_terms": [
+      "quantum communication protocols",
+      "signal scrambling techniques",
+      "secure transmission methods",
+      "non-coherent-state sources",
+      "multi-base quantum states"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "decoy qubits"
+    ]
+  },
+  "seconds": 17.3
+}

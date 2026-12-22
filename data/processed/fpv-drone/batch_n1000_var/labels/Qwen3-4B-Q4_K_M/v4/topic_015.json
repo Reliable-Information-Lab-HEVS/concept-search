@@ -1,0 +1,33 @@
+{
+  "topic": 15,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"FPV drone\"\nKnown variants of the seed (already searched): \"FPV-Drohne\", \"drone FPV\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nvolcano, iceland, eruption, waterfall, island, fagradalsfjall, lake, erupting, van jason, jason\n\n8 example paragraphs from the cluster (105 paragraphs in total, from 66 documents):\n[1] (en) “You know, I love it. It combines my passion for videography with something technical. I was building so many drones. You have to design them, sit down and solder them. I'm working with electronics, carbon, aerodynamics – the whole technical aspect, combined with my filmmaking passion.”\n[2] (en) Mark is TechRadar's Senior news editor. Having worked in tech journalism for a ludicrous 17 years, Mark is now attempting to break the world record for the number of camera bags hoarded by one person. He was previously Cameras Editor at both TechRadar and Trusted Reviews, Acting editor on Stuff.tv, as well as Features editor and Reviews editor on Stuff magazine. As a freelancer, he's contributed to titles including The Sunday Times, FourFourTwo and Arena. And in a former life, he also won The Daily Telegraph's Young Sportswriter of the Year. But that was before he discovered the strange joys o …\n[3] (en) Tribute To Women and International Women’s Day New Video Edit for Pandemedium Drone Films. \"I do not ask for the riches that perish or the fame that fades away like a morning mist.\" - Mother Angelica Droneartwork \"Angelic Mist\" by Pandemedium.\n[4] (en) Miraculously, the drone not only survived the extreme conditions (lava can reach temperatures up to 1,250° Celsius), he also managed to maneuver his unmanned aerial vehicle so that it dodged spurts of hot molten spewing from the crater. Steinbekk confirmed via his Instagram account that his drone did, in fact, survive the flight.\n[5] (en) The waterfall is named after a US Pilot, Jimmie Angel, who is considered to be the first person to ever fly over the falls. His ashes were scattered on the falls after he died in 1960. YouTube creator Ellis van Jason filmed an absolutely incredible FPV drone video of Angel Falls earlier this year. His footage makes it feel like you’re flying around the falls all in crystal-clear HD. Sit back, relax, and enjoy this jaw-dropping footage of one of the world’s most beautiful places.\n[6] (en) Nobody likes to lose a drone, especially with the price. But if you have to lose one, going down in a blaze of glory is always best. This is exactly what happened to filmmaker Joey Helms’ DJI FPV drone in Iceland, when he decided to send it on a mission to explore Fagradalsfjall, a volcano on Iceland’s Reykjanes Peninsula. Unfortunately, the drone got a little too close to the lava spurts and ended up going down in a blaze of glory. The footage is spectacular!\n[7] (en) Finally finished this shit 💀💀💀💀💀 ︿︿︿︿︿︿︿︿︿︿︿︿︿︿ •◦✿ apps: ➤Alight Motion ➤ibis paint X ➤Gacha Club ➤Capcut ➤Flipaclip ︿︿︿︿︿︿︿︿︿︿︿︿︿︿ •◦✿ my social network (instagram) ^•^ : 🤍 Directed by: Chase Martin Drone FPV: Cameron Ridge SUBSCRIBE HERE ▶ 🤍 THANKS FOR WATCHING! :) LIKE & SUBSCRIBE FOR MORE VIDEOS! - FIND US ON: Tiktok | 🤍 Instagram | 🤍 CASH BAKER: TikTok | 🤍 Instagram | 🤍 Twitter | 🤍 MAVERICK BAKER: TikTok | 🤍 Instagram | 🤍 Twitter | 🤍 #CashandMaverick #Cash #Maverick #CashBaker #MaverickBaker\n[8] (nob) Vestlandsfjell og fjord er spektakulære saker. Ved Nærøyfjorden, som er på UNESCOs verdensarvliste, ligger bygda Gudvangen. Den profesjonelle nederlandske dronepiloten Ralph Hogenbirk besøkte stedet med sin FPV-drone (første-persons-kamera). Dronen er ikke stor, men veldig smidig, noe som gjør at man får helt unike bilder av fjellsiden.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"FPV drone\" itself or its known variants (\"FPV-Drohne\", \"drone FPV\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"FPV Drone Exploration\",\n  \"description\": \"The cluster contains paragraphs about FPV drones used for filming and exploring natural landmarks such as volcanoes, waterfalls, and islands.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Fagradalsfjall volcano\",\n    \"Angel Falls drone footage\",\n    \"Iceland volcano drone\",\n    \"van jason drone video\",\n    \"FPV-Drohne flight\",\n    \"drone FPV filming\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 117,
+    "prompt_tokens": 1355,
+    "total_tokens": 1472,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "parsed": {
+    "label": "FPV Drone Exploration",
+    "description": "The cluster contains paragraphs about FPV drones used for filming and exploring natural landmarks such as volcanoes, waterfalls, and islands.",
+    "is_noise": false,
+    "search_terms": [
+      "Fagradalsfjall volcano",
+      "Angel Falls drone footage",
+      "Iceland volcano drone",
+      "van jason drone video"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "FPV-Drohne flight",
+      "drone FPV filming"
+    ]
+  },
+  "seconds": 27.3
+}

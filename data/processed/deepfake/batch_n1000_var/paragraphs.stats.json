@@ -1,0 +1,50 @@
+{
+  "input": [
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/deepfake/batch_n1000.jsonl.gz",
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/synthetic-media/batch_n200.jsonl.gz",
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/desinformation/batch_n200.jsonl.gz"
+  ],
+  "query": "deepfake",
+  "variants": [
+    "synthetic media",
+    "Desinformation"
+  ],
+  "keyword_regex": "(?<!\\w)deepfake(?:s|es)?(?!\\w)|(?<!\\w)synthetic\\W+media(?:s|es)?(?!\\w)|(?<!\\w)desinformation(?:s|es)?(?!\\w)",
+  "docs": 1399,
+  "docs_per_query": {
+    "deepfake": 1000,
+    "synthetic media": 199,
+    "Desinformation": 200
+  },
+  "docs_without_keyword_in_text": 4,
+  "paragraphs_split": 20039,
+  "paragraphs_junk": 413,
+  "paragraphs_selected": 18182,
+  "duplicates_dropped": 1222,
+  "paragraphs_saved": 16960,
+  "role_counts": {
+    "keyword": 14207,
+    "neighbor": 2753
+  },
+  "median_chars": 340.0,
+  "max_chars": 1498,
+  "languages": {
+    "en": 14177,
+    "fra": 744,
+    "deu": 334,
+    "tur": 268,
+    "swe": 228,
+    "ind": 175,
+    "ita": 137,
+    "spa": 126,
+    "tha": 95,
+    "dan": 89
+  },
+  "params": {
+    "MIN_CHARS": 200,
+    "MAX_CHARS": 1500,
+    "MIN_KEEP": 40,
+    "MIN_ALPHA": 0.5,
+    "neighbors": 1
+  }
+}

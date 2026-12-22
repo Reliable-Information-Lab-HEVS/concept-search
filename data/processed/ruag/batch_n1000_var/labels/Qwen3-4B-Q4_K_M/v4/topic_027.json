@@ -1,0 +1,35 @@
+{
+  "topic": 27,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"RUAG\"\nKnown variants of the seed (already searched): \"RUAG MRO\", \"RUAG International\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\ncovid, suiza, aerea, helicopters, medical, elicotteri, ec, air force, swiss army, force\n\n8 example paragraphs from the cluster (37 paragraphs in total, from 14 documents):\n[1] (en) The contract for the LTSH programme was signed in April 2006 and provided for the delivery of a total of 18 EC635 transport and training helicopters, plus two EC135s for the federal air transport service. The EC635s/EC135s will be replacing the Swiss Air Force’s Alouette III helicopters which will be taken out of service in 2010. By that time, the introduction phase of the EC635 will be completed and the fleet becomes fully operational.\n[2] (en) The H135M (formerly known as EC635) helicopters is usually used by the Swiss for training aircrew but it is also equipped with standard medical equipment. In the coming weeks, an unspecified number of H135s are expected to be similarly adapted to assist Swiss authorities in dealing with the COVID-19 pandemic.\n[3] (ita) In pochi giorni sono stati realizzati i primi 2 esemplari di EC635 e messi a disposizione della Swiss Army. Seguiranno, a breve, altri 2 elicotteri che potranno essere determinanti per raggiungere anche le più remote località svizzere dove eventualmente si presenta la necessità di un rapido ricovero per il COVID-19. [ Paolo Pauletta ]\n[4] (en) Without precautionary structural reinforcements and ongoing preventative remedial measures during use, some of the Swiss Hornet’s structural parts that are exposed to particularly high levels of strain would surely have reached the end of their lifetime by now.\n[5] (en) Due to the current situation brought about by coronavirus, the Swiss Air Force has commissioned RUAG MRO Switzerland to specifically modify the infrastructure of this helicopter type for the transport of COVID-19 patients. A spatial separation of the cockpit from the cabin is necessary in order to protect pilots from the disease to the greatest extent possible, ensuring their operational capability for further flights, and a suitable method for disinfecting the entire helicopter is needed. Finally, the different medical devices required by COVID-19 patients have to be inspected for any possibl …\n[6] (spa) 05-04-2020 La empresa de mantenimiento suiza RUAG MRO ha modificado recientemente dos helicópteros EC635 de la Fuerza Aérea Suiza para transportar pacientes de COVID-19. La iniciativa se ejecuta de forma conjunta entre RUAG, la Agencia Federal Suiza de Adquisiciones de Defensa Armuisse y la Fuerza Aérea Suiza. Dos helicópteros ya han sido modificados y están listos para ser usados por la Fuerza Aérea.\n[7] (fra) Deux hélicoptères ont été convertis en seulement quelques jours et sont déjà opérationnels au sein des Forces aériennes. RUAG MRO Suisse a d’ores et déjà veillé à la fabrication d’équipements supplémentaires et est ainsi en mesure de convertir rapidement d’autres hélicoptères de type EC 635.\n[8] (ita) Per estendere la durata di utilizzo degli elicotteri, ormai ventennali, e per garantirne l’operatività ancora fino ad almeno il 2035, la flotta di Cougar TH98 è stata ammodernata presso RUAG. L’obiettivo di tale mantenimento del valore è stato quello di uniformare vicendevolmente i due elicotteri da trasporto, Super Puma e Cougar. Ciò permette una procedura di intervento più unitaria e semplificata e corsi di formazione corrispondenti.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"RUAG\" itself or its known variants (\"RUAG MRO\", \"RUAG International\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Swiss Helicopter Modifications for Pandemic Response\",\n  \"description\": \"The cluster focuses on Swiss helicopter modifications for medical use during the COVID-19 pandemic, including training, medical equipment, and structural reinforcements.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"EC635 helicopter modifications\",\n    \"Swiss Air Force medical transport\",\n    \"helicopter structural reinforcements\",\n    \"Swiss Army helicopter adaptations\",\n    \"COVID-19 pandemic helicopter use\",\n    \"EC135 medical equipment\",\n    \"Swiss helicopter fleet modernization\",\n    \"RUAG MRO Switzerland\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 142,
+    "prompt_tokens": 1255,
+    "total_tokens": 1397,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "parsed": {
+    "label": "Swiss Helicopter Modifications for Pandemic Response",
+    "description": "The cluster focuses on Swiss helicopter modifications for medical use during the COVID-19 pandemic, including training, medical equipment, and structural reinforcements.",
+    "is_noise": false,
+    "search_terms": [
+      "EC635 helicopter modifications",
+      "Swiss Air Force medical transport",
+      "helicopter structural reinforcements",
+      "Swiss Army helicopter adaptations",
+      "COVID-19 pandemic helicopter use",
+      "EC135 medical equipment",
+      "Swiss helicopter fleet modernization"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "RUAG MRO Switzerland"
+    ]
+  },
+  "seconds": 27.2
+}

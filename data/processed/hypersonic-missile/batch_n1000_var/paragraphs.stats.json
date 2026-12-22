@@ -1,0 +1,50 @@
+{
+  "input": [
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/hypersonic-missile/batch_n1000.jsonl.gz",
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/hyperschallwaffe/batch_n200.jsonl.gz",
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/missile-hypersonique/batch_n200.jsonl.gz"
+  ],
+  "query": "hypersonic missile",
+  "variants": [
+    "Hyperschallwaffe",
+    "missile hypersonique"
+  ],
+  "keyword_regex": "(?<!\\w)hypersonic\\W+missile(?:s|es)?(?!\\w)|(?<!\\w)hyperschallwaffe(?:s|es)?(?!\\w)|(?<!\\w)missile\\W+hypersonique(?:s|es)?(?!\\w)",
+  "docs": 1400,
+  "docs_per_query": {
+    "hypersonic missile": 1000,
+    "Hyperschallwaffe": 200,
+    "missile hypersonique": 200
+  },
+  "docs_without_keyword_in_text": 0,
+  "paragraphs_split": 12522,
+  "paragraphs_junk": 52,
+  "paragraphs_selected": 7755,
+  "duplicates_dropped": 669,
+  "paragraphs_saved": 7086,
+  "role_counts": {
+    "keyword": 4162,
+    "neighbor": 2924
+  },
+  "median_chars": 330.5,
+  "max_chars": 1500,
+  "languages": {
+    "en": 5721,
+    "fra": 673,
+    "deu": 613,
+    "eng": 12,
+    "en,hi": 10,
+    "khm": 8,
+    "en,vi": 8,
+    "rus": 7,
+    "en,id": 6,
+    "ita": 6
+  },
+  "params": {
+    "MIN_CHARS": 200,
+    "MAX_CHARS": 1500,
+    "MIN_KEEP": 40,
+    "MIN_ALPHA": 0.5,
+    "neighbors": 1
+  }
+}

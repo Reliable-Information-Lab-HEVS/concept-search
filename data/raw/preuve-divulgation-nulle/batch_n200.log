@@ -1,0 +1,13 @@
+2026-12-11 22:08:29,711 INFO query='preuve à divulgation nulle' mode=phrase languages=all excluded datasets=['stackv2-edu', 'starcoder', 'starcoder-extras']: 210 matching documents (exact count)
+2026-12-11 22:08:29,718 INFO reachable ranks 1..210; page size 20; 10 main sample positions
+2026-12-11 22:08:31,876 INFO page 0 (ranks 1-20): 20 hits, 20 new -> 20/200 docs
+2026-12-11 22:08:34,627 INFO page 1 (ranks 21-40): 20 hits, 20 new -> 40/200 docs
+2026-12-11 22:08:37,242 INFO page 2 (ranks 41-60): 20 hits, 20 new -> 60/200 docs
+2026-12-11 22:08:39,636 INFO page 3 (ranks 61-80): 20 hits, 20 new -> 80/200 docs
+2026-12-11 22:08:42,467 INFO page 4 (ranks 81-100): 20 hits, 20 new -> 100/200 docs
+2026-12-11 22:08:45,093 INFO page 5 (ranks 101-120): 20 hits, 20 new -> 120/200 docs
+2026-12-11 22:08:47,668 INFO page 6 (ranks 121-140): 20 hits, 20 new -> 140/200 docs
+2026-12-11 22:08:50,635 INFO page 7 (ranks 141-160): 20 hits, 20 new -> 160/200 docs
+2026-12-11 22:08:53,214 INFO page 8 (ranks 161-180): 20 hits, 20 new -> 180/200 docs
+2026-12-11 22:08:56,220 INFO page 9 (ranks 181-200): 20 hits, 20 new -> 200/200 docs
+2026-12-11 22:08:57,238 INFO run batch_n200 done: 200 docs saved to data/raw/preuve-divulgation-nulle/batch_n200.jsonl.gz

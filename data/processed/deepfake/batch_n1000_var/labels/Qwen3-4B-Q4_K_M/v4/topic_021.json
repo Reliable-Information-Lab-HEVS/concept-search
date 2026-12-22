@@ -1,0 +1,33 @@
+{
+  "topic": 21,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"deepfake\"\nKnown variants of the seed (already searched): \"synthetic media\", \"Desinformation\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nspeech, voice, voices, cloning, text speech, clone, voice cloning, human speech, person voice, text\n\n8 example paragraphs from the cluster (123 paragraphs in total, from 62 documents):\n[1] (en) Through the use of speech synthesis, a voice model can be effortlessly created and is capable of reading out text with the same intonation, cadence, and manner as the target entity. Some products even permit users to select a voice of any gender and age, rather than emulating the intended target. This methodology has the potential to allow for real-time conversation or interaction with a target, which will further hinder the detection of any nefarious activity.\n[2] (en) A related technology is Google WaveNet. WaveNet-synthesized voices are more realistic than standard text-to-speech voices, although not quite at the level of natural voices, according to Google’s own testing. You’ve heard WaveNet voices if you have used voice output from Google Assistant, Google Search, or Google Translate recently.\n[3] (en) • Google. Google is working on text-to-speech conversion tools to verify speakers. • Adobe. Adobe has a system that enables you to attach a sort of signature to your content that specifies the details of its creation. Adobe also is developing a tool to determine if a facial image has been manipulated.\n[4] (en) - Lip syncing can match new audio closely if lips are visible. Limitations occur with occluded mouths or muted audio. - Voice cloning quality depends on training data. But today’s algorithms can often pass human and AI detection for familiar voices with 5-10 minutes of sample audio.\n[5] (en) Respeecher: The Magician of Audio Transfiguration Step into the realm of Respeecher, a dedicated audio software designed to craft astonishing deepfake recordings. By leveraging advanced algorithms, Respeecher enables users to transform existing voices with unparalleled accuracy. Esteemed in the entertainment industry for voice manipulation and post-production audio editing, Respeecher continues to be a go-to choice.\n[6] (en) A deepfake voice generator is a tool that uses artificial intelligence and deep learning to create synthetic voices that sound like real people. A restricted set of training materials, such as speech samples or recordings of the target person, can be used to create voice clones. Additionally, it can produce voices for singing, rapping, narrating, and other activities in a variety of languages and genres.\n[7] (en) Creating a deepfake voice can be achieved in a couple of ways. One method relies on text-to-speech synthesis, where an AI model is trained to convert written text into spoken words. This technique allows for the generation of an entire voice clip based solely on text input, even mimicking the tone and accent of a selected individual.\n[8] (en) What is deepfake AI voice technology? Deepfake AI voice technology is a type of artificial intelligence that can replicate a human voice to create audio recordings that appear to be spoken by a particular person, even if they never actually said those words.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"deepfake\" itself or its known variants (\"synthetic media\", \"Desinformation\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Voice Cloning and Synthetic Media\",\n  \"description\": \"The cluster discusses technologies and methods related to creating synthetic voices and audio that mimic real people, including tools, processes, and applications in media and AI.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"voice cloning technology\",\n    \"text-to-speech synthesis\",\n    \"Respeecher software\",\n    \"WaveNet voice synthesis\",\n    \"deepfake audio generator\",\n    \"voice mimicry techniques\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 114,
+    "prompt_tokens": 1025,
+    "total_tokens": 1139,
+    "prompt_tokens_details": {
+      "cached_tokens": 110
+    }
+  },
+  "parsed": {
+    "label": "Voice Cloning and Synthetic Media",
+    "description": "The cluster discusses technologies and methods related to creating synthetic voices and audio that mimic real people, including tools, processes, and applications in media and AI.",
+    "is_noise": false,
+    "search_terms": [
+      "voice cloning technology",
+      "text-to-speech synthesis",
+      "Respeecher software",
+      "WaveNet voice synthesis",
+      "voice mimicry techniques"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "deepfake audio generator"
+    ]
+  },
+  "seconds": 20.3
+}

@@ -1,0 +1,63 @@
+{
+  "query": "post-quantum cryptography",
+  "n_paragraphs": 7824,
+  "n_topics": 18,
+  "outlier_share": 0.309,
+  "outlier_share_keyword": 0.311,
+  "outlier_share_neighbor": 0.307,
+  "params": {
+    "umap": {
+      "n_neighbors": 15,
+      "n_components": 5,
+      "min_dist": 0.0,
+      "metric": "cosine",
+      "random_state": 42
+    },
+    "hdbscan": {
+      "min_cluster_size": 39,
+      "min_samples": null
+    },
+    "attempts": [
+      {
+        "min_cluster_size": 78,
+        "n_topics": 3,
+        "largest_share": 0.806
+      },
+      {
+        "min_cluster_size": 39,
+        "n_topics": 18,
+        "largest_share": 0.243
+      }
+    ],
+    "vectorizer": {
+      "ngram_range": [
+        1,
+        2
+      ],
+      "min_df": 2
+    },
+    "removed_keyword_words": [
+      "cryptographie",
+      "cryptographiees",
+      "cryptographies",
+      "cryptography",
+      "cryptographyes",
+      "cryptographys",
+      "kryptografie",
+      "kryptografiees",
+      "kryptografies",
+      "post",
+      "postes",
+      "posts",
+      "quanten",
+      "quantenes",
+      "quantens",
+      "quantique",
+      "quantiquees",
+      "quantiques",
+      "quantum",
+      "quantumes",
+      "quantums"
+    ]
+  }
+}

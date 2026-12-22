@@ -1,0 +1,33 @@
+{
+  "topic": 12,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"ADS-B spoofing\"\nKnown variants of the seed (already searched): \"ADS-B security\", \"aircraft transponder\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nbvlos, uavionix, sight bvlos, pilots controllers, visual line, uas, line sight, sight, visual, confidence\n\n8 example paragraphs from the cluster (21 paragraphs in total, from 18 documents):\n[1] (en) “We are ready for customer trials and limited procurements,” uAvionix continued. Sign up to our Electronic Warfare Newsletter: by Dr. Thomas Withington\n[2] (en) Tom Laliberty, vice president of Land Warfare & Air Defense at Raytheon Missiles & Defense, commented: “This test demonstrates the effectiveness of Coyote to counter complex unmanned aircraft systems. As a non-kinetic variant, we’re offering an effective weapon against the threat and value to the Army in the form of an affordable, reusable asset.”\n[3] (en) Resources / ADS-B Spoofing Detection Solution Announced ADS-B Spoofing Detection Solution Announced uAvionix has unveiled its latest offering, truSky™ ADS-B “spoofing” detection, which is being integrated into its SkyLine Uncrewed Aircraft System (UAS) Beyond Visual Line of Sight (BVLOS) services. This breakthrough feature assures both pilots and controllers that the ADS-B signal they receive from a particular aircraft is authentic and not falsified or spoofed.\n[4] (en) Flexrotors can be used day or night for a diverse range of intelligence, surveillance, and reconnaissance on land and at sea. They can fly day and night, and now in adverse weather conditions. Find suppliers & manufacturers of VTOL Unmanned Aerial Vehicles >> US Counter-Drone Office Tests APKWS Laser-Guidance Kits Compact Multirotor Drones Propulsion Systems ADS-B Spoofing Detection Introduced for SkyLine UAS BVLOS Operations\n[5] (en) uAvionix has unveiled its latest offering, truSky™ ADS-B “spoofing” detection, which is being integrated into its SkyLine Uncrewed Aircraft System (UAS) Beyond Visual Line of Sight (BVLOS) services. This breakthrough feature assures both pilots and controllers that the ADS-B signal they receive from a particular aircraft is authentic and not falsified or spoofed.\n[6] (en) uAvionix has launched truSky ADS-B spoofing detection for its SkyLine Uncrewed Aircraft System (UAS) Beyond Visual Line of Sight (BVLOS) services. The innovation provides pilots and controllers confidence by validating that an individual aircraft ADS-B signal is indeed coming from an aircraft and not being broadcast as a means to fake or spoof the signal, says the avionics company.\n[7] (en) 03/28/23 | Press Release Bigfork, MT March 28, 2023 – uAvionix today announced that it is introducing truSky™ ADS-B “spoofing” detection for its SkyLine Uncrewed Aircraft System (UAS) Beyond Visual Line of Sight (BVLOS) services. The innovation provides pilots and controllers confidence by validating that an individual aircraft ADS-B signal is indeed coming from an aircraft and not being broadcast as a means to fake or spoof the signal.\n[8] (en) uAvionix has introduced truSky ADS-B ‘spoofing’ detection for its SkyLine Unmanned Aerial System (UAS) Beyond Visual Line Of Sight (BVLOS) services. According to uAvionix, this innovation will give pilots and controllers confidence by validating that an individual aircraft ADS-B signal is coming from an aircraft and not being broadcast as a means to fake or spoof the signal.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"ADS-B spoofing\" itself or its known variants (\"ADS-B security\", \"aircraft transponder\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"ADS-B Spoofing Detection for UAS\",\n  \"description\": \"The cluster discusses the detection of ADS-B spoofing in unmanned aerial systems (UAS) and related technologies.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"truSky ADS-B spoofing detection\",\n    \"SkyLine UAS BVLOS services\",\n    \"uAvionix ADS-B spoofing detection\",\n    \"BVLOS UAS security\",\n    \"visual line of sight spoofing\",\n    \"uAvionix truSky ADS-B detection\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 129,
+    "prompt_tokens": 1148,
+    "total_tokens": 1277,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "parsed": {
+    "label": "ADS-B Spoofing Detection for UAS",
+    "description": "The cluster discusses the detection of ADS-B spoofing in unmanned aerial systems (UAS) and related technologies.",
+    "is_noise": false,
+    "search_terms": [
+      "SkyLine UAS BVLOS services",
+      "BVLOS UAS security",
+      "visual line of sight spoofing",
+      "uAvionix truSky ADS-B detection"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "truSky ADS-B spoofing detection",
+      "uAvionix ADS-B spoofing detection"
+    ]
+  },
+  "seconds": 24.1
+}

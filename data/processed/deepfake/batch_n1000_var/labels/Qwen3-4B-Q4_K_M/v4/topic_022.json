@@ -1,0 +1,33 @@
+{
+  "topic": 22,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"deepfake\"\nKnown variants of the seed (already searched): \"synthetic media\", \"Desinformation\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\ncalifornia, texas, virginia, law, congress, states, enacted, legislation, laws, act\n\n8 example paragraphs from the cluster (116 paragraphs in total, from 70 documents):\n[1] (en) “Section 230 should be amended to allow a limited degree of platform liability relating to deep fakes. Building on prior work in which one of us (Citron) proposed a similar change in an article co-authored with Benjamin Wittes, we propose that Section 230(c)(1) protections to platforms be conditional rather than automatic. To qualify, an entity must demonstrate that it has taken “reasonable steps” to ensure that its platform is not being used for illegal ends. Platforms that meet this relatively undemanding requirement will continue to enjoy the protections of Section 230, but others will not  …\n[2] (en) It can be, if it is politically motivated to sabotage a candidate or election. On September 1, 2019, Texas became the first state in the country to pass a law prohibiting the creation and distribution of videos intended to harm candidates for public office or influence elections. The law, which was introduced as TX SB751, states that:\n[3] (en) AB-602 criminalized the non-consensual use of synthesized human images for generating pornography involving depicted individuals. Likewise, AB-730 prohibited the alteration of images portraying political candidates within a 60-day period leading up to an election.\n[4] (en) - China: China has implemented comprehensive regulations on deep synthesis, effective from January 2023, with a focus on curbing disinformation. These regulations emphasize clear labeling and traceability of deep synthesis content, mandatory consent from individuals, adherence to laws and public morals, establishment of review mechanisms by service providers, and cooperation with authorities.\n[5] (en) In the United States, there have been some responses to the problems posed by deepfakes. In 2018, the Malicious Deep Fake Prohibition Act was introduced to the US Senate, and in 2019 the DEEPFAKES Accountability Act was introduced in the House of Representatives. Several states have also introduced legislation regarding deepfakes, including Virginia, Texas, California, and New York. On 3 October 2019, California governor Gavin Newsom signed into law Assembly Bills No. 602 and No. 730. Assembly Bill No. 602 provides individuals targeted by sexually explicit deepfake content made without their c …\n[6] (en) - Creating awareness: Educating the public about the existence and potential threats of deepfake technology is crucial for preventing its misuse. - Regulatory interventions: Governments and organizations are exploring legislative frameworks to address deepfake-related concerns.\n[7] (en) In the United States, the Deepfake Task Force Act has been implemented to conduct annual assessments of deepfake technology, but it is not yet rigorously enforced. Additionally, California and Texas have enacted separate laws related to deepfakes.\n[8] (en) Texas passed its second bill on September 1, 2023, which specifically targets sexually explicit deepfakes that are distributed without the subject’s consent, with the intention of causing distress or embarrassment. The recently enacted legislation, known as TX SB1361, outlines the following provisions:\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"deepfake\" itself or its known variants (\"synthetic media\", \"Desinformation\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Deepfake Legislation\",\n  \"description\": \"The cluster focuses on laws and legislative efforts in the US and other countries to regulate deepfake technology.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"deepfake laws\",\n    \"TX SB751\",\n    \"AB-602\",\n    \"DEEPFAKES Accountability Act\",\n    \"California deepfake legislation\",\n    \"China deep synthesis regulations\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 105,
+    "prompt_tokens": 1095,
+    "total_tokens": 1200,
+    "prompt_tokens_details": {
+      "cached_tokens": 110
+    }
+  },
+  "parsed": {
+    "label": "Deepfake Legislation",
+    "description": "The cluster focuses on laws and legislative efforts in the US and other countries to regulate deepfake technology.",
+    "is_noise": false,
+    "search_terms": [
+      "TX SB751",
+      "AB-602",
+      "DEEPFAKES Accountability Act",
+      "China deep synthesis regulations"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "deepfake laws",
+      "California deepfake legislation"
+    ]
+  },
+  "seconds": 20.8
+}

@@ -1,0 +1,33 @@
+{
+  "topic": 4,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"swarm drones\"\nKnown variants of the seed (already searched): \"Drohnenschwarm\", \"essaim de drones\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nnaravane, domain, said, domain operations, chief, naravane said, adversaries, army chief, proficiencies, gen naravane\n\n8 example paragraphs from the cluster (64 paragraphs in total, from 43 documents):\n[1] (en) Emphasising the role of technology in warfare, Singh said India's aim should be to make the country a leader in defence technology, and identified the development of hypersonic cruise missile as one such advanced technology for which all should work together.\n[2] (en) “The space domain is likely to become increasingly important in future years, and is being given the required thrust. I want all air warriors to understand the importance of the decade ahead, and work proactively towards making Indian Air Force the engine of growth of our indegenous aerospace industry,” he said.\n[3] (en) Anurag Dwivedi writes: Closer home, the demonetization narrative has shifted to cashless economy and digital transactions. Cyber security related concerns have rightly been flagged but the focus is more on security of individual financial transactions whereas the national security dimension has mostly been overlooked.\n[4] (en) According to him, the IAF’s position as a credible combat-ready force is critical towards ensuring victory in any future conflict. Last week, Bhadauri also indicated that India’s northern frontiers’ precarious situation is currently\n[5] (en) New Delhi, Feb 11 (IANS) Indian Army Chief General Manoj Mukund Naravane said on Thursday that the current weapons of war are fast losing their importance and are being overtaken by disruptive technologies that operate in the cyber and space domain.Speaking during a webinar organised by the Centre for Land Warfare Studies (CLAWS) on multi-domain operations and the future of warfare, Naravane said that everyone has seen how the very imaginative and offensive use of drones in Idlib and then in Armenia-Azerbaijan challenged the traditional prima donnas: The tanks, the artillery and the dug in inf …\n[6] (en) He said swarm drones can overwhelm and effectively suppress an enemy’s air defence capability, creating windows of opportunities for strike elements. “It is also no longer necessary to score a physical hit to destroy a target. Offensive capabilities in the digital domain can effectively neutralise satellites and networks, denying them at critical juncture to decisively alter the course of the conflict,” he said.\n[7] (en) General Naravane further pitched for the armed forces to equip themselves with niche technologies. “Niche technologies, including artificial intelligence, autonomous unmanned systems, long-range precision technology, quantum computing, swarm drones are a better few and all these will certainly need to be acquired and absorbed as part of our deliberate and continuous process,” he said.\n[8] (en) Sending a stern message to India's adversaries, the chief said, \"The Indian Army is steadily inducting niche capabilities to enhance our combat proficiencies in Multi-Domain Operations.\" He said swarm drones can overwhelm and effectively suppress an enemy's air defence capability, creating windows of opportunities for strike elements.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"swarm drones\" itself or its known variants (\"Drohnenschwarm\", \"essaim de drones\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Multi-Domain Warfare Technologies\",\n  \"description\": \"The cluster discusses the integration of advanced technologies like swarm drones, cyber and space domain operations, and niche capabilities in modern warfare.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"multi-domain operations\",\n    \"swarm drones\",\n    \"cyber and space domain\",\n    \"niche technologies\",\n    \"artificial intelligence in warfare\",\n    \"long-range precision technology\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 107,
+    "prompt_tokens": 1036,
+    "total_tokens": 1143,
+    "prompt_tokens_details": {
+      "cached_tokens": 115
+    }
+  },
+  "parsed": {
+    "label": "Multi-Domain Warfare Technologies",
+    "description": "The cluster discusses the integration of advanced technologies like swarm drones, cyber and space domain operations, and niche capabilities in modern warfare.",
+    "is_noise": false,
+    "search_terms": [
+      "multi-domain operations",
+      "cyber and space domain",
+      "niche technologies",
+      "artificial intelligence in warfare",
+      "long-range precision technology"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "swarm drones"
+    ]
+  },
+  "seconds": 19.8
+}

@@ -1,0 +1,33 @@
+{
+  "topic": 8,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"binary code analysis\"\nKnown variants of the seed (already searched): \"reverse engineering\", \"Binärcode-Analyse\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nsandbox, gdb, colored, binwalk, disassembler arm, pseudo, analyzing extracting, firmware images, arm mips, net assemblies\n\n8 example paragraphs from the cluster (65 paragraphs in total, from 31 documents):\n[1] (en) - plasma - Interactive disassembler for x86/ARM/MIPS. Generates indented pseudo-code with colored syntax code. - pwndbg - GDB plug-in that eases debugging with GDB, with a focus on features needed by low-level software developers, hardware hackers, reverse-engineers, and exploit developers.\n[2] (en) Xiarch Supports all Widely-used Programming Languages: - Java (Java SE, Java EE, JSP) - .NET (C#, ASP.NET, VB.NET) - Mobile Platforms: iOS (Objective-C and Swift), Android (Java), PhoneGap, Cordova, Titanium, Xamarin\n[3] (en) Yes, there is one available, it is namely evans debugger edb debugger. Linux is the only officially supported platform at the moment, but freebsd, openbsd, osx and windows ports are underway with varying degrees of functionality. Popular alternatives to immunity debugger for linux. Immunity debugger is a powerful new way to write exploits, analyze malware, and reverse engineer binary files. I mean being able to track variable values and pointers, etc. It was inspired by ollydbg, but aims to function on aarch32, x86, and x8664 as well as multiple oss.\n[4] (en) plasma - Plasma is an interactive disassembler for x86/ARM/MIPS • Python The old project name was Reverse. PLASMA is an interactive disassembler. It can generate a more readable assembly (pseudo code) with colored syntax. You can write scripts with the available Python api (see an example below). The project is still in big development.\n[5] (en) - binwalk – Fast, easy to use tool for analyzing, reverse engineering, and extracting firmware images. - boxxy – Linkable sandbox explorer. - dnSpy – Tool to reverse engineer .NET assemblies. - plasma – Interactive disassembler for x86/ARM/MIPS. Generates indented pseudo-code with colored syntax code.\n[6] (en) - peda - Python Exploit Development Assistance for GDB. - dnSpy - Tool to reverse engineer .NET assemblies. - binwalk - Fast, easy to use tool for analyzing, reverse engineering, and extracting firmware images.\n[7] (en) - peda – Python Exploit Development Assistance for GDB. - dnSpy – one of the Hacking Tools to reverse engineer .NET assemblies. - binwalk – Fast, easy to use tool for analyzing, reverse engineering, and extracting firmware images.\n[8] (en) Since Visidata is developed in Python you can install it via PIP. It is also available on packet managers of some Linux systems. Radare2 is a programmable binary reverse engineering toolkit for low-level hackers. Besides the main TUI program it also ships\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"binary code analysis\" itself or its known variants (\"reverse engineering\", \"Binärcode-Analyse\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Binary Reverse Engineering Tools\",\n  \"description\": \"The paragraphs discuss various tools and techniques used in analyzing and reverse engineering binary code, including disassemblers, debuggers, and firmware analysis tools.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"disassembler arm\",\n    \"binwalk firmware analysis\",\n    \"gdb plug-in\",\n    \"plasma disassembler\",\n    \"reverse engineering tools\",\n    \"dnSpy .NET assemblies\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 113,
+    "prompt_tokens": 1036,
+    "total_tokens": 1149,
+    "prompt_tokens_details": {
+      "cached_tokens": 114
+    }
+  },
+  "parsed": {
+    "label": "Binary Reverse Engineering Tools",
+    "description": "The paragraphs discuss various tools and techniques used in analyzing and reverse engineering binary code, including disassemblers, debuggers, and firmware analysis tools.",
+    "is_noise": false,
+    "search_terms": [
+      "disassembler arm",
+      "binwalk firmware analysis",
+      "gdb plug-in",
+      "plasma disassembler",
+      "dnSpy .NET assemblies"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "reverse engineering tools"
+    ]
+  },
+  "seconds": 20.3
+}

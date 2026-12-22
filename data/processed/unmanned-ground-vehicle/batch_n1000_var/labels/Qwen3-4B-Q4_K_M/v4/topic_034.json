@@ -1,0 +1,33 @@
+{
+  "topic": 34,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"unmanned ground vehicle\"\nKnown variants of the seed (already searched): \"UGV\", \"Bodenroboter\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nhet, een, te, zijn, van, vehiculos, pilote, tim, combate, om\n\n8 example paragraphs from the cluster (36 paragraphs in total, from 13 documents):\n[1] (nld) Persoonlijk zou ik het een beetje eng vinden om een volledig geautomatiseerde robot op mij te zien afkomen, terwijl het een scherp voorwerp hanteert. Gelukkig is deze robot slechts bewapend met een paar standaard en meestal onschuldige tondeuses. Bron: http://spectrum.ieee.org/\n[2] (spa) El último desarrollo de la FIE es el denominado Vehículo Autónomo de Exploración (VAE), plataforma de dos ejes (cuatro ruedas) con capacidad de carga de 180 kilos, velocidad máxima de 6 km/h y autonomía de 160 km. El objetivo del VAE es transportar cargas variadas, armas o heridos sin la necesidad de que una persona tenga que ir a bordo del vehículo.\n[3] (spa) El UGV de combate está configurado para control inalámbrico desde una distancia de 1 a 2,5 kilómetros. La diferencia está en el contexto urbano o rural (por lo tanto, espacios más cerrados o abiertos, donde las transmisiones son más fáciles).\n[4] (en) The video showcases the MA-UGV's ability to cut hair, which is achieved when the wireless controls it's run by dictate certain movements. The team behind this video decided to undertake this hilarious demonstration in order to raise money for cancer. The volunteer -- or victim as you may consider him after his hair cut -- looks as if he attempted to cut his own hair using garden shears. The MA-UGV is a groundbreaking invention dedicated to relieving human hands of any potentially dangerous tasks. 578 clicks in 108 w More Stats +/-\n[5] (swe) MA-UGV-roboten, som till vardags inte ägnar sig åt frisöryrket, har 29 frihetsgrader i sina armar vilket ger den finmotorik nog att bland annat öppna dragkedjor på en ryggsäck, knyta knutar och desarmera bomber, vilket kan ses i videoklippen här. Den blåa telenärvaroroboten som står och hejar på ”frisörroboten” är ingen mindre än den svenska roboten Giraff. På slutet ser vi även en Roomba dammsugarrobot städa upp håret på golvet. SE ÄVEN:\n[6] (pol) „Odnaleźliśmy kilka korzyści z włączenia UGV do naszego scenariusza bitwy” – powiedział porucznik Mari-Li Kapp, dowódca sekcji operacyjno-szkoleniowej w Batalionie Artylerii. „Mając UGV jako część sił rozpoznawczych, które przygotowują przybycie jednostki głównej, możemy zabezpieczyć zespoły ognia pośredniego i przeciwpancernego, zapewniając bezpośrednie wsparcie ogniowe podczas starcia i podczas wycofywania się niektórych jednostek. Pojazdy UGV mogą również same działać jako osłona przednia, ponieważ mogą zapewniać orientację sytuacyjną i działać jako wysunięci obserwatorzy ognia pośredniego. …\n[7] (en) es: \"Los comentarios de los usuarios han sido muy positivos y se han sorprendido de lo ágiles y duraderos que son los UGV de Milrem\", añade Pajuste. De los cuatro UGV desarrollados por Milrem Robotics, dos fueron desplegados por Milrem Robotics y los otros dos por QinetiQ.\n[8] (spa) MAUGV: EL robot aprendiz de peluquero. El Multi-Arm Unmanned Ground Vehicle (MAUGV) demuestra su destreza para afeitar la cabeza de un voluntario para recaudar fondos para la Fundación San Baldrick, una organización benéfica comprometida en la financiación de la investigación para encontrar una cura para el cáncer infantil.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"unmanned ground vehicle\" itself or its known variants (\"UGV\", \"Bodenroboter\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Unmanned Ground Vehicles in Various Applications\",\n  \"description\": \"The cluster discusses unmanned ground vehicles (UGVs) in different contexts, including military, civilian, and entertainment applications.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"MA-UGV\",\n    \"Vehículo Autónomo de Exploración\",\n    \"Bodenroboter\",\n    \"MAUGV\",\n    \"Multi-Arm Unmanned Ground Vehicle\",\n    \"UGV combat\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 117,
+    "prompt_tokens": 1376,
+    "total_tokens": 1493,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "parsed": {
+    "label": "Unmanned Ground Vehicles in Various Applications",
+    "description": "The cluster discusses unmanned ground vehicles (UGVs) in different contexts, including military, civilian, and entertainment applications.",
+    "is_noise": false,
+    "search_terms": [
+      "Vehículo Autónomo de Exploración",
+      "MAUGV"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "MA-UGV",
+      "Bodenroboter",
+      "Multi-Arm Unmanned Ground Vehicle",
+      "UGV combat"
+    ]
+  },
+  "seconds": 27.8
+}

@@ -1,0 +1,33 @@
+{
+  "topic": 25,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"building automation security\"\nKnown variants of the seed (already searched): \"Gebäudeautomation Sicherheit\", \"KNX\", \"BACnet\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\narcnet, mstp, ge, ethernet, mstp mstp, ethernet ethernet, ip, dh, siemens safety, simplex\n\n6 example paragraphs from the cluster (36 paragraphs in total, from 6 documents):\n[1] (en) • GPIO to Ethernet: Home Network Sensors • USB to Ethernet: storage devices, network printers • Parallel interface to Ethernet: copier, POS/microprinter • Home network equipment: set-top boxes, PVRs and digital multimedia equipment\n[2] (deu) Intes Integrationsserver Dient der Integration aller gängingen Bussysteme: - LON (TP/FT-10, IP-852 inkl. Configuration-Server) - BACnet (MS/TP, IP, Ethernet, Router, BBMD) - KNX (KNXnet/IP) - Modbus (ASCII, RTU, TCP, Master, Slave)\n[3] (en) - BACnet MSTP to Multistack Compu25 - BACnet MSTP to SIA Security Industry - BACnet MSTP to KNX - BACnet MSTP to M-Bus - BACnet MSTP to Notifer 320/640 - BACnet MSTP to Notifer Legacy Panels - BACnet MSTP to National Time and Signal\n[4] (en) - Troubleshooting 485 based networks with a multimeter - BACnet basics and troubleshooting with oscilloscope from Niagara Summit 14 - RS-485 Basics - Chipkin Automation Systems – BACnet for Field Technicians\n[5] (en) - UL, BTL & ODVA certified - Support for BACnet IP or BACnet MSTP server - BACnet Advanced features available (Trend logs, Calendars, etc.) - EtherNet/IP adapter interface (Anybus CompactCom technology)\n[6] (en) Some of the BACnet controllers are listed below :- - Stryker Controller-Honeywell - TAC I/A Series-Schneider - TC-1000 Modular Series- Simens Some of BACnet Gateways are listed below :- - BACnet / CAN – Converter\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"building automation security\" itself or its known variants (\"Gebäudeautomation Sicherheit\", \"KNX\", \"BACnet\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Building Automation Protocols\",\n  \"description\": \"The cluster discusses various protocols and integration methods used in building automation systems, including BACnet, KNX, and Ethernet-based communication.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"BACnet MSTP\",\n    \"KNXnet/IP\",\n    \"EtherNet/IP\",\n    \"MSTP to KNX\",\n    \"BACnet IP\",\n    \"Modbus RTU\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 111,
+    "prompt_tokens": 873,
+    "total_tokens": 984,
+    "prompt_tokens_details": {
+      "cached_tokens": 120
+    }
+  },
+  "parsed": {
+    "label": "Building Automation Protocols",
+    "description": "The cluster discusses various protocols and integration methods used in building automation systems, including BACnet, KNX, and Ethernet-based communication.",
+    "is_noise": false,
+    "search_terms": [
+      "KNXnet/IP",
+      "EtherNet/IP",
+      "Modbus RTU"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "BACnet MSTP",
+      "MSTP to KNX",
+      "BACnet IP"
+    ]
+  },
+  "seconds": 31.9
+}

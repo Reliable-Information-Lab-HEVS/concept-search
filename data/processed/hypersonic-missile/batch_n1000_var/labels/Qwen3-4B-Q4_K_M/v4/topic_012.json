@@ -1,0 +1,35 @@
+{
+  "topic": 12,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"hypersonic missile\"\nKnown variants of the seed (already searched): \"Hyperschallwaffe\", \"missile hypersonique\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nmph, speed sound, subsonic, sound, faster speed, faster, travel, supersonic, speeds mph, fluid\n\n8 example paragraphs from the cluster (81 paragraphs in total, from 55 documents):\n[1] (en) Boeing’s ‘Cutting Edge’ Block III Variant Of F/A-18 Super Hornets Gearing-Up For Indian Navy Carriers? ‘Hypersonic’ Is The New Buzzword Hypersonic speed is considered anything faster than Mach 5, or five times the speed of sound, equivalent to just over 100 kilometers (60 miles) per minute or about a mile every second.\n[2] (en) How does hypersonic technology work? Hypersonic technology enables missiles to travel at speeds greater than five times the speed of sound by using advanced propulsion systems and aerodynamics. This allows for rapid target engagement and enhances military capabilities significantly.\n[3] (en) Advanced Hypersonic Weapon (AHW) The problem with a lot of high value targets (HVTs) is the time gap between pinpointing their location and the ability to bring ordinance to bear. Hypersonic, kinetic kill vehicles would narrow that gap considerably, minimizing the chances that the target could move and escape before it can be hit. /fewer lost opportunities, more dead evil doers\n[4] (en) The Mach number is the speed over the speed of sound in the medium. The speed of sound is approx. 767.269 mph 1534 mph has a Mach number of 2, it is considered a Mach 2 speed. Flight regimes are determined by the Mach number (Ma), therefore subsonic means Ma 1, transonic means Ma = 1, supersonic is between Mach 1 and Mach 3, and hypersonic is beyond Mach 5.\n[5] (en) Can hypersonic missiles be stopped? Hypersonic missiles are so valuable because there is currently no operational or reliable method of intercepting them. However, as defence technology progresses countermeasures will emerge. Technologies such as directed energy weapons, particle beams and other non-kinetic weapons will be likely candidates for an effective defence against hypersonic missiles.\n[6] (en) What Is Hypersonic Missile A hypersonic missile can’t be detected and would not likely to be defended. The direction of hypersonic missile can also be adjusted. So, the hypersonic missile can reach the target easily. Russia also has hypersonic missile and America too. However, America was only aware of China’s capabilities to fight at their best against the neighbors but can’t fight against America. This shows poor abilities of American intelligence again. The entire diameter of earth or around the globe takes to 12,756 kilometers to travel in order to complete the journey of earth in one way  …\n[7] (en) Can Pentagon Fix The ‘Gap in Defense’ Against Hypersonic Missiles? Every weapon in modern-day warfare comes with an anti-weapon system. For regular missiles, there is an anti-missile system. But for long now, defense scientists have been scratching their heads regarding how to stop hypersonic missiles that travel at five times the speed of sound.\n[8] (en) What are Hypersonic weapons? Hypersonic missile all about What are Hypersonic weapons? Hypersonic missile all about Hypersonic weapons Hypersonic weapons travel at least five times faster than the speed of sound. Five times The speed of sound is roughly 4000 miles\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"hypersonic missile\" itself or its known variants (\"Hyperschallwaffe\", \"missile hypersonique\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Hypersonic Technology and Missiles\",\n  \"description\": \"The cluster discusses hypersonic technology, its speed characteristics, and related military applications.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Mach 5 speed\",\n    \"kinetic kill vehicle\",\n    \"directed energy weapons\",\n    \"supersonic speed\",\n    \"hypersonic travel\",\n    \"Mach number\",\n    \"hypersonic missile capabilities\",\n    \"Mach 2 speed\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 114,
+    "prompt_tokens": 1125,
+    "total_tokens": 1239,
+    "prompt_tokens_details": {
+      "cached_tokens": 118
+    }
+  },
+  "parsed": {
+    "label": "Hypersonic Technology and Missiles",
+    "description": "The cluster discusses hypersonic technology, its speed characteristics, and related military applications.",
+    "is_noise": false,
+    "search_terms": [
+      "Mach 5 speed",
+      "kinetic kill vehicle",
+      "directed energy weapons",
+      "supersonic speed",
+      "hypersonic travel",
+      "Mach number",
+      "Mach 2 speed"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "hypersonic missile capabilities"
+    ]
+  },
+  "seconds": 21.5
+}

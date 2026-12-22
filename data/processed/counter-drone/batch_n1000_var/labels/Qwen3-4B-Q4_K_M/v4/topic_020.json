@@ -1,0 +1,33 @@
+{
+  "topic": 20,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"counter-drone\"\nKnown variants of the seed (already searched): \"Drohnenabwehr\", \"lutte anti-drones\", \"C-UAS\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\ntrends, regulatory trends, macroeconomic, technology trends, aerial market, impacting, leading companies, theme, key, market include\n\n8 example paragraphs from the cluster (54 paragraphs in total, from 18 documents):\n[1] (en) In case you missed it What New Technologies And Trends Will Shape Video Analytics? What New Technologies And Trends Will Shape Video Analytics? Tackling The Challenge Of The Growing Cybersecurity Gap Tackling The Challenge Of The Growing Cybersecurity Gap Will Airport Security’s Pandemic Measures Lead To Permanent Changes? Will Airport Security’s Pandemic Measures Lead To Permanent Changes?\n[2] (en) This monthly newsletter will bring focus to a key area of technology in this fast-moving space. In this first issue, we'll take a look at unmanned aerial systems (UAS) and counter UAS systems and deliver a roundup of recent developments. According to the Research and Markets company, this is a sector that is set to reach $5.8 billion per annum by the year 2029.\n[3] (en) Syzygy is an information technology and engineering company that provides services in mobile networking, cloud architectures, system engineering, radio frequency design, sensor integration, and training and sustainment, among others. Category: Future Trends\n[4] (en) GlobalData’s C-UAS industry value chain consists of detection & tracking and interdiction. Which are the leading companies in the C-UAS industry? The leading companies in the C-UAS industry are L3Harris Technologies, Northrop Grumman, Raytheon Technologies, Mikran, and Boeing.\n[5] (en) - What are the top programs and products in the C-UAS market? - What technologies will be emphasized as the market continues to mature? For more information about this report visit https://www.researchandmarkets.com/r/3nsgma\n[6] (en) - Perspectives on various market issues that provide insights for executive-level decision-making KEY ISSUES ADDRESSED - Is the market for C-UAS growing? If so, how long will it continue to grow, and at what rate?\n[7] (en) Rohde & Schwarz United Instrument Manufacturing Corporation Table of Contents Frequently asked questions What are the key trends shaping the counter-drone technologies theme? The key trends shaping the counter-drone technologies theme are technology trends, macroeconomic trends, and regulatory trends.\n[8] (en) Category: Future Trends Tags: AI Army artificial intelligence automation Border Patrol C-UAS Christopher Williams Citadel Defense Coast Guard Counter Unmanned Aerial Systems CUAS deep learning Deepfake AI deepfake neural network DHS electronic warfare Future Trends LinkedIn machine learning mobility robotics Special Forces Titan\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"counter-drone\" itself or its known variants (\"Drohnenabwehr\", \"lutte anti-drones\", \"C-UAS\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Counter-Drone Technologies and Trends\",\n  \"description\": \"The cluster focuses on the development, trends, and industry analysis of counter-drone technologies and related markets.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"C-UAS industry value chain\",\n    \"counter-drone technology trends\",\n    \"unmanned aerial systems\",\n    \"regulatory trends for drones\",\n    \"leading companies in C-UAS\",\n    \"Drohnenabwehr industry analysis\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 117,
+    "prompt_tokens": 967,
+    "total_tokens": 1084,
+    "prompt_tokens_details": {
+      "cached_tokens": 122
+    }
+  },
+  "parsed": {
+    "label": "Counter-Drone Technologies and Trends",
+    "description": "The cluster focuses on the development, trends, and industry analysis of counter-drone technologies and related markets.",
+    "is_noise": false,
+    "search_terms": [
+      "unmanned aerial systems",
+      "regulatory trends for drones"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "C-UAS industry value chain",
+      "counter-drone technology trends",
+      "leading companies in C-UAS",
+      "Drohnenabwehr industry analysis"
+    ]
+  },
+  "seconds": 25.9
+}

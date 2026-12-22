@@ -1,0 +1,33 @@
+{
+  "topic": 14,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"FPV drone\"\nKnown variants of the seed (already searched): \"FPV-Drohne\", \"drone FPV\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nmotor, motors, thrust, kv, efficiency, blade, propeller, propellers, brushless, blades\n\n8 example paragraphs from the cluster (106 paragraphs in total, from 30 documents):\n[1] (en) Drone motor • Brushless motor KV170 Brushless motor KV170 Brushless motor KV170 • Product description: Different drone motor have different KV value, the smaller the KV value of the motor, the greater the power of the motor, but the lower the speed; the larger the KV value, the smaller the power of the\n[2] (en) The maximum size of the frame will help you determine the best propeller size. These two important pieces of information will provide you with sufficient information about the motor thrust required to lift your quadcopter into the air using a limited size propeller.\n[3] (en) For instance, the choice of the motor is affected by the overall weight of the drone. It is imperative that the motors can generate enough thrust to achieve successful liftoff. There are a wide variety of drone motors you can choose from. Everything depends on the requirements. However, as a standard rule, brushed motors are used in small drones, and large drones require brushless motors. If you are going with a brushless motor, you also need an ESC or Electronic Speed Controller.\n[4] (en) The material of your propellers significantly affects their performance and your overall flight experience. You’re likely to find propellers made from plastic or carbon fiber, with the former being more flexible and cheaper, and the latter offering superior flight performance due to their stiffness and reduced vibration.\n[5] (en) What factors should I consider when choosing an affordable FPV drone motor? When choosing an affordable FPV drone motor, consider its power rating, size, weight, and compatibility with your drone’s frame and propellers. You should also look for motors that have good efficiency and durability. Reading reviews from other users can also help you make an informed decision.\n[6] (en) DarwinFPV 2807 motor is specially designed for the 7-inch FPV drone with long endurance and large load. What is the weight of a single motor 55.7g, the maximum pulling force is up to 2.8kg. The newly optimized tuning maintains high torque at low speeds, the hovering current is 5% less than motors of the same level, and the flight life is longer in level flight.\n[7] (en) FPV Drone Propellers Blade Configuration Blade configuration refers to the number of individual blades on a propeller. The most Efficient propeller is actually single bladed, but due to it’s imbalance it is not practical for use in most flying aircraft.\n[8] (en) These are the muscles of your FPV drone, providing the thrust needed to soar through the skies. Each arm of your drone’s frame will usually sport a motor, which translates electrical power into rotational force, propelling your drone. When choosing motors, balance is the game; you want enough thrust to have fun but not so much that it wreaks havoc on your battery life.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"FPV drone\" itself or its known variants (\"FPV-Drohne\", \"drone FPV\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"FPV Drone Motor and Propeller Specifications\",\n  \"description\": \"The cluster discusses the specifications, performance, and selection criteria for FPV drone motors and propellers.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"brushless motor KV170\",\n    \"drone propeller efficiency\",\n    \"FPV drone thrust requirements\",\n    \"drone motor compatibility\",\n    \"carbon fiber propeller\",\n    \"drone motor weight\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 111,
+    "prompt_tokens": 1052,
+    "total_tokens": 1163,
+    "prompt_tokens_details": {
+      "cached_tokens": 116
+    }
+  },
+  "parsed": {
+    "label": "FPV Drone Motor and Propeller Specifications",
+    "description": "The cluster discusses the specifications, performance, and selection criteria for FPV drone motors and propellers.",
+    "is_noise": false,
+    "search_terms": [
+      "brushless motor KV170",
+      "drone propeller efficiency",
+      "drone motor compatibility",
+      "carbon fiber propeller",
+      "drone motor weight"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "FPV drone thrust requirements"
+    ]
+  },
+  "seconds": 20.0
+}

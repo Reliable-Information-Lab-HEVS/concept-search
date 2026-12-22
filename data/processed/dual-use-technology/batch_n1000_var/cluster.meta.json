@@ -1,0 +1,65 @@
+{
+  "query": "dual-use technology",
+  "n_paragraphs": 6283,
+  "n_topics": 54,
+  "outlier_share": 0.289,
+  "outlier_share_keyword": 0.259,
+  "outlier_share_neighbor": 0.324,
+  "params": {
+    "umap": {
+      "n_neighbors": 15,
+      "n_components": 5,
+      "min_dist": 0.0,
+      "metric": "cosine",
+      "random_state": 42
+    },
+    "hdbscan": {
+      "min_cluster_size": 15,
+      "min_samples": null
+    },
+    "attempts": [
+      {
+        "min_cluster_size": 62,
+        "n_topics": 3,
+        "largest_share": 0.703
+      },
+      {
+        "min_cluster_size": 31,
+        "n_topics": 4,
+        "largest_share": 0.702
+      },
+      {
+        "min_cluster_size": 15,
+        "n_topics": 54,
+        "largest_share": 0.182
+      }
+    ],
+    "vectorizer": {
+      "ngram_range": [
+        1,
+        2
+      ],
+      "min_df": 2
+    },
+    "removed_keyword_words": [
+      "double",
+      "doublees",
+      "doubles",
+      "dual",
+      "duales",
+      "duals",
+      "exportkontrolle",
+      "exportkontrollees",
+      "exportkontrolles",
+      "technology",
+      "technologyes",
+      "technologys",
+      "usage",
+      "usagees",
+      "usages",
+      "use",
+      "usees",
+      "uses"
+    ]
+  }
+}

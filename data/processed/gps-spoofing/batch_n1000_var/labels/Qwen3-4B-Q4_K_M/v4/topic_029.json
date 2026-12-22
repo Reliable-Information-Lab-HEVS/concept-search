@@ -1,0 +1,33 @@
+{
+  "topic": 29,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"GPS spoofing\"\nKnown variants of the seed (already searched): \"GNSS jamming\", \"GPS-Störung\", \"brouillage GPS\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nvpn, ip address, conjunction, ip, pokemon yes, vpn pokemon, playing pokemon, address, location pokemon, access pokemon\n\n8 example paragraphs from the cluster (33 paragraphs in total, from 14 documents):\n[1] (en) A VPN also utilizes file encryption to conceal your activities. As a result, hackers and destructive 3rd parties will not see what you are doing online. This adds an additional security layer when playing Pokemon GO.\n[2] (en) For the majority of mobile apps, using a VPN to change your location is sufficient to change your region or location. However, Pokemon GO has begun monitoring its servers for users who are visiting a site that does not correspond to their phone’s GPS data. Such players run the danger of being suspended or barred from participating. Using spoofing apps and masking modules, Pokemon Go is prevented from recognising that your position has been changed.\n[3] (en) It is especially beneficial if you play games with multiple players. You can use a gaming VPN and have the best experience while being safe and sound. Even if you come across a suspicious person, you’ll remain safe as they won’t be able to check your location because of the VPN.\n[4] (en) - Exploring new location Why Is A VPN Necessary To Change Pokèmon Go Location? While we don’t fully know how the app tracks your location, it probably does so with your IP address. The game can look at whether your mobile’s GPS coordinates and IP address match. If the Pokèmon GO app identifies any disparities, they can ban you from playing for over a week.\n[5] (en) Yes. Simply turn on your GPS spoofing program, connect to your VPN, and you’ll be able to access Pokemon GO. Choosing a trustworthy VPN provider such as ExpressVPN is important since not all VPNs can hide your actual IP address or DNS requests.\n[6] (en) Do I Need a VPN to Play Pokemon Go? Yes, a VPN is necessary to spoof your location in Pokemon Go. The GPS spoofing app requires an Android VPN with servers around the world in order to connect to different locations. A VPN helps disguise your IP address and hide your real location from Niantic, the developer of Pokemon Go. It also encrypts all of your data, making it harder for Niantic to detect that you are spoofing. Additionally, your device must be running Android OS 6.0 or higher in order for the GPS spoofing app to work properly.\n[7] (en) As well as hiding your online activity, a VPN uses powerful encryption that keeps you safe from hackers and other third-parties. This means you will have added protection while playing Pokémon GO. Top 4 Pokemon GO GPS spoofing apps: a quicklistNo time to read the detailed descriptions? Here are the the Top 3 GPS spoofing apps that work with Pokemon GO.\n[8] (en) Why Use a VPN to Play Pokemon Go? Players can avoid game restrictions by spoofing or faking their location on Pokemon Go. But the game uses GPS location data (not the IP address) to determine the player’s position. That means you need a GPS spoofing app to trick the algorithm and gain access to the game or find rare Pokemon without moving too much.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"GPS spoofing\" itself or its known variants (\"GNSS jamming\", \"GPS-Störung\", \"brouillage GPS\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Pokemon GO Location Spoofing\",\n  \"description\": \"The cluster discusses methods to spoof location data for playing Pokemon GO, including the use of VPNs and GPS spoofing apps.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Pokemon GO location spoofing\",\n    \"VPN for Pokemon GO\",\n    \"GPS spoofing app\",\n    \"location spoofing for Pokemon GO\",\n    \"Pokemon GO IP address spoofing\",\n    \"brouillage GPS\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 114,
+    "prompt_tokens": 1087,
+    "total_tokens": 1201,
+    "prompt_tokens_details": {
+      "cached_tokens": 120
+    }
+  },
+  "parsed": {
+    "label": "Pokemon GO Location Spoofing",
+    "description": "The cluster discusses methods to spoof location data for playing Pokemon GO, including the use of VPNs and GPS spoofing apps.",
+    "is_noise": false,
+    "search_terms": [
+      "Pokemon GO location spoofing",
+      "VPN for Pokemon GO",
+      "location spoofing for Pokemon GO",
+      "Pokemon GO IP address spoofing"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "GPS spoofing app",
+      "brouillage GPS"
+    ]
+  },
+  "seconds": 25.2
+}

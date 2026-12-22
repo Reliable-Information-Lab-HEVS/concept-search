@@ -1,0 +1,33 @@
+{
+  "topic": 3,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"Securiton\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\ncorporation, bosch, plc, honeywell, controls, international, gentex, hochiki, technologies, robert\n\n8 example paragraphs from the cluster (190 paragraphs in total, from 126 documents):\n[1] (en) The GNU founder Richard Stallman was never actively involved, but as project manager he was still formally in the GCC management. What else happened on January 13, 2021 in addition to the big news, in a nutshell.\n[2] (en) The market is divided into the following segments based on geography: Technavio Announces the Publication of its Research Report – Global Intelligent Video Analytics Market 2017-2021 Technavio recognizes the following companies as the key players in the global intelligent video analytics market: Agent Video Intelligence, Bosch Security Systems, IBM, IntelliVision, and Honeywell Security (subsidiary of Honeywell International).\n[3] (en) - Honeywell International Inc. - Johnson Controls International plc - Siemens AG - Bosch Security Systems - Tyco Fire Protection Products - Hochiki Corporation - Gentex Corporation - United Technologies Corporation (UTC)\n[4] (en) • Banking, Financial Services, and Insurance (BFSI) • Government & Defense • Traffic Management • Others (Surveillance) • Rest of Europe • Bosch Security Systems, Inc. • BriefCam Ltd. • Canon Inc. • CheckVideo, LLC\n[5] (en) Market Players Covered | Honeywell International Inc. (U.S.), HOCHIKI Corporation (Japan), Johnson Controls International plc. (U.S.), Siemens (Germany), Emerson Electric Co. (U.S.), Robert Bosch GmbH (Germany), Schneider Electric (France), ABB (Switzerland), Analog Devices, Inc. (U.S.), BRK Brands, Inc. (U.S.), GENTEX CORPORATION (U.S.), Carrier (U.S.), Apollo Fire Detectors Ltd. (A Subsidiary of a Halma plc) (U.K.), Mircom Group of Companies (Canada), SECOM CO., LTD (Japan), Protec Fire & Security Group Ltd (U.K.), ADT INC. (U.S.), Securiton AG (Switzerland), Universal Security Instruments,  …\n[6] (en) 12. Johnson Controls International Plc 13. Minimax Viking GmbH 14. NAFFCO FZCO 15. Napco Security Technologies, Inc. 16. Robert Bosch GmbH 17. Schneider Electric, 18. SCHRACK SECONET AG, 19. Securiton AG\n[7] (en) Speak to Analyst @ https://www.marketsandmarkets.com/speaktoanalystNew.asp?id=1018 Key players in the fire protection system market are Johnson Controls (Ireland), United Technologies (UTC, US), Honeywell (US), Siemens, (Germany), Halma (UK), Robert Bosch (Germany), Hochiki (Japan), Minimax Viking (Germany), Gentex (US), and Securiton AG (Switzerland).\n[8] (en) - Hochiki Corporation - Gentex Corporation - United Technologies Corporation (UTC) - Notifier by Honeywell - Securiton AG - Fike Corporation - Mircom Group of Companies - Apollo Fire Detectors Ltd. - Xtralis (now part of Honeywell)\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"Securiton\" itself\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Security Industry Players\",\n  \"description\": \"The paragraphs discuss companies involved in the security industry, including manufacturers, suppliers, and market players in the security sector.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Bosch Security Systems\",\n    \"Honeywell Security\",\n    \"Gentex Corporation\",\n    \"Securiton AG\",\n    \"Robert Bosch GmbH\",\n    \"Hochiki Corporation\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 104,
+    "prompt_tokens": 1064,
+    "total_tokens": 1168,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "parsed": {
+    "label": "Security Industry Players",
+    "description": "The paragraphs discuss companies involved in the security industry, including manufacturers, suppliers, and market players in the security sector.",
+    "is_noise": false,
+    "search_terms": [
+      "Bosch Security Systems",
+      "Honeywell Security",
+      "Gentex Corporation",
+      "Robert Bosch GmbH",
+      "Hochiki Corporation"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "Securiton AG"
+    ]
+  },
+  "seconds": 21.4
+}

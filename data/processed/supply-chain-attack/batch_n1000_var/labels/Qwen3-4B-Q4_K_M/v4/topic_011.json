@@ -1,0 +1,33 @@
+{
+  "topic": 11,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"supply chain attack\"\nKnown variants of the seed (already searched): \"software supply chain\", \"Lieferkettenangriff\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\ncodecov, git, airlines, git server, codecov exposed, hp, bash, mdr, uploader, ibm\n\n8 example paragraphs from the cluster (80 paragraphs in total, from 35 documents):\n[1] (en) The exposed repositories contained some internal credentials and alert-related data for a subset of Rapid7’s MDR customers. The company added that no other corporate systems or production environments were accessed, and the hackers did not make any unauthorized changes to its code repositories.\n[2] (en) Armed with this capability, an attacker could retrieve credentials associated with the container registry from the API server and push a malicious image to gain control of customer databases belonging to other tenants on the shared node.\n[3] (en) How the attackers introduced the backdoor Experts are certain the attack was the result of a vulnerability in the internal Git server, not an issue of compromised developer accounts. In fact, the risk of someone attributing a change to another user has been known for a long time, and after this incident, the PHP support team stopped using the git.php.net server and moved to the GitHub service repository (which was previously just a mirror).\n[4] (en) In the wake of the breach, the team behind PHP is making a number of changes, including migrating the source code repository to GitHub, with changes to be pushed directly to GitHub rather than to git.php.net going forward. Additionally, contributing to the PHP project will now require developers to be added as a part of the organization on GitHub.\n[5] (en) PHP open-source team averted a potential supply chain attack after hackers compromised their self-managed Git server and inserted malicious code in PHP’s “under development” version. Vulnerable IT service providers are becoming entry points for supply chain attacks as seen in the recent attack on Wipro. The attack follows closely after Wipro CEO declares \"security cannot be a show stopper for business priorities\".\n[6] (en) Rapid7 says that the Codecov supply chain attack exposed source code repositories for internal tools used for the Managed Detection and Response (MDR) service,and a subset of its customers’ data. Codecov supply chain attack remained undetected for months and likely affected Google, IBM, HP, and others. Hackers stole user data from the company’s continuous integration environment.\n[7] (en) Magecart cybercrime group appears to have broaden their supply chain attacks to target more sites by going after third-party advertising vendors that works with media or entertainment websites. It took two months for the public to learn of the Blackbaud ransomware supply chain attack, and has led to data breaches in more than a hundred universities and nonprofit organizations.\n[8] (en) It took two months for the public to learn of the Blackbaud ransomware supply chain attack, and has led to data breaches in more than a hundred universities and nonprofit organizations. Magecart cybercrime group appears to have broaden their supply chain attacks to target more sites by going after third-party advertising vendors that works with media or entertainment websites.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"supply chain attack\" itself or its known variants (\"software supply chain\", \"Lieferkettenangriff\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Supply Chain Vulnerabilities\",\n  \"description\": \"The cluster discusses vulnerabilities in software supply chains, particularly those involving code repositories, Git servers, and third-party vendors.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Git server vulnerability\",\n    \"codecov supply chain attack\",\n    \"third-party vendor security\",\n    \"MDR customer data breach\",\n    \"PHP repository migration\",\n    \"Magecart supply chain attack\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 106,
+    "prompt_tokens": 1024,
+    "total_tokens": 1130,
+    "prompt_tokens_details": {
+      "cached_tokens": 116
+    }
+  },
+  "parsed": {
+    "label": "Supply Chain Vulnerabilities",
+    "description": "The cluster discusses vulnerabilities in software supply chains, particularly those involving code repositories, Git servers, and third-party vendors.",
+    "is_noise": false,
+    "search_terms": [
+      "Git server vulnerability",
+      "third-party vendor security",
+      "MDR customer data breach",
+      "PHP repository migration"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "codecov supply chain attack",
+      "Magecart supply chain attack"
+    ]
+  },
+  "seconds": 20.1
+}

@@ -1,0 +1,32 @@
+{
+  "topic": 15,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"zero-knowledge proof\"\nKnown variants of the seed (already searched): \"Zero-Knowledge-Beweis\", \"preuve à divulgation nulle\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nballs, friend, ball, red, colors, color, blind, balls different, green, different colors\n\n8 example paragraphs from the cluster (72 paragraphs in total, from 42 documents):\n[1] (en) A simple example to give you an idea of how Zero-Knowledge (ZKP) works: A tells B that he can distinguish two identical boxes, but one has the dice in it and the other doesn’t. “I can prove to you that I know the box has the dice, but I won’t show you how I know the answer,” said A.\n[2] (en) If you and your friend repeat this \"proof\" multiple times (e.g. 128), your friend should become convinced (\"completeness\") that the balls are indeed differently coloured; otherwise, the probability that you would have randomly succeeded at identifying all the switch/non-switches is close to zero (\"soundness\").\n[3] (en) ELI5 How it works: you are in a lift. If it is just you and I, and it smells like fart, and I didn’t do it, it means you did it. But if there are 25 people in the lift, you can’t tell who did it. In the same way, ZKP is a type of technology that masks identity. With math.\n[4] (en) David will have to hold both the balls and begin mixing them up (remembering which ball was in which hand) without Emma looking. When David reveals the balls, Emma will be able to correctly distinguish the balls due to the colors.\n[5] (en) - Use the Blum-Micali algorithm to generate a 10-bit pseudo-random sequence starting with the prime number p=7919, generator g=7, and initial seed x0=5. - Team up with another member of the class or a friend and go through the steps together for a few rounds of the zero knowledge proof of the 3-colorability of the Peterson graph. For the homework writeup, write a few sentences about the activity. - In this online interactive demo the zero-knowledge proof of 3-colorability is not at all convincing (at least for me). Why not? Can you think of how to make it more convincing?\n[6] (en) You have therefore proved to your friend that the balls are distinguishable with zero knowledge on your friendโs side of how this is done. He can, however, accept the finding with confidence. ## Why Use Zero-Knowledge Proofs?ย\n[7] (en) You have therefore proved to your friend that the balls are distinguishable with zero knowledge on your friend’s side of how this is done. He can, however, accept the finding with confidence. ## Why Use Zero-Knowledge Proofs?\n[8] (en) Obviously, the other person might think that you were just lucky and is not yet completely convinced that both balls have indeed different colors. Zero-knowledge proofs solve this conundrum by repeating the experiment over and over again.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"zero-knowledge proof\" itself or its known variants (\"Zero-Knowledge-Beweis\", \"preuve à divulgation nulle\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Zero-Knowledge Proofs in Cryptography\",\n  \"description\": \"The cluster discusses the concept and applications of zero-knowledge proofs, focusing on how they allow one party to prove knowledge without revealing the information itself.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"color differentiation proof\",\n    \"ball color distinction technique\",\n    \"3-colorability proof\",\n    \"Blum-Micali algorithm\",\n    \"zero-knowledge verification\",\n    \"distinguishable balls proof\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 117,
+    "prompt_tokens": 1044,
+    "total_tokens": 1161,
+    "prompt_tokens_details": {
+      "cached_tokens": 121
+    }
+  },
+  "parsed": {
+    "label": "Zero-Knowledge Proofs in Cryptography",
+    "description": "The cluster discusses the concept and applications of zero-knowledge proofs, focusing on how they allow one party to prove knowledge without revealing the information itself.",
+    "is_noise": false,
+    "search_terms": [
+      "color differentiation proof",
+      "ball color distinction technique",
+      "3-colorability proof",
+      "Blum-Micali algorithm",
+      "zero-knowledge verification",
+      "distinguishable balls proof"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": []
+  },
+  "seconds": 21.4
+}

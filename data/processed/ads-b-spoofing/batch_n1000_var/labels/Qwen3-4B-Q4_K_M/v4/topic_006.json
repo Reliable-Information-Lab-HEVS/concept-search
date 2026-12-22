@@ -1,0 +1,33 @@
+{
+  "topic": 6,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"ADS-B spoofing\"\nKnown variants of the seed (already searched): \"ADS-B security\", \"aircraft transponder\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nair force, force, malaysia, said, president, final, search, pilot, primary radar, acars\n\n8 example paragraphs from the cluster (41 paragraphs in total, from 18 documents):\n[1] (en) - New data shows last confirmed location was Saturday, 8 March at 8.11AM, which indicates how far the plane had flown. - Based on new satellite communication data, we can say with a high degree of certainty that the aircraft communications, addressing and reporting system or ACARS, was disabled just before the aircraft reached the East Coast of Peninsular Malaysia.\n[2] (en) Have you ever wondered, “Why are Some Planes Red on Flight Radar?” Not many years back in aviation history flight following was very difficult. There just was not an easy way for anyone to know the location of an aircraft. When radar came along it opened a multitude of radio-tracking technologies.\n[3] (en) The operators at the air defense unit were unaware of this 107-degree error. The target was communicated to the Coordination Center, but there was no response. Locally at the Air Defense Unit, the target was identified as a threat.\n[4] (en) Who claimed Responsibility? All of this points to the fact that MH370 was a terrorist operation. Only one group claimed responsibility –a Uighur organization, the East Turkestan Independence Movement (ETIM) also known as the Turkestan Islamic Party.\n[5] (en) Determining the search area for MH370 The flight path of MH370 has three distinct sections; one under secondary radar in which the aircraft transponder was operational and ACARS messages were being transmitted, a primary radar section during which the aircraft was being tracked solely by air defence radar systems and the final stage for which the only information available was the satellite communications log data.\n[6] (en) However, the aircraft did appear to encounter icing conditions as it approached Cooma. The progressive reduction in aircraft groundspeed and the minor altitude variations from the aircraft transponder are consistent with the aircraft operating in convective cloud and accumulating airframe ice. A short time later, the aircraft was observed on radar to conduct a descending orbit and the pilot indicated that he was diverting to Cooma for a landing.\n[7] (en) Whether it essentially becomes a ‘blended’ solution, switching back between an airline and air traffic control depending on the surveillance ‘weather’ conditions, there still remains the vexed question of ‘hardening’ position infrastructure. That could be both in terms of hardware which means finding a way to overcome the vulnerability of an aircraft transponder which can be disabled and also a certain change in the roles and responsibilities among all stakeholders responsible for search and rescue activities.\n[8] (en) If indeed the pilot was involved, and this still remains a matter of speculation, another issue is raised. The aircraft transponder, which identifies it to air traffic control and provides such information as altitude and location, was turned off.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"ADS-B spoofing\" itself or its known variants (\"ADS-B security\", \"aircraft transponder\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"MH370 Search and Security Issues\",\n  \"description\": \"The cluster discusses the search efforts for MH370, technical issues with aircraft transponders and ACARS, and security concerns related to aircraft communication systems.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"MH370 search\",\n    \"aircraft transponder disablement\",\n    \"ACARS system\",\n    \"East Turkestan Independence Movement\",\n    \"primary radar tracking\",\n    \"air defense unit\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 120,
+    "prompt_tokens": 1022,
+    "total_tokens": 1142,
+    "prompt_tokens_details": {
+      "cached_tokens": 114
+    }
+  },
+  "parsed": {
+    "label": "MH370 Search and Security Issues",
+    "description": "The cluster discusses the search efforts for MH370, technical issues with aircraft transponders and ACARS, and security concerns related to aircraft communication systems.",
+    "is_noise": false,
+    "search_terms": [
+      "MH370 search",
+      "ACARS system",
+      "East Turkestan Independence Movement",
+      "primary radar tracking",
+      "air defense unit"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "aircraft transponder disablement"
+    ]
+  },
+  "seconds": 20.1
+}

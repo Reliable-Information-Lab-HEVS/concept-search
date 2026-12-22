@@ -1,0 +1,49 @@
+{
+  "input": [
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/disinformation-campaign/batch_n1000.jsonl.gz",
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/desinformation/batch_n200.jsonl.gz",
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/d-sinformation/batch_n200.jsonl.gz"
+  ],
+  "query": "disinformation campaign",
+  "variants": [
+    "Desinformation",
+    "désinformation"
+  ],
+  "keyword_regex": "(?<!\\w)disinformation\\W+campaign(?:s|es)?(?!\\w)|(?<!\\w)desinformation(?:s|es)?(?!\\w)|(?<!\\w)desinformation(?:s|es)?(?!\\w)",
+  "docs": 1200,
+  "docs_per_query": {
+    "disinformation campaign": 1000,
+    "Desinformation": 200
+  },
+  "docs_without_keyword_in_text": 0,
+  "paragraphs_split": 9778,
+  "paragraphs_junk": 16,
+  "paragraphs_selected": 5988,
+  "duplicates_dropped": 1197,
+  "paragraphs_saved": 4791,
+  "role_counts": {
+    "keyword": 2614,
+    "neighbor": 2177
+  },
+  "median_chars": 350,
+  "max_chars": 1499,
+  "languages": {
+    "en": 3491,
+    "fra": 720,
+    "deu": 236,
+    "swe": 169,
+    "dan": 89,
+    "": 24,
+    "eng": 19,
+    "en,fr": 10,
+    "en,de": 5,
+    "fr,sv": 5
+  },
+  "params": {
+    "MIN_CHARS": 200,
+    "MAX_CHARS": 1500,
+    "MIN_KEEP": 40,
+    "MIN_ALPHA": 0.5,
+    "neighbors": 1
+  }
+}

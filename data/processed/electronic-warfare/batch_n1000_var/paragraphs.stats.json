@@ -1,0 +1,46 @@
+{
+  "input": [
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/electronic-warfare/batch_n1000.jsonl.gz",
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/elektronische-kriegsf-hrung/batch_n200.jsonl.gz",
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/guerre-lectronique/batch_n200.jsonl.gz"
+  ],
+  "query": "electronic warfare",
+  "variants": [
+    "elektronische Kriegsführung",
+    "guerre électronique"
+  ],
+  "keyword_regex": "(?<!\\w)electronic\\W+warfare(?:s|es)?(?!\\w)|(?<!\\w)elektronische\\W+kriegsfuhrung(?:s|es)?(?!\\w)|(?<!\\w)guerre\\W+electronique(?:s|es)?(?!\\w)",
+  "docs": 1400,
+  "docs_per_query": {
+    "electronic warfare": 1000,
+    "elektronische Kriegsführung": 200,
+    "guerre électronique": 200
+  },
+  "docs_without_keyword_in_text": 4,
+  "paragraphs_split": 15200,
+  "paragraphs_junk": 133,
+  "paragraphs_selected": 10193,
+  "duplicates_dropped": 1272,
+  "paragraphs_saved": 8921,
+  "role_counts": {
+    "keyword": 5932,
+    "neighbor": 2989
+  },
+  "median_chars": 364,
+  "max_chars": 1500,
+  "languages": {
+    "en": 7458,
+    "fra": 755,
+    "deu": 623,
+    "eng": 77,
+    "ind": 5,
+    "en,fr": 3
+  },
+  "params": {
+    "MIN_CHARS": 200,
+    "MAX_CHARS": 1500,
+    "MIN_KEEP": 40,
+    "MIN_ALPHA": 0.5,
+    "neighbors": 1
+  }
+}

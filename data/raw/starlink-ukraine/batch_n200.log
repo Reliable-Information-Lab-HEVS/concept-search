@@ -1,0 +1,13 @@
+2026-12-11 23:04:37,829 INFO query='Starlink Ukraine' mode=phrase languages=all excluded datasets=['stackv2-edu', 'starcoder', 'starcoder-extras']: 468 matching documents (exact count)
+2026-12-11 23:04:37,832 INFO reachable ranks 1..468; page size 20; 10 main sample positions
+2026-12-11 23:04:39,677 INFO page 0 (ranks 1-20): 20 hits, 20 new -> 20/200 docs
+2026-12-11 23:04:42,606 INFO page 2 (ranks 41-60): 20 hits, 20 new -> 40/200 docs
+2026-12-11 23:04:45,180 INFO page 4 (ranks 81-100): 20 hits, 20 new -> 60/200 docs
+2026-12-11 23:04:47,859 INFO page 7 (ranks 141-160): 20 hits, 20 new -> 80/200 docs
+2026-12-11 23:04:50,711 INFO page 9 (ranks 181-200): 20 hits, 20 new -> 100/200 docs
+2026-12-11 23:04:53,715 INFO page 12 (ranks 241-260): 20 hits, 20 new -> 120/200 docs
+2026-12-11 23:04:56,385 INFO page 14 (ranks 281-300): 20 hits, 20 new -> 140/200 docs
+2026-12-11 23:04:59,201 INFO page 16 (ranks 321-340): 20 hits, 20 new -> 160/200 docs
+2026-12-11 23:05:01,856 INFO page 19 (ranks 381-400): 20 hits, 20 new -> 180/200 docs
+2026-12-11 23:05:04,571 INFO page 21 (ranks 421-440): 20 hits, 20 new -> 200/200 docs
+2026-12-11 23:05:05,601 INFO run batch_n200 done: 200 docs saved to data/raw/starlink-ukraine/batch_n200.jsonl.gz

@@ -1,0 +1,59 @@
+{
+  "query": "deepfake",
+  "n_paragraphs": 16960,
+  "n_topics": 79,
+  "outlier_share": 0.451,
+  "outlier_share_keyword": 0.463,
+  "outlier_share_neighbor": 0.387,
+  "params": {
+    "umap": {
+      "n_neighbors": 15,
+      "n_components": 5,
+      "min_dist": 0.0,
+      "metric": "cosine",
+      "random_state": 42
+    },
+    "hdbscan": {
+      "min_cluster_size": 25,
+      "min_samples": null
+    },
+    "attempts": [
+      {
+        "min_cluster_size": 100,
+        "n_topics": 7,
+        "largest_share": 0.85
+      },
+      {
+        "min_cluster_size": 50,
+        "n_topics": 14,
+        "largest_share": 0.596
+      },
+      {
+        "min_cluster_size": 25,
+        "n_topics": 79,
+        "largest_share": 0.044
+      }
+    ],
+    "vectorizer": {
+      "ngram_range": [
+        1,
+        2
+      ],
+      "min_df": 2
+    },
+    "removed_keyword_words": [
+      "deepfake",
+      "deepfakees",
+      "deepfakes",
+      "desinformation",
+      "desinformationes",
+      "desinformations",
+      "media",
+      "mediaes",
+      "medias",
+      "synthetic",
+      "synthetices",
+      "synthetics"
+    ]
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "query": "FPV drone",
+  "n_paragraphs": 9018,
+  "n_topics": 60,
+  "outlier_share": 0.361,
+  "outlier_share_keyword": 0.355,
+  "outlier_share_neighbor": 0.37,
+  "params": {
+    "umap": {
+      "n_neighbors": 15,
+      "n_components": 5,
+      "min_dist": 0.0,
+      "metric": "cosine",
+      "random_state": 42
+    },
+    "hdbscan": {
+      "min_cluster_size": 22,
+      "min_samples": null
+    },
+    "attempts": [
+      {
+        "min_cluster_size": 90,
+        "n_topics": 6,
+        "largest_share": 0.79
+      },
+      {
+        "min_cluster_size": 45,
+        "n_topics": 7,
+        "largest_share": 0.802
+      },
+      {
+        "min_cluster_size": 22,
+        "n_topics": 60,
+        "largest_share": 0.094
+      }
+    ],
+    "vectorizer": {
+      "ngram_range": [
+        1,
+        2
+      ],
+      "min_df": 2
+    },
+    "removed_keyword_words": [
+      "drohne",
+      "drohnees",
+      "drohnes",
+      "drone",
+      "dronees",
+      "drones",
+      "fpv",
+      "fpves",
+      "fpvs"
+    ]
+  }
+}

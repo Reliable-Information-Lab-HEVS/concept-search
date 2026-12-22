@@ -1,0 +1,33 @@
+{
+  "topic": 22,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"F-35A\"\nKnown variants of the seed (already searched): \"F-35\", \"Kampfflugzeug\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nเป, adir, blogspot, sponsored, taking shape, israel taking, shape fort, adir israel, unmanned aerial, fms foreign\n\n8 example paragraphs from the cluster (119 paragraphs in total, from 15 documents):\n[1] (jpn) 下院は2023年度予算からF-35Aの調達資金を除外する理由に米国がタイにF-35Aを売却するのか情報が不足している点、COVID‑19による混乱から経済を立て直すため多くの資金を必要としている点をあげ、F-35Aの導入を急がないと主張したが、タイ空軍は下院の決定に異議を申し立てている。 タイ空軍は「F-35Aの売却を米国に認めさせるためには2023年に2,000万ドルの資金が必要で、残りの支払いは2026年度以降で構わない」と訴えており、2023年1月までに正式な調達コストの見積もりを提出すると述べているが、今のところ除外されたF-35Aの調達資金が2023年度予算に復活するのか分かってない。\n[2] (tha) อย่างไรก็ตาม กองทัพอากาศจัดซื้อโดยวิธี FMS (Foreign military sales) เป็นโครงการช่วยเหลือทางทหาร ซึ่งเป็นการจัดซื้อเจรจาระหว่างรัฐบาลกับรัฐบาล จึงมีความโปร่งใส ตรวจสอบได้ ไม่มีนอก ไม่มีใน ไม่มีผลประโยชน์ใดๆ นับว่าเป็นกระบวนการจัดซื้อที่เป็นแบบอย่างที่ประชาชนต้องการ ซึ่งรัฐบาลไม่สามารถไปเจรจาแบบมือเปล่าได้ จะต้องมีความพร้อมเรื่องงบประมาณ และแผนการดำเนินการที่สมบูรณ์ เพื่อให้ผู้ขายเห็นความพร้อม\n[3] (jpn) 2016年8月2日（火）、アメリカ空軍は開発中であったステルス戦闘機、ロッキード・マーチンF-35A「ライトニングII」について、「初期作戦能力（IOC）」の獲得を宣言。ヒル空軍基地（ユタ州）に駐留する第34戦闘飛行隊において、最初の実戦配備を完了したことを明らかにしました。 「初期作戦能力の獲得」とは、「実用戦闘機」として実戦への投入が可能な最低限の能力を有したことを意味します。F-35Aは恐らくそう遠くないうちに、ISIS（イスラム国）に対する攻撃などにおいて初陣することになるでしょう。\n[4] (jpn) 第388メンテナンス中隊のマイケル・マイルズ大佐は、あらゆるレベルで相互運用性を高めるよう設計されたF-35は、他の戦闘機とは全く異なる次元で協力することを可能で、日米がそれぞれ学んだ教訓を共有することで互いのメンテナンスパフォーマンスを向上させることが出来ると語った。 米第5空軍のシュナイダー司令官は、この取り組みは単純に両軍がF-35Aのメンテナンスについてアイデア、技術、手順などを共有するだけに留まるのではなく、有事が発生した際、両軍のF-35Aはシームレスに統合･運用され、あらゆる敵に対して圧倒的な航空戦力を提供するという戦略的目標を達成するものだと語った。\n[5] (tha) เพราะโครงการ F-35 มีความล้ำหน้าทางเทคโนโลยีสูงมาก โดยออกมาเพื่อใช้กับกองกองทัพอเมริกาทั้ง 3 เหล่าทัพ และประเทศพันธมิตรอีก 15 ประเทศเท่านั้น เนื่องจากการครอบครอง F-35 ไม่ได้ซื้อแค่เครื่องบินแล้วจบ แต่ต้องเป็นการลงทุนระยะยาวกับระบบสนับสนุนภาคพื้นดิน และระบบดูแลรักษา ที่สามารถเชื่อมโยงกับประเทศพันธมิตรทั้งหมดได้เลย\n[6] (tha) กองทัพอากาศเกาหลีใต้ประสบปัญหาเช่นเดียวกัน เมื่อวันที่ 6 มกราคม 2565 ที่ผ่านมา มีข่าวว่ารัฐบาลเกาหลีใต้สั่งห้ามใช้เครื่องบินเครื่องนี้บินปฏิบัติงานทั้งฝูง เพราะระบบลงจอดรวน (ล้อหน้าไม่กางออก) จนกว่าการตรวจสอบจะสิ้นสุดลง โดยพบปัญหามากถึง 234 ครั้ง และใน 64 ครั้ง เครื่องบินไม่สามารถทำการบินได้ เนื่องจากเกิดปัญหาหลายจุด ทำให้อัตราความล้มเหลวและความไม่พร้อมที่จะปฏิบัติการณ์ทางอากาศ สูงกว่าเครื่องบินรบรุ่นเก่ามากอย่างไม่น่าเชื่อ! รัฐบาลเกาหลีใต้ต้องจ่ายเงินงบประมาณทางทหารเพื่อซื้อเครื่องบินรบรุ่นนี้ ด้วยงบประมาณที่สูงมากถึงสี่แสนล้านบาท กับการสั่งซื้อ F-35 มากถึง 60 ลำ!\n[7] (tha) F-35A Adir เป็นความแข็งแกร่งของความสัมพันธ์อันแน่นแฟ้นของเรากับกองทัพอากาศอิสราเอลและมั่นใจได้ว่าอุตสาหกรรมอากาศยานอิสราเอลจะยังมีความแข็งแรงไปตลอดทศวรรษหน้าที่จะมาถึง\" Jeff Babione ผู้จัดการโครงการ F-35 ของ Lockheed Martin กล่าว\n[8] (tha) ในวงเงิน 3.8 billion Euro นอกจากเครื่องบินขับไล่ F-35A 34เครื่องที่จะกองทัพอากาศเบลเยียมได้รับมอบเครื่องแรกในปี 2023, ศูนย์ฝึกเครื่องจำลองการบิน 2ระบบ, หมวกนักบินติดจอแสดงผล, อุปกรณ์การถ่ายทอด Technology ข้อมูลและการสื่อสารสำหรับการปฏิบัติการและการสนับสนุนแล้ว\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"F-35A\" itself or its known variants (\"F-35\", \"Kampfflugzeug\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"F-35A Military Aircraft and Operations\",\n  \"description\": \"The cluster discusses the F-35A stealth fighter jet, its military operations, procurement processes, technical features, and related issues such as maintenance, international partnerships, and budget considerations.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"F-35A Adir\",\n    \"unmanned aerial\",\n    \"FMS foreign\",\n    \"Israel taking shape\",\n    \"F-35A maintenance\",\n    \"F-35A procurement\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 129,
+    "prompt_tokens": 2050,
+    "total_tokens": 2179,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "parsed": {
+    "label": "F-35A Military Aircraft and Operations",
+    "description": "The cluster discusses the F-35A stealth fighter jet, its military operations, procurement processes, technical features, and related issues such as maintenance, international partnerships, and budget considerations.",
+    "is_noise": false,
+    "search_terms": [
+      "unmanned aerial",
+      "FMS foreign",
+      "Israel taking shape"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "F-35A Adir",
+      "F-35A maintenance",
+      "F-35A procurement"
+    ]
+  },
+  "seconds": 72.9
+}

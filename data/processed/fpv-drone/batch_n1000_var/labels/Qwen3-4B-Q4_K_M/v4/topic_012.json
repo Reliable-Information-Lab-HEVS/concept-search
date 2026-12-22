@@ -1,0 +1,32 @@
+{
+  "topic": 12,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"FPV drone\"\nKnown variants of the seed (already searched): \"FPV-Drohne\", \"drone FPV\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nflight controller, diagram, wiring, wiring diagram, fc, board, betaflight, flight controllers, processor, firmware\n\n8 example paragraphs from the cluster (111 paragraphs in total, from 45 documents):\n[1] (en) Flight controller: the brain of FPV controlling various flying posture FPV Lipo battery: supply power for the FPV Antenna: used too enlarge the signal from image transmission. 4 .Flying 5.Cautions for safety\n[2] (en) F1, F3, F4, F7 and H7 are the different processors in racing drone flight controllers. This article explains the differences between these MCU, the advantages and disadvantages and help you decide which FC to get.\n[3] (en) 3. Flight Controller The flight controller is the brain of the drone, processing inputs from the pilot and controlling the drone’s movements. A high-quality flight controller will ensure your drone responds quickly to commands and remains stable during flight. MEPSKING offers a selection of flight controllers with advanced features like built-in GPS, which can help with navigation and stabilization.\n[4] (en) AT32: The Next Big Thing in Flight Controllers, or Just a STM32 Challenger? Prepare for a major shift in the FPV landscape as the AT32 MCU redefines affordable flight controllers and ESCs. We're here to unravel this exciting innovation, comparing its performance with previous industry gold standards.\n[5] (en) The flight controller is the brain of the FPV drone, responsible for processing data from various sensors and controlling the drone’s motors, ensuring stability and precise flight maneuvers. 5. Radio Transmitter and Receiver\n[6] (en) Flight Controller And Motors The flight controller is the brain of the mini FPV drone, processing inputs from the pilot and ensuring a stable flight. High-quality flight controllers offer advanced features like GPS positioning, altitude hold, and stabilization algorithms. Brushless motors provide the necessary power and responsiveness for agile flight maneuvers.\n[7] (en) Racerstar Crazybee F3 Flight Controller 4 IN 1 5A 1S Blheli_S ESC Compatible Frsky D8 Receiver 20x20mm Racerstar TaiChi Round Stack F4 OSD 2-6S Flight Controller AIO BEC & 40A BL_32 4in1 ESC for RC Drone FPV Racing\n[8] (en) Flight Controller: What it is and How it Works A flight controller, or “FC”, is like the brain of an FPV drone. It’s a circuit board equipped with sensors that detect the drone’s movements and user commands. With this information, the FC adjusts the speed of the motors to move the drone in the desired direction.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"FPV drone\" itself or its known variants (\"FPV-Drohne\", \"drone FPV\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"FPV Drone Flight Controller\",\n  \"description\": \"The cluster focuses on flight controllers, their components, and related technical aspects for FPV drones.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"flight controller FPV\",\n    \"betaflight firmware\",\n    \"flight controller wiring diagram\",\n    \"AT32 MCU\",\n    \"Racerstar Crazybee F3\",\n    \"flight controller processors\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 103,
+    "prompt_tokens": 973,
+    "total_tokens": 1076,
+    "prompt_tokens_details": {
+      "cached_tokens": 116
+    }
+  },
+  "parsed": {
+    "label": "FPV Drone Flight Controller",
+    "description": "The cluster focuses on flight controllers, their components, and related technical aspects for FPV drones.",
+    "is_noise": false,
+    "search_terms": [
+      "flight controller FPV",
+      "betaflight firmware",
+      "flight controller wiring diagram",
+      "AT32 MCU",
+      "Racerstar Crazybee F3",
+      "flight controller processors"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": []
+  },
+  "seconds": 18.4
+}

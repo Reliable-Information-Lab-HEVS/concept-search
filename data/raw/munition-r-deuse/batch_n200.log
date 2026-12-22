@@ -1,0 +1,9 @@
+2026-12-11 22:42:16,890 INFO query='munition rôdeuse' mode=phrase languages=all excluded datasets=['stackv2-edu', 'starcoder', 'starcoder-extras']: 107 matching documents (exact count)
+2026-12-11 22:42:16,895 INFO reachable ranks 1..107; page size 20; 6 main sample positions
+2026-12-11 22:42:18,226 INFO page 0 (ranks 1-20): 20 hits, 20 new -> 20/200 docs
+2026-12-11 22:42:20,448 INFO page 1 (ranks 21-40): 20 hits, 20 new -> 40/200 docs
+2026-12-11 22:42:22,632 INFO page 2 (ranks 41-60): 20 hits, 20 new -> 60/200 docs
+2026-12-11 22:42:24,963 INFO page 3 (ranks 61-80): 20 hits, 20 new -> 80/200 docs
+2026-12-11 22:42:27,442 INFO page 4 (ranks 81-100): 20 hits, 20 new -> 100/200 docs
+2026-12-11 22:42:30,129 INFO page 5 (ranks 101-120): 7 hits, 7 new -> 107/200 docs
+2026-12-11 22:42:31,149 INFO run batch_n200 done: 107 docs saved to data/raw/munition-r-deuse/batch_n200.jsonl.gz

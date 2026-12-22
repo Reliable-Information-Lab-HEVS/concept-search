@@ -1,0 +1,33 @@
+{
+  "topic": 23,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"electronic identity\"\nKnown variants of the seed (already searched): \"E-ID\", \"identité électronique\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nhelp desk, desk, siue, contact help, reset, ll, username, zoom, preserve, happy\n\n8 example paragraphs from the cluster (36 paragraphs in total, from 12 documents):\n[1] (en) Setup your username, and change or reset your password at fordham.edu. Setup your Portal Username Select New user: Claim account below the Login button and follow the prompts. Click here to access a step-by-step reference guide on the process of setting up your username/password and multi-factor authenication for the first time.\n[2] (en) You may use PuTTY, or any other telnet program to log into Educ(formerly Peregrin). To transfer files, you must use an SFTP or SCP client. JMU Web (www.jmu.edu), SecureWeb Use an FTP client or Web Manager 2 to log into www.jmu.edu. Use an FTP client to log into SecureWeb. For information on changing these web account passwords through the Accounts Portal, please see the Password page back to top\n[3] (en) After you've set up your first computing account and completed your Duo enrollment, you'll be able to enroll in IU benefits. Have your 10-digit employee ID number ready. Your hiring department has this number if you don't know it.\n[4] (en) → To register for a K-State eID, go to: eid.k-state.edu The eID is required to: - Access the university’s student information system (KSIS) - Enroll for classes - Access your eBill - View final grades\n[5] (en) How can I connect with other veterans/services members on campus? What are the different ways to come into JMU? Where do I find my student ID number? How do I activate my e-ID? I have forgotten my E-ID password. How do I reset it?\n[6] (en) - Call the ITS Help Desk Alternatively, you can call the ITS Help Desk at 618-650-5500. A representative will ask you a series of questions to verify your identity. Once verified, they will reset your account, allowing you to re-activate your e-ID. You will not lose any data, and you will receive the same e-ID once you complete the re-activation process. For help re-activating your e-ID, see https://kb.siue.edu/124896.\n[7] (en) Your e-ID username could be wrong. (Your e-ID is not the same as your 800 number) Your e-ID is a combination of your first and last name (for example John Doe's e-ID would be \"Jdoe\"). Your exact e-ID can vary slightly from what you would anticipate if someone with a similar name is already enrolled in the university. If the system you are trying to log in to asks for your e-ID make sure you are not using your 9-digit University ID (sometimes referred to as your \"800 number). If you are not sure what your e-ID is, you can contact the ITS Help Desk at 618-650-5500 or <email-pii>, and we'll be ha …\n[8] (en) What is an e-ID? An e-ID (short for electronic identification or user name) and its corresponding password is your means of identifying yourself to the various electronic services available at SIUE. Obtaining your secure e-ID is a three step process that requires you to apply for the e-ID, choose a password, and finally, verify or reserve your e-ID within two weeks of activation. You will need your e-ID to access your SIUE email and apply for University Housing.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"electronic identity\" itself or its known variants (\"E-ID\", \"identité électronique\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"University e-ID Setup and Support\",\n  \"description\": \"The cluster focuses on university e-ID setup, password reset, and support processes for students and employees.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"e-ID activation process\",\n    \"ITS Help Desk contact\",\n    \"e-ID username setup\",\n    \"SIUE eID\",\n    \"e-ID password reset\",\n    \"University e-ID enrollment\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 104,
+    "prompt_tokens": 1170,
+    "total_tokens": 1274,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "parsed": {
+    "label": "University e-ID Setup and Support",
+    "description": "The cluster focuses on university e-ID setup, password reset, and support processes for students and employees.",
+    "is_noise": false,
+    "search_terms": [
+      "ITS Help Desk contact",
+      "SIUE eID"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "e-ID activation process",
+      "e-ID username setup",
+      "e-ID password reset",
+      "University e-ID enrollment"
+    ]
+  },
+  "seconds": 23.7
+}

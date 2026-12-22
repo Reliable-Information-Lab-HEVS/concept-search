@@ -1,0 +1,33 @@
+{
+  "topic": 5,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"IRIS-T SLM\"\nKnown variants of the seed (already searched): \"IRIS-T\", \"Luftverteidigung mittlerer Reichweite\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nhensoldt, trml, radars, trml radars, sensor, radar, high performance, passive radar, passive, muller\n\n8 example paragraphs from the cluster (131 paragraphs in total, from 72 documents):\n[1] (en) Thomas Müller, CEO of HENSOLDT, said: \"We combine the expertise of two high-tech companies whose products are regarded as benchmark worldwide. Our jointly-developed systems have no reason to fear international comparison and guarantee unrestricted access to national key technologies.\"\n[2] (en) Hensoldt boosts performance of Kalaetron airborne electronic attack system Thomas Müller, CEO of Hensoldt, said: 'The information from the TRML-4D feeds into Ukraine's national air situation picture, protecting Ukrainian citizens. We are proud to be able to deliver this much-needed equipment at short notice.'\n[3] (en) Thomas Müller, CEO of HENSOLDT, said: \"We are pleased to support Ukraine with six additional TRML-4D radars, which will further strengthen Ukraine's air surveillance and air defence sensor network. The information from the TRML-4D feeds into Ukraine's national air situation picture, protecting Ukrainian citizens. We are proud to be able to deliver this much-needed equipment at short notice.\"\n[4] (en) Thomas Müller, CEO of HENSOLDT, said: \"This order is the result of the excellent operational results reported back from Ukraine. We are proud to be able to help further strengthen Ukraine's defence capability. These radars protect lives!\"\n[5] (en) TRML-4D is a mid-range mobile multifunctional C-band radar developed in 2018 that uses an active electronically scanned array (AESA) based on solid-state gallium nitride (GaN) elements. It is the main detecting component of the IRIS-T SLM SAM battery.\n[6] (en) Hensoldt announced on 27 June the provision of four additional high-performance radars for Ukraine, enhancing the Diehl Defence’s IRIS-T SLM air defence system delivered in May of this year. Diehl Defence has recently secured a significant contract, valued at a mid-double-digit million sum, for the procurement of TRML-4D radars. According to the terms of the agreement, Diehl will receive the Hendsoldt’s radar systems throughout the year 2024, with deliveries commencing in January.\n[7] (en) The medium-range GBAD system IRIS-T SLM in its current configuration is equipped with the active multifunctional radar TRML-4D which is the main sensor of the IRIS-T SLM fire unit. Adding passive radar capabilities will provide IRIS-T SLM operators with the additional features of emission-free early detection of air objects as well as relaying the picture of an air situation to the operating personnel without radiating the main sensor.\n[8] (en) Hensoldt deliver high performance radars to Ukraine for air defence Hensoldt, a company specialising in modern aviation sensors will be increasing Ukraine’s air defence capability with four of its high performance TRML-4D radars to augment the country’s Diehl Defence’s IRIS-T SLM air defence system\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"IRIS-T SLM\" itself or its known variants (\"IRIS-T\", \"Luftverteidigung mittlerer Reichweite\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"IRIS-T SLM Radar Systems\",\n  \"description\": \"The cluster discusses the IRIS-T SLM air defense system, focusing on its radar components, performance, and deployment in Ukraine.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"TRML-4D radar\",\n    \"HENSOLDT radar systems\",\n    \"passive radar capabilities\",\n    \"Diehl Defence IRIS-T SLM\",\n    \"active electronically scanned array\",\n    \"mid-range GBAD system\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 120,
+    "prompt_tokens": 1086,
+    "total_tokens": 1206,
+    "prompt_tokens_details": {
+      "cached_tokens": 122
+    }
+  },
+  "parsed": {
+    "label": "IRIS-T SLM Radar Systems",
+    "description": "The cluster discusses the IRIS-T SLM air defense system, focusing on its radar components, performance, and deployment in Ukraine.",
+    "is_noise": false,
+    "search_terms": [
+      "TRML-4D radar",
+      "HENSOLDT radar systems",
+      "passive radar capabilities",
+      "active electronically scanned array",
+      "mid-range GBAD system"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "Diehl Defence IRIS-T SLM"
+    ]
+  },
+  "seconds": 47.4
+}

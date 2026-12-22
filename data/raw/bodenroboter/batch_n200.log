@@ -1,0 +1,13 @@
+2026-12-11 22:48:44,218 INFO query='Bodenroboter' mode=all languages=all excluded datasets=['stackv2-edu', 'starcoder', 'starcoder-extras']: 409 matching documents (exact count)
+2026-12-11 22:48:44,223 INFO reachable ranks 1..409; page size 20; 10 main sample positions
+2026-12-11 22:48:47,679 INFO page 0 (ranks 1-20): 20 hits, 20 new -> 20/200 docs
+2026-12-11 22:48:50,734 INFO page 2 (ranks 41-60): 20 hits, 20 new -> 40/200 docs
+2026-12-11 22:48:54,157 INFO page 4 (ranks 81-100): 20 hits, 20 new -> 60/200 docs
+2026-12-11 22:48:56,204 INFO page 6 (ranks 121-140): 20 hits, 20 new -> 80/200 docs
+2026-12-11 22:48:58,235 INFO page 8 (ranks 161-180): 20 hits, 20 new -> 100/200 docs
+2026-12-11 22:49:01,560 INFO page 10 (ranks 201-220): 20 hits, 20 new -> 120/200 docs
+2026-12-11 22:49:03,802 INFO page 12 (ranks 241-260): 20 hits, 20 new -> 140/200 docs
+2026-12-11 22:49:05,916 INFO page 14 (ranks 281-300): 20 hits, 20 new -> 160/200 docs
+2026-12-11 22:49:08,966 INFO page 16 (ranks 321-340): 20 hits, 20 new -> 180/200 docs
+2026-12-11 22:49:12,347 INFO page 18 (ranks 361-380): 20 hits, 20 new -> 200/200 docs
+2026-12-11 22:49:13,368 INFO run batch_n200 done: 200 docs saved to data/raw/bodenroboter/batch_n200.jsonl.gz

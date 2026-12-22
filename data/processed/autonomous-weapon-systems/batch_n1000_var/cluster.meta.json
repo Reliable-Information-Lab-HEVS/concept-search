@@ -1,0 +1,71 @@
+{
+  "query": "autonomous weapon systems",
+  "n_paragraphs": 3933,
+  "n_topics": 28,
+  "outlier_share": 0.577,
+  "outlier_share_keyword": 0.533,
+  "outlier_share_neighbor": 0.617,
+  "params": {
+    "umap": {
+      "n_neighbors": 15,
+      "n_components": 5,
+      "min_dist": 0.0,
+      "metric": "cosine",
+      "random_state": 42
+    },
+    "hdbscan": {
+      "min_cluster_size": 19,
+      "min_samples": null
+    },
+    "attempts": [
+      {
+        "method": "eom",
+        "min_cluster_size": 39,
+        "n_topics": 2,
+        "largest_share": 0.837
+      },
+      {
+        "method": "eom",
+        "min_cluster_size": 19,
+        "n_topics": 2,
+        "largest_share": 0.837
+      },
+      {
+        "method": "eom",
+        "min_cluster_size": 10,
+        "n_topics": 3,
+        "largest_share": 0.832
+      },
+      {
+        "method": "leaf",
+        "min_cluster_size": 19,
+        "n_topics": 28,
+        "largest_share": 0.066
+      }
+    ],
+    "vectorizer": {
+      "ngram_range": [
+        1,
+        2
+      ],
+      "min_df": 2
+    },
+    "removed_keyword_words": [
+      "autonome",
+      "autonomees",
+      "autonomes",
+      "autonomous",
+      "autonomouses",
+      "autonomouss",
+      "systems",
+      "systemses",
+      "systemss",
+      "waffensysteme",
+      "waffensystemees",
+      "waffensystemes",
+      "weapon",
+      "weapones",
+      "weapons"
+    ]
+  }
+}

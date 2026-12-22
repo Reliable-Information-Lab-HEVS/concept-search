@@ -1,0 +1,32 @@
+{
+  "topic": 5,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"binary code analysis\"\nKnown variants of the seed (already searched): \"reverse engineering\", \"Binärcode-Analyse\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nbit assembler, ollydbg bit, assembler level, windows emphasis, useful cases, emphasis makes, makes particularly, debugger microsoft, emphasis, particularly useful\n\n8 example paragraphs from the cluster (97 paragraphs in total, from 77 documents):\n[1] (en) - OllyDbg and WinDbg: Widely used debuggers for Windows environments, OllyDbg and WinDbg enable dynamic analysis by setting breakpoints, inspecting registers, and analyzing memory contents during program execution.\n[2] (en) - The MASM32 SDK version 11 is a working development environment for programmers who are interested in either learning or writing 32 bit Microsoft assembler (MASM). The installation is an automated process that installs the correct directory tree structure on the local drive of your choice.\n[3] (en) A demonstration exploit is provided: ATmaCA discovered this vulnerability, with credit given to Kozan A user can cause OllyDbg to crash.| No solution was available at the time of this entry.| Vendor URL: home.t-online.de/home/Ollydbg/ (Links to External Site)\n[4] (en) Is OllyDbg open source? The source code can be purchased from the author. The disassembler part of OllyDbg is free software, released under the GNU General Public License. What is the use of OllyDbg? OllyDbg is a 32-bit debugging tool used to analyze binary code. Its popularity is tied to the fact that people can do so despite not having access to the source code. OllyDbg can be used to evaluate and debug malware. OllyDbg is a popular debugger due to its ease of use and being freeware.\n[5] (en) /nix | May 30, 2006Wiki + Google Maps = Crazy Delicious # WikiMapia allows users to add blurbs for just about any place on the planet via Google Maps. /misc | May 28, 2006OllyDbg # OllyDbg v1.10 [1085k] + 32-bit assembler-level analyzing debugger for Microsoft Windows with intuitive interface. Emphasis on binary code analysis makes it particularly useful in cases where source is unavailable. It predicts contents of registers, recognizes procedures, API calls, switches, tables, constants and strings, locates routines from object files and libraries, allows custom labels and comments in disassem …\n[6] (en) |Adobe Flash Player Debugger <ip-pii> Jul 10, 2018| |Adobe Flash Player Debugger <ip-pii> Jul 10, 2018| |Adobe Flash Player Debugger <ip-pii> Jan 9, 2018| Last month's downloads Last week's downloads OllyDbg is a 32-bit assembler level analysing debugger for Microsoft® Windows®. Emphasis on binary code analysis makes it particularly useful in cases where source is unavailable. OllyDbg is a shareware, ...\n[7] (en) 3.OLLYDBG -OllyDbg is a debugger that emphasizes binary code analysis, which is useful when source code is not available. 4.PEID -PEiD detects most common packers, cryptors and compilers for PE files. It can currently detect more than 600 different signatures in PE files.\n[8] (en) On the other side OllyDbg is an assembler level analysing debugger for Microsoft® Windows®. Emphasis on binary code analysis makes it particularly useful in cases where source is unavailable. Highlights of IDA Pro Functionalities\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"binary code analysis\" itself or its known variants (\"reverse engineering\", \"Binärcode-Analyse\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Binary Code Analysis Tools\",\n  \"description\": \"The cluster focuses on tools and techniques for analyzing binary code, particularly in the context of debugging and reverse engineering.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"OllyDbg\",\n    \"WinDbg\",\n    \"assembler level analysis\",\n    \"binary code debugger\",\n    \"PEID\",\n    \"32-bit debugger\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 100,
+    "prompt_tokens": 1165,
+    "total_tokens": 1265,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "parsed": {
+    "label": "Binary Code Analysis Tools",
+    "description": "The cluster focuses on tools and techniques for analyzing binary code, particularly in the context of debugging and reverse engineering.",
+    "is_noise": false,
+    "search_terms": [
+      "OllyDbg",
+      "WinDbg",
+      "assembler level analysis",
+      "binary code debugger",
+      "PEID",
+      "32-bit debugger"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": []
+  },
+  "seconds": 23.1
+}

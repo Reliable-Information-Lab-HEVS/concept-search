@@ -1,0 +1,33 @@
+{
+  "topic": 30,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"satellite security\"\nKnown variants of the seed (already searched): \"Satellitensicherheit\", \"sécurité des satellites\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nnigeria, downloading, exploitation weaknesses, exploiting, bake, possible probable, weaknesses hackers, hackers possible, malik, girls\n\n8 example paragraphs from the cluster (15 paragraphs in total, from 9 documents):\n[1] (en) This modular mashup of the guts of some future satellite – well, the unclassified bits anyway – features increasingly realistic targets for the security community to poke at. In years past, the big space companies were very interested in locking down everything in their spaceborne black boxes. Not here at DEF CON.\n[2] (en) An exploitation of these satellite weaknesses by hackers is not only possible, it’s probable. Overlooked flaws during the manufacture and construction of satellites has opened the door for satellite hacking, and the world is playing catch up to deal with the risks.\n[3] (en) However, this work is progressing slowly and not all satellite orbits are declared prior to launch.\n[4] (en) \"There's no dark magic in exploiting a satellite. It's just a matter of downloading a couple of open source or freely available tools, and plugging all the equipment together to face it at a satellite.\"\n[5] (en) In April 2014, Nigeria’s satellite security capacity was tested when 276 students were kidnapped in Chibok, a community in Borno state, Northeast Nigeria. Nigerian satellites were deployed to help locate the kidnapped girls. Nigeria used its Sat-X and Sat-2 to monitor the movements of the schoolgirls and the Boko Haram terrorists who kidnapped them. The attempts to recover the girls would, however, face a hindrance because the satellites (Sat-2 and Sat-X) only have a 2.5-metre resolution and were “static.”\n[6] (en) But while Malik sees improvements with satellite security, he also believes the threat is increasing as well. With the advent of cheap, small CubeSat satellites, more craft are going into orbit. This, Malik says, just increases the attack surface, giving more opportunities for the bad guys. And while the tools necessary for attacking a satellite have traditionally been too large and expensive for anyone other than governments, that too is changing.\n[7] (en) The Chaos Computer Club took this as a challenge and found that with $70 worth of hardware they could intercept between 35 and 50 per cent of Iridium signals. The satellite's security has since been upgraded.\n[8] (en) This strategy may have worked reasonably well back when satellites were made up of highly technical, bespoke components. Nowadays, because they’re composed of more ordinary parts, it’s far easier for anyone from the outside to break this seal of obscurity.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"satellite security\" itself or its known variants (\"Satellitensicherheit\", \"sécurité des satellites\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Satellite Security Vulnerabilities\",\n  \"description\": \"The cluster discusses security weaknesses in satellites, hacking methods, and real-world applications like satellite use in rescue operations.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"satellite hacking vulnerabilities\",\n    \"Boko Haram satellite tracking\",\n    \"Sat-X satellite\",\n    \"CubeSat security threats\",\n    \"satellite security exploits\",\n    \"Nigeria satellite security\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 105,
+    "prompt_tokens": 962,
+    "total_tokens": 1067,
+    "prompt_tokens_details": {
+      "cached_tokens": 118
+    }
+  },
+  "parsed": {
+    "label": "Satellite Security Vulnerabilities",
+    "description": "The cluster discusses security weaknesses in satellites, hacking methods, and real-world applications like satellite use in rescue operations.",
+    "is_noise": false,
+    "search_terms": [
+      "satellite hacking vulnerabilities",
+      "Boko Haram satellite tracking",
+      "Sat-X satellite",
+      "CubeSat security threats"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "satellite security exploits",
+      "Nigeria satellite security"
+    ]
+  },
+  "seconds": 19.2
+}

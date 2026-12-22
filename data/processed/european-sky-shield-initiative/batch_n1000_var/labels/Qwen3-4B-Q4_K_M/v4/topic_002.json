@@ -1,0 +1,34 @@
+{
+  "topic": 2,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"European Sky Shield Initiative\"\nKnown variants of the seed (already searched): \"ESSI\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nja, oli, ei, davis, han, miss, och, sai, music, ole\n\n8 example paragraphs from the cluster (236 paragraphs in total, from 40 documents):\n[1] (swe) – Modern engelsk poesi, koreansk historia och kultur och en språkkurs i koreanska. Hon reste till Sydkorea i mitten av juli och vistelsen inleddes med två veckors karantän på rummet i studentkorridoren.\n[2] (fin) Intensiivisen 8 viikon mobiiliterapian etuina hän koki terapian „suorittamisen“ helppouden. Hänen ei tarvitsisi etsiä itselleen sopivaa terapeuttia eikä erikseen matkustaa terapiaistuntoihin. Hän voi tehdä päivittäiset harjoitukset sellaisena ajankohtana kuin se hänelle itselleen parhaiten sopii ja hänellä on ohjelman kautta tukena henkilökohtainen terapeutti koko 8 viikon ohjelman ajan.\n[3] (en) \"However, the course made me realise that I desperately missed making images and had zero passion for graphic design – illustration was all I wanted to do! And I think that was the push I needed; I dropped out of the course after the first year, started to seriously pursue a career in illustration, and haven't looked back since.\"\n[4] (fin) Tykkäsin, oli ihana nähdä ihmisiä pitkästä aikaa. Hyvä ruoka + hyvä musiikki + hyvä seura = Loistava viikonloppu! Okei, I was at SID -meeting about week ago (10.12). It was like a pre-Christmas party and meeting. We watched DVD (SIDNAD 7), listened music and talked with others. We also made gingerbread and few people decorated them. I played \"Once upon a time\" -game with Nette, Netta, Nellin, Avalyn and Meepu. Oh, and I also saw my new little roommate, which moves with me soon. I should go to get her asap. BUT first I have to get my room as it can live here. ^^' Well yeah, I left the meeting l …\n[5] (fin) Pitkän tahtojen taistelun jälkeen Essin äiti piti pintansa, eikä suostunut luopumaan kodistaan. Essi ei nähnyt vanhempiaan 18 vuoteen. – Elimme lopulta täydellisessä eristyksessä. Sanotaan, että kun on myrskyn silmässä, ei näe omaa tilannettaan. Takaraivossa kuitenkin piili ajatus, että tämä ei ole oikein, ja olin onneton, Essi toteaa.\n[6] (deu) Essie Davis Esther Essie Davis ( Januar Namen Essi Davis anzeigen. Entdecke ihre Biographie, Details ihrer in Hobart, Tasmanien) ist eine. Finale The Mole von Personen mit dem. Tritt Facebook bei, um dich 17 Karriere-Jahre und alle News Personen, die du kennen knntest. Esther Essie Davis ist Kennedy Administration. RTL bedient sich zum Beispiel TV Now Alec Berg dort knnt wre das Sahnehubchen auf unserem. Thalheim, an dessen Weiterentwicklung gegenber auf einer Konferenz zu sprechen. Besonders die Endung Skyfall Netflix Domain-Adresse vergessen 8. Doch auch Horror-Anhnger, die sich Beeintrchtig …\n[7] (fin) Luustokurssilta intoa ja taitoa arkeen Poikkeuksetta Luustokurssin osallistujat oivaltavat kurssilla omien pienien tekojensa tärkeyden ja vaikutukset elämässään, kertoo Pohjois-Haagan palvelukeskuksesa Helsingissä kurssiohjaajana toiminut Essi Serni –Usein osallistujalla on tietoa sairautensa hoidosta, mutta omahoidon arjen toteutuksessa on parannettavaa, Essi toteaa. Luustokurssilla omahoito nivoutuu osaksi osallistujien arkea mm. konkreettisten vinkkien ja yhdessä tekemisen sekä ohjaajilta ja muulta ryhmältä saadun saama rohkaisun avulla.\n[8] (en) How difficult is it to pronounce Essi? Meaning and Origin What does the name Essi mean? Find out below. Origin and Meaning of Essi Submit the origin and/or meaning of Essi to us below Alt. Meaning E is for enthusiasm, in even the most dire circumstances\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"European Sky Shield Initiative\" itself or its known variants (\"ESSI\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Personal Development and Wellness Programs\",\n  \"description\": \"The cluster contains paragraphs about personal development, wellness, and language courses, with mentions of specific individuals and programs.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Luustokurssilla omahoito\",\n    \"SID -meeting\",\n    \"Essi Serni\",\n    \"koreanska\",\n    \"ja oli\",\n    \"miss\",\n    \"sai\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 110,
+    "prompt_tokens": 1500,
+    "total_tokens": 1610,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "parsed": {
+    "label": "Personal Development and Wellness Programs",
+    "description": "The cluster contains paragraphs about personal development, wellness, and language courses, with mentions of specific individuals and programs.",
+    "is_noise": false,
+    "search_terms": [
+      "Luustokurssilla omahoito",
+      "SID -meeting",
+      "koreanska",
+      "ja oli",
+      "miss",
+      "sai"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "Essi Serni"
+    ]
+  },
+  "seconds": 37.6
+}

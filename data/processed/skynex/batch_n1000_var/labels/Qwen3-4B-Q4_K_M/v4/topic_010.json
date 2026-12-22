@@ -1,0 +1,33 @@
+{
+  "topic": 10,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"Skynex\"\nKnown variants of the seed (already searched): \"Oerlikon Skynex\", \"Rheinmetall Air Defence\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nha, ucraina, difesa, nel, sistemi, armi, nella, difesa aerea, produzione, gia\n\n8 example paragraphs from the cluster (62 paragraphs in total, from 17 documents):\n[1] (ita) I sistemi possono essere trasportati a destinazione su rimorchi e hanno un equipaggio di tre persone. Gli operatori studiano i dati di telecamere e veicoli aerei senza equipaggio, ricevendo video utilizzando il sistema di comunicazione satellitare globale Starlink e le comunicazioni mobili nella banda 4G. Per il funzionamento autonomo del complesso è stato inoltre dotato di pannelli solari.\n[2] (ita) Tuttavia, il primo ministro ucraino Denis Schmihal ha dichiarato questa settimana sul social media Telegram che il sistema antiaereo ha raggiunto il Paese devastato dalla guerra. \"Queste batterie - scritto - sono già in uso in Ucraina\".\n[3] (ita) I sistemi di difesa contraerea in questione vengono fabbricati sul sito dell'azienda a Roma, da dove poi verranno consegnati direttamente agli ucraini. Come noto, la Svizzera proibisce l'esportazione di materiale bellico in direzione di Kiev, ma non il trasferimento di know-how ad altri Paesi, come specifica l'articolo 7 dell'ordinanza in materia.\n[4] (ita) La spagnola Rheinmetall Expal Munitions produrrà proiettili che dovrebbero essere consegnati entro il 2025. In Ucraina sono già in corso lavori di manutenzione e riparazione su attrezzature militari. Nella seconda fase si prevede di produrre veicoli blindati in Ucraina. Stiamo parlando, ad esempio, dei veicoli corazzati da trasporto truppa Fuchs/Fox, dei veicoli da combattimento della fanteria Lynx e dei carri armati principali Panther.\n[5] (ita) Il produttore di armi tedesco Rheinmetall ha rilevato la fabbrica di Oerlikon nel 1999 e tutt'ora la Rheinmetall Air Defence ha sede a Zurigo. Il 9 dicembre, la società ha rilasciato un comunicato stampa relativo alla consegna dei sistemi di difesa aerea Skynex «a un cliente internazionale». Un affare da 182 milioni di euro nel quale è stata anche firmata una lettera d'intenti per l'acquisto di camion per un valore di 12 milioni di euro. All'epoca l'azienda non aveva rivelato che l'acquirente fosse l'Ucraina.\n[6] (ita) Si chiama Skynex il sistema di difesa aereo prodotto dall'azienda tedesca Rheinmetall (la stessa dei Leopard 1 e 2) che andrà a supportare le forze ucraine entro la fine dell'anno, anche se secondo alcuni la commessa è già arrivata a destinazione. Progettato in Svizzera sede dell'azienda Oerlikon ora rilevata da Rheinmetall, Skynex ha la particolarità di essere prodotto in Italia, all'interno di uno stabilimento romano della cosiddetta “Tiburtina Valley”.\n[7] (ita) Secondo quanto riporta il \"Sonntagszeitung\" questi cannoni saranno presto utilizzati in Ucraina. Un portavoce di Rheinmetall ha confermato che l'azienda consegnerà due sistemi Skynex all'Ucraina entro la fine dell'anno. \"I sistemi saranno prodotti e consegnati dal sito italiano di Roma\", ha dichiarato.\n[8] (ita) Martedì 20 Febbraio 2024 11:38:48 36 sistemi di artiglieria PzH 2000, RCH 155, 100 missili per IRIS-T e 2 sistemi antiaerei Skynex: La Germania ha rivelato i dettagli di un nuovo pacchetto di aiuti militari da 1,1 miliardi di euro per l'AFU.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"Skynex\" itself or its known variants (\"Oerlikon Skynex\", \"Rheinmetall Air Defence\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Skynex military systems in Ukraine\",\n  \"description\": \"The cluster discusses the deployment and production of Skynex air defense systems in Ukraine, focusing on their transportation, use, and production locations.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Rheinmetall air defense systems in Ukraine\",\n    \"Oerlikon Skynex production in Rome\",\n    \"Skynex anti-aircraft systems Ukraine\",\n    \"Tiburtina Valley Skynex\",\n    \"Rheinmetall anti-aircraft systems\",\n    \"Ukrainian military equipment procurement\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 141,
+    "prompt_tokens": 1420,
+    "total_tokens": 1561,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "parsed": {
+    "label": "Skynex military systems in Ukraine",
+    "description": "The cluster discusses the deployment and production of Skynex air defense systems in Ukraine, focusing on their transportation, use, and production locations.",
+    "is_noise": false,
+    "search_terms": [
+      "Rheinmetall air defense systems in Ukraine",
+      "Rheinmetall anti-aircraft systems",
+      "Ukrainian military equipment procurement"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "Oerlikon Skynex production in Rome",
+      "Skynex anti-aircraft systems Ukraine",
+      "Tiburtina Valley Skynex"
+    ]
+  },
+  "seconds": 43.6
+}

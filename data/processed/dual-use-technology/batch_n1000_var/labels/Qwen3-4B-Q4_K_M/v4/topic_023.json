@@ -1,0 +1,35 @@
+{
+  "topic": 23,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"dual-use technology\"\nKnown variants of the seed (already searched): \"Dual-Use\", \"Exportkontrolle\", \"double usage\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nethics, engineering ethics, science engineering, bioethics, downloads, journal, engineering, slide, kuhlau, evers\n\n8 example paragraphs from the cluster (36 paragraphs in total, from 13 documents):\n[1] (en) Ezekiel J. Emanuel (ed.) (2003). Ethical and Regulatory Aspects of Clinical Research: Readings and Commentary. Johns Hopkins University Press. Solomon R. Benatar (2008). Epilogue: Master of Health Science (Mhsc) in Bioethics, International Stream at the University of Toronto Joint Centre for Bioethics. [REVIEW] Journal of Academic Ethics 6 (4):311-313.\n[2] (en) Dannie Di Tillio-Gonzalez Ruth L. Fischbach (2008). Harmonizing Regulations for Biomedical Research: A Critical Analysis of the Us and Venezuelan Systems. Developing World Bioethics 8 (3):167-177. Annette Rid & David Wendler (2011). A Framework for Risk-Benefit Evaluations in Biomedical Research. Kennedy Institute of Ethics Journal 21 (2):141-179.\n[3] (en) Lawrence J. Rhoades (2002). Beyond Conflict of Interest: The Responsible Conduct of Research. Science and Engineering Ethics 8 (3):459-468. Nancy L. Jones (2007). A Code of Ethics for the Life Sciences. Science and Engineering Ethics 13 (1):25-43.\n[4] (en) Phil Macnaghten (2010). Engaging Narratives and the Limits of Lay Ethics: Introduction. Nanoethics 4 (2):133-140. Alfred Nordmann & Phil Macnaghten (2010). Engaging Narratives and the Limits of Lay Ethics: Introduction. Nanoethics 4 (2):133-140.\n[5] (fra) 24 Ehni, H-J. (2008). Dual Use and the Ethical Responsibility of Scientists Archivum Immunologiae et Therapiae Experimentalis 56(3) Available from (Slide 13) Kuhlau, F., Hoglund, A., Evers, K., and Eriksson, S. (2009) A Precautionary Principle for Dual Use Research in the Life Sciences, Bioethics, [Early View] Available from (Slide 14) Somerville, M. A., and Atlas, R. A. (2005) Ethics: A Weapon to Counter Bioterrorism, Science 307(5717) Available from (Slide 17) Journal Editors and Authors Group. (2003) Uncensored Exchange of Scientific Results, PNAS 100(4) Available from\n[6] (en) Marek Czarkowski (2010). The Dilemma of Dual Use Biological Research: Polish Perspective. Science and Engineering Ethics 16 (1):99-110. Added to index2009-01-28 Total downloads12 ( #101,444 of 754,609 ) Recent downloads (6 months)0 How can I increase my downloads?\n[7] (en) Brendan O.’Dwyer & Grainne Madden (2006). Ethical Codes of Conduct in Irish Companies: A Survey of Code Content and Enforcement Procedures. [REVIEW] Journal of Business Ethics 63 (3):217 - 236. Louise Bezuidenhout (2013). Data Sharing and Dual-Use Issues. Science and Engineering Ethics 19 (1):83-92.\n[8] (en) Two papers published last year offer insight into how bioethicists would approach dual-use life science research. Hans-Jörg Ehni of the Institute of Ethics and History of Medicine at the University of Tübingen in Germany wrote \"Dual-Use and the Ethical Responsibility of Scientists\" and Frida Kuhlau and colleagues at the Centre for Research Ethics and Bioethics at Uppsala University in Sweden published \"Taking Due Care: Moral Obligations in Dual-Use Research.\"\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"dual-use technology\" itself or its known variants (\"Dual-Use\", \"Exportkontrolle\", \"double usage\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Bioethics and Dual-Use Research\",\n  \"description\": \"The cluster focuses on ethical considerations and regulations surrounding dual-use research in science and engineering, particularly in life sciences.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"bioethics in life sciences\",\n    \"dual-use research regulations\",\n    \"ethics of biotechnology\",\n    \"science and engineering ethics\",\n    \"precautionary principle dual use\",\n    \"Frida Kuhlau research ethics\",\n    \"Dual Use and the Ethical Responsibility of Scientists\",\n    \"Taking Due Care: Moral Obligations in Dual-Use Research\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 147,
+    "prompt_tokens": 1335,
+    "total_tokens": 1482,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "parsed": {
+    "label": "Bioethics and Dual-Use Research",
+    "description": "The cluster focuses on ethical considerations and regulations surrounding dual-use research in science and engineering, particularly in life sciences.",
+    "is_noise": false,
+    "search_terms": [
+      "bioethics in life sciences",
+      "ethics of biotechnology",
+      "science and engineering ethics",
+      "Frida Kuhlau research ethics"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "dual-use research regulations",
+      "precautionary principle dual use",
+      "Dual Use and the Ethical Responsibility of Scientists",
+      "Taking Due Care: Moral Obligations in Dual-Use Research"
+    ]
+  },
+  "seconds": 29.5
+}

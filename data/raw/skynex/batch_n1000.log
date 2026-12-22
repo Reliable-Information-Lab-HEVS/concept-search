@@ -1,0 +1,13 @@
+2026-12-11 22:54:31,574 INFO query='Skynex' mode=all languages=all excluded datasets=['stackv2-edu', 'starcoder', 'starcoder-extras']: 1813 matching documents (exact count)
+2026-12-11 22:54:31,578 INFO reachable ranks 1..1813; page size 100; 10 main sample positions
+2026-12-11 22:54:32,772 INFO page 0 (ranks 1-100): 100 hits, 100 new -> 100/1000 docs
+2026-12-11 22:54:35,056 INFO page 1 (ranks 101-200): 100 hits, 100 new -> 200/1000 docs
+2026-12-11 22:54:37,405 INFO page 3 (ranks 301-400): 100 hits, 100 new -> 300/1000 docs
+2026-12-11 22:54:39,600 INFO page 5 (ranks 501-600): 100 hits, 100 new -> 400/1000 docs
+2026-12-11 22:54:41,906 INFO page 7 (ranks 701-800): 100 hits, 100 new -> 500/1000 docs
+2026-12-11 22:54:44,066 INFO page 9 (ranks 901-1000): 100 hits, 100 new -> 600/1000 docs
+2026-12-11 22:54:46,155 INFO page 11 (ranks 1101-1200): 100 hits, 100 new -> 700/1000 docs
+2026-12-11 22:54:48,452 INFO page 13 (ranks 1301-1400): 100 hits, 100 new -> 800/1000 docs
+2026-12-11 22:54:51,324 INFO page 15 (ranks 1501-1600): 100 hits, 100 new -> 900/1000 docs
+2026-12-11 22:54:57,527 INFO page 17 (ranks 1701-1800): 100 hits, 100 new -> 1000/1000 docs
+2026-12-11 22:54:58,558 INFO run batch_n1000 done: 1000 docs saved to data/raw/skynex/batch_n1000.jsonl.gz

@@ -1,0 +1,33 @@
+{
+  "topic": 8,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"FPV drone\"\nKnown variants of the seed (already searched): \"FPV-Drohne\", \"drone FPV\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\navata, dji avata, cinewhoop, freestyle dji, cinewhoops, guards, freestyle, avata cinewhoop, tumbling, avata dji\n\n8 example paragraphs from the cluster (139 paragraphs in total, from 40 documents):\n[1] (en) The drone can also be effective for bombing lightly armoured vehicles. The drone is equipped with an additional downward-facing targeting camera, so it does not need to hover over trenches. The drone drops bombs on the move. This increases the survivability of drones, since one can shoot down a hovering drone with the help of small arms.\n[2] (en) - Lightweight and Compact: Cinewhoops are designed to be lightweight and compact, allowing them to navigate through tight spaces and perform precise maneuvers. - Customization: Many cinewhoops are highly customizable, enabling pilots to tailor their drones to specific shooting requirements.\n[3] (en) - It is difficult to maintain the stability of DJI Avata when flying fast because of the frame structure. - Reaching high speeds may induce shakes and losing stability on sudden turns. - Please recall that the DJI Avata was created for slow and smooth flights, including indoor flights, and flying the drone at high speeds is precisely the opposite of the drone’s core designation. - To fly acro and do freestyle with the DJI Avata may not be as smooth as other drones, such as DJI FPV, because of the cinewhoop frame, especially if flying fast.\n[4] (en) Many new pilots are utilizing this drone to apply freestyle. However there are some disadvantages if you wish to do it with the Avata. Firstly, the DJI Avata is a cinewhoop and has duct guards. It gained’t have the most effective controls, can’t take sharp turns, and the motors are weak.\n[5] (en) Another option is Uncrashed, however if you desire a complimentary simulator, the FPV SkyDive is likewise a wonderful option. What occurs if you crash your FPV drone when freestyle? The Majority Of the FPV freestyle and racing drones have robust carbon fiber bodies which must endure most sorts of effect.\n[6] (en) - The stock motors are relatively weak compared to many FPV drones. - It is quite pricey as a kit. Size, Weight, and Flight Speed As an overview, the DJI FPV drone is larger and heavier but can reach much higher flight speeds than DJI Avata.\n[7] (en) Hence Avata’s accurate note of being an FPV drone is not only in flying manually with the goggles but with zero restrictions and benefiting from the telemetric sensors, GPS and return to home, safety features, and long battery life.\n[8] (en) If you’re new to FPV and also you wish to freestyle, there are higher selections than shopping for the DJI Avata or DJI FPV drones. With the DJI Avata, you’ll be able to freestyle in acro mode, and the drone is kind of proof against crashes.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"FPV drone\" itself or its known variants (\"FPV-Drohne\", \"drone FPV\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"FPV Drone Freestyle and Performance\",\n  \"description\": \"The cluster discusses FPV drones, focusing on freestyle flying, performance limitations, and technical aspects of specific models like DJI Avata and Cinewhoops.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"DJI Avata freestyle\",\n    \"Cinewhoop performance\",\n    \"FPV drone stability\",\n    \"Avata cinewhoop\",\n    \"DJi Avata limitations\",\n    \"FPV drone freestyle\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 126,
+    "prompt_tokens": 1053,
+    "total_tokens": 1179,
+    "prompt_tokens_details": {
+      "cached_tokens": 116
+    }
+  },
+  "parsed": {
+    "label": "FPV Drone Freestyle and Performance",
+    "description": "The cluster discusses FPV drones, focusing on freestyle flying, performance limitations, and technical aspects of specific models like DJI Avata and Cinewhoops.",
+    "is_noise": false,
+    "search_terms": [
+      "DJI Avata freestyle",
+      "Cinewhoop performance",
+      "Avata cinewhoop",
+      "DJi Avata limitations"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "FPV drone stability",
+      "FPV drone freestyle"
+    ]
+  },
+  "seconds": 21.1
+}

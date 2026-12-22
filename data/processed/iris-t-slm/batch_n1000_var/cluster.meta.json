@@ -1,0 +1,55 @@
+{
+  "query": "IRIS-T SLM",
+  "n_paragraphs": 4964,
+  "n_topics": 16,
+  "outlier_share": 0.212,
+  "outlier_share_keyword": 0.213,
+  "outlier_share_neighbor": 0.21,
+  "params": {
+    "umap": {
+      "n_neighbors": 15,
+      "n_components": 5,
+      "min_dist": 0.0,
+      "metric": "cosine",
+      "random_state": 42
+    },
+    "hdbscan": {
+      "min_cluster_size": 49,
+      "min_samples": null
+    },
+    "attempts": [
+      {
+        "min_cluster_size": 49,
+        "n_topics": 16,
+        "largest_share": 0.219
+      }
+    ],
+    "vectorizer": {
+      "ngram_range": [
+        1,
+        2
+      ],
+      "min_df": 2
+    },
+    "removed_keyword_words": [
+      "iris",
+      "irises",
+      "iriss",
+      "luftverteidigung",
+      "luftverteidigunges",
+      "luftverteidigungs",
+      "mittlerer",
+      "mittlereres",
+      "mittlerers",
+      "reichweite",
+      "reichweitees",
+      "reichweites",
+      "slm",
+      "slmes",
+      "slms",
+      "t",
+      "tes",
+      "ts"
+    ]
+  }
+}

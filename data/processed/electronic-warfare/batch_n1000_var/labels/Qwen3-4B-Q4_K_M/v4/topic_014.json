@@ -1,0 +1,34 @@
+{
+  "topic": 14,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"electronic warfare\"\nKnown variants of the seed (already searched): \"elektronische Kriegsführung\", \"guerre électronique\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nnorthrop, grumman, northrop grumman, apr, ac mc, ac, apr radar, radar warning, mc, warning receiver\n\n8 example paragraphs from the cluster (58 paragraphs in total, from 16 documents):\n[1] (en) Versions of APR-39 systems have been installed on more than 7,000 domestic and international aircraft, including military aircraft, but occasionally undergo improvements. In 2012, for example, the Naval Air Systems Command awarded Northrop a $6.7 million contract to upgrade the Navy’s AN/APR-39 receivers, improving their digital signal processing ability.\n[2] (en) The Northrop Grumman’s technology enables simultaneous operation of multiple critical functions reducing size, weight and power requirements on the fighter jet. Such functions include Identification Friend or Foe (IFF), automatic acquisition of fly-to points, and voice and data communications such as the Multifunction Advanced Data Link (MADL).\n[3] (en) Northrop Grumman is a leading global security company providing innovative systems, products, and solutions in autonomous systems, cyber, C4ISR, strike, and logistics and modernization to customers worldwide.\n[4] (en) Since the introduction of Northrop Grumman's AN/SLQ-32(V)1 in 1974, the company has been a leader in surface Navy electronic warfare and has been involved in every version upgrade. This latest contract award enables Northrop Grumman, serving as prime integrator, to utilize its expertise in electronic warfare and active electronically scanned array (AESA) technology.\n[5] (en) Staying ahead in this era calls for a new generation of capabilities. Northrop Grumman’s expertise in electronic warfare, cyber and electromagnetic maneuver warfare spans all domains – land, sea, air, space, cyberspace and the electromagnetic spectrum. Northrop Grumman’s multispectral, multifunction systems give warfighters superiority across the spectrum and allow for faster, more informed decisions.\n[6] (en) Northrop Grumman is driving the vision for a less expensive torpedo design that's also light enough to be carried on new generations of smaller delivery platforms. The AN/ALQ-257 Integrated Viper Electronic Warfare Suite (IVEWS) is designed to give F-16 electronic warfare (EW) capabilities on a par with fifth-generation aircraft, significantly enhancing survivability for operations in contested and congested electromagnetic spectrum environments.\n[7] (en) Northrop Grumman is providing a generational leap in capability to keep warfighters safe as radio frequency threats become more lethal and widely proliferated. The need to maintain spectrum control and access to airspace is critical, and the company’s advanced, digital electronic warfare architecture is ready to meet the challenges ahead.\n[8] (en) Northrop Grumman has been selected to provide electronic warfare mission equipment for the AC-130J and MC-130J Radio Frequency Countermeasure (RFCM) programme. The programme is led by Sierra Nevada Corporation (SNC), which was selected by the US Special Operations Command (USSOCOM) for the programme earlier this month.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"electronic warfare\" itself or its known variants (\"elektronische Kriegsführung\", \"guerre électronique\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Electronic Warfare Systems and Solutions\",\n  \"description\": \"The cluster focuses on Northrop Grumman's electronic warfare technologies, systems, and programs for military applications.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"AN/APR-39\",\n    \"AN/SLQ-32(V)1\",\n    \"AN/ALQ-257\",\n    \"AC-130J\",\n    \"MC-130J\",\n    \"Multifunction Advanced Data Link (MADL)\",\n    \"active electronically scanned array (AESA)\",\n    \"Radio Frequency Countermeasure (RFCM)\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 147,
+    "prompt_tokens": 1070,
+    "total_tokens": 1217,
+    "prompt_tokens_details": {
+      "cached_tokens": 119
+    }
+  },
+  "parsed": {
+    "label": "Electronic Warfare Systems and Solutions",
+    "description": "The cluster focuses on Northrop Grumman's electronic warfare technologies, systems, and programs for military applications.",
+    "is_noise": false,
+    "search_terms": [
+      "AN/APR-39",
+      "AN/SLQ-32(V)1",
+      "AN/ALQ-257",
+      "AC-130J",
+      "MC-130J",
+      "Multifunction Advanced Data Link (MADL)",
+      "active electronically scanned array (AESA)",
+      "Radio Frequency Countermeasure (RFCM)"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": []
+  },
+  "seconds": 22.5
+}

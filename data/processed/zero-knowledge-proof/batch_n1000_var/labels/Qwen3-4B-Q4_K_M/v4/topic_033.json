@@ -1,0 +1,33 @@
+{
+  "topic": 33,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"zero-knowledge proof\"\nKnown variants of the seed (already searched): \"Zero-Knowledge-Beweis\", \"preuve à divulgation nulle\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nendgroup, begingroup, apr, sep, answer, jun, saying exists, transferable, zkpok, jan\n\n8 example paragraphs from the cluster (37 paragraphs in total, from 20 documents):\n[1] (en) • $\\begingroup$ Any generic mathematical functions (like one might encounter in $f$) are fine. I imagine a good solution might look something like \"Draw out the graph of computations done by $f$. Selectively reveal a value computed partway through the real computational graph, or a fake one.\" Some scheme like that. $\\endgroup$ – chausies Feb 19 at 17:41\n[2] (en) • $\\begingroup$ So, in a ZKPoK the common properties Completeness, Soundness and Zero-Knowledge are satisfies, while in a ZK only Completeness and Zero-Knowledge. Am I right? $\\endgroup$ – Bean Guy Sep 24, 2020 at 18:55\n[3] (en) You do potentially leak more info on the secret key to the world in the second case. • $\\begingroup$ In the zk section, if the prover has probability 1 of getting it right, given that he has the key. Why does he need to repeat it? $\\endgroup$ – WeCanBeFriends Jun 1 at 13:40\n[4] (en) • $\\begingroup$ So, in a ZKPoK the common properties Completeness, Soundness and Zero-Knowledge are satisfies, while in a ZK only Completeness and Zero-Knowledge. Am I right? $\\endgroup$ – Bean Guy Sep 24 '20 at 18:55\n[5] (en) Revealing $r$ does not endanger secrecy. This is not a zero-knowledge proof, but the knowledge revealed seems inessential. If you wanted a zero-knowledge proof, Alice could prove she decrypted the ciphertext correctly using a zero-knowledge proof of knowledge of a $n$th root of $c/g^m \\bmod n^2$. However, this seems unnecessary. • Do you have a source for the nth root ZKP? – Thomas Lieven Mar 19 '13 at 7:31\n[6] (en) • $\\begingroup$ As Alin and Geoffroy have stated this answer does not describe a Zero-Knowledge proof but just a proof of knowledge. See en.wikipedia.org/wiki/Zero-knowledge_proof $\\endgroup$ – A1m Mar 2 '18 at 18:36\n[7] (en) • $\\begingroup$ That is not true, zero-knowledge does not necessarily guarantees non-transferability, it's a different property. For example, publicly-verifiable non-interactive zero-knowledge proofs in the common reference string model are always transferable - but they can often be made non-transferable via appropriate techniques. Still, the protocol in the answer is not zero-knowledge, but for another reason: there is no way to simulate correct signing on arbitrary messages without the secret-key in general, hence zk cannot be proven. $\\endgroup$ – Geoffroy Couteau Jan 26 '18 at 9:10\n[8] (en) # Zero-knowledge proof of $\\beta\\eta$ equality Is there some way to give a zero-knowledge proof that two $$\\lambda$$-terms are convertible, i.e. equal modulo $$\\beta\\eta$$? A usual (and not zero-knowledge) proof that two terms are convertible is a path of terms between the two such that each step is either a single $$\\beta$$ reduction or a single $$\\eta$$ expansion, or the reverse of either one. Testing that two terms are convertible is only semi-decidable because no bound can be given a priori on the length of that path.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"zero-knowledge proof\" itself or its known variants (\"Zero-Knowledge-Beweis\", \"preuve à divulgation nulle\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Zero-Knowledge Proof Concepts\",\n  \"description\": \"The cluster discusses various aspects of zero-knowledge proofs, including their properties, applications, and related concepts like ZKPoK and transferability.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"zkpoK properties\",\n    \"transferable zero-knowledge proofs\",\n    \"zero-knowledge proof of knowledge\",\n    \"beta-eta equality proof\",\n    \"zero-knowledge proof of decryption\",\n    \"non-interactive zero-knowledge proofs\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 122,
+    "prompt_tokens": 1232,
+    "total_tokens": 1354,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "parsed": {
+    "label": "Zero-Knowledge Proof Concepts",
+    "description": "The cluster discusses various aspects of zero-knowledge proofs, including their properties, applications, and related concepts like ZKPoK and transferability.",
+    "is_noise": false,
+    "search_terms": [
+      "zkpoK properties",
+      "transferable zero-knowledge proofs",
+      "beta-eta equality proof",
+      "non-interactive zero-knowledge proofs"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "zero-knowledge proof of knowledge",
+      "zero-knowledge proof of decryption"
+    ]
+  },
+  "seconds": 26.5
+}

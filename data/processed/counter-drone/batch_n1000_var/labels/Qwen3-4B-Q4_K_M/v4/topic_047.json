@@ -1,0 +1,33 @@
+{
+  "topic": 47,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"counter-drone\"\nKnown variants of the seed (already searched): \"Drohnenabwehr\", \"lutte anti-drones\", \"C-UAS\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\ndrills, exercise, centcom, hope, exercises, alarabiya, erik, dpr people, publicized, replicate\n\n8 example paragraphs from the cluster (19 paragraphs in total, from 9 documents):\n[1] (en) Pattern of Sophisticated Incursions “The number of (unmanned aircraft systems) fluctuated and they ranged in size/configuration,” reported a spokesperson for US Air Forces in Europe, suggesting these weren’t isolated incidents but rather a series of coordinated flights.\n[2] (en) Emirati company officials told Defense News that the system was tested twice in the country and that each was a success. “The testing within UAE environment was conducted by UAE armed forces for radio frequency detection and jamming. These tests were successful, and the armed forces showed interest in the system,” an Emirati official said.\n[3] (en) Last week’s exercises were not highly publicized, but officials have said this was just the beginning of what they hope would be more in-depth and sophisticated drills. The focus was on small Unmanned Aircraft Systems (UAS), an official with knowledge of the exercise said.\n[4] (en) The main objective of the exercise is to strengthen the joint military capabilities of both nations in counter-terrorism operations, as outlined in Chapter VII of the United Nations Charter. The focus will be on operations in a desert environment.\n[5] (en) NCB busts pan-India drug network that used darknet, cryptocurrency; 6 held, largest haul in 2 decades US, Saudi Arabia complete counter-drone exercise in Riyadh's 'Red Sands' Riyadh: The US and Saudi Arabia have completed their first joint counter-drone exercise at a new military testing centre in Riyadh, according to the head of the United States Central Command (CENTCOM), as reported by AlArabiya.\n[6] (en) RIYADH – United States of America (US) and Arab Saudi completed their first joint counter-drone exercise last week. The drills took place at a new military testing center in Riyadh, the head of the United States Central Command (CENTCOM) said.\n[7] (en) Tactical drills to be rehearsed during the exercise included Joint Planning, Cordon and Search Operation, Fighting in Built Up Area, establishment of Mobile Vehicle Check Post, Counter Drone and Room Intervention, among others.\n[8] (en) For Taiwan, the report advises focusing on affordable drones, integrating drones with ground forces, improving training and cooperation, and developing robust counter-drone defenses. In a separate event, McConnell Air Force Base in Kansas hosted a live fire training exercise on June 18, 2024. The exercise, featuring firefighters from McConnell and the Eisenhower Airport Fire and Police Department, aimed to meet annual FAA requirements without necessitating out-of-state travel. This collaborative drill is crucial for maintaining readiness and safety protocols.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"counter-drone\" itself or its known variants (\"Drohnenabwehr\", \"lutte anti-drones\", \"C-UAS\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Counter-Drone Operations\",\n  \"description\": \"The cluster focuses on military exercises and operations involving the detection and neutralization of unmanned aerial vehicles (UAVs) in various international and regional contexts.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"joint counter-drone exercise\",\n    \"counter-drone drills\",\n    \"UN Charter counter-terrorism operations\",\n    \"UAE armed forces radio frequency detection\",\n    \"CENTCOM counter-drone training\",\n    \"Red Sands military testing centre\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 121,
+    "prompt_tokens": 1009,
+    "total_tokens": 1130,
+    "prompt_tokens_details": {
+      "cached_tokens": 122
+    }
+  },
+  "parsed": {
+    "label": "Counter-Drone Operations",
+    "description": "The cluster focuses on military exercises and operations involving the detection and neutralization of unmanned aerial vehicles (UAVs) in various international and regional contexts.",
+    "is_noise": false,
+    "search_terms": [
+      "UN Charter counter-terrorism operations",
+      "UAE armed forces radio frequency detection",
+      "Red Sands military testing centre"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "joint counter-drone exercise",
+      "counter-drone drills",
+      "CENTCOM counter-drone training"
+    ]
+  },
+  "seconds": 26.4
+}

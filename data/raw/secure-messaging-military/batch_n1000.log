@@ -1,0 +1,4 @@
+2026-12-11 23:10:11,206 INFO query='secure messaging military' mode=phrase languages=all excluded datasets=['stackv2-edu', 'starcoder', 'starcoder-extras']: 9 matching documents (exact count)
+2026-12-11 23:10:11,208 INFO reachable ranks 1..9; page size 9; 1 main sample positions
+2026-12-11 23:10:13,242 INFO page 0 (ranks 1-9): 9 hits, 9 new -> 9/1000 docs
+2026-12-11 23:10:14,265 INFO run batch_n1000 done: 9 docs saved to data/raw/secure-messaging-military/batch_n1000.jsonl.gz

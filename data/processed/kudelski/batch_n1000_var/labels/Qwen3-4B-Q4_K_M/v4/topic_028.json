@@ -1,0 +1,32 @@
+{
+  "topic": 28,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"Kudelski\"\nKnown variants of the seed (already searched): \"Kudelski Security\", \"Nagra\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\ninte, det inte, ty, panstwo, pani, swedish, pan, framsteg, einigen, att det\n\n8 example paragraphs from the cluster (52 paragraphs in total, from 10 documents):\n[1] (it) it: Concordo che il patto di stabilità e crescita è ancora in vigore, e la prima cosa che il commissario deve fare è dirci cosa intende con \"allontanarci dal valore di riferimento”: significa allontanarci di pochi centesimi, di pochi decimi o di pochi punti?\n[2] (deu) Die Ausgangssprache, in der der Originaltext veröffentlicht wird, ist die offizielle und autorisierte Version. Übersetzungen werden zur besseren Verständigung mitgeliefert. Nur die Sprachversion, die im Original veröffentlicht wurde, ist rechtsgültig. Gleichen Sie deshalb Übersetzungen mit der originalen Sprachversion der Veröffentlichung ab.\n[3] (deu) Für jedes Gesuch wurde und wird ein eigenes Bewilligungsverfahren durchgeführt. Die Dauer des Verfahrens hängt unter anderem von der Anzahl der Einsprachen, der vorgebrachten Begründungen und den damit verbundenen Abklärungen ab.\n[4] (swe) SwedishVårt fördömande av terrorismen måste vara globalt och inte medge några undantag. Our condemnation of terrorism must be global and there should be no exception. SwedishUnionen får inte ge några handelsförmåner till produkter från dessa bosättningar.\n[5] (swe) SwedishDå det inte finns någon källskatt har vi inte heller några indrivningsmöjligheter. Da die Quellensteuer nicht besteht, gibt es auch keine Beitreibungsmöglichkeiten. SwedishSedan några år tillbaka har de i någon mån vänt sig från det här transportmedlet.\n[6] (it) sv: Jag kan inte godkänna de återstående ändringsförslagen av olika anledningar: Några för att de inte överensstämmer med de rättsliga kraven; några för att de rör frågor som ligger utanför ramen för det beslut som fastslog programmet; och några för att de skulle göra meddelandet otydligt.\n[7] (swe) SwedishDet skulle jag inte ha några invändningar mot om märkningarna skulle bli bättre. I would not mind that if the markings were better, but in my opinion they are not. SwedishDet tas också helt riktigt upp att några ledamöter också uttryckte sitt ogillande.\n[8] (pol) Imperativ Imperativ (ty) nagra j ! niech (Pan/Pani) nagra ! (my) nagra jmy ! (wy) nagra jcie ! niech (Państwo) nagra ją ! Unpersönliche Formen Unpersönliche Vergangenheit Verbalnomen nagra no nagra nie Partizip Präsens Aktiv Partizip der Gleichzeitigkeit nagra jący nagra jąc Partizip Präteritum Passiv Partizip der Vorzeitigkeit nagra ny – nagra ni\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"Kudelski\" itself or its known variants (\"Kudelski Security\", \"Nagra\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"European Union Security and Legal Documents\",\n  \"description\": \"The cluster contains legal and official documents related to European Union security policies, legal procedures, and multilingual translations.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Swedish condemnation of terrorism\",\n    \"German official translation rules\",\n    \"Polish imperative verbs\",\n    \"European Union legal procedures\",\n    \"Swedish tax and collection terms\",\n    \"Italian legal disapproval phrases\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 110,
+    "prompt_tokens": 1147,
+    "total_tokens": 1257,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "parsed": {
+    "label": "European Union Security and Legal Documents",
+    "description": "The cluster contains legal and official documents related to European Union security policies, legal procedures, and multilingual translations.",
+    "is_noise": false,
+    "search_terms": [
+      "Swedish condemnation of terrorism",
+      "German official translation rules",
+      "Polish imperative verbs",
+      "European Union legal procedures",
+      "Swedish tax and collection terms",
+      "Italian legal disapproval phrases"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": []
+  },
+  "seconds": 23.6
+}

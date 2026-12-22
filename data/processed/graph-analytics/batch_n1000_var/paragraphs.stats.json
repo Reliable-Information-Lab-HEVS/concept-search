@@ -1,0 +1,48 @@
+{
+  "input": [
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/graph-analytics/batch_n1000.jsonl.gz",
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/graphanalyse/batch_n200.jsonl.gz",
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/knowledge-graph-intelligence/batch_n200.jsonl.gz"
+  ],
+  "query": "graph analytics",
+  "variants": [
+    "Graphanalyse",
+    "knowledge graph intelligence"
+  ],
+  "keyword_regex": "(?<!\\w)graph\\W+analytics(?:s|es)?(?!\\w)|(?<!\\w)graphanalyse(?:s|es)?(?!\\w)|(?<!\\w)knowledge\\W+graph\\W+intelligence(?:s|es)?(?!\\w)",
+  "docs": 1095,
+  "docs_per_query": {
+    "graph analytics": 1000,
+    "Graphanalyse": 74,
+    "knowledge graph intelligence": 21
+  },
+  "docs_without_keyword_in_text": 5,
+  "paragraphs_split": 13276,
+  "paragraphs_junk": 76,
+  "paragraphs_selected": 6347,
+  "duplicates_dropped": 1310,
+  "paragraphs_saved": 5037,
+  "role_counts": {
+    "keyword": 2827,
+    "neighbor": 2210
+  },
+  "median_chars": 361,
+  "max_chars": 1499,
+  "languages": {
+    "en": 4804,
+    "deu": 184,
+    "por": 23,
+    "arb": 15,
+    "spa": 5,
+    "ell": 3,
+    "fra": 2,
+    "jpn": 1
+  },
+  "params": {
+    "MIN_CHARS": 200,
+    "MAX_CHARS": 1500,
+    "MIN_KEEP": 40,
+    "MIN_ALPHA": 0.5,
+    "neighbors": 1
+  }
+}

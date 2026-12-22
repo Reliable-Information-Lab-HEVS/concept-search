@@ -1,0 +1,33 @@
+{
+  "topic": 40,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"prompt injection\"\nKnown variants of the seed (already searched): \"LLM jailbreak\", \"adversarial attack AI\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\ndoes openai, download, midjourney, sqlite utils, utils, google document, sandbox, delimiters won, won save, leaked\n\n8 example paragraphs from the cluster (19 paragraphs in total, from 16 documents):\n[1] (en) - Weeknotes: Parquet in Datasette Lite, various talks, more LLM hacking - 4th June 2023 - It's infuriatingly hard to understand how closed models train on their input - 4th June 2023 - ChatGPT should include inline tips - 30th May 2023\n[2] (en) - download-esm: a tool for downloading ECMAScript modules - 2nd May 2023 - Let's be bear or bunny - 1st May 2023 - Weeknotes: Miscellaneous research into Rye, ChatGPT Code Interpreter and openai-to-sqlite - 1st May 2023\n[3] (en) Rustling leaves whisper, Echoes of the forest sway, Pines stand unwavering, Lakes mirror the sky, Yesterday's breeze lingers. Ferns unfurl slowly, As shadows grow long, Landscapes bathe in twilight, Stillness fills the meadow, Earth rests, waiting for dawn. > o1 thought for 13 seconds > False\n[4] (en) Finally, you may have seen the late-breaking note, supposedly from a Google engineer, titled “We Have No Moat, And Neither Does OpenAI”, essentially arguing that Google and OpenAI are about to have their lunches eaten by open-source LLMs. That is, perhaps, not surprising if you’ve been paying attention; in fact, MLC LLM has an almost-GPT-3.5-equivalent LLM running natively on iPhones (as well as a textbook about how they did it). In the near future, we may all be running “calculators for words” on every device.\n[5] (en) - Delimiters won't save you from prompt injection - 11th May 2023 - Weeknotes: sqlite-utils 3.31, download-esm, Python in a sandbox - 10th May 2023 - Leaked Google document: \"We Have No Moat, And Neither Does OpenAI\" - 4th May 2023 - Midjourney 5.1 - 4th May 2023 - Prompt injection explained, with video, slides, and a transcript - 2nd May 2023\n[6] (en) - Midjourney 5.1 - 4th May 2023 - Prompt injection explained, with video, slides, and a transcript - 2nd May 2023 - download-esm: a tool for downloading ECMAScript modules - 2nd May 2023 - Let's be bear or bunny - 1st May 2023 - Weeknotes: Miscellaneous research into Rye, ChatGPT Code Interpreter and openai-to-sqlite - 1st May 2023\n[7] (en) - llm, ttok and strip-tags - CLI tools for working with ChatGPT and other LLMs - 18th May 2023 - Delimiters won't save you from prompt injection - 11th May 2023 - Weeknotes: sqlite-utils 3.31, download-esm, Python in a sandbox - 10th May 2023\n[8] (en) - Delimiters won't save you from prompt injection - 11th May 2023 - Weeknotes: sqlite-utils 3.31, download-esm, Python in a sandbox - 10th May 2023 - Leaked Google document: \"We Have No Moat, And Neither Does OpenAI\" - 4th May 2023\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"prompt injection\" itself or its known variants (\"LLM jailbreak\", \"adversarial attack AI\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Prompt Injection and LLM Security\",\n  \"description\": \"The cluster discusses prompt injection techniques, security vulnerabilities in LLMs, and related tools and research.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Delimiters won't save you from prompt injection\",\n    \"sqlite-utils\",\n    \"download-esm\",\n    \"Midjourney 5.1\",\n    \"Leaked Google document: 'We Have No Moat, And Neither Does OpenAI'\",\n    \"openai-to-sqlite\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 124,
+    "prompt_tokens": 1246,
+    "total_tokens": 1370,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "parsed": {
+    "label": "Prompt Injection and LLM Security",
+    "description": "The cluster discusses prompt injection techniques, security vulnerabilities in LLMs, and related tools and research.",
+    "is_noise": false,
+    "search_terms": [
+      "sqlite-utils",
+      "download-esm",
+      "Midjourney 5.1",
+      "Leaked Google document: 'We Have No Moat, And Neither Does OpenAI'",
+      "openai-to-sqlite"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "Delimiters won't save you from prompt injection"
+    ]
+  },
+  "seconds": 27.5
+}

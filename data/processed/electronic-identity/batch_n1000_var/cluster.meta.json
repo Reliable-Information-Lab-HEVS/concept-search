@@ -1,0 +1,65 @@
+{
+  "query": "electronic identity",
+  "n_paragraphs": 5686,
+  "n_topics": 63,
+  "outlier_share": 0.363,
+  "outlier_share_keyword": 0.323,
+  "outlier_share_neighbor": 0.414,
+  "params": {
+    "umap": {
+      "n_neighbors": 15,
+      "n_components": 5,
+      "min_dist": 0.0,
+      "metric": "cosine",
+      "random_state": 42
+    },
+    "hdbscan": {
+      "min_cluster_size": 14,
+      "min_samples": null
+    },
+    "attempts": [
+      {
+        "min_cluster_size": 56,
+        "n_topics": 7,
+        "largest_share": 0.662
+      },
+      {
+        "min_cluster_size": 28,
+        "n_topics": 10,
+        "largest_share": 0.662
+      },
+      {
+        "min_cluster_size": 14,
+        "n_topics": 63,
+        "largest_share": 0.119
+      }
+    ],
+    "vectorizer": {
+      "ngram_range": [
+        1,
+        2
+      ],
+      "min_df": 2
+    },
+    "removed_keyword_words": [
+      "e",
+      "ees",
+      "electronic",
+      "electronices",
+      "electronics",
+      "electronique",
+      "electroniquees",
+      "electroniques",
+      "es",
+      "id",
+      "identite",
+      "identitees",
+      "identites",
+      "identity",
+      "identityes",
+      "identitys",
+      "ides",
+      "ids"
+    ]
+  }
+}

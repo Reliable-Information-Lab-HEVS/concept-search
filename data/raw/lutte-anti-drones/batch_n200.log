@@ -1,0 +1,13 @@
+2026-12-11 21:57:54,439 INFO query='lutte anti-drones' mode=phrase languages=all excluded datasets=['stackv2-edu', 'starcoder', 'starcoder-extras']: 328 matching documents (exact count)
+2026-12-11 21:57:54,445 INFO reachable ranks 1..328; page size 20; 10 main sample positions
+2026-12-11 21:57:56,518 INFO page 0 (ranks 1-20): 20 hits, 20 new -> 20/200 docs
+2026-12-11 21:57:59,324 INFO page 1 (ranks 21-40): 20 hits, 20 new -> 40/200 docs
+2026-12-11 21:58:01,794 INFO page 3 (ranks 61-80): 20 hits, 20 new -> 60/200 docs
+2026-12-11 21:58:04,249 INFO page 5 (ranks 101-120): 20 hits, 20 new -> 80/200 docs
+2026-12-11 21:58:06,800 INFO page 6 (ranks 121-140): 20 hits, 20 new -> 100/200 docs
+2026-12-11 21:58:09,534 INFO page 8 (ranks 161-180): 20 hits, 20 new -> 120/200 docs
+2026-12-11 21:58:11,962 INFO page 10 (ranks 201-220): 20 hits, 20 new -> 140/200 docs
+2026-12-11 21:58:14,522 INFO page 11 (ranks 221-240): 20 hits, 20 new -> 160/200 docs
+2026-12-11 21:58:17,259 INFO page 13 (ranks 261-280): 20 hits, 20 new -> 180/200 docs
+2026-12-11 21:58:21,089 INFO page 15 (ranks 301-320): 20 hits, 20 new -> 200/200 docs
+2026-12-11 21:58:22,108 INFO run batch_n200 done: 200 docs saved to data/raw/lutte-anti-drones/batch_n200.jsonl.gz

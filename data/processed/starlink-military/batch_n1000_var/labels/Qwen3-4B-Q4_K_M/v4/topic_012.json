@@ -1,0 +1,33 @@
+{
+  "topic": 12,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"Starlink military\"\nKnown variants of the seed (already searched): \"Starlink Ukraine\", \"satellite internet war\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\ngps, missile, th anand, th, anand, caps keywords, senior fellow, senior, author group, captain th\n\n5 example paragraphs from the cluster (5 paragraphs in total, from 5 documents):\n[1] (en) In May 2022 a Starlink-enabled Ukrainian Internet App was the key component of a successful new artillery fire coordination system. While military and government use of the Starlink has been the most important aspect of opening Ukraine to low-altitude satellite internet services in early 2022, civilians are also heavily using the technology \"to keep in touch with the outside world and tell loved ones that they are alive.\"\n[2] (en) What is Starlink Starlink is a global satellite system created by SpaceX. It provides access to the Internet in places where it can be unreliable, expensive or completely inaccessible. Since 2022, Starlink has been used by the Armed Forces of Ukraine in their work.\n[3] (en) Author: Group Captain TH Anand Rao, Senior Fellow, CAPS Keywords: Radio frequency, Interference, Military, GPS, Starlink, Ukraine. Space has long been an enabler of military functions, and it goes without saying that modern wars cannot be fought without utilising space assets by the land, sea, and air forces. The Gulf War (Op Desert Storm) demonstrated how the US forces could make use of the Global Positioning System (GPS) to have an advantage in unfamiliar overseas terrain. The air war over Kosovo is perhaps a fine example of how satellites played a vital role in intelligence gathering and ta …\n[4] (en) Use of Starlink The military, by far, remains the most prominent clientele of Starlink technology. The US Space Development Agency primarily uses Starlink military satellites for missile defense activities that include missile tracking, battle management, satellite navigation, and ground support, amongst other things. Ukraine also sought Starlink internet services to power connectivity in areas affected by the Russo-Ukrainian war.\n[5] (en) Share article Counterspace Efforts in Russia’s Military Action in Ukraine Author: Group Captain TH Anand Rao, Senior Fellow, CAPS Keywords: Radio frequency, Interference, Military, GPS, Starlink, Ukraine.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"Starlink military\" itself or its known variants (\"Starlink Ukraine\", \"satellite internet war\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Starlink in Military Operations\",\n  \"description\": \"The cluster discusses the use of Starlink technology by military forces, particularly in conflict zones like Ukraine, for communication and navigation purposes.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Starlink military satellites\",\n    \"Ukrainian military Starlink\",\n    \"missile defense Starlink\",\n    \"GPS military applications\",\n    \"CAPS Keywords military\",\n    \"Group Captain TH Anand Rao\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 114,
+    "prompt_tokens": 859,
+    "total_tokens": 973,
+    "prompt_tokens_details": {
+      "cached_tokens": 113
+    }
+  },
+  "parsed": {
+    "label": "Starlink in Military Operations",
+    "description": "The cluster discusses the use of Starlink technology by military forces, particularly in conflict zones like Ukraine, for communication and navigation purposes.",
+    "is_noise": false,
+    "search_terms": [
+      "Ukrainian military Starlink",
+      "missile defense Starlink",
+      "GPS military applications",
+      "CAPS Keywords military",
+      "Group Captain TH Anand Rao"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "Starlink military satellites"
+    ]
+  },
+  "seconds": 18.4
+}

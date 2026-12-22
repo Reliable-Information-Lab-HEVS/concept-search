@@ -1,0 +1,35 @@
+{
+  "topic": 28,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"dual-use technology\"\nKnown variants of the seed (already searched): \"Dual-Use\", \"Exportkontrolle\", \"double usage\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\narrested, spanish, iran, spain, police, iranian, euros, illegally, prosecutors, madrid\n\n8 example paragraphs from the cluster (32 paragraphs in total, from 12 documents):\n[1] (en) Other examples abound: In Belgium, the Energy Ministry launched an investigation into two companies over allegations they illegally provided Iran with zirconium powder, a mineral used in the reactors of nuclear power plants and which can also be used in making nuclear bombs.\n[2] (en) Iran employs front companies to disguise its illegal purchases, noted the ZKA, adding that the front companies and personnel were used in dozens of cases by Iran to obtain sanctioned economic goods. Iran was successful in some cases.\n[3] (en) The five American prisoners expected to be released include Siamak Namazi, who was detained in 2015 and was later sentenced to 10 years in prison on spying charges; Emad Sharghi, a venture capitalist sentenced to 10 years; and Morad Tahbaz, a British-American conservationist of Iranian descent who was arrested in 2018 and also received a 10-year sentence.\n[4] (en) According to court records, Thief River Falls-based Digi-Key thought it was doing business with the Malaysian company when it shipped digital communications equipment to Jalali’s Green Wave Telecommunications in Kuala Lumpur. However, Jalali admitted that he and co-conspirators diverted the materials to Iran by hiding the ultimate illegal destination and end users of the technology.\n[5] (en) NCRI – A Swedish man has been convicted of knowingly trying to export dual-use technology to Iran, where it could be used as part of nuclear arms production by the Iranian regime, news agencies reported.\n[6] (en) Authorities at Vienna's international airport foiled an attempt to ship technology with potential dual uses to Iran last summer, a government spokesman said Tuesday. Authorities discovered the equipment in early August 2005, Interior Ministry spokesman Rudolf Gollia said, adding that a company in the southern province of Styria had tried to export it.\n[7] (en) The statement said the machines are classified as \"dual use\" — meaning they can be used in both civilian and military industry — and their shipping to Iran would violate U.N. sanctions. It said three Spaniards and one Iranian were arrested in the cities of Barcelona, Tarragona and Palma de Mallorca.\n[8] (en) The five individuals in US custody whom Tehran wants handed over as part of the agreement include Mehrdad Ansari, Reza Sarhangpour Kafrani and Kambiz Attar Kashani, who were charged with illegally obtaining advanced or potential dual-use technology thought to be bound for Iran that has been under tightly reimposed US sanctions since 2018. The two others are Kaveh Lotfolah Afrasiabi and Amin Hasanzadeh, who were imprisoned for failing to register as foreign agents and stealing engineering plans on behalf of Iran, respectively.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"dual-use technology\" itself or its known variants (\"Dual-Use\", \"Exportkontrolle\", \"double usage\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Dual-Use Technology and Sanctions\",\n  \"description\": \"The cluster focuses on the illegal transfer of dual-use technology to Iran and related legal actions.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"zirconium powder\",\n    \"sanctioned economic goods\",\n    \"illegal export of technology\",\n    \"dual-use technology to Iran\",\n    \"Spanish police arrest\",\n    \"Iranian prisoners\",\n    \"UN sanctions violation\",\n    \"advanced technology export\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 116,
+    "prompt_tokens": 1036,
+    "total_tokens": 1152,
+    "prompt_tokens_details": {
+      "cached_tokens": 118
+    }
+  },
+  "parsed": {
+    "label": "Dual-Use Technology and Sanctions",
+    "description": "The cluster focuses on the illegal transfer of dual-use technology to Iran and related legal actions.",
+    "is_noise": false,
+    "search_terms": [
+      "zirconium powder",
+      "sanctioned economic goods",
+      "illegal export of technology",
+      "Spanish police arrest",
+      "Iranian prisoners",
+      "UN sanctions violation",
+      "advanced technology export"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "dual-use technology to Iran"
+    ]
+  },
+  "seconds": 20.8
+}

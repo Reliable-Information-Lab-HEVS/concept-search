@@ -1,0 +1,50 @@
+{
+  "input": [
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/f-35a/batch_n1000.jsonl.gz",
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/f-35/batch_n200.jsonl.gz",
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/kampfflugzeug/batch_n200.jsonl.gz"
+  ],
+  "query": "F-35A",
+  "variants": [
+    "F-35",
+    "Kampfflugzeug"
+  ],
+  "keyword_regex": "(?<!\\w)f\\W+35a(?:s|es)?(?!\\w)|(?<!\\w)f\\W+35(?:s|es)?(?!\\w)|(?<!\\w)kampfflugzeug(?:s|es)?(?!\\w)",
+  "docs": 1400,
+  "docs_per_query": {
+    "F-35A": 1000,
+    "F-35": 200,
+    "Kampfflugzeug": 200
+  },
+  "docs_without_keyword_in_text": 112,
+  "paragraphs_split": 13310,
+  "paragraphs_junk": 144,
+  "paragraphs_selected": 11874,
+  "duplicates_dropped": 2139,
+  "paragraphs_saved": 9735,
+  "role_counts": {
+    "keyword": 7793,
+    "neighbor": 1942
+  },
+  "median_chars": 331,
+  "max_chars": 1500,
+  "languages": {
+    "en": 6549,
+    "deu": 795,
+    "rus": 495,
+    "pol": 232,
+    "fra": 219,
+    "spa": 181,
+    "tur": 156,
+    "ind": 142,
+    "por": 134,
+    "vie": 132
+  },
+  "params": {
+    "MIN_CHARS": 200,
+    "MAX_CHARS": 1500,
+    "MIN_KEEP": 40,
+    "MIN_ALPHA": 0.5,
+    "neighbors": 1
+  }
+}

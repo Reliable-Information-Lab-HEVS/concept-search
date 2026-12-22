@@ -1,0 +1,50 @@
+{
+  "input": [
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/starlink-military/batch_n1000.jsonl.gz",
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/starlink-ukraine/batch_n200.jsonl.gz",
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/satellite-internet-war/batch_n200.jsonl.gz"
+  ],
+  "query": "Starlink military",
+  "variants": [
+    "Starlink Ukraine",
+    "satellite internet war"
+  ],
+  "keyword_regex": "(?<!\\w)starlink\\W+military(?:s|es)?(?!\\w)|(?<!\\w)starlink\\W+ukraine(?:s|es)?(?!\\w)|(?<!\\w)satellite\\W+internet\\W+war(?:s|es)?(?!\\w)",
+  "docs": 252,
+  "docs_per_query": {
+    "Starlink military": 50,
+    "Starlink Ukraine": 200,
+    "satellite internet war": 2
+  },
+  "docs_without_keyword_in_text": 13,
+  "paragraphs_split": 4503,
+  "paragraphs_junk": 21,
+  "paragraphs_selected": 654,
+  "duplicates_dropped": 100,
+  "paragraphs_saved": 554,
+  "role_counts": {
+    "neighbor": 313,
+    "keyword": 241
+  },
+  "median_chars": 329.0,
+  "max_chars": 1442,
+  "languages": {
+    "en": 348,
+    "ukr": 132,
+    "rus": 24,
+    "vie": 12,
+    "deu": 7,
+    "ell": 7,
+    "eng": 5,
+    "fra": 5,
+    "dan": 4,
+    "tur": 4
+  },
+  "params": {
+    "MIN_CHARS": 200,
+    "MAX_CHARS": 1500,
+    "MIN_KEEP": 40,
+    "MIN_ALPHA": 0.5,
+    "neighbors": 1
+  }
+}

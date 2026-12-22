@@ -1,0 +1,33 @@
+{
+  "topic": 5,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"electronic warfare\"\nKnown variants of the seed (already searched): \"elektronische Kriegsführung\", \"guerre électronique\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\ncyber, morrison, army cyber, cyber blitz, cyber command, blitz, multidomain, cema, cyber center, information operations\n\n8 example paragraphs from the cluster (144 paragraphs in total, from 32 documents):\n[1] (en) With this convergence, the Army is now pushing integrated capability for these two forces to use called the Terrestrial Layer System, which is still in the works. Despite the push for integrated capability, Gill noted that the focus of assessors at Cyber Blitz wasn’t on such an integrated system or capabilities in general, but rather the concepts for how these forces can operate together.\n[2] (en) “The big elephant in the room is how are we going to incorporate information operations as part of the convergence or transformation,” Maj. Chase Hasbrouck, course manager for the Cyber Common Technical Core at the Army cyber school. Hasbrouck spoke to Fifth Domain during a week-long visit and was embedded with students at Fort Gordon earlier this year.\n[3] (en) Leaders at Army Cyber Command have repeatedly said they would like to change the name and focus of the organization to reflect a greater emphasis on information warfare. The school house has now become the focal point for this transformation.\n[4] (en) “Integrated formations will be innovative because they’ll help us create novel approaches to problem solving by leveraging multiple skillsets,” David May, senior intelligence adviser at the Army Cyber Center of Excellence, said during a presentation at TechNet Augusta in August.\n[5] (en) One example was how can the ICEWS work with Special Forces in close reconnaissance. Cyber Warfare Support Battalion The Cyber Warfare Support Battalion has been approved by the Army and falls under Army Cyber Command serving Army-specific missions, not U.S. Cyber Command joint missions. It will be used to integrate intelligence, cyber, electronic warfare, signals, information operations and fires all into one formation, while also able to deliver effects remotely and through local expeditionary cyber teams that will plug into the CEMA sections located in each brigade planning cell.\n[6] (en) “If we had been up here last year we wouldn’t have had a whole lot of things to tell you about. But, boy, what a difference a year makes,” Morrison said. In that timeframe, the Army decided to move forward with transitioning electronic warfare professionals into its cyber branch. That will be completed Oct. 1, he noted.\n[7] (en) Army’s Integrated Cyber and Electronic Warfare, or ICE, program US Army has released document, titled FM 3-12 “Cyberspace and Electronic Warfare Operations,” that “provides tactics and procedures for the coordination and integration of Army cyberspace and electronic warfare operations to support unified land operations and joint operations.”\n[8] (en) The service has already started a multiyear expansion of its cyber branch. The planned growth of the cyber force can be attributed to two factors, according to Morrison. “One is Army approved growth. And then two is … our electronic warfare professionals used to be a functional area operating on their own — they are now a part of the cyber branch. And almost all that growth is in our tactical formations,” he said.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"electronic warfare\" itself or its known variants (\"elektronische Kriegsführung\", \"guerre électronique\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Army Cyber and Electronic Warfare Integration\",\n  \"description\": \"The cluster discusses the integration of cyber and electronic warfare capabilities within the Army, focusing on programs, operations, and organizational changes.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Army Cyber Command\",\n    \"Integrated Cyber and Electronic Warfare\",\n    \"ICE program\",\n    \"Cyber Blitz\",\n    \"Cema sections\",\n    \"Army Cyber Center of Excellence\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 106,
+    "prompt_tokens": 1062,
+    "total_tokens": 1168,
+    "prompt_tokens_details": {
+      "cached_tokens": 119
+    }
+  },
+  "parsed": {
+    "label": "Army Cyber and Electronic Warfare Integration",
+    "description": "The cluster discusses the integration of cyber and electronic warfare capabilities within the Army, focusing on programs, operations, and organizational changes.",
+    "is_noise": false,
+    "search_terms": [
+      "Army Cyber Command",
+      "ICE program",
+      "Cyber Blitz",
+      "Cema sections",
+      "Army Cyber Center of Excellence"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "Integrated Cyber and Electronic Warfare"
+    ]
+  },
+  "seconds": 20.3
+}

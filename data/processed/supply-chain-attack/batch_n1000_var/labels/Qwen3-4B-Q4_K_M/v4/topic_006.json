@@ -1,0 +1,33 @@
+{
+  "topic": 6,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"supply chain attack\"\nKnown variants of the seed (already searched): \"software supply chain\", \"Lieferkettenangriff\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nrelationships, target, trusted relationships, access sensitive, weak, gain, gain access, organization, weakest, sensitive\n\n8 example paragraphs from the cluster (112 paragraphs in total, from 74 documents):\n[1] (en) Typically, attackers find a weak link in the supply chain and use it to move up the supply chain. They take advantage of trusted relationships to breach organizations that use the victim’s components, products, or services. This can allow attackers to breach a large number of well-secured organizations with one successful exploit.\n[2] (en) For example, a hacker may create counterfeit microchips and then sell them to a computer manufacturer. 3- Insiders attacks: In this type of attack, an attacker will target a company from within, using insider knowledge and access to gain unauthorized access to sensitive information.\n[3] (en) Vendors require access to private data to integrate with their users, so if a vendor is breached, its users could also be compromised from this shared pool of data, Because vendors have a vast user network, a single comprised vendor often results in multiple businesses suffering a data breach.\n[4] (en) Threat Category: Supply Chain Threat Description: A hardware or firmware component can be intercepted by an adversary while in transit between supplier and acquirer, for the purpose of substitution or manipulation.1\n[5] (en) Supply chain attacks have become more dangerous because of the interconnected businesses, where they rely on external suppliers for various functions. Hackers exploit these dependencies to bypass standard security measures, allowing them to infiltrate secure areas undetected.\n[6] (en) The drive to minimize operational costs through technological progress brought about the need for a supply network. A company’s supply network usually consists of third party entities like manufacturers, suppliers, handlers, shippers, and purchasers all involved in the process of making products available to the end consumers. Because the target company may have a security system that may be impenetrable for even the sophisticated cyber criminals, supply chain attacks are carried out on the third party businesses on the chain who are deemed to have the weakest internal measures and processes i …\n[7] (en) Supply chain attacks, also known as third-party attacks, are data breaches or system compromises that occur through supply chain networks (integrated systems). This means that if a vendor is compromised in a cyber-attack, the clients could also be breached and thus compromised.\n[8] (en) A very common form of cyber-hacking is known as a “supply chain attack”, it is also called a value-chain or third-party attack. This umbrella term ‘supply chain attack’ includes those cyber attacks that target software developers and suppliers so that several clients and customers of the fine products and services can be affected directly.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"supply chain attack\" itself or its known variants (\"software supply chain\", \"Lieferkettenangriff\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Supply Chain Vulnerabilities\",\n  \"description\": \"The cluster discusses cyber attacks that exploit weaknesses in third-party vendors and supply chain dependencies to compromise organizations.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"third-party cyber attack\",\n    \"supply chain dependency\",\n    \"vendor compromise\",\n    \"trusted relationship exploitation\",\n    \"interconnected business threats\",\n    \"Lieferkettenangriff\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 101,
+    "prompt_tokens": 970,
+    "total_tokens": 1071,
+    "prompt_tokens_details": {
+      "cached_tokens": 116
+    }
+  },
+  "parsed": {
+    "label": "Supply Chain Vulnerabilities",
+    "description": "The cluster discusses cyber attacks that exploit weaknesses in third-party vendors and supply chain dependencies to compromise organizations.",
+    "is_noise": false,
+    "search_terms": [
+      "third-party cyber attack",
+      "supply chain dependency",
+      "vendor compromise",
+      "trusted relationship exploitation",
+      "interconnected business threats"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "Lieferkettenangriff"
+    ]
+  },
+  "seconds": 19.0
+}

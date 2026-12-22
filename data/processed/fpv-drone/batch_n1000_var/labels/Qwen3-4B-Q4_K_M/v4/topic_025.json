@@ -1,0 +1,33 @@
+{
+  "topic": 25,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"FPV drone\"\nKnown variants of the seed (already searched): \"FPV-Drohne\", \"drone FPV\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nstands person, person view, person, view type, stands, view, vehicle uav, vehicle, allows pilot, sees\n\n8 example paragraphs from the cluster (66 paragraphs in total, from 52 documents):\n[1] (en) What is FPV? FPV, full name: First Person View, but generally refers to the FPV that is a first person perspective UAV. And what it differ from the general speaking Aerial Photography UAV (which is more focus on stability and the ability of photographing) is that FPV is more in pursuit of flexibility, speed and flight experience.\n[2] (en) What is FPV? FPV or first person view is a technology which allows pilots to view a live video feed from their drone. Pilots use a handheld controller and their FPV video feed to operate the drone, manoeuvring it through trees and around all sorts of obstacles. The chart below breaks down the necessary gear to fly FPV.\n[3] (en) Table of Contents What Is FPV? FPV stands for “First Person View”. You might have played with a Radio Control (RC) toy before, such as a toy car. Imagine that, instead of looking at the vehicle from the outside, you could be virtually “sitting” inside the vehicle? That’s FPV.\n[4] (en) When FPV Pilot broke into aerial filming An approach to FPV Pilot The meaning of FPV Pilot is First-person view (FPV), also known as remote-person view (RPV), or simply video piloting. It’s the method used to control a radio-controlled vehicle from the driver or pilot's view point. Most commonly it is used...\n[5] (en) What is FPV drone? FPV – First Person View. This technology has become widespread among competing drones. The technology requires the pilot to use special glasses to control them, rather than a tablet or smartphone. The drone of this technology has a special shape and minimal assembly, equipped with very powerful engines.\n[6] (en) What are FPV drones? An FPV drone is an unmanned aerial vehicle (UAV) with a camera that wirelessly transmits video feed to goggles, a headset, a mobile device or another display. The user has a first-person view (FPV) of the environment where the drone flies and may capture video or still images.\n[7] (en) There is much more information to share about DJI Avata being an FPV drone. Let’s get started! What is an FPV drone, and why is DJI Avata one? # FPV means first-person view. An FPV drone allows the pilot to see the live drone transmission via an FPV headset rather than on the screen of a phone.\n[8] (en) How do you pinch for FPV? Pinching for FPV, or First Person Viewing, is a technique used to add a sense of realism to a flight. By using a... How do you use FPV drone? FPV (First Person View) drones are a type of unmanned aerial vehicle (UAV) that allow the user to experience the...\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"FPV drone\" itself or its known variants (\"FPV-Drohne\", \"drone FPV\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"FPV Drone Technology\",\n  \"description\": \"The cluster discusses the concept, functionality, and usage of FPV drones, focusing on first-person view technology and its applications.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"first-person view drone\",\n    \"FPV headset\",\n    \"FPV drone technology\",\n    \"FPV pilot\",\n    \"FPV drone camera\",\n    \"FPV drone goggles\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 105,
+    "prompt_tokens": 1050,
+    "total_tokens": 1155,
+    "prompt_tokens_details": {
+      "cached_tokens": 116
+    }
+  },
+  "parsed": {
+    "label": "FPV Drone Technology",
+    "description": "The cluster discusses the concept, functionality, and usage of FPV drones, focusing on first-person view technology and its applications.",
+    "is_noise": false,
+    "search_terms": [
+      "first-person view drone",
+      "FPV headset",
+      "FPV pilot"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "FPV drone technology",
+      "FPV drone camera",
+      "FPV drone goggles"
+    ]
+  },
+  "seconds": 19.6
+}

@@ -1,0 +1,33 @@
+{
+  "topic": 14,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"GPS spoofing\"\nKnown variants of the seed (already searched): \"GNSS jamming\", \"GPS-Störung\", \"brouillage GPS\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\ncaller, caller id, id, text, website, phishing, url, text message, dns, mitm\n\n8 example paragraphs from the cluster (59 paragraphs in total, from 33 documents):\n[1] (en) metropcs forward text messages Metropcs, also known as Metro by T-Mobile , is a popular prepaid wireless service provider in the United States. It offers affordable plans with unlimited talk, text, and data, making it a go-to option for budget-conscious individuals. One of the most frequently asked questions by Metropcs users is how to forward text messages. In this article, we will explore the steps to forward text messages on Metropcs and some additional features that can enhance your messaging experience.\n[2] (en) Congress Acts To Stop Scams Using Fake Caller IDsCongress has moved to stop scammers who use fake caller IDs to trick people into revealing Social Security and credit card numbers and other vital information.\n[3] (en) • Man-in-the-middle attacks: A MiTM attack occurs when a malicious attacker hijacks the sites and applications during the flow of communication data between client and server, by tricking clients into believing he is the server and tricking the server into believing he is the client.The endgame of hacker performing a man-in-the-middle attack is to reroute funds or solicit sensitive personal information like credit card numbers or logins. According to data published by Unity, a gaming tech provider, in-app purchase spending spiked 24% globally in 2020 at the peak of the pandemic. The average pe …\n[4] (en) ARP Spoofing: Address Resolution Protocol (ARP) spoofing occurs on local networks. Cybercriminals manipulate ARP tables to associate their own MAC address with a legitimate IP address, enabling them to intercept and manipulate network traffic.\n[5] (en) Types of GPS spoofing attacks The term “spoofing” essentially means faking. And many types of cyberattacks take this approach, including caller ID spoofing, email address spoofing, geolocation spoofing, IP spoofing, voice spoofing, and, of course, GPS spoofing.\n[6] (en) What are some common types of spoofing attacks? Common types of spoofing attacks include email spoofing, website spoofing, caller ID or phone spoofing, DNS spoofing, IP spoofing, ARP spoofing, facial spoofing, and GPS spoofing.\n[7] (en) There are several kinds of spoofing, including email spoofing, text message spoofing, caller ID spoofing, and URL and GPS spoofing. Essentially, if there’s a form of online communication, spoofers are trying to scam their way into it—and into your identity and your assets.\n[8] (en) Email spoofing involves the use of a header appearing to have originated from someone (or somewhere) other than the true source.. What are the types of spoofing? Types of spoofing attacksEmail spoofing. Email spoofing is when an attacker sends emails with false sender addresses, which is typically part of a phishing scam. … Caller ID spoofing. … GPS spoofing. … Website spoofing. … IP spoofing. … Text message spoofing.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"GPS spoofing\" itself or its known variants (\"GNSS jamming\", \"GPS-Störung\", \"brouillage GPS\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Spoofing Attacks and Related Security Issues\",\n  \"description\": \"The cluster focuses on various types of spoofing attacks, including caller ID spoofing, text message spoofing, GPS spoofing, and related security threats.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"caller ID spoofing\",\n    \"text message spoofing\",\n    \"GPS spoofing\",\n    \"man-in-the-middle attacks\",\n    \"ARP spoofing\",\n    \"DNS spoofing\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 115,
+    "prompt_tokens": 1074,
+    "total_tokens": 1189,
+    "prompt_tokens_details": {
+      "cached_tokens": 120
+    }
+  },
+  "parsed": {
+    "label": "Spoofing Attacks and Related Security Issues",
+    "description": "The cluster focuses on various types of spoofing attacks, including caller ID spoofing, text message spoofing, GPS spoofing, and related security threats.",
+    "is_noise": false,
+    "search_terms": [
+      "caller ID spoofing",
+      "text message spoofing",
+      "man-in-the-middle attacks",
+      "ARP spoofing",
+      "DNS spoofing"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "GPS spoofing"
+    ]
+  },
+  "seconds": 114.2
+}

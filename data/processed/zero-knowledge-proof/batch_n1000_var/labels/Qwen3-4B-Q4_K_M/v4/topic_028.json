@@ -1,0 +1,32 @@
+{
+  "topic": 28,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"zero-knowledge proof\"\nKnown variants of the seed (already searched): \"Zero-Knowledge-Beweis\", \"preuve à divulgation nulle\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\ney, ernst young, young, ernst, prototype, firm, ops chain, ops, ey ops, public ethereum\n\n8 example paragraphs from the cluster (44 paragraphs in total, from 21 documents):\n[1] (eng) Implementation A prototype implementation of OV-net was presented by McCorry, Shahandashti, and Hao at Financial Cryptography'17 as a smart contract over Ethereum's blockchain. The source code is publicly available. This implementation forms part of the Newcastle University team's solution on \"Removing Trusted Tallying Authorities: Self-Enforcing E-Voting over Ethereum\", which was awarded third place in the 2016 Economist Cybersecurity Challenge jointly organized by The Economist and Kaspersky Lab.\n[2] (en) EY’s privacy prototype is aimed to allow companies to create and sell product and service tokens on the public ethereum blockchain while keeping access to their transaction records private. The firm said that the prototype supports payment tokens that are “similar” to ethereum’s ERC-20 and ERC-721 token standards.\n[3] (en) Since the launch of the initial prototype last year, EY said that its teams have significantly reduced transaction processing costs for users by more than 90%. \"Transactions processed using this technology are private to all blockchain users except those authorised to see the information,\" the company said in a statement.\n[4] (en) On October 30th, Ernst & Young (EY) announced a world-first for distributed ledgers. Called the Ernst & Young Ops Chain Public Edition, the company created a new blockchain prototype that combines the security of the public ledger model with the privacy of the private ledger model—thus a private blockchain.\n[5] (en) Today Ernst & Young (EY) launched its third-generation zero-knowledge proof (ZKP) blockchain technology to the public domain on Ethereum. ZKP is a private transaction protocol that helps in the acceleration in the adoption of secure, private transactions.\n[6] (en) In addition, Ernst & Young has issued a Zero Knowledge Proof (ZKP) private transaction protocol that allows secure, private transmissions and payments over the public Ethereum network, support for homogeneous Token payments compatible with the ERC-20 standard, and with ERC-721 Standard compatible non-homogeneous Token transfer.\n[7] (en) Chinese Activists Are Using Blockchain to Document #MeToo Stories (Harvard Business Review) EY Reveals Zero-Knowledge Proof Privacy Solution for Ethereum (CoinDesk) Accounting firm EY (what, they’re too cool to go by Ernst & Young these days?) is launching what they claim is the world’s first “zero-knowledge proof” tool for the public Ethereum blockchain. “ZKPs are a cryptographic method that allows two parties to prove that a secret is true without revealing the actual secret. In the case of cryptocurrencies and blockchains, this is most often data about transactions,” write CoinDesk’s Yogita …\n[8] (en) Auditing firm Ernst & Young (EY) has released a zero-knowledge proof Layer 2 protocol in order to help with addressing rising transaction fees on ETH. The zero-knowledge proof (ZKP) protocol has been designed to enable private transfers of ERC-20 tokens in addition to improving overall efficiency.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"zero-knowledge proof\" itself or its known variants (\"Zero-Knowledge-Beweis\", \"preuve à divulgation nulle\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Blockchain Privacy Solutions\",\n  \"description\": \"The cluster discusses blockchain-based privacy solutions using zero-knowledge proofs, focusing on Ethereum and related technologies.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"EY privacy prototype\",\n    \"Ernst & Young Ops Chain\",\n    \"OV-net smart contract\",\n    \"ZKP private transaction protocol\",\n    \"ERC-20 token standard\",\n    \"public ethereum blockchain\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 105,
+    "prompt_tokens": 1091,
+    "total_tokens": 1196,
+    "prompt_tokens_details": {
+      "cached_tokens": 121
+    }
+  },
+  "parsed": {
+    "label": "Blockchain Privacy Solutions",
+    "description": "The cluster discusses blockchain-based privacy solutions using zero-knowledge proofs, focusing on Ethereum and related technologies.",
+    "is_noise": false,
+    "search_terms": [
+      "EY privacy prototype",
+      "Ernst & Young Ops Chain",
+      "OV-net smart contract",
+      "ZKP private transaction protocol",
+      "ERC-20 token standard",
+      "public ethereum blockchain"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": []
+  },
+  "seconds": 22.1
+}

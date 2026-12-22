@@ -1,0 +1,33 @@
+{
+  "topic": 4,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"ADS-B spoofing\"\nKnown variants of the seed (already searched): \"ADS-B security\", \"aircraft transponder\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nmultilateration, airfield, movements, monitoring, phone, mlat, observation, location, wam, bypass independence\n\n8 example paragraphs from the cluster (43 paragraphs in total, from 22 documents):\n[1] (en) Gee (navigation) – British aircraft location system used during World War II LoranC – Navigation system using TDOA of signals from multiple synchronised transmitters, shut down in the U.S. and Europe Passive ESM multilateration systems, including Kopáč, Ramona, Tamara, VERA and possibly Kolchuga – location of a transmitter using multiple receivers\n[2] (en) - Flight Test \"Truth\" – Locata Corporation offers a ground-based local positioning system that augments GPS and is used by NASA and the U.S. military - Seismic Event Location – Events (e.g., earthquakes) are monitored by measuring TOAs at different locations and employing multilateration algorithms\n[3] (en) • High update speed on the receivers through optimized processes Applications for a MLAT Network • Air traffic observation for a defined monitoring area • Airfield flight movements • Monitoring ground movements on an airfield\n[4] (en) • High accuracy of the position data already from 3 receivers • Low bandwidth requirements of the network (GSM transmission possible) • High update speed on the receivers through optimized processes Applications for a MLAT Network\n[5] (en) • Wide area multilateration (WAM) – Surveillance system for airborne aircraft that measures the TOAs of emissions from the aircraft transponder (on 1090 MHz); in operational service in several countries\n[6] (en) GSM base station Amateur radio transceiver Global navigation system Aircraft transponder receiver. Open source implementations of all the above exist now, along with many other applications and the ability to rapidly develop new ones thanks to GNU Radio. There are even numerous efforts underway to develop open source implementation of LTE (4G mobile), such as libLTE.\n[7] (en) Spectrum monitoring can also look out for multipath effects—a phenomenon that results in a radio signal being diffracted and reflected by physical objects, like buildings, vehicles, and trees. Furthermore, ADS-B Spoofing detection is also vitally important to flight safety within UTM operations.\n[8] (en) Applications for a MLAT Network • Air traffic observation for a defined monitoring area • Airfield flight movements • Monitoring ground movements on an airfield • Bypass of ADS-B spoofing • Independence from ADS-B and for verification purposes\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"ADS-B spoofing\" itself or its known variants (\"ADS-B security\", \"aircraft transponder\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Air Traffic Monitoring Systems\",\n  \"description\": \"The cluster discusses various systems and techniques used for monitoring air traffic, aircraft location, and surveillance, including multilateration, MLAT, and WAM systems.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"multilateration systems\",\n    \"MLAT network applications\",\n    \"wide area multilateration\",\n    \"air traffic observation\",\n    \"ADS-B spoofing bypass\",\n    \"location monitoring systems\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 114,
+    "prompt_tokens": 924,
+    "total_tokens": 1038,
+    "prompt_tokens_details": {
+      "cached_tokens": 114
+    }
+  },
+  "parsed": {
+    "label": "Air Traffic Monitoring Systems",
+    "description": "The cluster discusses various systems and techniques used for monitoring air traffic, aircraft location, and surveillance, including multilateration, MLAT, and WAM systems.",
+    "is_noise": false,
+    "search_terms": [
+      "multilateration systems",
+      "MLAT network applications",
+      "wide area multilateration",
+      "air traffic observation",
+      "location monitoring systems"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "ADS-B spoofing bypass"
+    ]
+  },
+  "seconds": 3238.9
+}

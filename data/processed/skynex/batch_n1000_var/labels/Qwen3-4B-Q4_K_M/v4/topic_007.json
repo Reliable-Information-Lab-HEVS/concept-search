@@ -1,0 +1,33 @@
+{
+  "topic": 7,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"Skynex\"\nKnown variants of the seed (already searched): \"Oerlikon Skynex\", \"Rheinmetall Air Defence\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nscholz, chancellor, billion, olaf, olaf scholz, aid, chancellor olaf, zelenskyy, aid package, package\n\n8 example paragraphs from the cluster (83 paragraphs in total, from 48 documents):\n[1] (en) \"I am grateful to Germany, and personally to you, Olaf, for your powerful assistance to Ukraine,\" Zelensky said, noting that Berlin provided the most important support in terms of air defenses. Germany provided at least three Patriot systems to Ukraine, along with several Gepard and IRIS-T systems.\n[2] (en) On the second day of the NATO Anniversary Summit in Washington, Germany's Minister of Defence Boris Pistorius presented a new initiative as part of the Capability Coalition Drones, which aims to help Ukraine in its fight against the Russian military. But what is it all about exactly?\n[3] (en) A separate focus of the talks was the implementation of the provisions of the bilateral security agreement for next year, the work of joint ventures for the repair of armored vehicles in Ukraine, and the launch of joint arms production. Volodymyr Zelenskyy also invited Olaf Scholz to consider the possibility of financing the Ukrainian production of long-range weaponry.\n[4] (en) Political scientist Carlo Masala added that Zelensky did not succeed in the key points of his plan, and his European tour was unsuccessful. The situation was further complicated by the cancellation of U.S. President Joe Biden's trip to Berlin.\n[5] (en) Germany, Belgium, Denmark and Norway will allocate €1.4 billion for military support to Ukraine The new assistance provides for the supply of new IRIS-T and Skynex air defense systems, tanks, armored cars, attack drones, radars and artillery shells, Mr. Scholz said at a conference with Ukrainian President Vladimir Zelensky in Berlin. The German side handed over to the ally the previously promised aid package in the amount of € 600 million, the German Chancellor added.\n[6] (en) For his part, German Chancellor Olaf Scholz confirmed the preparation of a new aid package for Ukraine worth 1.1 billion euros, which includes 36 howitzers, ammunition, 2 Skynex systems and missiles for IRIS-T.\n[7] (en) German Chancellor Olaf Scholz announced one of the latest aid packages to Kiev on October 11. It will be allocated jointly with Belgium, Denmark and Norway, the total cost of weapons will be 1.4 billion euros. The assistance will include funds for Iris-T and Skynex air defense systems, Gepard tanks, howitzers, anti-aircraft guns, attack drones, radar equipment and artillery shells, RBC reminds.\n[8] (en) Zelenskyy on German aid: This is a true sign of support The Ukrainian presidential office said that Volodymyr Zelenskyy thanked German Chancellor Olaf Scholz \"for the supply of additional Patriot, IRIS-T and Skynex systems, rockets, and ammunition for existing anti-aircraft missile systems.\" - Thank you, Olaf, for your leadership! This is a true sign of support for Ukraine at a critical time for us. I urge all other leaders of partner states to follow this example,\" Zelenskyy stressed.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"Skynex\" itself or its known variants (\"Oerlikon Skynex\", \"Rheinmetall Air Defence\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"German Military Aid to Ukraine\",\n  \"description\": \"The cluster discusses German military support to Ukraine, including the provision of air defense systems, weapons, and aid packages.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"German military aid to Ukraine\",\n    \"Skynex air defense system\",\n    \"IRIS-T system\",\n    \"Chancellor Olaf Scholz\",\n    \"Ukrainian military support\",\n    \"Zelenskyy aid package\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 117,
+    "prompt_tokens": 1114,
+    "total_tokens": 1231,
+    "prompt_tokens_details": {
+      "cached_tokens": 120
+    }
+  },
+  "parsed": {
+    "label": "German Military Aid to Ukraine",
+    "description": "The cluster discusses German military support to Ukraine, including the provision of air defense systems, weapons, and aid packages.",
+    "is_noise": false,
+    "search_terms": [
+      "German military aid to Ukraine",
+      "IRIS-T system",
+      "Chancellor Olaf Scholz",
+      "Ukrainian military support",
+      "Zelenskyy aid package"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "Skynex air defense system"
+    ]
+  },
+  "seconds": 28.8
+}

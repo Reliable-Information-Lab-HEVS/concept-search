@@ -1,0 +1,4 @@
+2026-12-11 23:04:29,955 INFO query='Starlink military' mode=phrase languages=all excluded datasets=['stackv2-edu', 'starcoder', 'starcoder-extras']: 50 matching documents (exact count)
+2026-12-11 23:04:29,959 INFO reachable ranks 1..50; page size 50; 1 main sample positions
+2026-12-11 23:04:31,914 INFO page 0 (ranks 1-50): 50 hits, 50 new -> 50/1000 docs
+2026-12-11 23:04:32,935 INFO run batch_n1000 done: 50 docs saved to data/raw/starlink-military/batch_n1000.jsonl.gz

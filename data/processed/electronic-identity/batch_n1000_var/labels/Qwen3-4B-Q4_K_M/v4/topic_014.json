@@ -1,0 +1,32 @@
+{
+  "topic": 14,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"electronic identity\"\nKnown variants of the seed (already searched): \"E-ID\", \"identité électronique\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nestonia, ria, estonian, state information, arm, baltic, director general, estonia digital, estonians, state\n\n8 example paragraphs from the cluster (56 paragraphs in total, from 25 documents):\n[1] (en) Estonian citizens can use about 600 different online services, and 2.4 thousand more services are offered to businesses. An electronic ID allows you to remotely sign documents, pay for cellular communication, use transport, etc.\n[2] (en) 98% of Estonians have an ID card and use it regularly to securely identify themselves and utilise e-services. Over 73,000 e-residents use their Estonian ID card to sign contracts, access financial services, and run their Estonian company, where and when suits them best.\n[3] (en) Although Estonia is a small country with just 1.37 million inhabitants more than one million Estonians and foreigners residing in the country will have an OpenID. Open.id.ee=Estonian eID. Those OpenID’s are very secure because smart cards are required which make phishing and identity theft impossible.\n[4] (en) In the Baltic states, the push to develop a new eID solution for online banking resulted in something far more powerful: an ultra-secure, mobile-based system for authentication and digital signing that requires no special SIM card. It can be adopted by any online service provider, is free for users and naturally, has caught on like wildfire.\n[5] (en) e-Estonia Digital Discussions: Electronic Identity - the Foundation of an e-State At the e-Estonia Digital Discussion on electronic identity, three leading Estonian ICT companies – SK ID Solutions, B.Est.Solutions and Proud Engineers - presented their services for building digital identity platforms. Our Digital Transformation Adviser Anett Numa gave an overview of the electronic identity infrastructure, and Ruth Annus, Director General of Citizenship and Migration Policy Department at the Ministry of Interior, touched upon the challenges of building eID infrastructure and valuable lessons lea …\n[6] (en) SK ID Solutions introduced Smart-ID on the Baltic markets at the beginning of 2017. The electronic identity solution can be used to access and use the online services available in the financial, educational, telecommunications, energy and retail sectors. Using Smart-ID is free of charge. Aside from Smart-ID, 300,000 people in Estonia and Lithuania are using the Mobile-ID service offered by SK ID Solutions.\n[7] (en) The main responsibility is to develop and manage central e-government infrastructure services and to ensure the state’s cyber security. RIA develops and manages secure data exchange between different institutions (X-Road, document exchange), an overview of state information systems and data (RIHA), the use of electronic identity, operation and protection of state internet network, the organization of e-elections, activities of state portal eesti.ee and ID-card user support jobs.\n[8] (en) The Nasdaq’s Tallinn Stock Exchange is Estonia’s only regulated securities market, according to Nasdaq. The e-Residency platform is an electronic identity system that Estonian residents and those with business interests in Estonia use to access government services. Read the full story at cryptocoinsnews.com. Showing 1 reaction Be the first to comment Sign in withFacebook Twitter\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"electronic identity\" itself or its known variants (\"E-ID\", \"identité électronique\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Estonian e-Identity Systems\",\n  \"description\": \"The cluster focuses on Estonia's electronic identity systems, including their implementation, security, and use in government and business services.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Estonian eID\",\n    \"Smart-ID\",\n    \"Mobile-ID\",\n    \"OpenID.ee\",\n    \"X-Road\",\n    \"e-Residency\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 105,
+    "prompt_tokens": 1094,
+    "total_tokens": 1199,
+    "prompt_tokens_details": {
+      "cached_tokens": 113
+    }
+  },
+  "parsed": {
+    "label": "Estonian e-Identity Systems",
+    "description": "The cluster focuses on Estonia's electronic identity systems, including their implementation, security, and use in government and business services.",
+    "is_noise": false,
+    "search_terms": [
+      "Estonian eID",
+      "Smart-ID",
+      "Mobile-ID",
+      "OpenID.ee",
+      "X-Road",
+      "e-Residency"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": []
+  },
+  "seconds": 20.7
+}

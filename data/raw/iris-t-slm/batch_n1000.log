@@ -1,0 +1,13 @@
+2026-12-11 22:09:07,468 INFO query='IRIS-T SLM' mode=phrase languages=all excluded datasets=['stackv2-edu', 'starcoder', 'starcoder-extras']: 6859 matching documents (exact count)
+2026-12-11 22:09:07,471 INFO reachable ranks 1..6859; page size 100; 10 main sample positions
+2026-12-11 22:09:09,168 INFO page 0 (ranks 1-100): 100 hits, 100 new -> 100/1000 docs
+2026-12-11 22:09:12,145 INFO page 6 (ranks 601-700): 100 hits, 100 new -> 200/1000 docs
+2026-12-11 22:09:15,146 INFO page 13 (ranks 1301-1400): 100 hits, 100 new -> 300/1000 docs
+2026-12-11 22:09:18,183 INFO page 20 (ranks 2001-2100): 100 hits, 100 new -> 400/1000 docs
+2026-12-11 22:09:20,964 INFO page 27 (ranks 2701-2800): 100 hits, 100 new -> 500/1000 docs
+2026-12-11 22:09:23,678 INFO page 34 (ranks 3401-3500): 100 hits, 100 new -> 600/1000 docs
+2026-12-11 22:09:26,320 INFO page 41 (ranks 4101-4200): 100 hits, 100 new -> 700/1000 docs
+2026-12-11 22:09:29,427 INFO page 48 (ranks 4801-4900): 100 hits, 100 new -> 800/1000 docs
+2026-12-11 22:09:32,431 INFO page 55 (ranks 5501-5600): 100 hits, 100 new -> 900/1000 docs
+2026-12-11 22:09:36,300 INFO page 62 (ranks 6201-6300): 100 hits, 100 new -> 1000/1000 docs
+2026-12-11 22:09:37,321 INFO run batch_n1000 done: 1000 docs saved to data/raw/iris-t-slm/batch_n1000.jsonl.gz

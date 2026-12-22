@@ -1,0 +1,33 @@
+{
+  "topic": 23,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"Skynex\"\nKnown variants of the seed (already searched): \"Oerlikon Skynex\", \"Rheinmetall Air Defence\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nobrany, systemy, protivzdusne obrany, protivzdusne, systemu, jsou, nebo, ukrajine, ze, systemy protivzdusne\n\n8 example paragraphs from the cluster (41 paragraphs in total, from 18 documents):\n[1] (ukr) Під час засідання члени Альянсу \"рішуче засудили\" ескалацію російських повітряних ударів по Україні, а також використання РФ балістичних ракет із Північної Кореї і безпілотників з Ірану, йдеться в пресрелізі.\n[2] (ces) Dnešní Třešnička™ bude o lidskosti a lidech. V ruské Dumě právě leží novela zákona na posun věkových limitů branné povinnosti, která chce snížit spodní hranici na 18 z původních 21 let a zvýšit horní hranici na 30 z 27 let. Vždycky je tam ale háček. Tato novela by se totiž nevztahovala na invalidy, brance, kteří mají tři a více nezletilých dětí nebo postižené děti. Generálplukovník Andrej Kartapolov dodatek o výjimkách kritizuje, protože podle něj se tito muži jen vyhýbají své povinnosti bránit vlast ve “velké válce.” Jednomu by se chtělo zvolat “rvačka kriplů!”, ale v dnešní hyperkorektní spo …\n[3] (ces) Jedná se o velmi specializované střely určené k plnění úkolů typu SEAD, tj. k neutralizaci nepřátelské protivzdušné obrany. Obvykle je nesou speciální verze mírových letounů Panavia Tornado ECR nebo EA-18G Growler, ale Ukrajincům se je podařilo integrovat do letounů MiG-29 a Su-27.\n[4] (slv) Za zdaj ni na voljo nobenih informacij o tem, kaj je povzročilo uničenje »Skynexa«, vendar je na podlagi dosedanjih izkušenj mogoče domnevati, da je šlo za učinek lebdečega streliva Lancet ali manjših FPV dronov.\n[5] (ces) Energetické zbraně jsou budoucností systémů typu CIWS Na vývoji laserových zbraní pracuje mnoho zemí, mimo jiné USA, Německo a Izrael, protože jsou ideálním doplňkem dělostřeleckých systémů, jako je Skynex. Jednorázový nákup takového laserového systému bude sice drahý, ale jeho použití bude velmi levné. Díky rychlosti světla je navíc přesnost laserového paprsku mnohonásobně vyšší než u dělostřeleckých nebo raketových systémů. Jediným problémem zatím zůstává otázka, jak napájet generátor paprsku v terénu, takže mobilní systémy s výkonem paprsku vyšším než 50 kW zatím nejsou k vidění, ale systém …\n[6] (slk) Handelsblatt: Nemecko poskytne Ukrajine systém protivzdušnej obrany Skynex Nemecko poskytne Ukrajine moderný systém protivzdušnej obrany Skynex, ktorý nechá vyrobiť pri zbrojovke Rheinmetall. Dodaný by mal byť na začiatku roka 2024, uviedol denník Handelsblatt.\n[7] (ces) Německo poskytne Ukrajině moderní systém protivzdušné obrany Skynex, který nechá vyrobit u zbrojovky Rheinmetall. Dodán by měl být na začátku roku 2024,dnes deník Handelsblatt. Zbrojařský koncern potvrdil, že obdržel objednávku na dvě jednotky systému Skynex, který je vhodný pro obranu proti vzdušným cílům na kratší vzdálenost. Cílovou zemi Rheinmetall neuvedl, podle zdrojů listu z prostředí německé vlády by to však měla být Ukrajina.\n[8] (ell) Από Σάββας Δ. Βλάσσης Η γερμανική Rheinmetall ανακοίνωσε την ανάθεση συμβάσεως ύψους 182 εκατ. € από διεθνή πελάτη για την προμήθεια δύο αντιαεροπορικών συστημάτων Skynex, με χρόνο παραδόσεως τις αρχές του 2024. Επιπροσθέτως, υπεγράφη μνημόνειο κατανοήσεως για την προμήθεια φορτηγών οχημάτων HX αξίας 12 εκατ. €, τα οποία θα χρησιμοποιηθούν ως φορέας – πλατφόρμα των συστημάτων Skynex.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"Skynex\" itself or its known variants (\"Oerlikon Skynex\", \"Rheinmetall Air Defence\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Skynex Defense Systems\",\n  \"description\": \"The cluster focuses on the Skynex air defense system, its deployment, technical aspects, and related military and political contexts.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"protivzdusne obrany systemy\",\n    \"SEAD systems\",\n    \"CIWS laser systems\",\n    \"Rheinmetall defense systems\",\n    \"Skynex military deployment\",\n    \"anti-air warfare systems\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 116,
+    "prompt_tokens": 2011,
+    "total_tokens": 2127,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "parsed": {
+    "label": "Skynex Defense Systems",
+    "description": "The cluster focuses on the Skynex air defense system, its deployment, technical aspects, and related military and political contexts.",
+    "is_noise": false,
+    "search_terms": [
+      "protivzdusne obrany systemy",
+      "SEAD systems",
+      "CIWS laser systems",
+      "Rheinmetall defense systems",
+      "anti-air warfare systems"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "Skynex military deployment"
+    ]
+  },
+  "seconds": 56.7
+}

@@ -1,0 +1,33 @@
+{
+  "topic": 21,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"hypersonic missile\"\nKnown variants of the seed (already searched): \"Hyperschallwaffe\", \"missile hypersonique\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nupgraded, zarudnitsky, bomber, kh, source, strategic bomber, tass, long range, told tass, vladimir zarudnitsky\n\n8 example paragraphs from the cluster (46 paragraphs in total, from 22 documents):\n[1] (en) MOSCOW, May 11. /TASS/. Russian air forces have recently tested a new hypersonic aircraft missile, a source in the military-industrial complex told TASS. The missile is being created for a modified version of the Tu-22M3M aircraft, the source added.\n[2] (en) Currently, there are two versions of the SM-6 missile in service, the Block I and Block IA. A third, called Block IB, a significantly updated model, is in development. This latest SM-6 iteration is redesigned substantially and can reportedly reach hypersonic speeds itself.\n[3] (en) “The Zmeevik ballistic missile with hypersonic combat equipment has been in development for quite a long time. It will be designed to destroy large surface targets, primarily aircraft carriers,” Tass reported, citing a source “close to the military department and the military-industrial complex.”\n[4] (eng) Russian media state the missile's range as when carried by the MiG-31K and when carried by the Tu-22M3; in both cases these figures are arrived at by adding the aircraft's combat radius to the missile's range.\n[5] (en) Tass reported that Russia is actually creating the Kh-95 long-range hypersonic missile for its Aerospace energy. “Today supremacy within the aerospace is an important condition for ground and naval groupings of troops (forces) to perform resist operations successfully,” fundamental in the army Academy for the Russian General associates Colonel-General Vladimir Zarudnitsky wrote in articles posted within the state-run army said magazine.\n[6] (en) A source in the Russian defense industry earlier told TASS that hypersonic missiles of the Kinzhal complex would be tested aboard the Tu-22M3 strategic bomber. The Tu-22M (NATO reporting name “Backfire”) is a supersonic, variable-sweep wing, long range strategic and maritime strike bomber. It was developed in 1969, introduced into service in 1972, and remains in service to this day. It boasts speed capabilities of at least Mach 1.88 (1,110kn / 2,050 km/h) and a 4,200 mile (6,800km) range. The new variant Tu-22M3 and the Tu-22M3M are upgrades to the original design.\n[7] (en) The Gremlin long-range hypersonic missile is also being developed for Tu-22M3 bombers, the tests of which should be completed in 2023. Sharpness will have a shorter range compared to it. There is no official information on the characteristics of these projects, but, apparently, the hypersonic complexes that are now being created for operational-tactical aviation can be simultaneously used on strategic aviation aircraft. Long-range bombers Tu-22M3 belong to it, military expert Dmitry Kornev explained to Izvestia.\n[8] (en) “For this factor, Russia are creating and taking these advanced level and improved armaments, military and special components for provider in its Aerospace power because Tu-160M strategic missile-carrying bomber, the Kinzhal airborne hypersonic missile system, and long-range air-launched accuracy tools, in particular, the Kh-95 hypersonic missile,” extra Zarudnitsky.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"hypersonic missile\" itself or its known variants (\"Hyperschallwaffe\", \"missile hypersonique\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Hypersonic Weapon Development\",\n  \"description\": \"The cluster discusses the development and testing of hypersonic missiles, including their integration with bombers and military-industrial complex sources.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Tu-22M3 bomber\",\n    \"Kh-95 hypersonic missile\",\n    \"Zarudnitsky military analysis\",\n    \"Strategic bomber missile system\",\n    \"Tass military report\",\n    \"Kinzhal hypersonic complex\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 120,
+    "prompt_tokens": 1177,
+    "total_tokens": 1297,
+    "prompt_tokens_details": {
+      "cached_tokens": 118
+    }
+  },
+  "parsed": {
+    "label": "Hypersonic Weapon Development",
+    "description": "The cluster discusses the development and testing of hypersonic missiles, including their integration with bombers and military-industrial complex sources.",
+    "is_noise": false,
+    "search_terms": [
+      "Tu-22M3 bomber",
+      "Zarudnitsky military analysis",
+      "Strategic bomber missile system",
+      "Tass military report",
+      "Kinzhal hypersonic complex"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "Kh-95 hypersonic missile"
+    ]
+  },
+  "seconds": 23.0
+}

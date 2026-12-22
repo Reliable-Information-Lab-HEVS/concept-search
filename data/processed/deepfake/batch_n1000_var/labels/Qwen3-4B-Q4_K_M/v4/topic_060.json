@@ -1,0 +1,34 @@
+{
+  "topic": 60,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"deepfake\"\nKnown variants of the seed (already searched): \"synthetic media\", \"Desinformation\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nja, seus, voce, alias, americano, falso, tecnologia, video falso, noticias, boca\n\n4 example paragraphs from the cluster (43 paragraphs in total, from 4 documents):\n[1] (spa) Dado que Volver al Futuro (Back to the Future, en inglés) es una de las trilogías más queridas en la historia del cine, la publicación ha causado tal sensación en las redes sociales que se entiende que a menos de 48 horas de su publicación ya supere el millón de reproducciones.\n[2] (por) Aliás, o DARPA, programa de inovação do departamento de defesa do governo norte-americano, está investindo fortunas para autenticar vídeos que não sejam deepfakes. Mas as GANs podem ser ensinadas a contornar essas perícias e validar seus próprios vídeos.\n[3] (por) O ator Jim Meskimen fez uma parceria com o artista de deepfake Sham00k para tornar as imitações de celebridades um pouco mais realistas. Meskimen e Sham00k compartilharam os resultados em um vídeo do YouTube e, honestamente, eles são bastante notáveis. Enquanto Meskimen fez as vozes, o software de deepfake aplicou as características faciais de 20 celebridades, incluindo George Clooney, Nicholas Cage, Colin Firth, Robert De Niro, Nick Offerman, Arnold Schwartzenegger, Robin Williams e George W. Bush.\n[4] (por) Imagine, por exemplo, imagens, áudio ou vídeo que utiliza a tecnologia deepfake para configurar um político. Mesmo que seja identificado como deepfake, o resultado pode viajar na velocidade das mídias sociais para manipular a opinião do eleitor. E, infelizmente, uma porcentagem significativa de eleitores - embora mínima - pode acreditar.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"deepfake\" itself or its known variants (\"synthetic media\", \"Desinformation\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Deepfake Technology and Media Manipulation\",\n  \"description\": \"The cluster discusses the use of deepfake technology for media manipulation, including examples of its application in politics, entertainment, and social media.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"deepfake technology\",\n    \"GANs\",\n    \"fake news\",\n    \"video manipulation\",\n    \"ja\",\n    \"americo\",\n    \"noticias\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 105,
+    "prompt_tokens": 827,
+    "total_tokens": 932,
+    "prompt_tokens_details": {
+      "cached_tokens": 110
+    }
+  },
+  "parsed": {
+    "label": "Deepfake Technology and Media Manipulation",
+    "description": "The cluster discusses the use of deepfake technology for media manipulation, including examples of its application in politics, entertainment, and social media.",
+    "is_noise": false,
+    "search_terms": [
+      "GANs",
+      "fake news",
+      "video manipulation",
+      "ja",
+      "americo",
+      "noticias"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "deepfake technology"
+    ]
+  },
+  "seconds": 16.5
+}

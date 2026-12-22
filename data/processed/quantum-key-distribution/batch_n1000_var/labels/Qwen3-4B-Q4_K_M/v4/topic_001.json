@@ -1,0 +1,33 @@
+{
+  "topic": 1,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"quantum key distribution\"\nKnown variants of the seed (already searched): \"QKD\", \"Quantenkommunikation\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nuniversitat, neue, entwicklung, zwischen, quanten, informationen, bis, sicherheit, unternehmen, anwendungen\n\n8 example paragraphs from the cluster (630 paragraphs in total, from 186 documents):\n[1] (deu) Ute Missel | idw Weitere Informationen: http://www.uni-erlangen.de/ Weitere Berichte zu: > DFG EU-Förderung in Millionenhöhe für Regensburger Wissenschaftler 21.04.2017 | Universität Regensburg Förderung Technologietransfer im technologischen Ressourcenschutz mit über 500.000 Euro\n[2] (deu) Klassische Verschlüsselungsverfahren sind vermutlich noch länger vor Angriffen von Quantencomputern sicher. Vorausgesetzt es handelt sich um bereits bekannte Angriffe. Allerdings könnte der Quantencomputer in den nächsten 5-10 Jahren so weit sein, dass Daten entschlüsselt werden können. Unternehmen sollten sich bereits jetzt darauf vorbereiten.\n[3] (deu) „Es handelte sich dabei um eine Vorstufe für optische Quantenschaltkreise“, hebt der Physiker der Universität Bonn hervor. „Vielleicht lassen sich mit diesem Versuchsaufbau auch komplexe Anordnungen herstellen, bei denen es im Zusammenspiel mit einer in geeigneten Materialien möglichen Photonenwechselwirkung zu einer Quantenverschränkung kommt.“\n[4] (deu) Funkverbindung zwischen Molekülen: Die schematische Darstellung veranschaulicht, dass ein Sender-Molekül der organischen Verbindung DBATT einen Strom einzelner Photonen abgibt, die als Wellenpakete dargestellt sind. Das Empfänger-Molekül streut diese Photonen. Antennen, die auf diese Weise Signale austauschen könnten für die Quanteninformationstechnologie nützlich sein. © Robert Lettow\n[5] (deu) Licht ist ein sehr nützliches Instrument für die Quantenkommunikation, doch es hat einen entscheidenden Nachteil: Es bewegt sich normalerweise mit Lichtgeschwindigkeit und kann nicht festgehalten werden. Ein Forschungsteam der TU Wien hat nun gezeigt, dass sich dieses Problem beheben lässt – und zwar nicht bloß in exotischen Quantensystemen, sondern in den bereits existierenden Glasfasernetzwerken.\n[6] (deu) Sie können folgenden Inhalt einem Kollegen empfehlen: \"Meilenstein für abhörsichere Quantenkommunikation\" Bitte tragen Sie auch die Absenderdaten vollständig ein, damit Sie der Empfänger erkennen kann. Die mit (*) gekennzeichneten Angaben müssen eingetragen werden!\n[7] (deu) Einer der Hauptvorteile der optischen Quantenkommunikation ist ihre Fähigkeit, Sicherheit und Unzerbrechlichkeit zu gewährleisten Verschlüsselung. Mithilfe der Prinzipien der Quantenmechanik können Informationen in Lichtteilchen, sogenannte Photonen, kodiert werden. Diese Photonen werden dann verlust- und abhörfrei über weite Strecken über Glasfasern übertragen und garantieren so ein Höchstmaß an Sicherheit für sensible Daten.\n[8] (deu) Im Gegensatz zu herkömmlichen Methoden, die komplexe Verschlüsselungsalgorithmen erfordern, die im Zuge des technologischen Fortschritts anfällig für Angriffe sein können, Die optische Quantenkommunikation bietet allein durch ihre physikalischen Eigenschaften eine inhärente Verschlüsselung. Damit entfällt die Sorge, dass veraltete Verschlüsselungstechniken mit der Zeit kompromittiert werden.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"quantum key distribution\" itself or its known variants (\"QKD\", \"Quantenkommunikation\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Quantum Communication Security\",\n  \"description\": \"The cluster discusses quantum key distribution, its applications, security, and technological developments in quantum communication.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"quanteninformationen sicherheit\",\n    \"universitat regensburg technologietransfer\",\n    \"photonenwechselwirkung quantenverschränkung\",\n    \"glasfasernetzwerke quanteninformation\",\n    \"quantenverschlüsselung verschlüsselungsalgorithmen\",\n    \"abhörsichere quantenkommunikation\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 142,
+    "prompt_tokens": 1267,
+    "total_tokens": 1409,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "parsed": {
+    "label": "Quantum Communication Security",
+    "description": "The cluster discusses quantum key distribution, its applications, security, and technological developments in quantum communication.",
+    "is_noise": false,
+    "search_terms": [
+      "quanteninformationen sicherheit",
+      "universitat regensburg technologietransfer",
+      "photonenwechselwirkung quantenverschränkung",
+      "glasfasernetzwerke quanteninformation",
+      "quantenverschlüsselung verschlüsselungsalgorithmen"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "abhörsichere quantenkommunikation"
+    ]
+  },
+  "seconds": 26.7
+}

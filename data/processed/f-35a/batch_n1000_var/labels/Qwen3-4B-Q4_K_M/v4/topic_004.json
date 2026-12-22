@@ -1,0 +1,33 @@
+{
+  "topic": 4,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"F-35A\"\nKnown variants of the seed (already searched): \"F-35\", \"Kampfflugzeug\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nraaf, australia, australian, raaf base, williamtown, base williamtown, australian air, royal australian, tindal, defence\n\n8 example paragraphs from the cluster (529 paragraphs in total, from 124 documents):\n[1] (en) For tickets or media accreditation visit www.airshow.com.au For more information on Plan Jericho visit www.airforce.gov.au/Jericho Other related releases Thales strengthening local munitions capability with new agreements\n[2] (en) Fighter jets returning to Australia’s training hub after upgrade works Royal Australian Air Force fighter jets will begin returning to RAAF Base Williamtown next week after the completion of extensive runway works...\n[3] (en) “As the programme matures more and more parts on Joint Strike Fighters going to countries around the world will come from Australia. “More than 50 Australian companies have directly shared in more than $800 million in production contracts thus far, while hundreds more are indirectly benefiting through supply chains.”\n[4] (en) Mei 29 2014 ABC news publicized an article Tuesday, May 27th, 2014 about upgrade costs for the proposed two major RAAF fighter bases: Williamtown in New South Wales and Tindal in the Northern Territory. It will cost the Australian taxpayer almost 1.6 billion Australian Dollar (currently € EUR 1.085 billion for two airbases) to make both bases ready for the JSF. Another interesting note is that both bases will need widening and lengthening of the airstrip.\n[5] (en) “This will alleviate pressure on Air Force personnel allowing them to focus on their core operational duties,” Group Captain Al Wherrett said. Specifically, the AVSS contract will provide: The Australian Government has approved the acquisition of 72 F-35A Lighting II aircraft to replace the F/A-18A/B Hornet fleet.\n[6] (en) Australia’s First F-35A Takes to the Skies Lockheed Martin announced on September 30 that the Australia’s first F-35A Lightning II Joint Strike Fighter, made its inaugural flight on the previous day, marking another significant milestone for the Royal Australian Air Force’s F-35 program. Lockheed Martin F-35 Chief Test Pilot Alan Norman, piloted the aircraft through a series of functional checks for the sortie that lasted two hours.\n[7] (en) F-35A Lightning II A35-009 is one of two assigned to RAAF Base Williamtown with the tail markings of 3 Squadron. Australia's first Lockheed Martin F-35A Lightning II A35-001 made its first flight from Naval Air Station Joint Reserve Base Fort Worth, Texas, on its first flight on September 29, 2014. It wears the tail markings of No.2 Operational Conversion Unit.\n[8] (en) A number of maintenance personnel have returned to Australia to prepare for the arrival of the aircraft at RAAF Base Williamtown. Most of them will form the core of 3 Squadron when it stands up as the Royal Australian Air Force’s first F-35A squadron, with others posted to 2 Operational Conversion Unit.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"F-35A\" itself or its known variants (\"F-35\", \"Kampfflugzeug\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Australian F-35A Program\",\n  \"description\": \"The cluster focuses on the Australian military's F-35A Lightning II program, including training, infrastructure, and operational details.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"RAAF Base Williamtown\",\n    \"Tindal Airbase\",\n    \"Joint Strike Fighter program\",\n    \"RAAF Base Williamtown\",\n    \"F-35A Lightning II\",\n    \"Australian Defence\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 115,
+    "prompt_tokens": 1083,
+    "total_tokens": 1198,
+    "prompt_tokens_details": {
+      "cached_tokens": 117
+    }
+  },
+  "parsed": {
+    "label": "Australian F-35A Program",
+    "description": "The cluster focuses on the Australian military's F-35A Lightning II program, including training, infrastructure, and operational details.",
+    "is_noise": false,
+    "search_terms": [
+      "RAAF Base Williamtown",
+      "Tindal Airbase",
+      "Joint Strike Fighter program",
+      "RAAF Base Williamtown",
+      "Australian Defence"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "F-35A Lightning II"
+    ]
+  },
+  "seconds": 1838.7
+}

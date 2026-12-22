@@ -1,0 +1,33 @@
+{
+  "topic": 17,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"hybrid warfare\"\nKnown variants of the seed (already searched): \"hybride Kriegsführung\", \"guerre hybride\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\ndefense budgets, budgets, defense, expenditures, indian armed, spending, impact defense, financial, priorities, necessitates\n\n7 example paragraphs from the cluster (55 paragraphs in total, from 7 documents):\n[1] (en) Lastly, policymakers need to adopt a flexible budgeting framework. This adaptability will allow military expenditures to scale in response to evolving hybrid warfare landscapes. By implementing these recommendations, nations can better manage the impact of hybrid warfare on defense budgets and national security.\n[2] (en) As hybrid warfare evolves, continual assessment and adaptation of training methodologies remain vital. The Indian Armed Forces are committed to refining their preparedness strategies, ensuring they remain resilient against diverse hybrid threats that challenge traditional military paradigms.\n[3] (en) Hybrid warfare has a strong espionage element and India needs an aggressive intelligence posture with an expertise and specialists from diverse fields like technology, economy, finance, culture, arts and politics.\n[4] (en) Islamabad should revamp its foreign and strategic policy intelligently and carefully in the transforming global political environment and also vigilantly combats internally the Hybrid warfare for smooth execution of CPEC projects.\n[5] (en) In today’s era of hybrid warfare, readiness to handle unconventional threats is critical for national security. The recent revelations of counterfeit stamps flooding the UK from China, as reported by Royal Mail, highlight a facet of economic warfare that could serve as a crucial learning opportunity for governments and militaries worldwide. This case underscores the need for countries to be vigilant and responsive, ensuring that their defences are adaptable to the ever-evolving tactics of hybrid warfare.\n[6] (en) In conclusion, the hybrid warfare landscape underscores the critical role of military intelligence in adopting innovative technologies, leveraging open-source intelligence, and fostering a culture of continuous learning to stay ahead of adversaries. Adaptable intelligence practices and a proactive mindset are key to navigating the complexities of hybrid warfare and safeguarding national security interests effectively.\n[7] (en) Singh termed hybrid warfare a reality, saying that a mix of kinetic and non-kinetic tools is a genuine threat. He emphasised the need to reorient the training of soldiers to meet the challenges posed by hybrid warfare, assuring government support in this regard.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"hybrid warfare\" itself or its known variants (\"hybride Kriegsführung\", \"guerre hybride\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Hybrid Warfare and Defense Budgets\",\n  \"description\": \"The cluster discusses the impact of hybrid warfare on defense budgets, military preparedness, and national security strategies.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"defense budget adaptation\",\n    \"military intelligence modernization\",\n    \"hybrid warfare impact on spending\",\n    \"Indian Armed Forces preparedness\",\n    \"CPEC projects security challenges\",\n    \"non-kinetic warfare threats\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 112,
+    "prompt_tokens": 864,
+    "total_tokens": 976,
+    "prompt_tokens_details": {
+      "cached_tokens": 118
+    }
+  },
+  "parsed": {
+    "label": "Hybrid Warfare and Defense Budgets",
+    "description": "The cluster discusses the impact of hybrid warfare on defense budgets, military preparedness, and national security strategies.",
+    "is_noise": false,
+    "search_terms": [
+      "defense budget adaptation",
+      "military intelligence modernization",
+      "Indian Armed Forces preparedness",
+      "CPEC projects security challenges",
+      "non-kinetic warfare threats"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "hybrid warfare impact on spending"
+    ]
+  },
+  "seconds": 18.9
+}

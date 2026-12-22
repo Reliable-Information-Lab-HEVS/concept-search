@@ -1,0 +1,33 @@
+{
+  "topic": 3,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"Pilatus Aircraft\"\nKnown variants of the seed (already searched): \"Pilatus PC-21\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nсамолетов, году, года, рс, компания, компании, ввс, самолеты, авиации, турбовинтовых\n\n8 example paragraphs from the cluster (173 paragraphs in total, from 52 documents):\n[1] (rus) Построенный для Мавритании на заводе Pilatus в Штансе самолет PC-6/B2-H4 (серийный номер 981, временная швейцарская регистрация HB-FJA) совершил первый полет 14 февраля 2012 года. После передачи ВВС Мавритании самолет получит регистрацию 5T-MAR. Хотя первоначально передача самолета ожидалась в мае 2012 года, но на 30 июня машина еще оставалась в Штансе.\n[2] (rus) Первое, что бросается в глаза в окрестностях аэродрома Buochs - завораживающий истинно швейцарский ландшафт. Вас словно обнимают поросшие лугами и лесом, увенчанные заснеженными вершинами горные массивы Stans, Buochs и Pilatus, и окаймляющие своими мощными объятьями они создают небывалый уют в долине…\n[3] (rus) Однако после нового расширения санкций Евросоюза этого решения для ограничения деловых отношений с РФ недостаточно. Сейчас сложилась интересная правовая ситуация: швейцарские фирмы могут законно принимать от России заказы, которые теперь должны отклонять другие фирмы из стран Евросоюза.\n[4] (rus) В своем обзоре рынка деловой авиации за третий квартал компания Global Jet Capital отмечает, что, хотя мировая экономика остается устойчивой, препятствия для будущего роста продолжают нарастать. Тем не менее спрос сохраняется.\n[5] (rus) Pilatus PC-12 Небольшой экскурс в историю создания самолета Известная швейцарская фирма Pilatus Aircraft of Switzerland (PAS) существует с 1939 года. PAS объявила о начале работы над новым проектом на ежегодной встрече Национальной ассоциации бизнес-авиации (NBAA) в октябре 1989 года. К концу мая 1991 были подготовлены два экспериментальных прототипа лайнера. Один из них совершил первый полет в том же месяце.\n[6] (rus) Не осталась в стороне компания и от бурно развивающейся индустрии деловой авиации. В 1987 году инженеры начали проработку своего первого бизнес-джета, который должен был стать единственным в своем роде – самым большим в мире однодвигательным турбовинтовым лайнером с герметичной кабиной. Самолет рассчитывался на максимальную взлетную массу 4000 кг, пассажировместимость 9–12 человек и дальность полета порядка 3000 километров. Так появился РС-12 и сразу начал завоевывать мир. В 1994 году РС-12 получил одобрение Федерального управления гражданской авиации США, а уже в 1996-м Pilatus Aircraft откры …\n[7] (rus) Содержание Небольшой экскурс в историю создания самолета Известная швейцарская фирма Pilatus Aircraft of Switzerland (PAS) существует с 1939 года. PAS объявила о начале работы над новым проектом на ежегодной встрече Национальной ассоциации бизнес-авиации (NBAA) в октябре 1989 года. К концу мая 1991 были подготовлены два экспериментальных прототипа лайнера. Один из них совершил первый полет в том же месяце.\n[8] (rus) ПРОИЗВОДИТЕЛЬ Pilatus Aircraft Год основания – 1939. Головной офис находится в коммуне Штанс. Коллектив предприятия – 2800 сотрудников. О производителе Pilatus Aircraft Pilatus Aircraft Ltd. – швейцарский авиаразработчик и производитель турбовинтовых воздушных судов с одним мотором для различного использования. Год основания – 1939. Головной офис находится в коммуне Штанс. Коллектив предприятия – 2800 сотрудников.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"Pilatus Aircraft\" itself or its known variants (\"Pilatus PC-21\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Pilatus Aircraft History and Production\",\n  \"description\": \"The cluster contains information about the history, production, and operations of Pilatus Aircraft, including their aircraft models, locations, and related aviation industry developments.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Pilatus Aircraft of Switzerland\",\n    \"Штанс\",\n    \"РС-12\",\n    \"Pilatus PC-6/B2-H4\",\n    \"авиации деловой\",\n    \"турбовинтовых воздушных судов\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 132,
+    "prompt_tokens": 1535,
+    "total_tokens": 1667,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "parsed": {
+    "label": "Pilatus Aircraft History and Production",
+    "description": "The cluster contains information about the history, production, and operations of Pilatus Aircraft, including their aircraft models, locations, and related aviation industry developments.",
+    "is_noise": false,
+    "search_terms": [
+      "Штанс",
+      "РС-12",
+      "Pilatus PC-6/B2-H4",
+      "авиации деловой",
+      "турбовинтовых воздушных судов"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "Pilatus Aircraft of Switzerland"
+    ]
+  },
+  "seconds": 31.4
+}

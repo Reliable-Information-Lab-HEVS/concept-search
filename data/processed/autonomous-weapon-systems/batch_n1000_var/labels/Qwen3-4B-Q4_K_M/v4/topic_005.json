@@ -1,0 +1,33 @@
+{
+  "topic": 5,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"autonomous weapon systems\"\nKnown variants of the seed (already searched): \"autonome Waffensysteme\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nkonnte, daten, systeme, fuhren, intelligenz, systemen, entscheidungen, konnten, eingesetzt, gibt\n\n8 example paragraphs from the cluster (98 paragraphs in total, from 56 documents):\n[1] (deu) Ansatz: Arbeitsmobilität und Soziale Netzwerke Die Innovationsforschung konzentrierte sich zur Messung von »Spillover«-Effekten bisher insbesondere auf Wirtschafts-, Wissens- und Technologietransfers, auch in persönlichen Netzwerken oder durch einzelne Sektoren (vgl. Cerulli und Potì 2009). Die Untersuchung von »Spillover«-Effekten hilft dabei, zu verstehen, welchen Effekt Innovationen über ihren originären Sektor hinaus haben können und wie sich solche Effekte über verschiedene Sektoren hinweg verhalten. Die wichtigste Methode zur Untersuchung und Quantifizierung von »Spillover«-Effekten mach …\n[2] (deu) Es wird jedoch nicht genug über das waffenfähige Potenzial der KI nachgedacht. Wie Wendell Wallach drückt es aus: \"Die Zukunft der technologischen Möglichkeiten zu steuern ist ein gefährliches Unterfangen\", bemerkt er. \"Es beginnt mit dem Lernen, die richtigen Fragen zu stellen - Fragen, die die Fallstricke von Untätigkeit aufdecken, und, was noch wichtiger ist, die Passagen, die für die Planung eines Kurses zu einem sicheren Hafen zur Verfügung stehen.\"\n[3] (deu) Exemplarisch lässt sich an der Debatte um vollautonome Waffensysteme zeigen: Militärethisches Fragen ist nicht abgehoben, sondern erwächst unmittelbar aus der Lebens- und Erfahrungswelt des Militärs, aus den Herausforderungen, die z.B. mit den asymmetrischen Kriegen und Konflikten oder mit der technologischen Weiterentwicklung in der Kriegsführung einhergehen.\n[4] (deu) In der zunehmenden Entmenschlichung der Kriegsführung sehen die SPD-Politiker eine große Gefahr, dass die Hemmschwelle für den Einsatz von autonomen Waffensystemen sinke und sich damit zur Standardlösung in internationalen Krisen zu entwickeln drohe. „Ohne menschliche Abwägungs- und Entscheidungsmöglichkeiten darf es nicht zum Einsatz offensiver militärischer Gewalt kommen“, betonen die Abgeordneten.\n[5] (deu) KI-gesteuerte Waffen Die militärische Nutzung von KI ist ein weiteres kontroverses Thema. Autonome Waffensysteme könnten den Verlauf von Kriegen verändern. Aber sie bergen auch große Risiken. Stellen Sie sich vor, eine autonome Drohne trifft eigenständig Entscheidungen über Leben und Tod. Ein Fehler in ihrer Programmierung könnte unschuldige Menschenleben kosten. Daher müssen wir strenge Kontrollen und Regelungen für diese Technologie einführen.\n[6] (deu) Anders als bei Nuklearwaffen, die sehr teuer sind, kosten autonome Waffensysteme vergleichsweise sehr viel weniger. Man müsse aufpassen, dass AI dazu verwendet wird, den Menschen zu schützen und nicht, ihn zu töten.\n[7] (deu) - Stephen Hawking: Hawkings Zitat unterstreicht das enorme Potenzial der KI, sowohl in positiver als auch in negativer Hinsicht. Künstliche Intelligenz kann dazu beitragen, viele der drängendsten Probleme der Menschheit zu lösen, wie Krankheiten, Umweltzerstörung und Energieknappheit. Gleichzeitig besteht die Gefahr, dass KI missbraucht wird oder unbeabsichtigte negative Folgen hat, etwa durch den Verlust von Arbeitsplätzen, Überwachung oder autonome Waffensysteme.\n[8] (deu) Sogenannte „Künstliche Intelligenz“ (KI) und „Autonome Waffensysteme“ (AWS) werden die Zukunft der internationalen Sicherheit beeinflussen. In diesem Bericht empfehlen wir klare Regeln für die militärische Nutzung Künstlicher Intelligenz sowie eine globale Ächtung Autonomer Waffensysteme.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"autonomous weapon systems\" itself or its known variants (\"autonome Waffensysteme\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Autonomous Weapon Systems and AI Ethics\",\n  \"description\": \"The cluster discusses the ethical implications, risks, and potential regulation of autonomous weapon systems and AI in military contexts.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"autonome Waffensysteme\",\n    \"KI-gesteuerte Waffen\",\n    \"militärische Nutzung KI\",\n    \"autonome Drohne\",\n    \"ethische Aspekte KI\",\n    \"Regelungen für AWS\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 124,
+    "prompt_tokens": 1402,
+    "total_tokens": 1526,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "parsed": {
+    "label": "Autonomous Weapon Systems and AI Ethics",
+    "description": "The cluster discusses the ethical implications, risks, and potential regulation of autonomous weapon systems and AI in military contexts.",
+    "is_noise": false,
+    "search_terms": [
+      "KI-gesteuerte Waffen",
+      "militärische Nutzung KI",
+      "autonome Drohne",
+      "ethische Aspekte KI",
+      "Regelungen für AWS"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "autonome Waffensysteme"
+    ]
+  },
+  "seconds": 42.8
+}

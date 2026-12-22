@@ -1,0 +1,32 @@
+{
+  "topic": 17,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"quantum key distribution\"\nKnown variants of the seed (already searched): \"QKD\", \"Quantenkommunikation\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nchallenges, infrastructure, faces, cost, distances, practical challenges, addressing, overcoming, challenges implementing, longer distances\n\n8 example paragraphs from the cluster (97 paragraphs in total, from 65 documents):\n[1] (en) Notwithstanding the aforementioned challenges, there are significant rewards to extending quantum networks using flexible reconfigure platforms like drones, such as potentially solving the last-mile problem of distributing quantum keys in dense city environments.\n[2] (en) While quantum communication networks hold potential for various applications, including finance and scientific research, further research and development are needed before commercialization. The development of infrastructure, such as mini quantum satellites and ground stations, along with standardized protocols, is essential for advancing quantum communication technology.\n[3] (en) One major advantage of PQC is that existing network infrastructure can continue to be used. However, certain challenges still remain. Some promising PQC candidates were recently broken. Furthermore, when compared to conventional asymmetric methods, PQC has problems with efficiency and key length. A lot of R&D effort is currently focused on these issues.\n[4] (en) In addition, there is also some discussion of the latest research into quantum networking, including the critical work on quantum repeaters. Quantum repeaters allow entanglement between quantum devices over long distances. Most experts predict repeaters will start to prototype in real-world applications in about five years, but this is far from certain.\n[5] (en) The main problem for its adoption is that it requires new (quantum) hardware. It is therefore expensive and its integration with existing infrastructures is not easy. Yet important initiatives are taking place for the deployment of quantum key distribution at a European scale.\n[6] (en) Challenges in QKD Implementation Implementing Quantum Key Distribution (QKD) faces challenges such as practical limitations due to the current technology constraints, the complexity of security protocols involved in QKD systems, and the efficient distribution of cryptographic keys over long distances.\n[7] (en) Beyond QKD, we believe our dual-band stabilization technique is relevant to other quantum technology applications, such as enabling DLCZ-type quantum repeaters, longer-baseline telescopes, quantum fingerprinting over longer distances or a phase-based architecture for the quantum internet.\n[8] (en) At VeriQloud, we have been investigating the various relaxations allowing a better scaling of quantum networks. In particular, one question that we have been obsessed with is the possibility of getting a good scaling of the cost for small-scale quantum networks. As we have seen, the hardware cost pushes toward country-wide, expensive networks. How can the advantage of quantum cybersecurity be brought to the size of, for instance an ethernet network? Quantum key distribution networks over small distances do not make much sense economically. Based on our software and use-case-driven approach, we …\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"quantum key distribution\" itself or its known variants (\"QKD\", \"Quantenkommunikation\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Quantum Communication Challenges\",\n  \"description\": \"The cluster discusses the technical and practical challenges in implementing and expanding quantum key distribution networks, including infrastructure, cost, and distance limitations.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"quantum repeaters\",\n    \"quantum network infrastructure\",\n    \"DLCZ-type quantum repeaters\",\n    \"quantum hardware integration\",\n    \"long-distance quantum communication\",\n    \"quantum network scaling\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 111,
+    "prompt_tokens": 973,
+    "total_tokens": 1084,
+    "prompt_tokens_details": {
+      "cached_tokens": 114
+    }
+  },
+  "parsed": {
+    "label": "Quantum Communication Challenges",
+    "description": "The cluster discusses the technical and practical challenges in implementing and expanding quantum key distribution networks, including infrastructure, cost, and distance limitations.",
+    "is_noise": false,
+    "search_terms": [
+      "quantum repeaters",
+      "quantum network infrastructure",
+      "DLCZ-type quantum repeaters",
+      "quantum hardware integration",
+      "long-distance quantum communication",
+      "quantum network scaling"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": []
+  },
+  "seconds": 19.6
+}

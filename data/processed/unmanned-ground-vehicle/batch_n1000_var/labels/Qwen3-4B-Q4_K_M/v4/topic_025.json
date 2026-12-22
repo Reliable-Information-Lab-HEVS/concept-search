@@ -1,0 +1,32 @@
+{
+  "topic": 25,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"unmanned ground vehicle\"\nKnown variants of the seed (already searched): \"UGV\", \"Bodenroboter\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nip, military market, chapter, chapter military, market power, overview, analysis chapter, power source, market platform, market application\n\n8 example paragraphs from the cluster (47 paragraphs in total, from 13 documents):\n[1] (en) - 1 History - 2 Today - 3 Design - 4 Uses - 4.1 Space Applications - 4.2 Civilian and commercial applications - 4.3 Emergency response - 4.4 Military applications - 4.5 Examples - 4.6 Transportation - 5 See also\n[2] (en) - 1 History - 2 Design - 3 Uses - 3.1 Space Applications - 3.2 Civilian and Commercial Applications - 3.3 Emergency Response - 3.4 Military Applications - 3.5 Examples - 3.6 Transportation - 4 See also\n[3] (en) - Chapter Two: Military Unmanned Ground Vehicle Market Data Analysis - Chapter Three: Military Unmanned Ground Vehicle Market Technical Data Analysis - Chapter Four: Military Unmanned Ground Vehicle Market Government Policy and News\n[4] (en) Key Topics Covered: 1 Research Scope & Methodology 2 Market Overview 3 Competitive Insights 4 Global Unmanned Ground Vehicle Market Analysis and Forecast 5 Global Unmanned Ground Vehicle Market by Locomotion Type\n[5] (en) 11.2 Scenario Analysis 1 11.3 Scenario Analysis 2 12 Leading Companies in the Unmanned Ground Vehicle Market 12.1 BAE Systems 12.1.2 Recent developments and contracts 12.2 Lockheed Martin 12.2.2 Recent developments and contracts\n[6] (en) 3.4 List of Data Sources 4 GLOBAL UNMANNED GROUND VEHICLE MARKET OUTLOOK 4.2 Market Dynamics 4.3 Porters Five Force Model 4.4 Value Chain Analysis 5 GLOBAL UNMANNED GROUND VEHICLE MARKET, BY MOBILITY 8 GLOBAL UNMANNED GROUND VEHICLE MARKET, BY GEOGRAPHY\n[7] (en) 4.4. Regulatory Framework 4.5. Porter’s Five Forces Analysis 4.6. Competitive Metric Space Analysis 4.7. Price trend Analysis 4.8. Covid-19 Impact Analysis Chapter 10. Competitive Landscape 10.1. Unmanned Ground Vehicle Market Revenue Share By Manufacturers\n[8] (en) <ip-pii> South Korea 11.5.1 Rest-of-World Unmanned Ground Vehicle Market (by End User) <ip-pii> Middle East <ip-pii> Latin America 12 Company Profiles 12.1 BAE Systems 12.1.1 Company Overview 12.1.2 Role of BAE Systems in the Global Unmanned Ground Vehicle Market\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"unmanned ground vehicle\" itself or its known variants (\"UGV\", \"Bodenroboter\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Unmanned Ground Vehicle Market Analysis\",\n  \"description\": \"The paragraphs focus on the market analysis, technical data, and applications of unmanned ground vehicles, particularly in military and civilian contexts.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"military unmanned ground vehicle market\",\n    \"unmanned ground vehicle technical data\",\n    \"unmanned ground vehicle government policy\",\n    \"unmanned ground vehicle market forecast\",\n    \"unmanned ground vehicle locomotion type\",\n    \"unmanned ground vehicle competitive landscape\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 128,
+    "prompt_tokens": 1015,
+    "total_tokens": 1143,
+    "prompt_tokens_details": {
+      "cached_tokens": 114
+    }
+  },
+  "parsed": {
+    "label": "Unmanned Ground Vehicle Market Analysis",
+    "description": "The paragraphs focus on the market analysis, technical data, and applications of unmanned ground vehicles, particularly in military and civilian contexts.",
+    "is_noise": false,
+    "search_terms": [],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "military unmanned ground vehicle market",
+      "unmanned ground vehicle technical data",
+      "unmanned ground vehicle government policy",
+      "unmanned ground vehicle market forecast",
+      "unmanned ground vehicle locomotion type",
+      "unmanned ground vehicle competitive landscape"
+    ]
+  },
+  "seconds": 21.1
+}

@@ -1,0 +1,33 @@
+{
+  "topic": 13,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"F-35A\"\nKnown variants of the seed (already searched): \"F-35\", \"Kampfflugzeug\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nvs, felon, mach, dogfight, speed, stealth, enemy, does, russian, radar\n\n8 example paragraphs from the cluster (150 paragraphs in total, from 41 documents):\n[1] (en) The extra thrust, reduced drag and larger internal fuel tanks then give extended range supercruise, allowing the F-35D to keep its distance from threats, engage and withdraw at will. But it still needs fighter levels of agility.\n[2] (en) Being able to fly at a high angle of attack increases the aeroplane's manoeuvring abilities, which is crucial for dog fighting. One extreme example is the cobra manoeuvre (also known as Pugachev's Cobra), in which the plane suddenly lifts its nose up while maintaining altitude. This reduces its speed considerably, which could make a pursuing enemy to overshoot, giving the pilot a window of opportunity to fire at it.\n[3] (en) In 2019, Airbus unveiled the ECR SEAD (for Electronic Combat Role - Suppression of Enemy Air Defences) version of the Eurofighter Typhoon. Thanks to several dedicated pods, the fighter can take on an electronic warfare role.\n[4] (en) F-35 vs SU-57 Full Comparison 1. F-35 vs SU-57 OVERVIEW The F-35 is a multi-purpose fighter jet designed to carry out strike missions. There are three versions of the F-35. All have varied duties, but we’ll focus on the F-35A base type, which was built particularly for the Air Force. In 2016, the F-35a was introduced. More than 690 aircraft have been manufactured to far, with an average unit cost of 80 million dollars.\n[5] (en) Does POTUS Think The F-35 Is Literally Invisible? An Investigation Does President Donald Trump think the F-35 fighter is literally invisible? After researching his various statements on the 5th generation … Continued\n[6] (en) How fast is an F-35? The F-35 measures 15.6m (51.2ft) in overall length, has a wingspan of 10.7m (35ft) and a height of 4.36m (14.3ft). Its top speed comes in at 1.6 Mach or 1,200mph – that is 1.6 times the speed of sound – and its maximum thrust tops 40,000lbs. The jet has a range of 900 nautical miles and a combat radius of 833km.\n[7] (en) Who wins the aerial showdown: F-35 vs Su-57? It’s a debate that revolves around 2 modern fighter jets: - Lockheed Martin F-35 Lightning II - Sukhoi Su-57 Felon The Su-57 is a brand new, 5th generation fighter.\n[8] (en) With no faceted “stealth” design, the Gripen’s RCS is larger than the F-35’s. The Gripen likely has a smaller IR signature, however, due to its smaller engine and less draggy shape (drag=friction=heat). As for radar, the Gripen’s ES-05 Raven AESA array is roughly the same size as the F-35’s but it has a swivel plate than enables a much wider field of view. The Gripen is also equipped with an IRST.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"F-35A\" itself or its known variants (\"F-35\", \"Kampfflugzeug\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"F-35A fighter jet comparisons and features\",\n  \"description\": \"The cluster contains information about the F-35A fighter jet, including its performance, stealth capabilities, comparisons with other aircraft, and technical specifications.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"stealth fighter jet comparison\",\n    \"dogfight maneuver analysis\",\n    \"F-35A radar capabilities\",\n    \"suppression of enemy air defenses\",\n    \"5th generation fighter jet\",\n    \"enemy air defense suppression\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 125,
+    "prompt_tokens": 1160,
+    "total_tokens": 1285,
+    "prompt_tokens_details": {
+      "cached_tokens": 117
+    }
+  },
+  "parsed": {
+    "label": "F-35A fighter jet comparisons and features",
+    "description": "The cluster contains information about the F-35A fighter jet, including its performance, stealth capabilities, comparisons with other aircraft, and technical specifications.",
+    "is_noise": false,
+    "search_terms": [
+      "stealth fighter jet comparison",
+      "dogfight maneuver analysis",
+      "suppression of enemy air defenses",
+      "5th generation fighter jet",
+      "enemy air defense suppression"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "F-35A radar capabilities"
+    ]
+  },
+  "seconds": 40.5
+}

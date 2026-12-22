@@ -1,0 +1,32 @@
+{
+  "topic": 0,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"autonomous weapon systems\"\nKnown variants of the seed (already searched): \"autonome Waffensysteme\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nicrc, org, red, red cross, cross, law, schmitt, journal, online, committee red\n\n8 example paragraphs from the cluster (260 paragraphs in total, from 114 documents):\n[1] (en) Austin Wyatt is a Research Associate at UNSW, Canberra. His research focuses on autonomous weapons, with a particular emphasis on their disruptive effects in Asia. He was awarded his PhD summa cum laude in 2020 from the Australian Catholic University. Dr Wyatt was a New Colombo Plan Scholar and completed a research internship at KAIST. Dr Wyatt’s latest published research includes \"Charting Great Power Progress Toward a Lethal Autonomous Weapon System Demonstration Point\", Defence Studies, 20(1), 2020 and \"The revolution of autonomous systems and its implications for the arms trade\". In Resear …\n[2] (en) • Retours d'expérience partagé spar le Berkman Center for Internet & Society, un centre de recherche à l'université Harvard qui traite essentiellement sur l'étude du cyberespace • Summary of Issues Surrounding Autonomous Weapons\n[3] (en) Magashi gave the charge on Friday in Calabar during the graduation ceremony of 21 participants of the Naval War College Nigeria (NWCN) Course 4. ILS. Home ILS, Special Rules of Attribution of Conduct in International LawMarko Milanovic, Release of a Detained Warship and Its Crew through Provisional Measures: A Comparative Analysis of the ARA Libertad and Ukraine v. Russia CasesYoshifumi Tanaka, An International Attribution Mechanism for Hostile Cyber OperationsYuval Shany and Michael N. Schmitt, Strategic Proportionality: Limitations on the Use of Force in Modern Armed ConflictsNoam Lubell and …\n[4] (deu) Zur Krise der nuklearen Rüstungskontrolle und deren Auswirkungen auf die europäische Sicherheit und die transatlantische Allianz: eine Studie der N.Ex.T. Generation (Nuclear Experts Talk) - ein Zusammenschluss von 15 nuklearen Nachwuchsexpert/innen aus der EU, den USA, Russland und der Ukraine.\n[5] (en) - ICRC. 2016. Background paper prepared by the International Committee of the Red Cross. In Autonomous Weapon Systems: Implications of Increasing Autonomy in the Critical Functions of Weapons. Versoix: ICRC, pp. 69–85. [Google Scholar]\n[6] (en) Back to All Topics The Ethical Cost of Artificial Intelligence in Autonomous Weapon Systems By Joshua K. Smith Midwestern Baptist Theological Seminary September 26, 2021 Fueling the war machine By Joshua K. Smith\n[7] (en) 1 Background on Lethal Autonomous Weapon systems in the CCW, United Nations (last accessed Jan. 11, 2021), https://www.unog.ch/80256EE600585943/(httpPages)/8FA3C2562A60FF81C1257CE600393DF6?OpenDocument.\n[8] (en) Thompson Chengeta, \"Accountability Gap: Autonomous Weapon Systems and Modes of Responsibility in International Law,\" Denver Journal of International Law & Policy 45, no. 1 (2020), https://digitalcommons.du.edu/cgi/viewcontent.cgi?article=1011&context=djilp.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"autonomous weapon systems\" itself or its known variants (\"autonome Waffensysteme\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Autonomous Weapon Systems and International Law\",\n  \"description\": \"The cluster focuses on the legal and ethical implications of autonomous weapon systems, including research, publications, and international discussions.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"ICRC autonomous weapons\",\n    \"Red Cross autonomous systems\",\n    \"Michael N. Schmitt law\",\n    \"Lethal Autonomous Weapon System\",\n    \"Strategic Proportionality\",\n    \"Nuclear Experts Talk\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 113,
+    "prompt_tokens": 1164,
+    "total_tokens": 1277,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "parsed": {
+    "label": "Autonomous Weapon Systems and International Law",
+    "description": "The cluster focuses on the legal and ethical implications of autonomous weapon systems, including research, publications, and international discussions.",
+    "is_noise": false,
+    "search_terms": [
+      "ICRC autonomous weapons",
+      "Red Cross autonomous systems",
+      "Michael N. Schmitt law",
+      "Lethal Autonomous Weapon System",
+      "Strategic Proportionality",
+      "Nuclear Experts Talk"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": []
+  },
+  "seconds": 41.2
+}

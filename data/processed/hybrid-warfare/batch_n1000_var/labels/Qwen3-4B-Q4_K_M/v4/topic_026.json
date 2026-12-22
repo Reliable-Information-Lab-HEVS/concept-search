@@ -1,0 +1,32 @@
+{
+  "topic": 26,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"hybrid warfare\"\nKnown variants of the seed (already searched): \"hybride Kriegsführung\", \"guerre hybride\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\ncompany, tiktok, chinese, data, bytedance, app, china, database, tiktok chinese, zhenhua data\n\n8 example paragraphs from the cluster (38 paragraphs in total, from 15 documents):\n[1] (en) Apart from the fact that it works for Chinese intelligence, it is known that the owner of the company is Wang Xuefeng. Believed to be a former IBM engineer, Wang is an expert in artificial intelligence and holds around 86 per cent stakes in the company.\n[2] (en) The report comes as India and China remain engaged in a tense border stand-off in eastern Ladakh, which began with Chinese incursions in May. The report is centred on one firm, which reportedly counts the Chinese government and military among its clients.\n[3] (en) China’s strategy is to defeat the enemy through information, image management and propaganda. There are also reports that China is engaged in collecting highly sensitive military, intelligence and economic information from the US and Europe through social media. For this, the Chinese company does not even need to open an office in the US or any other country. The Chinese company is collecting data by taking advantage of liberal rules of democratic countries around the world. Experts say that the threat of surveillance of foreign nationals of China is very real.\n[4] (en) Stolen Intellectual Property (IP)(6): according to the U.S. Federal Bureau of Investigation (FBI), China has been accused of stealing IPs from numerous corporations including medical institutions such as the MD Anderson Cancer Center, in Houston, TX. “China is the ‘Most Significant’ Threat to the U.S.; over 1,000 Open Investigations into Chinese Intellectual Property Theft” — FBI Director, Christopher A. Wray.\n[5] (en) The Chinese company through which this espionage is being done is known for doing real-time surveillance on a large scale in India. Now you should know what is the whole game of 'Hybrid Warfare' and how and how much China can harm India.\n[6] (en) China’s People’s Liberation Army is also a potential adversary in hybrid warfare. Members of the PLA were recently indicted by the USA for hacking Equifax’s computer systems. In that September 2017 attack, the personal information of 145.5 million Americans, 400,000 Britons and 19,000 Canadians was exposed, including credit records, addresses, and credit and debit card numbers.\n[7] (en) Zhenhua data leak exposes Chinas new hybrid warfare A Chinese data company has harvested information on millions of people, allegedly on behalf of Beijing's intelligence services. Analysts say democracies should pay more attention to the strategic use of open source data.\n[8] (en) “And this app is clearly in the wrong hands. And I’ve commented before that TikTok is an armed military spy app in the hands of our kids,” he said. The download page for the TikTok app The update page for the TikTok app is seen on an Apple iPhone in Washington on August 7, 2020. (Drew Angerer/Getty Images)\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"hybrid warfare\" itself or its known variants (\"hybride Kriegsführung\", \"guerre hybride\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Chinese Cyber Espionage and Surveillance\",\n  \"description\": \"The cluster discusses Chinese companies and entities involved in cyber espionage, data collection, and hybrid warfare strategies.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Zhenhua data\",\n    \"TikTok Chinese\",\n    \"Bytedance\",\n    \"Chinese intelligence\",\n    \"data collection by Chinese companies\",\n    \"Chinese military surveillance\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 101,
+    "prompt_tokens": 1064,
+    "total_tokens": 1165,
+    "prompt_tokens_details": {
+      "cached_tokens": 118
+    }
+  },
+  "parsed": {
+    "label": "Chinese Cyber Espionage and Surveillance",
+    "description": "The cluster discusses Chinese companies and entities involved in cyber espionage, data collection, and hybrid warfare strategies.",
+    "is_noise": false,
+    "search_terms": [
+      "Zhenhua data",
+      "TikTok Chinese",
+      "Bytedance",
+      "Chinese intelligence",
+      "data collection by Chinese companies",
+      "Chinese military surveillance"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": []
+  },
+  "seconds": 20.5
+}

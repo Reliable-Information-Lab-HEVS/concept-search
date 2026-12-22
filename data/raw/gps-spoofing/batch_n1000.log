@@ -1,0 +1,13 @@
+2026-12-11 21:59:07,928 INFO query='GPS spoofing' mode=phrase languages=all excluded datasets=['stackv2-edu', 'starcoder', 'starcoder-extras']: 27579 matching documents (exact count)
+2026-12-11 21:59:07,934 INFO reachable ranks 1..10000; page size 100; 10 main sample positions
+2026-12-11 21:59:10,102 INFO page 0 (ranks 1-100): 100 hits, 100 new -> 100/1000 docs
+2026-12-11 21:59:13,094 INFO page 10 (ranks 1001-1100): 100 hits, 100 new -> 200/1000 docs
+2026-12-11 21:59:16,101 INFO page 20 (ranks 2001-2100): 100 hits, 100 new -> 300/1000 docs
+2026-12-11 21:59:19,105 INFO page 30 (ranks 3001-3100): 100 hits, 100 new -> 400/1000 docs
+2026-12-11 21:59:21,823 INFO page 40 (ranks 4001-4100): 100 hits, 100 new -> 500/1000 docs
+2026-12-11 21:59:26,045 INFO page 50 (ranks 5001-5100): 100 hits, 100 new -> 600/1000 docs
+2026-12-11 21:59:29,026 INFO page 60 (ranks 6001-6100): 100 hits, 100 new -> 700/1000 docs
+2026-12-11 21:59:32,087 INFO page 70 (ranks 7001-7100): 100 hits, 100 new -> 800/1000 docs
+2026-12-11 21:59:34,916 INFO page 80 (ranks 8001-8100): 100 hits, 100 new -> 900/1000 docs
+2026-12-11 21:59:37,862 INFO page 90 (ranks 9001-9100): 100 hits, 100 new -> 1000/1000 docs
+2026-12-11 21:59:38,889 INFO run batch_n1000 done: 1000 docs saved to data/raw/gps-spoofing/batch_n1000.jsonl.gz

@@ -1,0 +1,33 @@
+{
+  "topic": 50,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"prompt injection\"\nKnown variants of the seed (already searched): \"LLM jailbreak\", \"adversarial attack AI\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nhouyi, integrated applications, component, applications introducing, disruptor, discern, applications susceptible, integrated, actual, defense strategy\n\n3 example paragraphs from the cluster (14 paragraphs in total, from 3 documents):\n[1] (en) The integration of LLMs into business applications ushers in a new era of innovation but also introduces complex security challenges like prompt injection attacks. Implementing defense measures like HOUYI is essential for maintaining application integrity and security.\n[2] (en) The study deconstructs prompt injection attacks on LLM-integrated applications, introducing HOUYI as a novel attack technique. It explores vulnerabilities in real-world applications and proposes strategies for successful prompt injection attacks.\n[3] (en) Nevertheless, a comprehensive understanding of the application, effects, and possible limitations of LLMs on SE is still in its early stages. We deploy HouYi on 36 actual LLM-integrated applications and discern 31 applications susceptible to prompt injection.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"prompt injection\" itself or its known variants (\"LLM jailbreak\", \"adversarial attack AI\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"LLM Security Vulnerabilities\",\n  \"description\": \"The cluster discusses security challenges and defense strategies related to prompt injection attacks on LLM-integrated applications.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"HOUYI\",\n    \"LLM integrated applications\",\n    \"prompt injection vulnerabilities\",\n    \"disruptor\",\n    \"applications susceptible\",\n    \"defense strategy\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 97,
+    "prompt_tokens": 603,
+    "total_tokens": 700,
+    "prompt_tokens_details": {
+      "cached_tokens": 114
+    }
+  },
+  "parsed": {
+    "label": "LLM Security Vulnerabilities",
+    "description": "The cluster discusses security challenges and defense strategies related to prompt injection attacks on LLM-integrated applications.",
+    "is_noise": false,
+    "search_terms": [
+      "HOUYI",
+      "LLM integrated applications",
+      "disruptor",
+      "applications susceptible",
+      "defense strategy"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "prompt injection vulnerabilities"
+    ]
+  },
+  "seconds": 12.6
+}

@@ -1,0 +1,70 @@
+{
+  "query": "GPS spoofing",
+  "n_paragraphs": 5946,
+  "n_topics": 79,
+  "outlier_share": 0.363,
+  "outlier_share_keyword": 0.356,
+  "outlier_share_neighbor": 0.37,
+  "params": {
+    "umap": {
+      "n_neighbors": 15,
+      "n_components": 5,
+      "min_dist": 0.0,
+      "metric": "cosine",
+      "random_state": 42
+    },
+    "hdbscan": {
+      "min_cluster_size": 10,
+      "min_samples": null
+    },
+    "attempts": [
+      {
+        "min_cluster_size": 59,
+        "n_topics": 3,
+        "largest_share": 0.847
+      },
+      {
+        "min_cluster_size": 29,
+        "n_topics": 3,
+        "largest_share": 0.847
+      },
+      {
+        "min_cluster_size": 14,
+        "n_topics": 4,
+        "largest_share": 0.847
+      },
+      {
+        "min_cluster_size": 10,
+        "n_topics": 79,
+        "largest_share": 0.104
+      }
+    ],
+    "vectorizer": {
+      "ngram_range": [
+        1,
+        2
+      ],
+      "min_df": 2
+    },
+    "removed_keyword_words": [
+      "brouillage",
+      "brouillagees",
+      "brouillages",
+      "gnss",
+      "gnsses",
+      "gnsss",
+      "gps",
+      "gpses",
+      "gpss",
+      "jamming",
+      "jamminges",
+      "jammings",
+      "spoofing",
+      "spoofinges",
+      "spoofings",
+      "storung",
+      "storunges",
+      "storungs"
+    ]
+  }
+}

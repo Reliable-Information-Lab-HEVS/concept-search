@@ -1,0 +1,32 @@
+{
+  "topic": 53,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"prompt injection\"\nKnown variants of the seed (already searched): \"LLM jailbreak\", \"adversarial attack AI\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nred teaming, teaming, red, automated red, teaming techniques, threat models, identify vulnerabilities, scalable, security applications, manual\n\n8 example paragraphs from the cluster (13 paragraphs in total, from 9 documents):\n[1] (en) - Scalability and Automation: This section emphasizes the importance of making red teaming scalable and repeatable through automation. This involves using libraries of predefined attacks and automated detection methods to streamline the process.\n[2] (en) user configuration to malware protection operations within global markets, the team takes security seriously. They are also passionate about promoting cyber security within companies of all sizes, as everyone is at risk of damaging attacks. Additional services that\n[3] (en) Introducing our LLM Red Teaming service, designed to enhance the safety and security of your LLM applications. Discover how our team of ML Researchers uses red teaming techniques to identify and address LLM vulnerabilities. Our new service focuses on mitigating risks like misinformation and data leaks by developing comprehensive threat models.\n[4] (en) The fundamental premise of red teaming, regardless of whether it’s focused on traditional operations or AI, is to think like an adversary. Fabian, now leading all of Google’s red teaming activities, underscores the lack of available threat intelligence on real-world adversaries targeting machine learning systems. As the integration of machine learning features into more products increases, threat research in this area will become vital.\n[5] (en) Finally, building red team capabilities helps test for vulnerabilities such as prompt injection attacks in AI applications. With an MLSecOps approach, collaboration across security, data science, and operations teams creates resilient AI systems capable of withstanding emerging threats.\n[6] (en) When you integrate both platforms, the registration of a new model in the MLflow Model Registry will automatically and discreetly initiate Robust Intelligence AI Validation testing. Our algorithmic red-teaming evaluates model susceptibility to over 150 security and safety categories across four primary failure types. This identifies vulnerabilities to malicious actions, such as prompt injection and data poisoning, and unintentional outcomes. If left unchecked, these vulnerabilities can jeopardize your users, sensitive data, and ultimately the security of your organization.\n[7] (en) In a parallel announcement written by AI Village, organizers Sven Cattell, Rumman Chowdhury, and Austin Carson call the upcoming event “the largest red teaming exercise ever for any group of AI models.” Thousands of people will take part in the public AI model assessment, which will utilize an evaluation platform developed by Scale AI.\n[8] (en) For businesses leveraging AI, it’s crucial to invest in AI-specific red teaming. Such teams can bring a hacker’s perspective, anticipating and countering potential threats before they are manifested. By understanding and simulating the tactics, techniques, and procedures adversaries might use against ML-based systems, companies can stay one step ahead.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"prompt injection\" itself or its known variants (\"LLM jailbreak\", \"adversarial attack AI\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Red Teaming for AI Security\",\n  \"description\": \"The cluster discusses red teaming techniques for identifying vulnerabilities in AI systems, focusing on scalability, automated testing, and threat modeling.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"automated red teaming\",\n    \"threat models AI\",\n    \"red teaming techniques\",\n    \"MLSecOps\",\n    \"AI model validation\",\n    \"AI security testing\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 106,
+    "prompt_tokens": 994,
+    "total_tokens": 1100,
+    "prompt_tokens_details": {
+      "cached_tokens": 114
+    }
+  },
+  "parsed": {
+    "label": "Red Teaming for AI Security",
+    "description": "The cluster discusses red teaming techniques for identifying vulnerabilities in AI systems, focusing on scalability, automated testing, and threat modeling.",
+    "is_noise": false,
+    "search_terms": [
+      "automated red teaming",
+      "threat models AI",
+      "red teaming techniques",
+      "MLSecOps",
+      "AI model validation",
+      "AI security testing"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": []
+  },
+  "seconds": 19.6
+}

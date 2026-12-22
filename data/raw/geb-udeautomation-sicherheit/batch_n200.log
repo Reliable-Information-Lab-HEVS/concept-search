@@ -1,0 +1,4 @@
+2026-12-11 22:21:46,096 INFO query='Gebäudeautomation Sicherheit' mode=phrase languages=all excluded datasets=['stackv2-edu', 'starcoder', 'starcoder-extras']: 10 matching documents (exact count)
+2026-12-11 22:21:46,099 INFO reachable ranks 1..10; page size 10; 1 main sample positions
+2026-12-11 22:21:47,591 INFO page 0 (ranks 1-10): 10 hits, 10 new -> 10/200 docs
+2026-12-11 22:21:48,615 INFO run batch_n200 done: 10 docs saved to data/raw/geb-udeautomation-sicherheit/batch_n200.jsonl.gz

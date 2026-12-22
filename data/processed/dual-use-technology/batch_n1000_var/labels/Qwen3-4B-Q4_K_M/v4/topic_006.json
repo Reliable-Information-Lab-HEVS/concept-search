@@ -1,0 +1,35 @@
+{
+  "topic": 6,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"dual-use technology\"\nKnown variants of the seed (already searched): \"Dual-Use\", \"Exportkontrolle\", \"double usage\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nrussia, russian, ukraine, western, components, moscow, chips, russian military, putin, notice\n\n8 example paragraphs from the cluster (124 paragraphs in total, from 48 documents):\n[1] (en) While Beijing claims it does not provide lethal arms to Russia, the procurement notice from the Guangdong Province Trade Promotion Association for Russia suggests otherwise. It is crucial for the international community to closely monitor and address such activities to prevent the escalation of the conflict and ensure that sanctions against Russia are effective.\n[2] (en) \"Among the suspected war crimes examined are russian strikes on residential buildings, civilian infrastructure, and power plants, leaving hundreds of civilians killed and wounded and millions of people without heat and water. \" NAKO adds.\n[3] (en) The report concludes that key Russian weapons and weapon systems used to carry out suspected war crimes, such as hitting residential houses, civil infrastructure, and power plants, rely, to varying degrees, upon western-made components.\n[4] (en) Russian Pirate Party leader Stanislav Sharikov says the Russian government’s renewed interest in cracking Tor might have more to do with genuine police concerns than political repression. The $100,000 contract (a relatively small amount of money by global industry standards) is being offered not by the FSB but the Interior Ministry, which according to Sharikov is more interested in fighting child pornography than anti-Putin dissidents.\n[5] (en) Earlier on Sunday, Chinese Defence Minister Dong Jun had categorically denied that China was sending weapons to either Russia or Ukraine in his address to the conference, and stressed that “strict controls” had been placed on the exports of dual-use technology, or components that have both civilian and military applications. “We have never done anything to fan the flames,” Jun said.\n[6] (en) The nine-page report states that in the face of the Russian invasion of Ukraine PRC has become an even more important economic partner for Russiahelping it circumvent and mitigate sanctions, increasing semiconductor exports, importing Russian oil and gas, and shipping dual-use equipment to Russian defense companies.\n[7] (en) China has positioned itself as neutral in the Russia-Ukraine war but has simultaneously deepened economic ties with Moscow and backed the country against Western sanctions. It has also shaped up to be Russia's leading source of dual-use goods that feed the Russian defense industry. Beijing, however, has consistently refuted Western accusations of supplying Moscow with dual-use items with military applications.\n[8] (en) Two of these companies produce dual-use components that Russia seeks to manufacture and repair its military equipment, and one makes a type of specific component needed by the Russian military for navigation and targeting, reads the report.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"dual-use technology\" itself or its known variants (\"Dual-Use\", \"Exportkontrolle\", \"double usage\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Dual-Use Technology in Conflict Zones\",\n  \"description\": \"The cluster focuses on the role of dual-use technology in conflicts involving Russia, Ukraine, and China, including its use in military applications and international trade.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Russian military components\",\n    \"Chinese dual-use exports\",\n    \"Ukraine conflict technology\",\n    \"Western-made components\",\n    \"Russian defense industry\",\n    \"Exportkontrolle\",\n    \"Semiconductor exports to Russia\",\n    \"Dual-use equipment\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 126,
+    "prompt_tokens": 973,
+    "total_tokens": 1099,
+    "prompt_tokens_details": {
+      "cached_tokens": 118
+    }
+  },
+  "parsed": {
+    "label": "Dual-Use Technology in Conflict Zones",
+    "description": "The cluster focuses on the role of dual-use technology in conflicts involving Russia, Ukraine, and China, including its use in military applications and international trade.",
+    "is_noise": false,
+    "search_terms": [
+      "Russian military components",
+      "Ukraine conflict technology",
+      "Western-made components",
+      "Russian defense industry",
+      "Semiconductor exports to Russia"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "Chinese dual-use exports",
+      "Exportkontrolle",
+      "Dual-use equipment"
+    ]
+  },
+  "seconds": 26.2
+}

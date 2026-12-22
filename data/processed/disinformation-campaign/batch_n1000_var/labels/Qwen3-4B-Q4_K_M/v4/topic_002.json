@@ -1,0 +1,33 @@
+{
+  "topic": 2,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"disinformation campaign\"\nKnown variants of the seed (already searched): \"Desinformation\", \"désinformation\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\natt, och, det, som, pa, og, ar, av, om, med\n\n8 example paragraphs from the cluster (262 paragraphs in total, from 35 documents):\n[1] (swe) Young sa att Rogans podcaster spred ”falsk information” om Govt-19-vaccinet, vilket kan vara ”dödligt för dem som tror på den falska informationen de sprider.” En talesperson för Spotify Onsdagen den 26 januari bekräftades det att Youngs musik skulle tas bort från dess scen. Hans musik har funnits sedan dess Återvände till SiriusXM I USA.\n[2] (swe) Bottar Botar är datorprogram som utför automatiserade uppgifter, till exempel att dela vissa typer av information på sociala medier eller för att svara på vanliga frågor på en kundtjänstplattform. Inom informationspåverkan kan de användas till att förstärka utvalda budskap på nätet, spamma forum och kommentarsfält, gilla eller dela inlägg på sociala medier, eller för att genomföra cyberattacker.\n[3] (swe) - Utnyttja de enkla och snabba källkritiska metoderna för faktagranskning (stanna upp, andas, försök avgör vilken kontext påståendet presenteras i, sök på påståendet, hitta legitima källor som bekräftar eller förnekar). Du kommer långt med en sökmotor och Wikipedia.\n[4] (swe) Ämnen i urval Avsnitt 06 – Tomas Tranströmer (Gäst: Anders Öhman) Avsnitt 34 – Score (Gäst: Orvar Säfström) Avsnitt 50 – Det där om barn (Gäst: Elza Dunkels) Avsnitt 51 – Vems replik är det egentligen? (Gäst: Magnus Nilsson Mäki, Skuggteatern)\n[5] (swe) I förra veckan upprepade Turkiets utrikesminister Mevlüt Cavusoglu att varken Sverige eller Finland vidtagit konkreta steg ifråga om det samförståndsavtal som undertecknades på Natos toppmöte i Madrid i slutet av juni. Finland och Sverige lovade då bland annat att ”bekämpa desinformation och förebygga att dess inhemska lagstiftning missbrukas till gagn eller till främjande av terroristorganisationer”.\n[6] (swe) Nätverk som sprider desinformation. Nätverk som granskar desinformation. Tips för att nå ut med journalistiska publiceringar i digitala nätverk. Och en hel del praktiska moment. Det stod på programmet när Fojos Faktajouren höll sin andra konferens om desinformation och fact-checking.\n[7] (dan) Det europæiske observatorium for digitale medier (EDMO) er et projekt, der støtter det uafhængige samfund, der arbejder for at bekæmpe desinformation. Se også Media Pluralism Monitor er et videnskabeligt redskab til at identificere potentielle risici for mediepluralismen.\n[8] (swe) – Alla dessa teorier, som en gång i tiden var förbjudna, diskuterades öppet av de två personer jag hade i min podcast, som har anklagats för farlig desinformation. Jag vet inte om de har rätt. Jag vet inte, för jag är inte läkare, jag är inte forskare.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"disinformation campaign\" itself or its known variants (\"Desinformation\", \"désinformation\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Disinformation and Media Literacy\",\n  \"description\": \"The cluster focuses on disinformation, its spread through social media, and methods to combat it.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"desinformation\",\n    \"social media misinformation\",\n    \"fact-checking\",\n    \"media pluralism\",\n    \"cyberattack\",\n    \"online propaganda\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 95,
+    "prompt_tokens": 1255,
+    "total_tokens": 1350,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "parsed": {
+    "label": "Disinformation and Media Literacy",
+    "description": "The cluster focuses on disinformation, its spread through social media, and methods to combat it.",
+    "is_noise": false,
+    "search_terms": [
+      "social media misinformation",
+      "fact-checking",
+      "media pluralism",
+      "cyberattack",
+      "online propaganda"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "desinformation"
+    ]
+  },
+  "seconds": 24.1
+}

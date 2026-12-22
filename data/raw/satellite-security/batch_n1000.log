@@ -1,0 +1,13 @@
+2026-12-11 22:05:49,816 INFO query='satellite security' mode=phrase languages=all excluded datasets=['stackv2-edu', 'starcoder', 'starcoder-extras']: 3592 matching documents (exact count)
+2026-12-11 22:05:49,821 INFO reachable ranks 1..3592; page size 100; 10 main sample positions
+2026-12-11 22:05:52,132 INFO page 0 (ranks 1-100): 100 hits, 100 new -> 100/1000 docs
+2026-12-11 22:05:55,198 INFO page 3 (ranks 301-400): 100 hits, 100 new -> 200/1000 docs
+2026-12-11 22:05:58,671 INFO page 7 (ranks 701-800): 100 hits, 100 new -> 300/1000 docs
+2026-12-11 22:06:03,575 INFO page 10 (ranks 1001-1100): 100 hits, 100 new -> 400/1000 docs
+2026-12-11 22:06:07,207 INFO page 14 (ranks 1401-1500): 100 hits, 100 new -> 500/1000 docs
+2026-12-11 22:06:10,571 INFO page 18 (ranks 1801-1900): 100 hits, 100 new -> 600/1000 docs
+2026-12-11 22:06:13,981 INFO page 21 (ranks 2101-2200): 100 hits, 100 new -> 700/1000 docs
+2026-12-11 22:06:17,500 INFO page 25 (ranks 2501-2600): 100 hits, 100 new -> 800/1000 docs
+2026-12-11 22:06:21,793 INFO page 28 (ranks 2801-2900): 100 hits, 100 new -> 900/1000 docs
+2026-12-11 22:06:26,504 INFO page 32 (ranks 3201-3300): 100 hits, 100 new -> 1000/1000 docs
+2026-12-11 22:06:27,522 INFO run batch_n1000 done: 1000 docs saved to data/raw/satellite-security/batch_n1000.jsonl.gz

@@ -1,0 +1,13 @@
+2026-12-11 20:07:09,614 INFO query='counter-drone' mode=phrase languages=all excluded datasets=['stackv2-edu', 'starcoder', 'starcoder-extras']: 36243 matching documents (exact count)
+2026-12-11 20:07:09,616 INFO reachable ranks 1..10000; page size 100; 10 main sample positions
+2026-12-11 20:07:13,134 INFO page 0 (ranks 1-100): 100 hits, 100 new -> 100/1000 docs
+2026-12-11 20:07:16,452 INFO page 10 (ranks 1001-1100): 100 hits, 100 new -> 200/1000 docs
+2026-12-11 20:07:20,493 INFO page 20 (ranks 2001-2100): 100 hits, 100 new -> 300/1000 docs
+2026-12-11 20:07:23,778 INFO page 30 (ranks 3001-3100): 100 hits, 100 new -> 400/1000 docs
+2026-12-11 20:07:27,214 INFO page 40 (ranks 4001-4100): 100 hits, 100 new -> 500/1000 docs
+2026-12-11 20:07:30,486 INFO page 50 (ranks 5001-5100): 100 hits, 100 new -> 600/1000 docs
+2026-12-11 20:07:33,552 INFO page 60 (ranks 6001-6100): 100 hits, 100 new -> 700/1000 docs
+2026-12-11 20:07:36,440 INFO page 70 (ranks 7001-7100): 100 hits, 100 new -> 800/1000 docs
+2026-12-11 20:07:39,955 INFO page 80 (ranks 8001-8100): 100 hits, 100 new -> 900/1000 docs
+2026-12-11 20:07:42,856 INFO page 90 (ranks 9001-9100): 100 hits, 100 new -> 1000/1000 docs
+2026-12-11 20:07:43,878 INFO run batch_n1000 done: 1000 docs saved to data/raw/counter-drone/batch_n1000.jsonl.gz

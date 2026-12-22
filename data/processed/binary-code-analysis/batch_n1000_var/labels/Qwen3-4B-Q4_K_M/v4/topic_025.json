@@ -1,0 +1,34 @@
+{
+  "topic": 25,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"binary code analysis\"\nKnown variants of the seed (already searched): \"reverse engineering\", \"Binärcode-Analyse\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nassembly language, language, assembly, level language, mainframe, programmers, dot net, high level, using decompiler, written high\n\n8 example paragraphs from the cluster (38 paragraphs in total, from 25 documents):\n[1] (en) 3. Decompilation using a decompiler, a process that tries, with varying results, to recreate the source code in some high-level language for a program only available in machine code or bytecode. Source code\n[2] (en) Assembly Language for x86 processors seventh edition by Kip Irvine. Assembly Language for x86 Processors, 7e is intended for use in undergraduate courses in assembly language programming and introductory courses in computer systems and computer architecture. This title is also suitable for embedded systems programmers and engineers, communication specialists, game programmers, and graphics programmers. Proficiency in one other programming language, preferably Java, C, or C++, is recommended. Written specifically for 32- and 64-bit Intel/Windows platform, this complete and fullyupdated study of …\n[3] (en) Obviously, to be successful at reversing, we must be familiar with assembly language code. Unfortunately, there is not a single assembly language, but rather an assembly language for each type of processor (x86, x64, ARM, PPC, etc). To master reversing, we must master the assembly code of our chosen platform. In this series, we will be examining x86, x64 and ARM assembly.\n[4] (en) Mips Virtual Machine • Java A Java-written MIPS simulator developed to stimulate people learning the Assembly language. It adds graphics, sounds and user interation to make writing assembly programs more interesting.\n[5] (en) Tomas has wide experiences with plug-in programming, especially for FileMaker Pro and QuarkXPress on both macOS and Windows platforms. He is an expert in reverse engineering and knows several assembly languages such as Motorola 680×0, PowerPC, Intel IA-32, x86_64 and few microcontrollers such as Atmel ATMega 169 or PIC.\n[6] (en) However, nowadays the market provides, on the one hand, a variety of disassembler or decompiler programs, for reverse engineering the source code, by translating the machine language of the portable executable file into assembly or higher-level language, respectively.\n[7] (en) Binary code is the low-level representation of instructions that computers understand and execute. While it is efficient for machines, it is challenging for humans to comprehend. Reverse engineering binary files or analyzing proprietary software often requires translating the binary code into a more understandable format. This is where binary translation tools come into play, facilitating the analysis and comprehension of machine code.\n[8] (en) Reverse Engineering with Assembly Assembly language is key in reverse engineering. It’s about taking apart compiled code to see how it works. By using Assembly, experts can understand software deeply. They can see the hidden parts of the code.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"binary code analysis\" itself or its known variants (\"reverse engineering\", \"Binärcode-Analyse\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Reverse Engineering and Assembly Language\",\n  \"description\": \"The cluster focuses on reverse engineering processes and assembly language analysis for software and machine code.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"decompiler\",\n    \"assembly language analysis\",\n    \"reverse engineering software\",\n    \"machine code analysis\",\n    \"x86 assembly\",\n    \"ARM assembly\",\n    \"disassembler\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 99,
+    "prompt_tokens": 1017,
+    "total_tokens": 1116,
+    "prompt_tokens_details": {
+      "cached_tokens": 114
+    }
+  },
+  "parsed": {
+    "label": "Reverse Engineering and Assembly Language",
+    "description": "The cluster focuses on reverse engineering processes and assembly language analysis for software and machine code.",
+    "is_noise": false,
+    "search_terms": [
+      "decompiler",
+      "assembly language analysis",
+      "machine code analysis",
+      "x86 assembly",
+      "ARM assembly",
+      "disassembler"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "reverse engineering software"
+    ]
+  },
+  "seconds": 18.9
+}

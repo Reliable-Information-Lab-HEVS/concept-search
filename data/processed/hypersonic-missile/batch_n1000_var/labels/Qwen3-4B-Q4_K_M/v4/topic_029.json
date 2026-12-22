@@ -1,0 +1,33 @@
+{
+  "topic": 29,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"hypersonic missile\"\nKnown variants of the seed (already searched): \"Hyperschallwaffe\", \"missile hypersonique\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nwood, ambassador, robert wood, robert, disarmament, concerned, wood said, tests concern, concerned china, concern\n\n8 example paragraphs from the cluster (34 paragraphs in total, from 27 documents):\n[1] (en) According to the FT report: “The test showed that China had made astounding progress on hypersonic weapons and was far more advanced than US officials realised.s” US disarmament ambassador Robert Wood said on Monday that the US was “very concerned”, adding that Washington “had held back from pursuing military applications for this technology”.\n[2] (en) “In no way does Russia break its obligations with regards to arms control and we only take measures aimed at ensuring our own security amid actions that the United States take under their missile defence programme.” US Defence Secretary Lloyd Austin said: “We watch closely China’s development of armament and advanced capabilities and systems that will only increase tensions in the region.” The Fort News\n[3] (en) \"Specifically, Chinese experts talk about the scenario of China being subject to American coercion, a concern that is mainly due to US nuclear superiority, which — married to BMD [Ballistic Missile Defense] and a conventional pre-emptive strike enabled by CPGS — puts at risk the Chinese retaliatory capability,\" Ms. Ekmektsioglou emphasized.\n[4] (en) It was also emphasized that these missiles, which have the 'gliding ability', surprised the American intelligence with their feature ignoring the laws of physics. Following the allegations, US Secretary of Defense Lloyd Austin said that Washington is closely monitoring China's efforts to develop advanced weapons systems.\n[5] (en) Robert Wood, the US ambassador to the United Nations Conference on Disarmament in Geneva, said that Chinese missile tests with a hypersonic missile are of concern to the United States. US Defense Secretary Lloyd Austin said during his visit to Georgia that the Americans are closely watching China’s armament.\n[6] (en) Disarmament ambassador casts doubt on ability to defend against technology after reports of test The United States is “very concerned” about China’s development of hypersonic technology, the US disarmament ambassador, Robert Wood, has said, after reports that Beijing had recently launched a hypersonic missile with a nuclear capacity, the Guardian reports.\n[7] (en) Since the US is falling behind, its hype of hypersonic threats is also aimed at dragging China and Russia down into a potential arms control negotiation to limit China and Russia’s capabilities, Song said, noting that hypersonic weapons are difficult to defend against. This is double standards, Song said. Also, the “Chinese hypersonic missile” the Financial Times reported was not a missile at all.\n[8] (en) USA It is “very concerned” about China’s activity in the hypersonic missile sector, said Robert Wood, Washington’s permanent representative on disarmament issues, in Geneva this Monday. “We are very concerned about what China is currently doing in the hypersonic field “said the ambassador, who after seven years in Geneva will leave his post next week to return to Washington.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"hypersonic missile\" itself or its known variants (\"Hyperschallwaffe\", \"missile hypersonique\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Hypersonic Weapon Concerns\",\n  \"description\": \"The cluster discusses concerns about China's hypersonic missile development and its implications for US disarmament and security.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"hypersonic missile tests\",\n    \"US disarmament ambassador\",\n    \"Chinese hypersonic technology\",\n    \"hypersonic weapons development\",\n    \"disarmament concerns china\",\n    \"hypersonic missile tests china\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 107,
+    "prompt_tokens": 1040,
+    "total_tokens": 1147,
+    "prompt_tokens_details": {
+      "cached_tokens": 118
+    }
+  },
+  "parsed": {
+    "label": "Hypersonic Weapon Concerns",
+    "description": "The cluster discusses concerns about China's hypersonic missile development and its implications for US disarmament and security.",
+    "is_noise": false,
+    "search_terms": [
+      "US disarmament ambassador",
+      "Chinese hypersonic technology",
+      "hypersonic weapons development",
+      "disarmament concerns china"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "hypersonic missile tests",
+      "hypersonic missile tests china"
+    ]
+  },
+  "seconds": 19.7
+}

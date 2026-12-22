@@ -1,0 +1,33 @@
+{
+  "topic": 12,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"satellite security\"\nKnown variants of the seed (already searched): \"Satellitensicherheit\", \"sécurité des satellites\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nspot, charleston, cash, copyright, south carolina, charleston south, carolina, entertainment, toms, toms shoes\n\n8 example paragraphs from the cluster (32 paragraphs in total, from 21 documents):\n[1] (en) an article keeps track of it in the logfiles, making it possible to find the sender of forged or abusive articles with the aid of the administrators of the newshosts along the path. For the distribution\n[2] (en) Marc Falzon (b. 1987, Miami Beach, FL) graduated the School of the Art Institute of Chicago in 2011. His work explores both personal experiences and the way in which individuals consume; be it historical references, products and services, food, media, or interpersonal relationships. Falzon is now producing images of shoppers at Chinese mega-malls where he works and lives in Shenyang, China. Below are 5 reasons why he loves shooting film:\n[3] (en) Follow CyberWar.news for more news related to the internet. Watch the video below for more information about China’s intent on attacking Taiwan. This video is from the Chinese taking down EVIL CCP channel on Brighteon.com.\n[4] (en) 2020-03-27T09:28:00-08:00 internetaccess_providersbroadbandcloud_computingcoronavirusinternet_governanceinternet_of_thingsinternet_protocolip_addressingiptvipv6mobile_internetnet_neutralitynetworkspolicy_regulationtelecomvoipwebwireless\n[5] (en) San Diego, CA 92121-1714 |Safefreight Technology (USA) Inc.| 8000 N.E. Parkway Drive Vancouver, WA 98662 965 Prairie Center Drive Eden Prairie, MN 55344 |Satellite Security Systems, Inc. (S3)| 6779 Mesa Ridge Road\n[6] (en) on communications or satellite security etc. If anything is unclear, with these terms, contact the email address above. Information mentioned on this site fictitious, and any resemblance to actual real world satellites or communications systems is purely coincidental. Copyright infringement will be\n[7] (en) Alex Shapiro, +44 (0) 207 275 8064 KEYWORDS: United States Europe North America California Italy INDUSTRY KEYWORDS: Technology Data Management Electronic Design Automation Hardware Internet Networks Software Telecommunications Other Technology Satellite Security Semiconductor Health Biotechnology Pharmaceutical Manufacturing Aerospace Engineering\n[8] (en) See the full article on satellite security here: https://www.freethink.com/videos/satellite-security We created this story in partnership with Tomorrow Unlocked. Watch more stories of technology creating a better future on the Tomorrow Unlocked channel: http://freeth.ink/3oQe3IF Up Next, Hacking Banks For Money: https://youtu.be/uaqK8ocxDco Join the Freethink forum: http://www.facebook.com/groups/freethinkforum - Your Subscription - Rindfleisch -\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"satellite security\" itself or its known variants (\"Satellitensicherheit\", \"sécurité des satellites\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Satellite Security Systems\",\n  \"description\": \"The cluster contains information about satellite security systems, related companies, and technical terms associated with satellite security.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Satellite Security Systems, Inc.\",\n    \"Safefreight Technology (USA) Inc.\",\n    \"charleston south\",\n    \"South Carolina\",\n    \"Toms Shoes\",\n    \"charleston\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 104,
+    "prompt_tokens": 1076,
+    "total_tokens": 1180,
+    "prompt_tokens_details": {
+      "cached_tokens": 118
+    }
+  },
+  "parsed": {
+    "label": "Satellite Security Systems",
+    "description": "The cluster contains information about satellite security systems, related companies, and technical terms associated with satellite security.",
+    "is_noise": false,
+    "search_terms": [
+      "Safefreight Technology (USA) Inc.",
+      "charleston south",
+      "South Carolina",
+      "Toms Shoes",
+      "charleston"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "Satellite Security Systems, Inc."
+    ]
+  },
+  "seconds": 20.7
+}

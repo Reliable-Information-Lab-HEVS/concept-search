@@ -1,0 +1,68 @@
+{
+  "query": "binary code analysis",
+  "n_paragraphs": 5034,
+  "n_topics": 80,
+  "outlier_share": 0.436,
+  "outlier_share_keyword": 0.403,
+  "outlier_share_neighbor": 0.484,
+  "params": {
+    "umap": {
+      "n_neighbors": 15,
+      "n_components": 5,
+      "min_dist": 0.0,
+      "metric": "cosine",
+      "random_state": 42
+    },
+    "hdbscan": {
+      "min_cluster_size": 12,
+      "min_samples": null
+    },
+    "attempts": [
+      {
+        "min_cluster_size": 50,
+        "n_topics": 4,
+        "largest_share": 0.882
+      },
+      {
+        "min_cluster_size": 25,
+        "n_topics": 6,
+        "largest_share": 0.895
+      },
+      {
+        "min_cluster_size": 12,
+        "n_topics": 80,
+        "largest_share": 0.025
+      }
+    ],
+    "vectorizer": {
+      "ngram_range": [
+        1,
+        2
+      ],
+      "min_df": 2
+    },
+    "removed_keyword_words": [
+      "analyse",
+      "analysees",
+      "analyses",
+      "analysis",
+      "analysises",
+      "analysiss",
+      "binarcode",
+      "binarcodees",
+      "binarcodes",
+      "binary",
+      "binaryes",
+      "binarys",
+      "code",
+      "codees",
+      "codes",
+      "engineering",
+      "engineeringes",
+      "engineerings",
+      "reverse",
+      "reversees",
+      "reverses"
+    ]
+  }
+}

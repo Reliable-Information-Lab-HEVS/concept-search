@@ -1,0 +1,33 @@
+{
+  "topic": 7,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"data poisoning\"\nKnown variants of the seed (already searched): \"training data poisoning\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nnew, ai defenses, ml, innovation, ai machine, threats, security, tools, intelligence, artificial\n\n8 example paragraphs from the cluster (69 paragraphs in total, from 61 documents):\n[1] (en) But the special roles and complexity of AI and ML have led to special categories of attack against AI. As such, AI implementers and chief information security officers need to be on the lookout for them.\n[2] (en) Attacks against machine learning and AI systems are set to increase over the coming years Neelou warned that while AI is extensively used in myriads of organizations, there are no efficient AI defenses.\n[3] (en) Emerging tools like artificial immune systems, which can detect and respond to threats in a manner akin to biological immune systems, represent the forefront of preventative technologies. Similarly, advancements in encryption and blockchain technology could provide new ways to secure training data against tampering.\n[4] (en) On the other hand, while some attacks on AI systems can be detected using traditional methods, others, such as content issues and instant attacks, may require layering of multiple security models. Related: Now is the time for a pragmatic approach to adopting new technologies\n[5] (en) As AI and machine learning become more pervasive, the incentive for attackers to exploit their vulnerabilities rises. The advent of generative AI technologies and other advancements can increase the frequency and sophistication of data poisoning attacks. With more accessible access to AI tools, the barrier to entry for such attacks is lowered, potentially leading to a wider variety of actors capable of carrying out these attacks. Consequently, we can expect an uptick in the complexity and the scale of data poisoning attacks.\n[6] (en) Artificial intelligence (AI) may be opening up new opportunities and markets for businesses of all sizes, but also opens up new opportunities for malicious usage. Cybercriminals are already identified as one of those opportunities to play the system through a process called data poisoning.\n[7] (en) On the crossroads With AI being the new big topic, there are certainly concerns about how to achieve trust and security in pace with the technology development. As new attacks such as prompt injection, model exfiltration, or data poisoning appear, organizations need to be ready.\n[8] (en) Join us in San Francisco on July 11-12, where magnates will share how they have actually incorporated and enhanced AI financial investments for success and prevented typical mistakes. The leading AI-specific problems Warner mentioned in the letter were stability of the information supply chain (making sure the origin, quality and precision of input information), damaging training information (aka data-poisoning attacks), and adversarial examples (where users get in inputs to designs that purposefully trigger them to make errors).\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"data poisoning\" itself or its known variants (\"training data poisoning\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"AI Security Threats\",\n  \"description\": \"The cluster discusses security challenges and defensive strategies related to AI and machine learning systems, including data poisoning attacks and new threats.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"artificial immune systems\",\n    \"data-poisoning attacks\",\n    \"generative AI technologies\",\n    \"model exfiltration\",\n    \"adversarial examples\",\n    \"AI financial investments\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 106,
+    "prompt_tokens": 948,
+    "total_tokens": 1054,
+    "prompt_tokens_details": {
+      "cached_tokens": 106
+    }
+  },
+  "parsed": {
+    "label": "AI Security Threats",
+    "description": "The cluster discusses security challenges and defensive strategies related to AI and machine learning systems, including data poisoning attacks and new threats.",
+    "is_noise": false,
+    "search_terms": [
+      "artificial immune systems",
+      "generative AI technologies",
+      "model exfiltration",
+      "adversarial examples",
+      "AI financial investments"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "data-poisoning attacks"
+    ]
+  },
+  "seconds": 18.7
+}

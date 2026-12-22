@@ -1,0 +1,14 @@
+{
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "server": "http://127.0.0.1:8081",
+  "prompt_version": "v4",
+  "n_examples": 8,
+  "max_chars": 600,
+  "clusters_labeled": 16,
+  "clusters_total": 16,
+  "clusters_selected": 16,
+  "max_clusters": 30,
+  "seconds_per_cluster_mean": 628.2,
+  "noise_clusters": 0,
+  "parse_errors": 0
+}

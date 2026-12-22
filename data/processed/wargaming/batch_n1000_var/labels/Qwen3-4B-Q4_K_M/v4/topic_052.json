@@ -1,0 +1,32 @@
+{
+  "topic": 52,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"wargaming\"\nKnown variants of the seed (already searched): \"Kriegsspiel\", \"simulation militaire\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nedge case, case games, edge, decker, новои, sean, case, гилфорде, шон, dps games\n\n8 example paragraphs from the cluster (29 paragraphs in total, from 13 documents):\n[1] (fra) Le nouveau bureau sera dirigé par Sean Decker, un vétéran de l'industrie du jeu vidéo, qui a travaillé pour Electronic Arts, Dice et CCP au cours des 17 dernières années et sur des franchises telles que Battlefield, Mirror's Edge, SimCity et Eve Online.\n[2] (rus) Студия Wargaming заявила об открытии новой площадки для разработки игр в Англии. Она будет базироваться неподалеку от Лондона в Гилфорде. Первой игрой Wargaming UK станет условно-бесплатная MMO созданная на движке Unreal Engine.\n[3] (rus) Также Wargaming обзавелась еще одним филиалом в Северной Америке. В представительстве компании в Остине, штат Техас, разместятся продюсерский и технологический центры Wargaming и глобальный отдел бизнес-информации и аналитики компании. В числе основных задач новой команды — обеспечение эффективного взаимодействия между региональными офисами, координация, продюсерская и дизайнерская поддержка проектов Wargaming. Напомним, ранее Wargaming приобрела права на культовые стратегические серии Total Annihilation и Master of Orion.\n[4] (rus) Спустя несколько месяцев после открытия офиса Wargaming в Великобритании, компания поглотила студию разработчиков Edge Case Games, сообщает GamesIndustry. «Wargaming и Edge Case Games давно искали подходящий способ стать партнёрами. У них есть отличный опыт, который подходит планам Wargaming — студия запускала free-to-play MMO-проекты, созданные на технологическом стэке Unreal», — отметил директор по продукту Wargaming UK Шон Декер. Более 30 сотрудников Edge Case будут работать над новым проектом MMO-игры, подробности которого по-прежнему держат в секрете.\n[5] (rus) Глава студии Шон Декер (Sean Decker), который возглавил ребрендинг и изменил направление студии, рассказывает: ????«DPS Games по-прежнему остаётся гордым членом семьи Wargaming, неразрывно связанным через инфраструктуру, экосистемы и сообщество. При этом наши игры будут совсем другими, как и наши игроки. На совместном пути мы столкнулись с множеством проблем, но было также и много веселья. Именно это путешествие увлечений и игр привело к созданию DPS Games, и для нас игра — это жизнь.»\n[6] (rus) Wargaming готовится к расширению: компания открывает подразделение Wargaming UK в британском Гилфорде и запускает в производство новую игру. Студию Wargaming UK возглавит Шон Декер (Sean Decker) — ветеран игровой индустрии, который за последние 17 лет успел потрудиться на благо Electronic Arts, DICE и CCP. В его портфолио — франшизы Battlefield, Mirror’s Edge, SimCity и EVE Online.\n[7] (deu) - 27.11.18Edge Case Games (Fractured Space) übernommen Wargaming hat Edge Case Games übernommen Wargaming (World of Tanks und Co.) hat Edge Case Games Ltd. aus Großbritannien übernommen. Das Studio wurde 2014 gegründet und entwickelte u. a. Fractured Space. Das 32-köpfige Studio wird Teil der kürzlich eröffneten britischen Zweigstelle von Wargaming...\n[8] (rus) Несколько месяцев назад Wargaming приобрела Gas Powered Games Криса Тейлора, совсем недавно заполучила права на Total Annihilation и Master of Orion, а теперь объявила об открытии новой студии на территории американского города Остина, штат Техас.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"wargaming\" itself or its known variants (\"Kriegsspiel\", \"simulation militaire\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Wargaming Studio Expansion and Acquisitions\",\n  \"description\": \"The cluster discusses Wargaming's expansion through new offices, acquisitions of game studios, and development of new games.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Edge Case Games\",\n    \"DPS Games\",\n    \"Sean Decker\",\n    \"Gillford\",\n    \"Unreal Engine\",\n    \"Total Annihilation\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 103,
+    "prompt_tokens": 1415,
+    "total_tokens": 1518,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "parsed": {
+    "label": "Wargaming Studio Expansion and Acquisitions",
+    "description": "The cluster discusses Wargaming's expansion through new offices, acquisitions of game studios, and development of new games.",
+    "is_noise": false,
+    "search_terms": [
+      "Edge Case Games",
+      "DPS Games",
+      "Sean Decker",
+      "Gillford",
+      "Unreal Engine",
+      "Total Annihilation"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": []
+  },
+  "seconds": 34.9
+}

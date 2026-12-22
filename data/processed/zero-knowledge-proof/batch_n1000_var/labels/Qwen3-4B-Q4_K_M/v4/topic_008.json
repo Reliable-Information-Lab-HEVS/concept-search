@@ -1,0 +1,32 @@
+{
+  "topic": 8,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"zero-knowledge proof\"\nKnown variants of the seed (already searched): \"Zero-Knowledge-Beweis\", \"preuve à divulgation nulle\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nrollup, rollups, zk rollup, layer, zk rollups, zktube, optimistic, zkswap, single transaction, zksync\n\n8 example paragraphs from the cluster (101 paragraphs in total, from 42 documents):\n[1] (en) Ethereum implements ZKP to enable users to confirm transactions in layer-2 while publishing the POV (Proof-of-Validity) onto layer-1. The ZKP protocol here is known as the zk-rollups and will be widely used in Ethereum 2.0.\n[2] (en) Currently, the total prize for mining is 100,000 ZKT. zkTube will begin the initial phase of trial mining income at 0:01am on 5 July 2021 Singapore time (SGT UTC+8). zkTube's Layer 2 solution offers its advantages, allowing a new 3,000-second transaction throughput for TPS. In addition, they have successfully lowered transaction costs by almost 98 percent compared to Ethereum Layer 1 and have made significant progress in the scalability solution for the Ethereum network.\n[3] (en) zkBNB can bundle hundreds of transactions into a single batch off-chain and generate a cryptographic proof to prove the validity of all the transactions. zk-rollups provide a balance between scalability and security and are suitable for high-scale, low-latency settings.\n[4] (en) - Less data contained in each transaction increases throughput and scalability of layer 2 - Does not require a fraud game verification like Optimistic Rollup, which can delay withdrawals by up to two weeks\n[5] (en) All-Featured Layer-2 Protocol Using ZK-Rollups Layer-2 transactions are completed instantly without waiting for block confirmations. Meanwhile, Gas fees are reduced by tens of times. We adopt the ZK-Rollups technology based on zero-knowledge proofs, which can aggregate and package transactions on Layer-2 and then upload them to the chain, which greatly saves the gas fee required for a single transaction.\n[6] (en) Utilizing the power of Zero-Knowledge proof, we have revolutionized crypto payments. zkTube can settle transactions off-chain, thereby reducing costs to fractions of a cent. The transaction flow is sped up with 2,000+ TPS (Transactions per second), and zkTube ensures 100% security at Ethereum mainnet level. For additional information about zkTube, please visit zktube.io & paytube.io.\n[7] (en) The Mechanics of Starknet’s Layer 2 Operation Starknet operates as a validity rollup using zero-knowledge proof technology to bundle transactions into rollups, with cryptographic proofs submitted to Ethereum to achieve security and finality for layer 2 transactions.\n[8] (en) Plasma | Gas fee is fixed; it can ensure the safety of users' assets in the case of Layer 2 failure | Lack of flexibility, transaction data is not available | ZK Rollups | High degree of decentralization and verification efficiency, faster speed, higher throughput and scalability | The process of generating zero-knowledge proofs is complex and difficult, not only requires a lot of calculations, but also the customization development of applications is difficult, and it is difficult to realize a universal platform compatible with existing applications |\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"zero-knowledge proof\" itself or its known variants (\"Zero-Knowledge-Beweis\", \"preuve à divulgation nulle\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Zero-Knowledge Rollups in Blockchain\",\n  \"description\": \"The cluster discusses the use of zero-knowledge rollups in blockchain for scalability and security.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"zk rollups\",\n    \"layer 2 scalability\",\n    \"zkswap\",\n    \"zksync\",\n    \"zkTube\",\n    \"starknet rollup\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 98,
+    "prompt_tokens": 1096,
+    "total_tokens": 1194,
+    "prompt_tokens_details": {
+      "cached_tokens": 121
+    }
+  },
+  "parsed": {
+    "label": "Zero-Knowledge Rollups in Blockchain",
+    "description": "The cluster discusses the use of zero-knowledge rollups in blockchain for scalability and security.",
+    "is_noise": false,
+    "search_terms": [
+      "zk rollups",
+      "layer 2 scalability",
+      "zkswap",
+      "zksync",
+      "zkTube",
+      "starknet rollup"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": []
+  },
+  "seconds": 20.6
+}

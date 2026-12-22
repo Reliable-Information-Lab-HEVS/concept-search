@@ -1,0 +1,13 @@
+2026-12-11 22:21:03,075 INFO query='building automation security' mode=phrase languages=all excluded datasets=['stackv2-edu', 'starcoder', 'starcoder-extras']: 3108 matching documents (exact count)
+2026-12-11 22:21:03,081 INFO reachable ranks 1..3108; page size 100; 10 main sample positions
+2026-12-11 22:21:05,988 INFO page 0 (ranks 1-100): 100 hits, 100 new -> 100/1000 docs
+2026-12-11 22:21:09,740 INFO page 3 (ranks 301-400): 100 hits, 100 new -> 200/1000 docs
+2026-12-11 22:21:13,429 INFO page 6 (ranks 601-700): 100 hits, 100 new -> 300/1000 docs
+2026-12-11 22:21:16,695 INFO page 9 (ranks 901-1000): 100 hits, 100 new -> 400/1000 docs
+2026-12-11 22:21:20,377 INFO page 12 (ranks 1201-1300): 100 hits, 100 new -> 500/1000 docs
+2026-12-11 22:21:23,872 INFO page 16 (ranks 1601-1700): 100 hits, 100 new -> 600/1000 docs
+2026-12-11 22:21:27,314 INFO page 19 (ranks 1901-2000): 100 hits, 100 new -> 700/1000 docs
+2026-12-11 22:21:30,833 INFO page 22 (ranks 2201-2300): 100 hits, 100 new -> 800/1000 docs
+2026-12-11 22:21:34,894 INFO page 25 (ranks 2501-2600): 100 hits, 100 new -> 900/1000 docs
+2026-12-11 22:21:39,082 INFO page 28 (ranks 2801-2900): 100 hits, 100 new -> 1000/1000 docs
+2026-12-11 22:21:40,119 INFO run batch_n1000 done: 1000 docs saved to data/raw/building-automation-security/batch_n1000.jsonl.gz

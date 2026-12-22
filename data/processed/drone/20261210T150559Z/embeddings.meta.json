@@ -1,0 +1,9 @@
+{
+  "model": "intfloat/multilingual-e5-small",
+  "prefix": "query: ",
+  "max_seq_length": 512,
+  "normalized": true,
+  "n": 19442,
+  "dim": 384,
+  "seconds_this_run": 363.1
+}

@@ -1,0 +1,33 @@
+{
+  "topic": 13,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"electronic identity\"\nKnown variants of the seed (already searched): \"E-ID\", \"identité électronique\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nidentidade, eletronica, uso, projeto, suicos, equipe, grupo, exterior, sistema, identidade eletronica\n\n8 example paragraphs from the cluster (56 paragraphs in total, from 21 documents):\n[1] (en) pt: A Administração Pública pode obter grandes vantagens no novo contexto, onde iniciativas como o Projeto Cl@ve, em Espanha, que fornece uma identidade electrónica para os cidadãos, disponibilizada pela Nuvem Governamental, permitem realizar qualquer tipo de transacções de governo electrónico de uma maneira que combina segurança, comodidade e mobilidade para os cidadãos. Por outro lado, também os funcionários públicos podem tirar partido da facilidade de utilização e mobilidade das assinaturas em nuvem, e as organizações podem poupar muito dinheiro com a implementação, comparado com o custo d …\n[2] (por) “O método de verificação de identidade Pan-UE padronizado e Pan-UE forneceria, portanto, às operadoras de jogos on-line um novo método simplificado para conformidade com muitas regras diferentes e ajudava a reduzir os custos administrativos e de conformidade, em particular para as empresas que operam em vários Estados-Membros, Panousi explica.\n[3] (ita) Nella scheda, sotto Fornitori di pagamenti, fare doppio clic sul pulsante TouchNet uPay fornitore di pagamenti. Il TouchNet uPay Il pannello delle proprietà si apre sul lato destro della scheda. Il valore di Valuta L'impostazione corrisponde alla valuta impostata sulla Generale scheda Impostazioni dell'interfaccia web MyQ. TouchNet uPay utilizza l'USD come valuta.\n[4] (ita) FQXSPPU0003N: [ProcessorElementName] in errore con IERR. [ProcessorElementName] in errore con IERR. Questo messaggio si applica al caso d'uso in cui un'implementazione ha rilevato un processore in errore con condizione IERR.\n[5] (spa) Muy buena la prueba, Desde mi gran ignorancia de javascript, buscando un poco en internet para saber que hace cada comando, se llega bastante bien a la respuesta. Un consejo, coged un papel y un bolígrafo e id probando los bucles... no es cosa de estar mirándolo a ver si se ve la respuesta... esta vez hay que calcularla. Creo que no me he pasado con las pistas no? jejejej Saludos a todos y ANIMO.\n[6] (por) VCC = 2.VP / π ou VCC = 0,9.Vef VCC é o valor médio da tensão contínua em RL. VP é o valor de pico da tensão . Vef é o valor eficaz da tensão de entrada (Vef = VAB / 2) IL = VCC / RL e ID = IL / 2. IL é o valor médio da corrente em RL e ID é o valor médio da corrente nos diodos. IP = VP / RL onde IP é o valor de pico da corrente. Tensão eficaz de saída... Ler documento completo Por favor, assinar para o acesso.\n[7] (por) Muitos relutam em fornecer dados sensíveis através de uma identidade digital, temendo sua utilização por hackers ou empresas do Vale do Silício. Porém a e-ID não é um passaporte digital, mas sim uma espécie de login para acesso a vários serviços digitais oficiais.\n[8] (por) Veja o vídeo onde Elon Musk conduz o ID.3 — Volkswagen Group (@VWGroup) September 7, 2020 Depois de muita especulação, a Volkswagen confirma que a reunião entre os CEO da marca aconteceu, mas não há detalhes sobre a natureza da reunião. Relatórios alemães afirmaram que Hebert deu algumas informações ao CEO da Tesla sobre os veículos elétricos, ID.3 e ID.4 no aeroporto. Como se pode ouvir no vídeo, Musk refere mesmo que “Para um carro não desportivo, o ID.3 é muito bom”.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"electronic identity\" itself or its known variants (\"E-ID\", \"identité électronique\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Electronic Identity Systems\",\n  \"description\": \"The cluster discusses electronic identity systems, their implementation, benefits, and challenges in public administration and digital services.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Projeto Cl@ve\",\n    \"TouchNet uPay\",\n    \"identidade eletronica\",\n    \"uso de identidade digital\",\n    \"sistema de identidade eletrônica\",\n    \"e-ID\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 107,
+    "prompt_tokens": 1355,
+    "total_tokens": 1462,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "parsed": {
+    "label": "Electronic Identity Systems",
+    "description": "The cluster discusses electronic identity systems, their implementation, benefits, and challenges in public administration and digital services.",
+    "is_noise": false,
+    "search_terms": [
+      "Projeto Cl@ve",
+      "TouchNet uPay",
+      "identidade eletronica",
+      "uso de identidade digital",
+      "sistema de identidade eletrônica"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "e-ID"
+    ]
+  },
+  "seconds": 26.7
+}

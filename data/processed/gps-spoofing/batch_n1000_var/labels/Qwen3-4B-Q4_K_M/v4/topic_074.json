@@ -1,0 +1,33 @@
+{
+  "topic": 74,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"GPS spoofing\"\nKnown variants of the seed (already searched): \"GNSS jamming\", \"GPS-Störung\", \"brouillage GPS\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\ngao, panel, uas, subcommittee, national airspace, unmanned aircraft, hearing, privacy concerns, cited, systems uas\n\n5 example paragraphs from the cluster (11 paragraphs in total, from 5 documents):\n[1] (en) The stakes are high in the privacy debate, given past cases of negligence by government contractors handling sensitive, personal information, and the potential for abuse. The U.S. government realizes that it has to confront the issues deftly as otherwise greatly expanded use of drones in the skies over the U.S. could be in jeopardy.\n[2] (en) This week the investigations panel of the House Homeland Security Committee held a hearing on how civilian operation of drones could affect the security of American airspace. According to panel chairman, Republican Michael McCall, the panel needs to ensure that the current vulnerabilities are mitigated before the drone is put to use.\n[3] (en) This research is critical, particularly for those drone industries that want access to commercial airspace, but will ultimately mean that any drone can have this capability, friendly or not. While the US military is actively pursuing anti-drone defensive technologies, it is not keeping pace with the rapid advances happening outside the military sphere of influence.\n[4] (en) And, if business isn't changed, the U.S. military could also lose its assymetrical advantage, Cartwright warned. \"In the end, he who can maneuver and make changes faster will win,\" Cartwright said. \"The speed of decision is absolutely critical.\"\n[5] (en) Thu, Feb 21, 2013 Science Subcommittee On Oversight Considers Threats To Control, Jamming, GPS Spoofing The House Science Committee Subcommittee on Oversight has held its first hearing of the 113th Congress, examining challenges and federal research and development (R&D) efforts to integrate Unmanned Aircraft Systems (UAS) safely into the National Airspace System (NAS).\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"GPS spoofing\" itself or its known variants (\"GNSS jamming\", \"GPS-Störung\", \"brouillage GPS\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"UAS Integration and Security Challenges\",\n  \"description\": \"The cluster discusses the integration of unmanned aircraft systems into national airspace and the security challenges associated with GPS spoofing and jamming.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"unmanned aircraft systems integration\",\n    \"national airspace security challenges\",\n    \"UAS integration into NAS\",\n    \"GPS spoofing threats\",\n    \"drone security vulnerabilities\",\n    \"Science Subcommittee Oversight\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 111,
+    "prompt_tokens": 813,
+    "total_tokens": 924,
+    "prompt_tokens_details": {
+      "cached_tokens": 120
+    }
+  },
+  "parsed": {
+    "label": "UAS Integration and Security Challenges",
+    "description": "The cluster discusses the integration of unmanned aircraft systems into national airspace and the security challenges associated with GPS spoofing and jamming.",
+    "is_noise": false,
+    "search_terms": [
+      "unmanned aircraft systems integration",
+      "national airspace security challenges",
+      "UAS integration into NAS",
+      "drone security vulnerabilities",
+      "Science Subcommittee Oversight"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "GPS spoofing threats"
+    ]
+  },
+  "seconds": 17.2
+}

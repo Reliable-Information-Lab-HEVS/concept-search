@@ -1,0 +1,33 @@
+{
+  "topic": 5,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"data poisoning\"\nKnown variants of the seed (already searched): \"training data poisoning\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nincorrect, decisions, biased, malicious, model, incorrect predictions, attackers, outputs, actors, predictions\n\n8 example paragraphs from the cluster (144 paragraphs in total, from 102 documents):\n[1] (en) - Misclassification: Models may wrongly identify objects or categories, leading to erroneous outputs. - Bias: Injected biases in data result in unfair and skewed decisions. - Model Drift: Over time, the model’s accuracy degrades as it learns from compromised data.\n[2] (en) “Also, you can perform CopyCat attack to steal a model, apply the attack on it and then use this attack on the API.” Tainted datasets and machine learning models Most machine learning algorithms require large sets of labeled data to train models. In many cases, instead of going through the effort of creating their own datasets, machine learning developers search and download datasets published on GitHub, Kaggle, or other web platforms.\n[3] (en) Some of the most common real-world examples of evasion attacks change messages’ language to evade spam filters. However, they could be far more damaging in other use cases. If attackers fool autonomous driving algorithms, they could cause cars to not recognize pedestrians or other drivers, causing collisions.\n[4] (en) Similarly, attackers can manipulate the training data to teach the model classification scenarios that benefit them. For instance, they can train the algorithm to view malicious software as benign and secure software as dangerous using poisoned data.\n[5] (en) System resource usage: Monitor system resources, such as CPU, memory, and network usage, to identify any unusual spikes or patterns that may indicate an ongoing attack. Model inversion or data poisoning attempts: Look for signs of model inversion or data poisoning, where an attacker tries to manipulate the AI model's training process or exploit its parameters to recreate or approximate the training data.\n[6] (en) - Model Inversion Attacks - Objective: Reconstruct sensitive training data from the model’s outputs. - Example: Using the model’s responses to infer personal data that was used during training. Data poisoning can have severe consequences across various sectors. For instance, if the training data of autonomous vehicles is compromised, it could lead to fatal accidents. Similarly, in healthcare, poisoned data can result in incorrect diagnoses and treatments, posing serious risks to patient safety.\n[7] (en) Data Poisoning: In data poisoning attacks, hackers inject malicious data into training datasets to compromise the integrity of machine learning models. This can lead to biased or incorrect predictions when the\n[8] (en) 4. Data Poisoning Data poisoning is a technique where malicious actors inject false or biased data into the training set of an AI model. Open-source models, due to their accessibility, are particularly vulnerable to this kind of attack. If successful, data poisoning can degrade the model’s performance, introduce biases, and potentially lead to the exposure of sensitive information.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"data poisoning\" itself or its known variants (\"training data poisoning\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Data Poisoning and Model Bias\",\n  \"description\": \"The cluster discusses data poisoning attacks, biased models, and their impact on AI systems and decision-making processes.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"model inversion attacks\",\n    \"malicious data injection\",\n    \"biased machine learning models\",\n    \"AI model corruption\",\n    \"poisoned training data\",\n    \"autonomous vehicle data poisoning\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 105,
+    "prompt_tokens": 975,
+    "total_tokens": 1080,
+    "prompt_tokens_details": {
+      "cached_tokens": 106
+    }
+  },
+  "parsed": {
+    "label": "Data Poisoning and Model Bias",
+    "description": "The cluster discusses data poisoning attacks, biased models, and their impact on AI systems and decision-making processes.",
+    "is_noise": false,
+    "search_terms": [
+      "model inversion attacks",
+      "malicious data injection",
+      "biased machine learning models",
+      "AI model corruption",
+      "poisoned training data"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "autonomous vehicle data poisoning"
+    ]
+  },
+  "seconds": 18.9
+}

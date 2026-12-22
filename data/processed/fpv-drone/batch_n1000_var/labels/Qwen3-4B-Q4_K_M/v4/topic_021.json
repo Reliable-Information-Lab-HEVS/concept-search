@@ -1,0 +1,33 @@
+{
+  "topic": 21,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"FPV drone\"\nKnown variants of the seed (already searched): \"FPV-Drohne\", \"drone FPV\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\ncase, dji case, case dji, safe secure, organized, secure, protect, scratches, foam, transport\n\n8 example paragraphs from the cluster (82 paragraphs in total, from 9 documents):\n[1] (en) - Rust resistant, practical, durable and convenient for using - Packed in a plastic box, good for storage and difficult to damage - Nylon is an insulative material, non-magnetic, has thermal insulation and is corrosion resistant\n[2] (en) Transporting a delicate drone to and from a flying site can be a daunting process. Some drones come with a basic storage case, but you might consider purchasing a sturdier packing case or customized backpack for safer portability. These special storage systems can carry additional rotor blades, batteries, chargers, binoculars, and other essentials.\n[3] (en) Conclusion: Invest in a DJI FPV Drone Case When it comes to the DJI FPV Drone Case, there’s no better way to protect your investment and keep it organized while on the go. With its durable exterior and customizable interior, you can rest assured that your gear is safe and secure. Plus, its sleek and stylish design will surely turn heads and make you the envy of all your pilot friends.\n[4] (en) Customizable compartments are an essential feature to look for in a DJI FPV drone case. When it comes to transporting your drone, protection is key, and customizable compartments allow you to securely fit your drone and accessories in one place. Additionally, customizability allows you to adapt the compartments to fit your specific needs, so you can bring everything you need without worrying about space constraints.\n[5] (en) Having traveled extensively with my DJI FPV drone, I understand the importance of investing in a durable carrying case for transporting and protecting the equipment. From rugged outdoor expeditions to urban adventures, the Judunmsk carrying case provides peace of mind, knowing that the drone and accessories are safely stowed away and protected from the elements.\n[6] (en) Protects gimbal and camera from collision, dust, and water during transportation. Protects gimbal and camera. Remove the gimbal cover before flying to ensure normal gimbal movement. DJI FPV Gimbal Protector ×1 DJI FPV Drone Sign up to get the latest on sales, new product releases, exclusive promotions, and more …\n[7] (en) Welcome to DJI Sunway Pyramid! Please contact us to check for stock availability before ordering, thank you for understanding! Protects gimbal and camera from collision, dust, and water during transportation. Protects gimbal and camera. Remove the gimbal cover before flying to ensure normal gimbal movement. In The Box DJI FPV Gimbal Protector ×1 DJI FPV Drone\n[8] (en) The protective struts each have a holder for accessories on the left and right. - Manufacturer number: 1109516 - EAN: 4251987101808 - Product type: protective struts - Weight: 16.9 gram (pro strut) - Compatibility: DJI FPV Drone\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"FPV drone\" itself or its known variants (\"FPV-Drohne\", \"drone FPV\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"DJI FPV Drone Case\",\n  \"description\": \"The cluster focuses on drone cases, storage solutions, and protection for DJI FPV drones.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"DJI FPV drone case\",\n    \"drone storage case\",\n    \"protective struts DJI FPV\",\n    \"gimbal protector DJI FPV\",\n    \"secure drone transport\",\n    \"customizable drone case\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 112,
+    "prompt_tokens": 1060,
+    "total_tokens": 1172,
+    "prompt_tokens_details": {
+      "cached_tokens": 116
+    }
+  },
+  "parsed": {
+    "label": "DJI FPV Drone Case",
+    "description": "The cluster focuses on drone cases, storage solutions, and protection for DJI FPV drones.",
+    "is_noise": false,
+    "search_terms": [
+      "drone storage case",
+      "protective struts DJI FPV",
+      "gimbal protector DJI FPV",
+      "secure drone transport",
+      "customizable drone case"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "DJI FPV drone case"
+    ]
+  },
+  "seconds": 20.1
+}

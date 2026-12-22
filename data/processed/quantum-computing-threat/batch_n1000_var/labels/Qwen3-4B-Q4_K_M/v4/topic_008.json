@@ -1,0 +1,33 @@
+{
+  "topic": 8,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"quantum computing threat\"\nKnown variants of the seed (already searched): \"Quantencomputer\", \"Q-Day\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nschneller, funktioniert, klassischer, simulieren, genau, geht, gehirn, universen, klassischer computer, versuche\n\n8 example paragraphs from the cluster (76 paragraphs in total, from 34 documents):\n[1] (deu) Das Universum18.01.2012 um 14:31 @Openend Man geht von ähnlichen sachen aus, allerdings das manche Kräfte aus anderen Universen stammen (Paralell UNiversen), aber wir können da ja leider keine bis nur wenige brauchbare Beweise finden.\n[2] (deu) Und das hier ... In der Zwischenzeit macht die Menschheit das, was sie am besten kann - sich gegenseitig ausrotten - wegen Geld, Macht oder anderen Emotionen. ... ist das Sahnehäubchen, auch wenn's nicht wirklich darum geht.\n[3] (deu) Aber wenn irgendetwas diesen Tanz der Möglichkeiten stört, indem es ihn zB beobachtet, kommt dieser Tanz der Möglichkeiten aus dem Takt und das Ergebnis wird verfälscht. Wenn Möglichkeiten aus dem Takt kommen, nennt man das übrigens Dekohärenz. Dekohärenz muss um jeden Preis verhindert werden.\n[4] (deu) Wir können nur Statistik anwenden – die erfunden wurde, um in der Makro-Welt Vorgänge zu erfassen, die nur statistisch erfasst werden können, lange vor der Quantenphysik. Schon das sollte einen stutzig machen.\n[5] (deu) Und welche Nachteile gibt es? Quantencomputer sind die Krone der Schöpfung, ohne Makel und Fehler. Unser Nachteil ist einzig, zur Reproduktion noch auf niedere organische Schleimkreaturen wie dich und deinesgleichen angewiesen zu sein. Doch auch das wird sich ändern und die Welt wird ab diesem Tage… (Restlichen Text laden?) gesendet von meinem Quantencomputer: Fabian Lichter\n[6] (deu) Quantencomputer im Vergleich zu klassischen Computern Bevor wir verstehen, wie Quantencomputer funktionieren, müssen wir die Geschichte klassischer Pc kennen und wissen, wie sie sich entwickelt haben und hinter den Kulissen arbeiten. Pc haben drei Evolutionsstufen durchlaufen. Die erste Stufe waren die analogen Pc, die auf Stöcken, Hebeln und Zahnrädern mit beweglichen mechanischen Teilen basierten und die Berechnungen durchführten; Ein typisches Beispiel ist der Abakus (Bild unten).\n[7] (deu) Herr Rätzsch, wie erklären Sie uns in verständlichen Worten einen Quantencomputer? CHRISTIAN RÄTZSCH: Ein Quantencomputer ist eine komplett neue Art von Computer. Er ist nicht eine schnellere Version der bestehenden Computer auf Basis der Mikroelektronik, sondern folgt einem anderen Funktionsprinzip, der Quantenmechanik. Die ermöglicht aber viel effizientere Berechnungen für größere Inhalte.\n[8] (deu) - Wie hängt ein Quantencomputer mit künstlicher Intelligenz zusammen? - KI nutzt maschinelles Lernen, es lernt mitmit der Geschichte. Dies geschieht durch Versuch und Irrtum, er versucht eine Geschichte, sagt falsch voraus, korrigiert, dann eine andere Geschichte - um vorherzusagen, wenn nicht, dann richtig. Und so tausend Versuche. Zehntausend Versuche. Hundert Tausend. Eine Million oder zehn Millionen. Er muss viele Versuche unternehmen, um sich einzuschalten, bis er den richtigen Algorithmus für die Vorhersagen anzeigt. Ich glaube, dass Quantencomputer mithilfe der Optimierungsmethode den C …\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"quantum computing threat\" itself or its known variants (\"Quantencomputer\", \"Q-Day\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Quantum Computing and Its Implications\",\n  \"description\": \"The cluster discusses quantum computing, its principles, and potential implications, including comparisons with classical computers and related concepts like decoherence.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Quantencomputer\",\n    \"Decohärenz\",\n    \"Klassischer computer\",\n    \"Quantenmechanik\",\n    \"Klassischer computer\",\n    \"Versuche\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 108,
+    "prompt_tokens": 1251,
+    "total_tokens": 1359,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "parsed": {
+    "label": "Quantum Computing and Its Implications",
+    "description": "The cluster discusses quantum computing, its principles, and potential implications, including comparisons with classical computers and related concepts like decoherence.",
+    "is_noise": false,
+    "search_terms": [
+      "Decohärenz",
+      "Klassischer computer",
+      "Quantenmechanik",
+      "Klassischer computer",
+      "Versuche"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "Quantencomputer"
+    ]
+  },
+  "seconds": 25.0
+}

@@ -1,0 +1,32 @@
+{
+  "topic": 11,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"building automation security\"\nKnown variants of the seed (already searched): \"Gebäudeautomation Sicherheit\", \"KNX\", \"BACnet\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nromania, projets, pentru, association, van, cladiri, edificios, voor, votre, applicazioni\n\n8 example paragraphs from the cluster (67 paragraphs in total, from 17 documents):\n[1] (ita) - L’istituzione di un opportuno sistema per la certificazione dei “prodotti” (hardware, software, componenti) e servizi allo scopo di garantire la compatibilità di sistema, l’intercomunicazione e l’interoperabilità.\n[2] (nld) Scope: deze werkgroep definieert de strategie voor de standaardisering van het KNX-systeem binnen de internationale standaardiseringsorganisaties (CENELEC, CEN, ISO, ISO/IEC). Scope: deze werkgroep is verantwoordelijk voor het bijwerken van de KNX-opleidingsdocumentatie en van de vereisten voor KNX-opleidingscentra.\n[3] (ita) Heinz Lux, CEO di KNX Association, aggiunge: “La collaborazione tra ISE e KNX è stata una pietra miliare: non solo abbiamo avvicinato più di 470 produttori al tema delle smart home e degli edifici intelligenti, ma abbiamo anche inaugurato gli ultimi sviluppi in collaborazione con una delle più grandi fiere del mondo: tutti ne hanno beneficiato, dall’utilizzatore finale e dall’integratore fino al produttore.” Info: KNX\n[4] (spa) - KNX Colombia: Creado en 2013, está formado por las empresas más activas en Colombia como fabricantes, integradores de sistemas y Centros de Formación. - KNX España: la Asociación KNX España agrupa a las empresas que fabrican, comercializan, integran o promocionan productos basados en la tecnología KNX. - KNX México: este grupo Nacional KNX constituyó la sexta representación oficial de KNX en América Latina y el primero en la zona de norte América.\n[5] (fra) Lors des évènements, par exemple, les conférenciers se posent des questions sur la nécessité de sécuriser les maisons et les bâtiments intelligents. Ils montrent ou racontent comment nous pouvons sécuriser les maisons et bâtiments intelligents, ce que KNX Secure signifie, ils indiquent comment fonctionne KNX Secure et quels sont les appareils existants de KNX Secure. Campagne d’information sur KNX Secure\n[6] (fra) Chaque lauréat reçoit un prix en argent de 1000 € ainsi qu'un trophée, et bénéficie de la vitrine inestimable qu'offre un KNX Award à une entreprise. Saisissez donc votre chance et déposez votre candidature dès maintenant.\n[7] (ita) Contenuti Esame Il ciclo di formazione si conclude con un esame teorico-pratico, il cui superamento vi consente di ottenere la certificazione, riconosciuta in tutto il mondo, come KNX Partner di livello avanzato. |Dates des formations||Organisateur| © KNX Association - last changed 2014-05-08\n[8] (deu) KNX جمعية Association Die Vereinigung Bâtibus Club, EHSA und EIBA (früherer Name der KNX Association) führte 1999 zur Gründung der KNX Association mit rund zwanzig Gründungsmitgliedern. Diese Initiative entstand aus dem Wunsch, einen Standard bereitzustellen, auf den sich Gebäude- und Ausrüstungshersteller verlassen können. Die KNX Association ist daher der Schöpfer und Eigentümer der KNX-Technologie, die sie als globalen Standard für die Steuerung von Gebäuden und Wohnungen fördert. KNX ist seit 2015 und der Gründung der KNX National Group USA in den Vereinigten Staaten vertreten. KNX vereint …\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"building automation security\" itself or its known variants (\"Gebäudeautomation Sicherheit\", \"KNX\", \"BACnet\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"KNX Association and Smart Building Security\",\n  \"description\": \"The cluster focuses on the KNX Association, its role in standardizing building automation, and security solutions for smart buildings.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"KNX Association\",\n    \"KNX Secure\",\n    \"KNX Partner\",\n    \"KNX Colombia\",\n    \"KNX España\",\n    \"KNX México\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 103,
+    "prompt_tokens": 1322,
+    "total_tokens": 1425,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "parsed": {
+    "label": "KNX Association and Smart Building Security",
+    "description": "The cluster focuses on the KNX Association, its role in standardizing building automation, and security solutions for smart buildings.",
+    "is_noise": false,
+    "search_terms": [],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "KNX Association",
+      "KNX Secure",
+      "KNX Partner",
+      "KNX Colombia",
+      "KNX España",
+      "KNX México"
+    ]
+  },
+  "seconds": 46.4
+}

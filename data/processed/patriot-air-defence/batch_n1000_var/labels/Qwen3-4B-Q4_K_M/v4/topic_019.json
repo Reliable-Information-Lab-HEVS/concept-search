@@ -1,0 +1,33 @@
+{
+  "topic": 19,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"Patriot air defence\"\nKnown variants of the seed (already searched): \"Patriot\", \"Luftverteidigung grösserer Reichweite\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\ntaiwan, china, beijing, island, chinese, asymmetric, million worth, test, million, deal includes\n\n8 example paragraphs from the cluster (55 paragraphs in total, from 25 documents):\n[1] (en) Leaked to Bloomberg News, the report comes after a summer of heightened tensions between China and Taiwan; Xi Jinping and the Chinese Communist Party (CCP) claim sovereignty over the small island nation and have continually expressed intent to bring it under their control.\n[2] (en) In response, Beijing said it firmly opposes any official contact between the US and Taiwan. Chinese Foreign Ministry Spokesman Zhao Lijian said that the US \"should abide by the one-China principle and the stipulations of the three China-US joint communiqués\" and stop any form of \"official exchanges with Taiwan and avoid going further down this dangerous path.\"\n[3] (en) It is also geared up to buy an advanced American air defense system. Last week, the Pentagon said that it had received approval from the US State Department for a probable $95 million contract with Taiwan.\n[4] (en) Commenting on the missile interception test, Foreign Ministry spokeswoman Jiang Yu said it was conducted in accordance with China's \"defensive military strategy.\" \"The test was defensive in nature and targeted at no country,\" she said.\n[5] (en) The US $95-million-worth deal includes support for the operation of the Patriot system, such as training, fielding and maintenance of the system, and related equipment, according to a Pentagon notification to Congress. Related Articles Hong Kong News\n[6] (en) The US has approved the sale of US$100 million worth equipment and services to Taiwan for the modernisation, maintenance, and sustainment of its Patriot Air Defence Systems. Incited by regular intrusions by Chinese aircraft and to complement the Patriot system, Taiwan is also inducting the indigenously developed Tien Kung 3 (Sky Bow 3) air defence system designed to counter tactical ballistic missiles and replace the ageing Hawk missile systems. Taiwan is expected to spend approximately US$6.1 billion on missiles and missile defence systems from 2021 to 2031, finds GlobalData, a data and analy …\n[7] (en) The US has approved the sale of air defence missiles to Taiwan despite opposition to the deal from China and increasing US-China trade friction. The deal will see Lockheed Martin sell Patriot air defence missile systems to the island.\n[8] (en) The agreement includes equipment, training, servicing, deployment and operation of the Patriot Air Defence System. It is the third arms sale to Taiwan since Biden took office in January 2021. The others provide US$100 million of support services for Patriot systems, a deal announced earlier this year, and a 2021 proposal worth US$750 million that includes 40 new M109 Howitzer systems and other vehicles, weapons, parts and services. US weapons sales to Taiwan spiked under former president Donald Trump amid rising tensions with China. By the end of 2020, the Trump administration had informed Con …\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"Patriot air defence\" itself or its known variants (\"Patriot\", \"Luftverteidigung grösserer Reichweite\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Taiwan-US Air Defense Deal\",\n  \"description\": \"The cluster discusses the US sale of air defense systems to Taiwan and related tensions with China.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Taiwan-US air defense sale\",\n    \"Patriot system Taiwan\",\n    \"Tien Kung 3 air defense\",\n    \"US-China Taiwan tensions\",\n    \"Taiwan missile defense\",\n    \"Taiwan-US military cooperation\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 110,
+    "prompt_tokens": 1072,
+    "total_tokens": 1182,
+    "prompt_tokens_details": {
+      "cached_tokens": 122
+    }
+  },
+  "parsed": {
+    "label": "Taiwan-US Air Defense Deal",
+    "description": "The cluster discusses the US sale of air defense systems to Taiwan and related tensions with China.",
+    "is_noise": false,
+    "search_terms": [
+      "Taiwan-US air defense sale",
+      "Tien Kung 3 air defense",
+      "US-China Taiwan tensions",
+      "Taiwan missile defense",
+      "Taiwan-US military cooperation"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "Patriot system Taiwan"
+    ]
+  },
+  "seconds": 28.0
+}

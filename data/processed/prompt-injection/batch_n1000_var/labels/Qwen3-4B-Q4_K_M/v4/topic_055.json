@@ -1,0 +1,32 @@
+{
+  "topic": 55,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"prompt injection\"\nKnown variants of the seed (already searched): \"LLM jailbreak\", \"adversarial attack AI\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nlayerup, dashboard, self hosted, centralized, threat vectors, monitored, hosted, configure, hallucination detection, option\n\n1 example paragraphs from the cluster (12 paragraphs in total, from 1 documents):\n[1] (en) What are the threat types it protects? LayerUp protects against more than ten LLN threat vectors, including prompt injection attacks and model theft. - Can one self-host LayerUp? Yes, LayerUp is also offered as self-hosted with a centralized dashboard for threat monitoring and management. -\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"prompt injection\" itself or its known variants (\"LLM jailbreak\", \"adversarial attack AI\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"AI Threat Monitoring and Protection\",\n  \"description\": \"The cluster discusses AI systems that protect against various threat vectors, including prompt injection, through self-hosted solutions and centralized dashboards.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"LayerUp threat monitoring\",\n    \"self-hosted AI security\",\n    \"centralized dashboard for AI\",\n    \"threat vectors AI protection\",\n    \"hallucination detection systems\",\n    \"LayerUp self-hosted\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 113,
+    "prompt_tokens": 506,
+    "total_tokens": 619,
+    "prompt_tokens_details": {
+      "cached_tokens": 114
+    }
+  },
+  "parsed": {
+    "label": "AI Threat Monitoring and Protection",
+    "description": "The cluster discusses AI systems that protect against various threat vectors, including prompt injection, through self-hosted solutions and centralized dashboards.",
+    "is_noise": false,
+    "search_terms": [
+      "LayerUp threat monitoring",
+      "self-hosted AI security",
+      "centralized dashboard for AI",
+      "threat vectors AI protection",
+      "hallucination detection systems",
+      "LayerUp self-hosted"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": []
+  },
+  "seconds": 12.2
+}

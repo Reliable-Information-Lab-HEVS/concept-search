@@ -1,0 +1,32 @@
+{
+  "topic": 6,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"electronic identity\"\nKnown variants of the seed (already searched): \"E-ID\", \"identité électronique\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\neidas, eu, european, public services, european commission, cross border, regulation, eidas regulation, member states, cross\n\n8 example paragraphs from the cluster (112 paragraphs in total, from 56 documents):\n[1] (en) Keywords: eIDAS regulation, digital identity, authentication, cross-border services. CITE THIS PAPER AS: Ana Maria CHIRIAC, Andrei Lucian LĂCĂTUŞU, Digital identity services prior to eIDAS Regulation implementation, Romanian Journal of Information Technology and Automatic Control, ISSN 1220-1758, vol. 29(1), pp. 51-58, 2019. https://doi.org/10.33436/v29i1y201905\n[2] (en) A-SIT is a non-profit association, its members are public authorities. Current members are the Federal Ministry for Digital and Economic Affairs (BMDW), Graz University of Technology (TU Graz), the Federal Computing Centre (BRZ), Danube University Krems (DUK) and Johannes Kepler University Linz (JKU).\n[3] (en) This regulation is intended to provide a general legal framework at the European Union level for trust services and electronic identification of member states as well as to strengthen trust in electronic transactions between citizens, businesses and public authorities.\n[4] (en) Trade group the European Betting and Gaming Association (EGBA) has welcomed the European Parliament’s approval of a new EU digital identity, predicting it will provide players with a secure, trustworthy and singular option to confirm their identity in the EU.\n[5] (en) Logos and other symbols of electronic identity (eID) can be used free of charge by all providers of e-services. The visual materials of eID have been developed by the Information System Authority in cooperation with the creative agency Tank OÜ and the preparation of materials has been supported by the EU structural funds support scheme “Raising Public Awareness of the Information Society” funded by the European Regional Development Fund.\n[6] (en) Electronic identity is getting an increased importance nowadays since relent-less digitalization and 24/7 connectivity continue to transform everyday life. To support the recognition of electronic identification cross-border within the Euro-pean Union, the European Commission (EC) released the eIDAS Regulation,which became effective on September 2018. To put eIDAS in practice, the EC has supported the definition of the technical specification; it provides a sample implementation; and it coordinates the eIDAS Network composed of eIDAS nodes of various countries. Each eIDAS node has a generic pa …\n[7] (en) There are several identity providers operating with different technical systems. Identities would have to be federated across system and organisational boundaries. Furthermore, an intermediary is needed to coordinate the processes (identification, authentication, authorisation) between the identity bearer, the identity provider and the service provider. In short, a construct is needed for the intermediary-based federation of electronic identities. True to the principle “structure follows process”, the IAM business architecture must first be designed. Standards for the technical components invo …\n[8] (en) This cross-border and multi-purpose electronic identity is part of the priority projects identified for the period 2019 - 2024 and is within the goals of the European Digital Agenda 2030. # Significance and impact of European Digital Identity\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"electronic identity\" itself or its known variants (\"E-ID\", \"identité électronique\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"European Digital Identity Framework\",\n  \"description\": \"The cluster focuses on the eIDAS regulation and its impact on electronic identity within the European Union.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"eIDAS regulation\",\n    \"cross border services\",\n    \"European Commission eIDAS\",\n    \"member states eIDAS\",\n    \"European Digital Agenda 2030\",\n    \"eIDAS Network\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 107,
+    "prompt_tokens": 1125,
+    "total_tokens": 1232,
+    "prompt_tokens_details": {
+      "cached_tokens": 113
+    }
+  },
+  "parsed": {
+    "label": "European Digital Identity Framework",
+    "description": "The cluster focuses on the eIDAS regulation and its impact on electronic identity within the European Union.",
+    "is_noise": false,
+    "search_terms": [
+      "eIDAS regulation",
+      "cross border services",
+      "European Commission eIDAS",
+      "member states eIDAS",
+      "European Digital Agenda 2030",
+      "eIDAS Network"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": []
+  },
+  "seconds": 20.9
+}

@@ -1,0 +1,8 @@
+2026-12-11 22:06:38,997 INFO query='sécurité des satellites' mode=phrase languages=all excluded datasets=['stackv2-edu', 'starcoder', 'starcoder-extras']: 84 matching documents (exact count)
+2026-12-11 22:06:39,001 INFO reachable ranks 1..84; page size 20; 5 main sample positions
+2026-12-11 22:06:41,122 INFO page 0 (ranks 1-20): 20 hits, 20 new -> 20/200 docs
+2026-12-11 22:06:43,738 INFO page 1 (ranks 21-40): 20 hits, 20 new -> 40/200 docs
+2026-12-11 22:06:46,535 INFO page 2 (ranks 41-60): 20 hits, 20 new -> 60/200 docs
+2026-12-11 22:06:49,548 INFO page 3 (ranks 61-80): 20 hits, 20 new -> 80/200 docs
+2026-12-11 22:06:52,848 INFO page 4 (ranks 81-100): 4 hits, 4 new -> 84/200 docs
+2026-12-11 22:06:53,862 INFO run batch_n200 done: 84 docs saved to data/raw/s-curit-des-satellites/batch_n200.jsonl.gz

@@ -1,0 +1,33 @@
+{
+  "topic": 28,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"swarm drones\"\nKnown variants of the seed (already searched): \"Drohnenschwarm\", \"essaim de drones\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nbotlab, beating retreat, retreat, science technology, indigenously, botlab dynamics, beating, novel, ahlawat, india fourth\n\n8 example paragraphs from the cluster (21 paragraphs in total, from 12 documents):\n[1] (en) This is not a wish list of an international Sci-fi movie, but is the reality which was on the agenda and display of the recently conducted marquee military event ‘DefExpo 2022’. Taking the technological leap to bolster the war-fighting edge, these state-of-art technologies have been finding their way into the arsenal of the Indian defence ecosystem.\n[2] (en) It has been designed, conceptualized and produced indigenously under the “Make in India” initiative by Botlab Dynamics. It has been sponsored by the Indian Institute of Technology (IIT) Delhi and the Department of Science and Technology (DST), Ministry of Electronics and Information Technology (MeitY). India would become the fourth nation to achieve such a feat with the display by making it a front-row actor with a strong foothold in the field of drone technology.\n[3] (en) India's Defence Minister inaugurated the 'Drone Shakti 2023' exhibition, featuring over 50 live demonstrations showcasing a diverse range of drones. The event underscores the growing significance of drones across various sectors in India.\n[4] (en) This interconnected dot technology will be able to win all America’s wars against its enemies for global freedom! People dont understand digital hyper space technology as we in US are decades ahead of everybody.\n[5] (en) Aerial Swarm Drones “A novel ‘Drone Show’ has been conceptualized, designed, produced and choreographed within the country. This ‘Make in India’ initiative has been organized by a startup ‘Botlab Dynamics’, supported by Indian Institute of Technology (IIT) Delhi and Department of Science & Technology, The show would be of 10 minutes duration involving around 1,000 drones fabricated through indigenous technology.”- Defense Ministry, GoI\n[6] (en) The start-up incubated at IIT and was able to develop a fleet 1,000 swarm drones in six months after getting financial support from TDB.The ministry informed that the project was developed indigenously within the country, comprising development of all the necessary components, including both hardware and software such as the flight controller (brain of the drone); precision GPS; motor controller; Ground Control Station (GCS) algorithms etc.\n[7] (en) Dr Jitendra Singh said, he was pleased to note that Boatlab Dynamics incubated at Indian Institute of Technology was able to develop a fleet 1000 swarm drones in 6 months after getting financial support from TDB. He also felt proud that that the project was developed indigenously within the country, comprising development of all the necessary components, including both hardware and software such as the flight controller (brain of the drone); precision GPS; motor controller; Ground Control Station (GCS) algorithms etc.\n[8] (en) Jitendra Singh said Boatlab Dynamics incubated at Indian Institute of Technology was able to develop a fleet of 1000 swarm drones in six months after getting financial support from TDB. He said he felt proud that the project was developed indigenously, comprising development of all the necessary components, including both hardware and software such as the flight controller (brain of the drone); precision GPS; motor controller; Ground Control Station (GCS) algorithms etc.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"swarm drones\" itself or its known variants (\"Drohnenschwarm\", \"essaim de drones\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Indian Drone Technology Development\",\n  \"description\": \"The cluster discusses the development and exhibition of swarm drones in India, focusing on indigenous technology and collaboration with institutions like IIT Delhi.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Botlab Dynamics\",\n    \"Make in India drone initiative\",\n    \"Drone Shakti 2023\",\n    \"India fourth nation drone feat\",\n    \"1000 swarm drones\",\n    \"Indigenous drone technology\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 117,
+    "prompt_tokens": 1135,
+    "total_tokens": 1252,
+    "prompt_tokens_details": {
+      "cached_tokens": 115
+    }
+  },
+  "parsed": {
+    "label": "Indian Drone Technology Development",
+    "description": "The cluster discusses the development and exhibition of swarm drones in India, focusing on indigenous technology and collaboration with institutions like IIT Delhi.",
+    "is_noise": false,
+    "search_terms": [
+      "Botlab Dynamics",
+      "Make in India drone initiative",
+      "Drone Shakti 2023",
+      "India fourth nation drone feat",
+      "Indigenous drone technology"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "1000 swarm drones"
+    ]
+  },
+  "seconds": 21.7
+}

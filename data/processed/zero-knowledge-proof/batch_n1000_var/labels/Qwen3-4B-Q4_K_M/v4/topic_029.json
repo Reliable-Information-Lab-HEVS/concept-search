@@ -1,0 +1,32 @@
+{
+  "topic": 29,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"zero-knowledge proof\"\nKnown variants of the seed (already searched): \"Zero-Knowledge-Beweis\", \"preuve à divulgation nulle\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\napart fact, information apart, party verifier, protocol method, prover prove, apart, prove party, party prover, method party, essence trivial\n\n8 example paragraphs from the cluster (44 paragraphs in total, from 41 documents):\n[1] (en) A zero-knowledge protocol is a method by which one party (the “prover”) can prove to another party (the “verifier”) that something is true – without revealing any information apart from the fact that this specific statement is true.\n[2] (en) A zero-knowledge protocol is a method by which one party (the prover) can proveto another party (the verifier)that something is true, without revealing any informationapart from the fact that this specific statement is true.\n[3] (en) A zero-knowledge protocol is a method by which one party (the prover) can prove to another party (the verifier) that something is true, without revealing any information apart from the fact that this specific statement is true.\n[4] (en) Underlying this cryptography are several mathematical principles with which it is simple to generate and verify evidence of someone being familiar with value x, but where it is impossible to trace what value x is.\n[5] (en) A zero-knowledge proof is a method by which one party (the prover) can prove to another party (the verifier) that a given statement is true, without conveying any information apart from the fact that the statement is indeed true.\n[6] (en) Zero-knowledge Proof (ZKP) In cryptography, a zero-knowledge proof or zero-knowledge protocol is a method by which one party (the prover) can prove to another party (the verifier) that a given statement is true, without conveying any information apart from the fact that the statement is indeed true. The essence of zero-knowledge proofs is that it is trivial to prove that one possesses knowledge of certain information by simply revealing it; the challenge is to prove such possession without revealing the information itself or any additional information (Zero-knowledge proof on wikipedia).\n[7] (en) Similar to the mathematical proof example, the validity of a statement can be verified quickly without revealing the underlying details of the statement. Use cases of zero-knowledge proofs in Web3 Zero-knowledge proofs have a variety of use cases within the web3 space, with some of the main ones being:\n[8] (en) Zero Knowledge Proof is a cryptographic technique that enables one party (the prover) to prove to another party (the verifier) that they have knowledge of a specific piece of information, without revealing any additional information about that piece of information. This proof is generated through a series of mathematical computations, and the resulting proof is either valid or invalid.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"zero-knowledge proof\" itself or its known variants (\"Zero-Knowledge-Beweis\", \"preuve à divulgation nulle\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Zero-Knowledge Proofs in Cryptography\",\n  \"description\": \"The paragraphs discuss the concept of zero-knowledge proofs, focusing on how one party can prove a statement is true without revealing any additional information.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"zero-knowledge protocol\",\n    \"prover verifier system\",\n    \"cryptographic proof method\",\n    \"information privacy proof\",\n    \"web3 zero-knowledge\",\n    \"proof of knowledge without disclosure\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 115,
+    "prompt_tokens": 981,
+    "total_tokens": 1096,
+    "prompt_tokens_details": {
+      "cached_tokens": 121
+    }
+  },
+  "parsed": {
+    "label": "Zero-Knowledge Proofs in Cryptography",
+    "description": "The paragraphs discuss the concept of zero-knowledge proofs, focusing on how one party can prove a statement is true without revealing any additional information.",
+    "is_noise": false,
+    "search_terms": [
+      "zero-knowledge protocol",
+      "prover verifier system",
+      "cryptographic proof method",
+      "information privacy proof",
+      "web3 zero-knowledge",
+      "proof of knowledge without disclosure"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": []
+  },
+  "seconds": 20.6
+}

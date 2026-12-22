@@ -1,0 +1,53 @@
+{
+  "input": [
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/military-deception/batch_n1000.jsonl.gz",
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/t-uschung/batch_n200.jsonl.gz",
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/tarnung/batch_n200.jsonl.gz",
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/decoy/batch_n200.jsonl.gz"
+  ],
+  "query": "military deception",
+  "variants": [
+    "Täuschung",
+    "Tarnung",
+    "decoy"
+  ],
+  "keyword_regex": "(?<!\\w)military\\W+deception(?:s|es)?(?!\\w)|(?<!\\w)tauschung(?:s|es)?(?!\\w)|(?<!\\w)tarnung(?:s|es)?(?!\\w)|(?<!\\w)decoy(?:s|es)?(?!\\w)",
+  "docs": 1600,
+  "docs_per_query": {
+    "military deception": 1000,
+    "Täuschung": 200,
+    "Tarnung": 200,
+    "decoy": 200
+  },
+  "docs_without_keyword_in_text": 4,
+  "paragraphs_split": 17854,
+  "paragraphs_junk": 180,
+  "paragraphs_selected": 7897,
+  "duplicates_dropped": 1199,
+  "paragraphs_saved": 6698,
+  "role_counts": {
+    "keyword": 3944,
+    "neighbor": 2754
+  },
+  "median_chars": 362.0,
+  "max_chars": 1499,
+  "languages": {
+    "en": 4898,
+    "deu": 1641,
+    "rus": 56,
+    "eng": 45,
+    "en,de": 15,
+    "de,en": 7,
+    "de,es": 6,
+    "ell": 4,
+    "da,de": 4,
+    "spa": 3
+  },
+  "params": {
+    "MIN_CHARS": 200,
+    "MAX_CHARS": 1500,
+    "MIN_KEEP": 40,
+    "MIN_ALPHA": 0.5,
+    "neighbors": 1
+  }
+}

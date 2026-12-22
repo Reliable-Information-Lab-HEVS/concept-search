@@ -1,0 +1,13 @@
+2026-12-11 23:03:26,254 INFO query='war material act' mode=phrase languages=all excluded datasets=['stackv2-edu', 'starcoder', 'starcoder-extras']: 294 matching documents (exact count)
+2026-12-11 23:03:26,258 INFO reachable ranks 1..294; page size 20; 10 main sample positions
+2026-12-11 23:03:29,149 INFO page 0 (ranks 1-20): 20 hits, 20 new -> 20/200 docs
+2026-12-11 23:03:32,502 INFO page 1 (ranks 21-40): 20 hits, 20 new -> 40/200 docs
+2026-12-11 23:03:35,907 INFO page 3 (ranks 61-80): 20 hits, 20 new -> 60/200 docs
+2026-12-11 23:03:39,098 INFO page 4 (ranks 81-100): 20 hits, 20 new -> 80/200 docs
+2026-12-11 23:03:42,302 INFO page 6 (ranks 121-140): 20 hits, 20 new -> 100/200 docs
+2026-12-11 23:03:45,478 INFO page 7 (ranks 141-160): 20 hits, 20 new -> 120/200 docs
+2026-12-11 23:03:48,873 INFO page 9 (ranks 181-200): 20 hits, 20 new -> 140/200 docs
+2026-12-11 23:03:52,195 INFO page 10 (ranks 201-220): 20 hits, 20 new -> 160/200 docs
+2026-12-11 23:03:55,874 INFO page 12 (ranks 241-260): 20 hits, 20 new -> 180/200 docs
+2026-12-11 23:03:59,655 INFO page 13 (ranks 261-280): 20 hits, 20 new -> 200/200 docs
+2026-12-11 23:04:00,668 INFO run batch_n200 done: 200 docs saved to data/raw/war-material-act/batch_n200.jsonl.gz

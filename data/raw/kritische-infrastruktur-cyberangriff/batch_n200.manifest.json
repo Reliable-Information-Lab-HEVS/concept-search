@@ -1,0 +1,22 @@
+{
+  "run_id": "batch_n200",
+  "params": {
+    "query": "kritische Infrastruktur Cyberangriff",
+    "n_docs": 200,
+    "languages": [],
+    "mode": "phrase",
+    "exclude_datasets": [
+      "stackv2-edu",
+      "starcoder",
+      "starcoder-extras"
+    ]
+  },
+  "started_utc": "2026-12-11T21:18:38.478334+00:00",
+  "status": "done",
+  "pages_done": [],
+  "failures": [],
+  "count": 0,
+  "count_languages": [],
+  "docs_saved": 0,
+  "sampled_ranks": []
+}

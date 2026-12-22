@@ -1,15 +1,17 @@
-# data and run outputs stay local (large; commit only on purpose)
-data/
-results/
-# local / superseded files
+# data: only the README and keyword lists are tracked (documents and intermediate files are ~1 GB, stay local)
+# data: everything except recreatable large files (embeddings, interactive maps; kept local)
+data/**/embeddings.npy
+data/**/emb_chunks/
+data/**/topics_map.html
+# results: tables are tracked, run logs stay local
+results/logs/
+results/summary_unlocked_copy.csv
+# local files
+_archive/
 __pycache__/
 *.docx
 ~$*
 CLAUDE.md
-keywords.txt
-run_pipeline.sh
-minimal_apertus_search_script/cispa_50.json
-minimal_apertus_search_script/__pycache__/
 # never commit keys
 .env
 *api_key*

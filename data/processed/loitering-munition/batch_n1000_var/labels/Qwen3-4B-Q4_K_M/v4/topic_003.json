@@ -1,0 +1,33 @@
+{
+  "topic": 3,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"loitering munition\"\nKnown variants of the seed (already searched): \"Kamikaze-Drohne\", \"munition rôdeuse\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nshahed, iranian, iran, russia, iranian shahed, iranian drones, shahed drones, shahed drone, sanctions, arash\n\n8 example paragraphs from the cluster (127 paragraphs in total, from 64 documents):\n[1] (en) In a recently surfaced video, an Mi-8 helicopter is seen closing in on a Shahed-136, its crew firing precise bursts from a 7.62mm machine gun, ultimately downing the drone. This footage not only underscores the effectiveness of the helicopter crews but also highlights the strategic decision to use these aircraft to conserve more valuable anti-aircraft missiles.\n[2] (en) This discovery comes amidst a period of intense drone warfare, with uncrewed aerial vehicles dominating the skies above the battlefields. Ukraine’s Air Force has intercepted numerous Shahed drones, with a recent report stating that all 89 Shahed drones fired overnight by Russia were intercepted, marking one of the most massive Shahed drone attacks since the start of the year.\n[3] (en) The ‘Shahed 136’ has a nose section housing a potent warhead weighing 30–50 kilograms and has a total weight of around 200 kg. It has a top speed exceeding 185 kph, a wingspan measuring 2.5 meters, and an impressive range of up to 2,500 kilometers.\n[4] (en) Russia is running low on its own missile stockpile and needs Iran’s rockets and drones to stay in the war. Russia apparently tried to get help from China and North Korea, but neither was willing to do so.\n[5] (en) The HESA Shahed 136, or Geran-2 in Russian service, is an Iranian loitering munition in the form of an autonomous pusher-prop drone. It is developed by HESA. The aircraft has a cropped delta-wing shape, with a central fuselage blending into the wings and stabilizing rudders at the tips. The nose section contains a warhead estimated to weigh 30–50 kilograms (66–110 lb).\n[6] (en) Iranian Shahed-136 Drones Increase Russian Strike Capacity and Lethality in Ukraine Russia has conducted dozens of strikes against civilian and critical infrastructure targets across Ukraine over the past week, including with the Shahed-136 loitering munition. While the Shahed-136 is unlikely to change the overall direction of the conflict, it has increased Russia’s long-range strike capacity as Moscow’s traditional missile stocks dwindle. It also provides some additional capability and capacity against frontline Ukrainian positions, likely offering greater lethality than Russia’s indigenously …\n[7] (en) The drone is almost the same size and appearance as the Kian 2 but can suppress air defense. Iranian media maintained that The Arash-2 UAV is an indigenously developed loitering munition system for precision strikes against high-value enemy assets such as radar installations, naval vessels, and stationary military infrastructures. Boasting a range of 2000 km and equipped with a substantial warhead payload, the Arash-2 is optimized for deep penetration missions into adversarial territory.\n[8] (en) Read more: Ukrainian Defense Industry State Company Admits There is No Serial Drone Production: The Problem is Systematic Then, a follow-up question from the journalist, whether it is an analog to the iranian Shahed-type loitering munition, he specified:\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"loitering munition\" itself or its known variants (\"Kamikaze-Drohne\", \"munition rôdeuse\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Iranian Loitering Munitions in Conflict\",\n  \"description\": \"The cluster focuses on Iranian loitering munitions, particularly the Shahed-136 and Arash-2, and their use in conflict zones such as Ukraine and Russia.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Shahed-136\",\n    \"Arash-2\",\n    \"HESA Shahed 136\",\n    \"Iranian drones in Ukraine\",\n    \"loitering munition Russia\",\n    \"Shahed drones Ukraine\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 135,
+    "prompt_tokens": 1158,
+    "total_tokens": 1293,
+    "prompt_tokens_details": {
+      "cached_tokens": 121
+    }
+  },
+  "parsed": {
+    "label": "Iranian Loitering Munitions in Conflict",
+    "description": "The cluster focuses on Iranian loitering munitions, particularly the Shahed-136 and Arash-2, and their use in conflict zones such as Ukraine and Russia.",
+    "is_noise": false,
+    "search_terms": [
+      "Shahed-136",
+      "Arash-2",
+      "HESA Shahed 136",
+      "Iranian drones in Ukraine",
+      "Shahed drones Ukraine"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "loitering munition Russia"
+    ]
+  },
+  "seconds": 23.4
+}

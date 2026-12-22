@@ -1,0 +1,33 @@
+{
+  "topic": 3,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"unmanned ground vehicle\"\nKnown variants of the seed (already searched): \"UGV\", \"Bodenroboter\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nanalysis, trends, report, competitive, industry, product, opportunities, key, report provides, insights\n\n8 example paragraphs from the cluster (152 paragraphs in total, from 54 documents):\n[1] (en) - Develop/modify business expansion plans by using substantial growth offering developed and emerging markets. - Scrutinize in-depth global market trends and outlook coupled with the factors driving the market, as well as those hindering it.\n[2] (en) The IEEE Robotics and Automation Award for Product Innovation was established to identify companies which have made an innovative commercial product using robotics and automation science and technology. Factors considered by judges include the significance of the innovation, creativity, technical merit, originality and the potential impact in the field of the product.\n[3] (en) - Regional highlights: study of the key markets in each region, providing an analysis of the key segments of the market that are expected to be in demand. - Major programs: details of the key programs in each segment, which are expected to be executed during 2021-2031.\n[4] (en) BIS Research is a global B2B market intelligence and advisory firm focusing on those emerging technological trends which are likely to disrupt the dynamics of the market. With over 150 market research reports published annually, BIS Research focuses on high technology verticals such as 3D Printing, Advanced Materials and Chemicals, Aerospace and Defense, Automotive, Healthcare, Electronics and Semiconductors, Robotics and UAV, and other emerging technologies.\n[5] (en) The Unmanned Ground Vehicle (UGV) market report firstly introduced the basics: definitions, classifications, applications and market overview; product specifications; manufacturing processes; cost structures, raw materials and so on. Then it analyzed the world’s main region market conditions, including the product price, profit, capacity, production, supply, demand and market growth rate and forecast etc. In the end, the Unmanned Ground Vehicle (UGV) market report introduced new project SWOT analysis, investment feasibility analysis, and investment return analysis.\n[6] (en) With the given market data, our dedicated team of analysts can offer you the following customization options are available for the Global Unmanned Ground Vehicle Market: Product Analysis: Product matrix, which offers a detailed comparison of the product portfolio of companies.\n[7] (en) Primary research involves telephonic interviews various industry experts on acceptance of appointment for conducting telephonic interviews sending questionnaires through emails (e-mail interactions) and in some cases face-to-face interactions for a more detailed and unbiased review on the Global Unmanned Ground Vehicles (UGV) Market, across various geographies. Primary interviews are usually carried out on an ongoing basis with industry experts in order to get recent understandings of the market and authenticate the existing analysis of the data. Primary interviews offer information on importa …\n[8] (en) The report provides an in-depth analysis of the key development strategies and market trend dynamics which include drivers, restraints and opportunities. The strategic intelligence report the global military unmanned ground vehicle(ugv) market 2018-2028 offers ugv market - make correct business decisions based on thorough analysis of the total competitive landscape of for more information: sarah smith research advisor at reportbuyercom.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"unmanned ground vehicle\" itself or its known variants (\"UGV\", \"Bodenroboter\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Unmanned Ground Vehicle Market Analysis\",\n  \"description\": \"The cluster focuses on market analysis, trends, and insights related to unmanned ground vehicles.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Bodenroboter market analysis\",\n    \"UGV industry trends\",\n    \"unmanned ground vehicle report\",\n    \"robotics and automation product innovation\",\n    \"market research on UGV\",\n    \"unmanned ground vehicle competitive analysis\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 112,
+    "prompt_tokens": 1084,
+    "total_tokens": 1196,
+    "prompt_tokens_details": {
+      "cached_tokens": 114
+    }
+  },
+  "parsed": {
+    "label": "Unmanned Ground Vehicle Market Analysis",
+    "description": "The cluster focuses on market analysis, trends, and insights related to unmanned ground vehicles.",
+    "is_noise": false,
+    "search_terms": [
+      "robotics and automation product innovation"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "Bodenroboter market analysis",
+      "UGV industry trends",
+      "unmanned ground vehicle report",
+      "market research on UGV",
+      "unmanned ground vehicle competitive analysis"
+    ]
+  },
+  "seconds": 21.0
+}

@@ -1,0 +1,33 @@
+{
+  "topic": 2,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"electronic warfare\"\nKnown variants of the seed (already searched): \"elektronische Kriegsführung\", \"guerre électronique\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nihre, bis, luft, elektronischen, sowie, waffen, sagte, streitkrafte, jedoch, diesem\n\n8 example paragraphs from the cluster (602 paragraphs in total, from 191 documents):\n[1] (deu) Autonome Militärfahrzeuge sind jedoch ständig der Gefahr von Hackerangriffen ausgesetzt, die die Steuerung des Fahrzeugs sowie die darin gespeicherten und über die Befehlskette weitergeleiteten Daten kompromittieren könnten. In diesen Fällen wird nicht nur das Fahrzeug selbst zur Waffe, sondern auch seine eingebauten Sensoren, seine Ausrüstung und, falls installiert, sein ferngesteuertes Waffensystem.\n[2] (deu) Es ist immer noch schwierig, genau zu sagen, was die vielversprechenden Fahrzeuge sein werden - Boeing, General Atomics, Lockheed Martin und Northrop Grumman, die an der Ausschreibung der US Navy teilnehmen, geben keine Details zu ihren Projekten bekannt. In der Zwischenzeit wird der X-47B selbst nach dem \"Flying Wing\" -Schema unter Verwendung von Stealth-Technologien hergestellt. Es ist mit einem Pratt & Whitney F100-220U-Triebwerk ohne Nachbrenner ausgestattet, das einen Schub von bis zu 79,1 Kilonewton entwickeln kann. Die Flügelspannweite der Drohne beträgt 18,93 Meter, die Länge 11,63 Met …\n[3] (deu) 10. Muss über Informationen für Marktteilnehmer verfügen, um ihre Marktpräsenz zu verbessern. Erkundigen oder teilen Sie Ihre Fragen, falls vorhanden, bevor Sie diesen Bericht kaufen www.absolutereports.com/enquiry/pre-order-enquiry/18093063\n[4] (deu) Maria Berlinska ist sich aber auch der Grenzen der Drohnen bewusst. Der Mangel an Artillerie-Munition und die Luftüberlegenheit der Russen können durch Drohnen nicht kompensiert werden. Westliche Waffenhilfe bleibe somit ein zentraler Faktor für das Überleben der Ukraine.\n[5] (deu) Der Bericht hebt die wichtigsten Wachstumsstrategien hervor, die von diesen Akteuren der Electronic Warfare-Branche verabschiedet wurden, einschließlich Details wie Finanzübersicht, angebotene Produkte / Dienstleistungen, bemerkenswerte Entwicklungen und SWOT-Analyse.\n[6] (deu) Es ist zu beachten, dass der oben erwähnte elektronische Kriegskomplex die Probleme der elektronischen Intelligenz und der elektronischen Unterdrückung von Funkgeräten kleiner unbemannter Luftfahrzeuge und ihrer Bodenkontrollpunkte lösen soll. \"Repellent\" ist eine Entwicklung des \"Wissenschaftlich-Technischen Zentrums für elektronische Kriegsführung\" (JSC \"Wissenschaftlich-Technisches Zentrum für elektronische Kriegsführung\", Moskau).\n[7] (deu) Wenn der F-16 mit dem elektronischen Kriegssystem Viper Shield ausgestattet ist, erhält er Fähigkeiten der 6. Generation. Die Entwicklung eines neuen fortschrittlichen Komplexes für elektronische Kriegsführung wurde dem in Florida ansässigen Technologieunternehmen L3Harris Technologies übertragen, das einen Vertrag mit dem amerikanischen Luft- und Raumfahrtgiganten Lockheed Martin abschloss.\n[8] (deu) In der Air Force hatte Brian den Rang eines Oberstleutnants. Er leitete Teams, die weltweit in den Bereichen Satellitenüberwachung, elektronische Sicherheit, elektronische Kriegsführung und Management geheimer Operationen tätig waren. Darüber hinaus beriet er während seiner Zeit beim Verteidigungsministerium die Stabschefs und den Verteidigungsminister und wurde mit der Medaille für verdienstvolle Leistungen ausgezeichnet.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"electronic warfare\" itself or its known variants (\"elektronische Kriegsführung\", \"guerre électronique\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Electronic Warfare and Related Technologies\",\n  \"description\": \"The cluster focuses on electronic warfare, related technologies, and their applications in military and defense contexts.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"electronic warfare systems\",\n    \"Viper Shield\",\n    \"L3Harris Technologies\",\n    \"Stealth-Technologien\",\n    \"elektronische Kriegsführung\",\n    \"Wissenschaftlich-Technisches Zentrum für elektronische Kriegsführung\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 121,
+    "prompt_tokens": 1364,
+    "total_tokens": 1485,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "parsed": {
+    "label": "Electronic Warfare and Related Technologies",
+    "description": "The cluster focuses on electronic warfare, related technologies, and their applications in military and defense contexts.",
+    "is_noise": false,
+    "search_terms": [
+      "Viper Shield",
+      "L3Harris Technologies",
+      "Stealth-Technologien"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "electronic warfare systems",
+      "elektronische Kriegsführung",
+      "Wissenschaftlich-Technisches Zentrum für elektronische Kriegsführung"
+    ]
+  },
+  "seconds": 27.6
+}

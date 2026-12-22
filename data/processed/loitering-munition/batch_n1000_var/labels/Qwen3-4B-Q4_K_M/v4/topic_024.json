@@ -1,0 +1,33 @@
+{
+  "topic": 24,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"loitering munition\"\nKnown variants of the seed (already searched): \"Kamikaze-Drohne\", \"munition rôdeuse\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nwb, polish, warmate, wb group, mspo, poland, polish armed, georgia, flyeye, group\n\n8 example paragraphs from the cluster (40 paragraphs in total, from 21 documents):\n[1] (en) “This is a great contract award for BATS. WB Group America’s investment in a BATS Electronically Steered Antenna is a tribute to the system’s superior performance and cutting-edge technology. We are proving to be a reliable partner in support of critical and sensitive military communication networks where electronic warfare threats are a concern,” said Elias Theodorou, Vice President, BATS. “BATS is committed to providing a wide range of electronically steered antenna solutions in support of US and international militaries for on-the-move, ground and air applications.”\n[2] (en) “The Secretary of State in the Ministry of National Defense, Paweł Bejda, together with representatives of the Polish Armed Forces, took part in the ceremony of completing the delivery of the last, fourth set of the Bayraktar TB2 unmanned reconnaissance and strike system,” the AA said.\n[3] (en) Delta-WB LLC, the manufacturer, was established by WB Electronics SA, a private defense industry group in Poland, and Delta International LLC, a Georgian state-run arms manufacturer. The Georgian-Polish enterprise “will be able to manufacture hundreds of drones a year. At this stage, the company ensures procedures for streamlining the assembly line for Warmate and FLYEYE UAVs,” the government stated.\n[4] (en) Warmate combat unmanned aerial vehicle (CUAV) is designed by WB Electronics to assist the armed forces and special forces in close combat situations. The UAS system is integrated with interchangeable payloads and intended for both attack and reconnaissance missions. It was unveiled at the 23rd International Defence Industry Exhibition (MSPO) held in Kielce, Poland, in September 2015. The UAS system comprises a dual-use, micro unmanned air vehicle (UAV), launch canister, payloads, explosive warheads, and ground control station. The warheads aboard the drone were designed and manufactured by the …\n[5] (en) Georgian Armed Forces boost capabilities with Warmate and FlyEye dronesAir / By Defence Industry Europe he Georgian Armed Forces have recently received a significant batch of reconnaissance FlyEye drones and Warmate loitering munitions.\n[6] (en) According to military sources, the South Korean government plans to procure approximately 200 units of the Warmate drone, a loitering munition manufactured by Poland’s WB Electronics. The total cost of the deal is estimated at around 14.6 billion Korean won ($10.9 million).\n[7] (en) The loitering munition was delivered to the Polish Army under the name of the Warmate 1 Intelligent Target Destruction System. The introduction allows for making up the delays in completing subdivisions with the modern strike system, it also describes the usage of that combat means and the rules of crew training.\n[8] (en) MSPO 2017: Warmate development path planned out Polish outfit WB Group is putting together a future development plan for its Warmate loitering munition, that will include mixed-platform teaming and alternative payloads.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"loitering munition\" itself or its known variants (\"Kamikaze-Drohne\", \"munition rôdeuse\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Loitering Munition Technology and Deployment\",\n  \"description\": \"The cluster discusses the development, deployment, and use of loitering munitions, including the Warmate and FlyEye drones, in military contexts.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Warmate drone\",\n    \"FlyEye UAV\",\n    \"WB Group loitering munition\",\n    \"MSPO 2017\",\n    \"Polish Armed Forces drones\",\n    \"Georgia-Polish defense partnership\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 123,
+    "prompt_tokens": 1095,
+    "total_tokens": 1218,
+    "prompt_tokens_details": {
+      "cached_tokens": 121
+    }
+  },
+  "parsed": {
+    "label": "Loitering Munition Technology and Deployment",
+    "description": "The cluster discusses the development, deployment, and use of loitering munitions, including the Warmate and FlyEye drones, in military contexts.",
+    "is_noise": false,
+    "search_terms": [
+      "Warmate drone",
+      "FlyEye UAV",
+      "MSPO 2017",
+      "Polish Armed Forces drones",
+      "Georgia-Polish defense partnership"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "WB Group loitering munition"
+    ]
+  },
+  "seconds": 21.7
+}

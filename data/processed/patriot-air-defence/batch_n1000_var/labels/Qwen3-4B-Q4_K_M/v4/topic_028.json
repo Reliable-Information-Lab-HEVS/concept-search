@@ -1,0 +1,33 @@
+{
+  "topic": 28,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"Patriot air defence\"\nKnown variants of the seed (already searched): \"Patriot\", \"Luftverteidigung grösserer Reichweite\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\ndmitry, peskov, achieving goals, peskov said, achieving, escalation, moscow, dmitry peskov, special military, dmitry medvedev\n\n8 example paragraphs from the cluster (40 paragraphs in total, from 31 documents):\n[1] (en) “Demilitarisation is one of the goals of the special military operation,” Peskov said. Earlier, Dmitry Peskov said that despite the risks, officials and volunteers would continue visiting Russia’s new subjects. Tankers of the 2nd Army Corps suppress enemy forces in Soledar direction Due to censorship and blocking of all media and alternative views, stay tuned to our Telegram channel\n[2] (en) \"It can be stated that there is significant progress towards demilitarisation,\" Peskov replied. Ukraine's own defence potential - its military industrial complex - has been badly disrupted by Russian missile strikes.\n[3] (en) The reassessment of Russia’s military and technical potential has also played a crucial role in the West’s change of position regarding a new military aid package. The likelihood of Moscow escalating the conflict has also influenced this decision. Tobias Ellwood, a British politician and soldier who heads the UK’s Defence Select Committee, notes that 2022 demonstrated that Russia is too weak to engage in direct conflict with NATO. This has encouraged Western politicians to be brave when it comes to standing up to Putin and refusing to be intimidated by his rhetoric. The majority of experts pol …\n[4] (en) \"War is war; such episodes are possible. However, the culture of deceit within the Command of the Air Forces of the Armed Forces of Ukraine, as well as in other senior military headquarters, leads to a deterioration in the military decision-making system,\" the deputy stated.\n[5] (en) Patriot missiles are seen as crucial to help Kyiv fend off Russia’s punishing missile and drone attacks on its infrastructure. Kremlin spokesman Dmitry Peskov said Wednesday that new weapons deliveries would lead to an “aggravation of the conflict” and do not “bode well for Ukraine”.\n[6] (en) “We would like to get more Patriots … we are in war,” Zelenskiy told reporters at the White House. Russia says it launched its “special military operation” in Ukraine on Feb. 24 to rid it of nationalists and protect Russian-speaking communities. Ukraine and the West describe Russia’s actions as an unprovoked war of aggression.\n[7] (en) Putin’s public position on the delivery of Patriot missiles to Ukraine is markedly different from threats made by Kremlin officials earlier this month, however. When rumors of potential Patriot deliveries began to circulate, Russia warned of “consequences” if the plan went ahead, in a failed effort at deterring the United States from sending them. Kremlin spokesman Dmitry Peskov also promised that Russian forces would “undoubtedly” target the systems if they arrive in Ukraine. Jack Buckby is 19FortyFive’s Breaking News Editor.\n[8] (en) WASHINGTON: Russia said today that supplies of US Patriot missile systems to Ukraine, announced during Ukrainian president Volodymyr Zelensky’s visit to Washington, would not help settle the conflict or prevent Russia from achieving its goals.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"Patriot air defence\" itself or its known variants (\"Patriot\", \"Luftverteidigung grösserer Reichweite\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Ukraine-Russia Conflict and Military Strategy\",\n  \"description\": \"The cluster discusses the military strategies, conflict escalation, and political statements related to the conflict between Ukraine and Russia.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"special military operation\",\n    \"demilitarisation\",\n    \"Patriot missiles\",\n    \"Dmitry Peskov\",\n    \"Ukraine military industrial complex\",\n    \"Moscow escalation\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 108,
+    "prompt_tokens": 1085,
+    "total_tokens": 1193,
+    "prompt_tokens_details": {
+      "cached_tokens": 122
+    }
+  },
+  "parsed": {
+    "label": "Ukraine-Russia Conflict and Military Strategy",
+    "description": "The cluster discusses the military strategies, conflict escalation, and political statements related to the conflict between Ukraine and Russia.",
+    "is_noise": false,
+    "search_terms": [
+      "special military operation",
+      "demilitarisation",
+      "Dmitry Peskov",
+      "Ukraine military industrial complex",
+      "Moscow escalation"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "Patriot missiles"
+    ]
+  },
+  "seconds": 24.7
+}

@@ -1,0 +1,33 @@
+{
+  "topic": 9,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"wargaming\"\nKnown variants of the seed (already searched): \"Kriegsspiel\", \"simulation militaire\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\narena, total arena, creative assembly, total, assembly, sega, alliance, creative, publishing, sega creative\n\n8 example paragraphs from the cluster (134 paragraphs in total, from 44 documents):\n[1] (en) As disclosed on 10 April, Nitro Games is currently investigating the possibility of listing on Nasdaq First North Stockholm. The Company is moving towards a self-publishing model, and believes that listing in Stockholm would provide increased attention and brand awareness among customers, the games industry as well as other stakeholders.\n[2] (vie) \"Ngay lúc này, chúng tôi muốn Creative Assembly tập trung vào những gì họ có - một tựa game PC.\" Garcia nói. \"Total War: Arena sẽ nằm dưới vũ trụ Wargaming trong danh mục của chúng tôi. Điều đó đồng nghĩa họ sẽ theo các quy định mà những game khác của chúng tôi có.\" Tựa game lớn nhất của Wargaming, World of Tanks, cũng ra mắt trên PC trước, và ra mắt trên các hệ giả lập sau. Điều này cũng có thể được áp dụng cho Total War: Arena, mặc dù có thể chắc chắn một điều, là Wargaming không có ý định hối thúc Creative Assembly.\n[3] (en) Your old game account will no longer work. You will need to create a Wargaming Game Center account to be able to play ARENA. Sign up here: www.TotalWarArena.com? Will my Wargaming account work for ARENA?\n[4] (en) Partnering with Melesta Games was a natural choice for us. They have an excellent portfolio of mobile titles, a wealth of experienced people, and their close proximity to our Minsk studio will help streamline our work. We all feel very positive about our future cooperation. Andrey Yarantsau, Vice President, Wargaming\n[5] (spa) Wargaming ha logrado establecerse como líder en la industria de juego free to play. Así lo señala Vladimir Makarychev, Jefe de la Alianza de Wargaming, en el mencionado comunicado de prensa. “A través de la etiqueta de Wargaming Alliance esperamos compartir nuestro conocimiento con otras empresas. Convertirnos en un verdadero apoyo para quienes deseen ingresar en este panorama altamente competitivo. Estamos muy emocionados de asociarnos con SEGA y Creative Assembly para asegurarnos que Total War: Arena tenga un rotundo éxito”.\n[6] (ces) Wargaming, SEGA a Creative Assembly dnes s radostí oznamují nové strategické partnerství, jehož výsledkem bude celosvětové vydání hry Total War: ARENA, a to pod hlavičkou vydavatelské značky Wargaming Alliance.\n[7] (en) Nitro Games signed an agreement with Wargaming and secured publishing rights for Runegate Heroes. Nitro Games has signed a new deal with industry-leading free-to-play game company Wargaming World Limited (“Wargaming”). This agreement is the next step in the co-operation, following earlier game development agreements between the parties. With this agreement, Wargaming assigns to Nitro Games the Worldwide (excluding China) publishing and further development rights to Runegate Heroes. The game is currently in soft launch stage.\n[8] (rus) Прошедшие отбор авторы получат доступ к службе поддержки Unreal Development Network, участие в совместных рекламных кампаниях и покрытие всех издательских издержек (включая выплаты роялти 5% роялти за использование UE4) средствами Wargaming.net.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"wargaming\" itself or its known variants (\"Kriegsspiel\", \"simulation militaire\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Wargaming Publishing Partnerships\",\n  \"description\": \"The cluster focuses on Wargaming's collaborations with other game developers and publishers, including partnerships with Creative Assembly and Sega for game development and publishing.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Total War: Arena\",\n    \"Wargaming Alliance\",\n    \"Creative Assembly\",\n    \"SEGA publishing\",\n    \"Total War: Arena publishing\",\n    \"Wargaming Creative Assembly\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 112,
+    "prompt_tokens": 1196,
+    "total_tokens": 1308,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "parsed": {
+    "label": "Wargaming Publishing Partnerships",
+    "description": "The cluster focuses on Wargaming's collaborations with other game developers and publishers, including partnerships with Creative Assembly and Sega for game development and publishing.",
+    "is_noise": false,
+    "search_terms": [
+      "Total War: Arena",
+      "Creative Assembly",
+      "SEGA publishing",
+      "Total War: Arena publishing"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "Wargaming Alliance",
+      "Wargaming Creative Assembly"
+    ]
+  },
+  "seconds": 24.8
+}

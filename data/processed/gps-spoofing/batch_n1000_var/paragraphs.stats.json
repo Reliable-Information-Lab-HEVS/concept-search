@@ -1,0 +1,53 @@
+{
+  "input": [
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/gps-spoofing/batch_n1000.jsonl.gz",
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/gnss-jamming/batch_n200.jsonl.gz",
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/gps-st-rung/batch_n200.jsonl.gz",
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/brouillage-gps/batch_n200.jsonl.gz"
+  ],
+  "query": "GPS spoofing",
+  "variants": [
+    "GNSS jamming",
+    "GPS-Störung",
+    "brouillage GPS"
+  ],
+  "keyword_regex": "(?<!\\w)gps\\W+spoofing(?:s|es)?(?!\\w)|(?<!\\w)gnss\\W+jamming(?:s|es)?(?!\\w)|(?<!\\w)gps\\W+storung(?:s|es)?(?!\\w)|(?<!\\w)brouillage\\W+gps(?:s|es)?(?!\\w)",
+  "docs": 1463,
+  "docs_per_query": {
+    "GPS spoofing": 1000,
+    "GNSS jamming": 200,
+    "GPS-Störung": 64,
+    "brouillage GPS": 199
+  },
+  "docs_without_keyword_in_text": 0,
+  "paragraphs_split": 19267,
+  "paragraphs_junk": 100,
+  "paragraphs_selected": 7577,
+  "duplicates_dropped": 1631,
+  "paragraphs_saved": 5946,
+  "role_counts": {
+    "neighbor": 3029,
+    "keyword": 2917
+  },
+  "median_chars": 346.0,
+  "max_chars": 1500,
+  "languages": {
+    "en": 4944,
+    "fra": 644,
+    "deu": 275,
+    "dan": 17,
+    "spa": 17,
+    "nld": 10,
+    "eng": 9,
+    "azj": 6,
+    "nob": 5,
+    "hun": 3
+  },
+  "params": {
+    "MIN_CHARS": 200,
+    "MAX_CHARS": 1500,
+    "MIN_KEEP": 40,
+    "MIN_ALPHA": 0.5,
+    "neighbors": 1
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "input": [
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/post-quantum-cryptography/batch_n1000.jsonl.gz",
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/post-quanten-kryptografie/batch_n200.jsonl.gz",
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/cryptographie-post-quantique/batch_n200.jsonl.gz"
+  ],
+  "query": "post-quantum cryptography",
+  "variants": [
+    "Post-Quanten-Kryptografie",
+    "cryptographie post-quantique"
+  ],
+  "keyword_regex": "(?<!\\w)post\\W+quantum\\W+cryptography(?:s|es)?(?!\\w)|(?<!\\w)post\\W+quanten\\W+kryptografie(?:s|es)?(?!\\w)|(?<!\\w)cryptographie\\W+post\\W+quantique(?:s|es)?(?!\\w)",
+  "docs": 1394,
+  "docs_per_query": {
+    "post-quantum cryptography": 1000,
+    "Post-Quanten-Kryptografie": 198,
+    "cryptographie post-quantique": 196
+  },
+  "docs_without_keyword_in_text": 4,
+  "paragraphs_split": 16985,
+  "paragraphs_junk": 193,
+  "paragraphs_selected": 8529,
+  "duplicates_dropped": 705,
+  "paragraphs_saved": 7824,
+  "role_counts": {
+    "keyword": 4521,
+    "neighbor": 3303
+  },
+  "median_chars": 407.0,
+  "max_chars": 1500,
+  "languages": {
+    "en": 6295,
+    "fra": 770,
+    "deu": 730,
+    "fin": 7,
+    "en,fr": 4,
+    "sot": 3,
+    "en,es": 3,
+    "": 3,
+    "en,de": 2,
+    "eng": 2
+  },
+  "params": {
+    "MIN_CHARS": 200,
+    "MAX_CHARS": 1500,
+    "MIN_KEEP": 40,
+    "MIN_ALPHA": 0.5,
+    "neighbors": 1
+  }
+}

@@ -1,0 +1,13 @@
+2026-12-11 22:34:24,282 INFO query='quantum computing threat' mode=phrase languages=all excluded datasets=['stackv2-edu', 'starcoder', 'starcoder-extras']: 2854 matching documents (exact count)
+2026-12-11 22:34:24,286 INFO reachable ranks 1..2854; page size 100; 10 main sample positions
+2026-12-11 22:34:26,589 INFO page 0 (ranks 1-100): 100 hits, 100 new -> 100/1000 docs
+2026-12-11 22:34:29,889 INFO page 2 (ranks 201-300): 100 hits, 100 new -> 200/1000 docs
+2026-12-11 22:34:32,743 INFO page 5 (ranks 501-600): 100 hits, 100 new -> 300/1000 docs
+2026-12-11 22:34:36,132 INFO page 8 (ranks 801-900): 100 hits, 100 new -> 400/1000 docs
+2026-12-11 22:34:39,390 INFO page 11 (ranks 1101-1200): 100 hits, 100 new -> 500/1000 docs
+2026-12-11 22:34:42,976 INFO page 14 (ranks 1401-1500): 100 hits, 100 new -> 600/1000 docs
+2026-12-11 22:34:46,251 INFO page 17 (ranks 1701-1800): 100 hits, 100 new -> 700/1000 docs
+2026-12-11 22:34:50,013 INFO page 20 (ranks 2001-2100): 100 hits, 100 new -> 800/1000 docs
+2026-12-11 22:34:53,857 INFO page 23 (ranks 2301-2400): 100 hits, 100 new -> 900/1000 docs
+2026-12-11 22:34:58,482 INFO page 26 (ranks 2601-2700): 100 hits, 100 new -> 1000/1000 docs
+2026-12-11 22:34:59,521 INFO run batch_n1000 done: 1000 docs saved to data/raw/quantum-computing-threat/batch_n1000.jsonl.gz

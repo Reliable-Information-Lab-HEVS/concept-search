@@ -1,0 +1,33 @@
+{
+  "topic": 1,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"graph analytics\"\nKnown variants of the seed (already searched): \"Graphanalyse\", \"knowledge graph intelligence\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nmarket, global market, global, growth, forecast, segment, report, period, forecast period, expected\n\n8 example paragraphs from the cluster (303 paragraphs in total, from 42 documents):\n[1] (en) By Deployment Mode By Organization Size Free report customization (equivalent up to 4 analyst’s working days) with purchase.\n[2] (en) North America has the largest market share as the key players in this region have been world leaders in technology advancement. Due to the high implementation of digital transformation, the US leads the market in North America; and the use of modern technologies such as big data and analytics, and the country's high adoption of cloud-based technologies.\n[3] (en) The landscape of military and humanitarian operations is undergoing a significant transformation, driven by the increasing necessity for real-time, secure information sharing across multiple domains. As multi-domain operations and information superiority become central to mission success, the role of satellite communications (SATCOM) is evolving to meet these critical demands. The new-generation Airbus satellites are based on the Eurostar Neo platform and will weigh around 6,000kg.\n[4] (en) Moreover, the global market has significant opportunities for vendors and market leaders because of the rapidly growing use of virtualization for big data analytics and increasing requirements to identify complex patterns in businesses. However, the global market might experience restraint due to the complicated coding for use-cases and lack of standards.\n[5] (en) Geographically, the market is segmented into five major geographies, namely, North America, Europe, Asia-Pacific, Latin America, and the Middle East and Africa. The North American region is expected to account for the largest share of the graph analytics market in 2020. However, the Asia-Pacific region is expected to witness rapid growth during the forecast period. This growth is mainly driven by the increasing adoption of advanced technologies across a wide range of industries in China and Japan to counter the rising labor costs, supporting government initiatives across the region, and invest …\n[6] (en) In the beginning, graph analytics was primarily used by academic researchers and a few large tech companies with the resources to develop their own in-house solutions. However, the growing need for graph-based insights across industries spurred the development of commercial graph databases and analytics tools. Neo4j, one of the first commercially available graph databases, was launched in 2007 and quickly became the industry standard for graph-based data analysis.\n[7] (en) Global Graph Analytics Market 2021 Industry Key Players, Share, Trend, Segmentation and Forecast to 2027 A New Market Study, titled “Global Graph Analytics Market Upcoming Trends, Growth Drivers and Challenges” has been featured on Market Research Future.\n[8] (en) iCrowd Newswire – Jul 13, 2020 Graph Analytics Market Research Report- Forecast till 2025 The analysis of MRFR reveals that the Global Graph Analytics Market is slated to register a CAGR of 31.6% during the review period and reach a value of USD 2,885.2 Million in 2025.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"graph analytics\" itself or its known variants (\"Graphanalyse\", \"knowledge graph intelligence\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Graph Analytics Market Trends\",\n  \"description\": \"The cluster focuses on market analysis, growth forecasts, and industry trends related to graph analytics.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"global market forecast\",\n    \"graph analytics industry report\",\n    \"market share growth\",\n    \"big data analytics trends\",\n    \"Neo4j graph database\",\n    \"SatCOM communication systems\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 99,
+    "prompt_tokens": 1047,
+    "total_tokens": 1146,
+    "prompt_tokens_details": {
+      "cached_tokens": 111
+    }
+  },
+  "parsed": {
+    "label": "Graph Analytics Market Trends",
+    "description": "The cluster focuses on market analysis, growth forecasts, and industry trends related to graph analytics.",
+    "is_noise": false,
+    "search_terms": [
+      "global market forecast",
+      "market share growth",
+      "big data analytics trends",
+      "Neo4j graph database",
+      "SatCOM communication systems"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "graph analytics industry report"
+    ]
+  },
+  "seconds": 19.1
+}

@@ -1,0 +1,34 @@
+{
+  "topic": 28,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"satellite security\"\nKnown variants of the seed (already searched): \"Satellitensicherheit\", \"sécurité des satellites\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nroom, bedroom, cap, pool, kitchen, living, apartment, dining, garden, golf\n\n7 example paragraphs from the cluster (16 paragraphs in total, from 7 documents):\n[1] (en) Art-deco Villa in Cap d'Antibes Villa with pool rental Cap d'Antibes. Art-Deco villa on the Cap d'Antibes close to sandy beaches of Juan-les-Pins, in a quiet residential area. The main house has 5 bedrooms with ensuite bathrooms, including a children's bedroom with everything they will need to play with, and a beautiful master bedroom with ensuite bathroom, a sitting area with a wonderful view on the mountains, a glimpse of sea, and a private entrance.\n[2] (en) - Type: Villa and dwelling - Transaction: Rent - Reference: VMARAMIZ8 - Pays: Morocco - Ville: Marrakech - Prefixe prix: Night - Quartier: Road to Amizmiz - Pieces: 8 - Chambres: 5 - Salons: 3 - Salles de bain: 5\n[3] (en) The interior consists of a living room with a kitchen and access to the terrace and adjoining garden, 3 bedrooms (1 also with access to the terrace/garden), a hallway, a bathroom (bathtub w/shower, sink, washing machine, toilet), and a separate toilet.\n[4] (en) - Dining room – Equipped kitchen – Fitted kitchen – Heating – Air conditioning – Storage – Telephone – Satellite – Security – Mountainside – Near amenities – Near transport – Brand new 3 bedroom, 2bathroom\n[5] (en) Charming and very pretty Riad - Type: Riad - Transaction: Sold - Reference: RYMAM35 - Pays: Morocco - Ville: Marrakech - Quartier: medina - Pieces: 11 - Chambres: 8 - Salons: 3 - Salles de bain: 8 - Equipement: Air conditioning , bar , Basins , Car park , Dining room , Dumbwaiter , Hammam , Heating , Library living room , Massage room , Outdoor dining room , Reception counter , Restaurant , Satellite , security , Swimming pool , Terrace , TV , WIFI\n[6] (en) Apartment for rent in the historic city center. Brand new renovated, luxury apartment with an area of 90 m2 for rent on the 4th floor in Prague 1 - Josefov. Unfurnished, sunny apartment 2+kt in an Art Nouveau building with a decorated facade has an entrance hall with storage space, spacious living room with fully equipped, exclusive kitchenette (with oven, fridge, freezer, dishwasher, ceramic hob, extractor hood), 1 cozy bedroom, 2 modern bathrooms (with bath, shower, sinks and toilets), dressing room and utility room. The beautiful apartment for rent has internet, telephone, satellite, securi …\n[7] (en) - Pool and aqua park - Dry sauna and steam sauna - Children’s playground - Water purifier and central satellite - Security and CCTV - Lobby and lounge In this apartment complex, free transfer and transportation services to different centers of Antalya are available to Lara sandy beach and Antalya airport. - Lara beach: 4 km - Antalya international airport: 7 km - Golf club: 22 km - Within walking distance, you can get access of Sunday Bazaar and other local markets.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"satellite security\" itself or its known variants (\"Satellitensicherheit\", \"sécurité des satellites\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Residential Property Features\",\n  \"description\": \"The cluster contains descriptions of residential properties, focusing on features like bedrooms, kitchens, living areas, and security systems.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"satellite security system\",\n    \"dry sauna and steam sauna\",\n    \"children's playground\",\n    \"water purifier and central satellite\",\n    \"security and CCTV\",\n    \"Lara beach\",\n    \"Antalya airport\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 112,
+    "prompt_tokens": 1130,
+    "total_tokens": 1242,
+    "prompt_tokens_details": {
+      "cached_tokens": 118
+    }
+  },
+  "parsed": {
+    "label": "Residential Property Features",
+    "description": "The cluster contains descriptions of residential properties, focusing on features like bedrooms, kitchens, living areas, and security systems.",
+    "is_noise": false,
+    "search_terms": [
+      "dry sauna and steam sauna",
+      "children's playground",
+      "water purifier and central satellite",
+      "security and CCTV",
+      "Lara beach",
+      "Antalya airport"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "satellite security system"
+    ]
+  },
+  "seconds": 22.5
+}

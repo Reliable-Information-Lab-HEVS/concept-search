@@ -1,0 +1,50 @@
+{
+  "input": [
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/kudelski/batch_n1000.jsonl.gz",
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/kudelski-security/batch_n200.jsonl.gz",
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/nagra/batch_n200.jsonl.gz"
+  ],
+  "query": "Kudelski",
+  "variants": [
+    "Kudelski Security",
+    "Nagra"
+  ],
+  "keyword_regex": "(?<!\\w)kudelski(?:s|es)?(?!\\w)|(?<!\\w)kudelski\\W+security(?:s|es)?(?!\\w)|(?<!\\w)nagra(?:s|es)?(?!\\w)",
+  "docs": 1386,
+  "docs_per_query": {
+    "Kudelski": 1000,
+    "Kudelski Security": 186,
+    "Nagra": 200
+  },
+  "docs_without_keyword_in_text": 9,
+  "paragraphs_split": 13401,
+  "paragraphs_junk": 137,
+  "paragraphs_selected": 6493,
+  "duplicates_dropped": 586,
+  "paragraphs_saved": 5907,
+  "role_counts": {
+    "keyword": 3621,
+    "neighbor": 2286
+  },
+  "median_chars": 352,
+  "max_chars": 1499,
+  "languages": {
+    "en": 3520,
+    "swe": 755,
+    "deu": 472,
+    "pol": 378,
+    "fra": 213,
+    "rus": 110,
+    "spa": 71,
+    "por": 56,
+    "ita": 53,
+    "ces": 37
+  },
+  "params": {
+    "MIN_CHARS": 200,
+    "MAX_CHARS": 1500,
+    "MIN_KEEP": 40,
+    "MIN_ALPHA": 0.5,
+    "neighbors": 1
+  }
+}

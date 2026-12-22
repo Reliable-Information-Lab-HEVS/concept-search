@@ -1,0 +1,33 @@
+{
+  "topic": 9,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"quantum key distribution\"\nKnown variants of the seed (already searched): \"QKD\", \"Quantenkommunikation\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\ncreative, commons, articles, creative commons, article, magazine, retrieved july, uk retrieved, projects npl, programme emrp\n\n8 example paragraphs from the cluster (139 paragraphs in total, from 120 documents):\n[1] (en) About The Author I am an experienced technical writer holding a Master's degree in computer science from BZU Multan, Pakistan University. With a background spanning various industries, particularly in home automation and engineering, I have honed my skills in crafting clear and concise content. Proficient in leveraging infographics and diagrams, I strive to simplify complex concepts for readers. My strength lies in thorough research and presenting information in a structured and logical format.\n[2] (en) Quantum Random Number Generation By End-Use Industry Cloud & Datacentre Energy & Utilities Other end-use industry Region Covered in the Report Rest of Europe Rest of Asia-Pacific Middle East and Africa (MEA) Rest of MEA Rest of South America To explore more about this report - Request a free sample copy\n[3] (en) - \"MIQC - European Metrology Research Programme (EMRP)\". projects.npl.co.uk. 2014. Retrieved 28 July 2014. - General and review - Quantum Computing 101 - Scientific American Magazine (January 2005 Issue) Best-Kept Secrets Non-technical article on quantum cryptography\n[4] (en) Created in 2007 to help accelerate and share scientific knowledge on key societal issues, the AXA Research Fund has supported nearly 700 projects around the world conducted by researchers in 38 countries. To learn more, visit the site of the AXA Research Fund or follow on Twitter @AXAResearchFund. Antonio Acín, Professor and group leader\n[5] (en) ##### Supplementary Material (public) There is no public supplementary material available ##### Citation Curty, M., & Moroder, T. (2007). Single-photon quantum key distribution in the presence of loss.* PHYSICAL REVIEW A,* *75*(5): 052336.\n[6] (en) See also: quantum cryptography, optical data transmission and other articles in the categories methods, quantum optics In the RP Photonics Buyer's Guide, 3 suppliers for equipment for quantum key distribution are listed. If you like this article, share it with your friends and colleagues, e.g. via social media:\n[7] (en) - \"ETSI - Quantum Key Distribution\". etsi.org. 2014. Retrieved 28 July 2014. - \"MIQC - European Metrology Research Programme (EMRP)\". projects.npl.co.uk. 2014. Retrieved 28 July 2014. - General and Review\n[8] (en) Creative Commons License This work is licensed under a Creative Commons Attribution 4.0 License. Ganguly, Santanu, \"System and Architecture of a Quantum Key Distribution (QKD) Service over SDN\", Technical Disclosure Commons, (January 22, 2020)\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"quantum key distribution\" itself or its known variants (\"QKD\", \"Quantenkommunikation\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Quantum Cryptography Resources\",\n  \"description\": \"The cluster contains information about quantum cryptography, including articles, projects, and programs related to quantum key distribution and its implementation.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Quantum cryptography articles\",\n    \"EMRP projects\",\n    \"Creative Commons License\",\n    \"AXA Research Fund\",\n    \"QKD service over SDN\",\n    \"ETSI Quantum Key Distribution\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 108,
+    "prompt_tokens": 1051,
+    "total_tokens": 1159,
+    "prompt_tokens_details": {
+      "cached_tokens": 114
+    }
+  },
+  "parsed": {
+    "label": "Quantum Cryptography Resources",
+    "description": "The cluster contains information about quantum cryptography, including articles, projects, and programs related to quantum key distribution and its implementation.",
+    "is_noise": false,
+    "search_terms": [
+      "Quantum cryptography articles",
+      "EMRP projects",
+      "Creative Commons License",
+      "AXA Research Fund"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "QKD service over SDN",
+      "ETSI Quantum Key Distribution"
+    ]
+  },
+  "seconds": 20.7
+}

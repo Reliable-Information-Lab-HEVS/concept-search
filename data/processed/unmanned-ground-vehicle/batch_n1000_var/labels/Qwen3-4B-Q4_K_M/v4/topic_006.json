@@ -1,0 +1,32 @@
+{
+  "topic": 6,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"unmanned ground vehicle\"\nKnown variants of the seed (already searched): \"UGV\", \"Bodenroboter\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nmaximum, hours, maximum speed, speed, battery, km, payload capacity, powered, suspension, power\n\n8 example paragraphs from the cluster (114 paragraphs in total, from 74 documents):\n[1] (en) Technical specifications include: - Maximum speeds of 15-22mph - Zero turning radius - Ground Pressure: 0.98 psi – 1.635 psi - Driving capability up to 45° rise - Base length of 79”, width of 36-83” and height of 38.5”\n[2] (en) Amphibious Capability: Offers stability and high load capacity on water, allowing it to cross rivers, lakes, and marshes. Follow the Leader: Supports convoy operations by automatically following a lead vehicle across roads and rough terrain.\n[3] (en) The battle station can revolve in 360° at speeds between 0.05° per second and 48º per second, while the elevation range of the station is between -15º and 50º. It is also installed with a meteorological sensor.\n[4] (en) - Hot swap Auxiliary Power Bay allowing for additionalsix hours silent runtime or onboard generator - Dual EO / IR front facing driver camera - Onboard vehicle Built in Self Test (BIST) and Diagnostics\n[5] (en) The drive system of the UGV delivers more power to the wheels than other hydraulic vehicles with a hydraulic wheel motor at each wheel. The SMSS drive system components are housed inside the hull to withstand the impact of water, mud, dust and rocks.\n[6] (en) The Scorpio-M is based on a four wheels platform that is electrically powered by a Li-Ion battery. This UGV can run at a maximum speed of 10 km/h on hard surface. It has a length of 582 mm, a height of 215 mm without payload, and a width of 378 mm. It can negotiate a slide slope of 40° and climbs a stair up to 200 mm. With its multi-visual and stair-climbing capabilities, the SCORPIO-M is ideal for monitoring access points and other areas of interest.\n[7] (en) The Lockheed Martin MULE large UGV, meanwhile, now uses a diesel electric propulsion system, which similar to large railroad locomotives uses diesel engines to run high-power generators, which provide electric power to drive the wheels. This vehicle weighs 7,000 pounds, and potentially could act as a movable battery recharging station in the field, or as a mother ship to several small UGVs.\n[8] (en) The Mars A-800 weighs 950 kg and can carry a 500 kg payload. The UGV can attain a maximum speed of up to 35 km/h and can cross water obstacles at 5 km/h. It can be operated at temperatures between -40°C and +40°C and is controlled by a single operator via radio channel. (186 of 260 words)\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"unmanned ground vehicle\" itself or its known variants (\"UGV\", \"Bodenroboter\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Unmanned Ground Vehicle Specifications\",\n  \"description\": \"The paragraphs describe technical specifications and capabilities of unmanned ground vehicles, including speed, battery life, payload capacity, and environmental adaptability.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"maximum speed UGV\",\n    \"battery capacity for UGV\",\n    \"payload capacity of UGV\",\n    \"suspension system for UGV\",\n    \"water crossing capability UGV\",\n    \"Mars A-800 UGV\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 121,
+    "prompt_tokens": 1057,
+    "total_tokens": 1178,
+    "prompt_tokens_details": {
+      "cached_tokens": 114
+    }
+  },
+  "parsed": {
+    "label": "Unmanned Ground Vehicle Specifications",
+    "description": "The paragraphs describe technical specifications and capabilities of unmanned ground vehicles, including speed, battery life, payload capacity, and environmental adaptability.",
+    "is_noise": false,
+    "search_terms": [],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "maximum speed UGV",
+      "battery capacity for UGV",
+      "payload capacity of UGV",
+      "suspension system for UGV",
+      "water crossing capability UGV",
+      "Mars A-800 UGV"
+    ]
+  },
+  "seconds": 21.0
+}

@@ -1,0 +1,13 @@
+2026-12-11 22:11:59,653 INFO query='Exportkontrolle' mode=all languages=all excluded datasets=['stackv2-edu', 'starcoder', 'starcoder-extras']: 5611 matching documents (exact count)
+2026-12-11 22:11:59,656 INFO reachable ranks 1..5611; page size 20; 10 main sample positions
+2026-12-11 22:12:01,265 INFO page 0 (ranks 1-20): 20 hits, 20 new -> 20/200 docs
+2026-12-11 22:12:03,510 INFO page 28 (ranks 561-580): 20 hits, 20 new -> 40/200 docs
+2026-12-11 22:12:05,814 INFO page 56 (ranks 1121-1140): 20 hits, 20 new -> 60/200 docs
+2026-12-11 22:12:09,442 INFO page 84 (ranks 1681-1700): 20 hits, 20 new -> 80/200 docs
+2026-12-11 22:12:11,836 INFO page 112 (ranks 2241-2260): 20 hits, 20 new -> 100/200 docs
+2026-12-11 22:12:14,386 INFO page 140 (ranks 2801-2820): 20 hits, 20 new -> 120/200 docs
+2026-12-11 22:12:17,596 INFO page 168 (ranks 3361-3380): 20 hits, 20 new -> 140/200 docs
+2026-12-11 22:12:20,176 INFO page 196 (ranks 3921-3940): 20 hits, 20 new -> 160/200 docs
+2026-12-11 22:12:23,498 INFO page 224 (ranks 4481-4500): 20 hits, 20 new -> 180/200 docs
+2026-12-11 22:12:27,824 INFO page 252 (ranks 5041-5060): 20 hits, 20 new -> 200/200 docs
+2026-12-11 22:12:28,846 INFO run batch_n200 done: 200 docs saved to data/raw/exportkontrolle/batch_n200.jsonl.gz

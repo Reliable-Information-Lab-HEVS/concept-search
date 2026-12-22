@@ -1,0 +1,33 @@
+{
+  "topic": 24,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"supply chain attack\"\nKnown variants of the seed (already searched): \"software supply chain\", \"Lieferkettenangriff\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nwordpress, plugins, plugin, themes, accesspress, theme, plugins themes, spam, accesspress themes, sites\n\n8 example paragraphs from the cluster (53 paragraphs in total, from 15 documents):\n[1] (en) Here are approximate timestamps in case you want to jump around: 1:24 Security enhancements in WordPress 5.2 8:35 Israeli defense force missile attack 11:05 WordCamp Atlanta recap 13:24 Breach affecting 80 million households\n[2] (en) He said the tainted software contained a script named initial.php that was added to the main theme directory and then included in the main functions.php , the analysis shows, acted as a dropper that used base64 encoding to camouflage code that downloaded a payload from wp-theme-connect[.]com and used it to install the backdoor as wp-includes/vars.php\n[3] (en) These plugins possess the capability to steal sensitive information from the infected device, such as SMS messages, take control of social media accounts, engage in ad and click fraud, manipulate traffic, and more. Of particular concern is a plugin that allows the buyer to gain complete control of a device for up to five minutes and utilize it as an “exit node.”\n[4] (en) This file contains a base64 encoded payload that writes a web shell into the vars.php file. This gives an attacker remote access to the site with administrative privileges. An attacker can then perform whatever malicious actions they desire, as they essentially control the WordPress site.\n[5] (en) In the last two weeks, the WordPress.org repository has closed three plugins because they contained content-injection backdoors. ... Each of them had been purchased in the previous six months as part of the same supply chain attack, with the goal of injecting SEO spam into the sites running the plugins.\n[6] (en) Carefully screen your plugins and themes Since WordPress supply chain attacks originate in your plugins and themes, the best measure to prevent them is strictly vetting every plugin and theme you plan to install. Consider the following when exploring plugins and themes:\n[7] (en) Dozens of legitimate WordPress add-ons downloaded from their original sources have been found backdoored through a supply chain attack, researchers said. The backdoor has been found on “quite a few” sites running the open source content management system.\n[8] (en) In many WordPress themes and plugins, developed by AccessPress, a backdoor has been inserted that allows you to gain control of websites. WordPress Automattic security researchers found that many themes and plugins developed by AccessPress were compromised and replaced with versions containing backdoors. This happened in September through a \"supply chain attack\". According to a first estimate, the problem affects around 360,000 WordPress-based sites. Backdoor into AccessPress themes and plugins A \"supply chain attack\" allows you to access the site hosting the software and replace the original  …\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"supply chain attack\" itself or its known variants (\"software supply chain\", \"Lieferkettenangriff\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"WordPress Supply Chain Attacks\",\n  \"description\": \"The cluster discusses supply chain attacks targeting WordPress plugins and themes, focusing on backdoors, malware, and security vulnerabilities.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"WordPress plugin backdoor\",\n    \"AccessPress themes malware\",\n    \"WordPress theme injection\",\n    \"supply chain attack WordPress\",\n    \"WordPress plugin tampering\",\n    \"AccessPress themes compromise\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 104,
+    "prompt_tokens": 1017,
+    "total_tokens": 1121,
+    "prompt_tokens_details": {
+      "cached_tokens": 116
+    }
+  },
+  "parsed": {
+    "label": "WordPress Supply Chain Attacks",
+    "description": "The cluster discusses supply chain attacks targeting WordPress plugins and themes, focusing on backdoors, malware, and security vulnerabilities.",
+    "is_noise": false,
+    "search_terms": [
+      "WordPress plugin backdoor",
+      "AccessPress themes malware",
+      "WordPress theme injection",
+      "WordPress plugin tampering",
+      "AccessPress themes compromise"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "supply chain attack WordPress"
+    ]
+  },
+  "seconds": 20.4
+}

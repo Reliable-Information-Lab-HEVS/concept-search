@@ -1,0 +1,33 @@
+{
+  "topic": 47,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"GPS spoofing\"\nKnown variants of the seed (already searched): \"GNSS jamming\", \"GPS-Störung\", \"brouillage GPS\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\neggs, pvp, hatching, hatch, hatch eggs, players want, hatching eggs, codes, egg, egg hatching\n\n8 example paragraphs from the cluster (20 paragraphs in total, from 12 documents):\n[1] (en) The Pokemon Go app is one of the trickier ones. As you probably know, the game became popular extremely fast. The players were required to walk around and catch virtual creatures, as well as hatch the collected eggs and alike.\n[2] (en) 6. Exploring Alternative Indoor Activities: When unable to walk outdoors or engage in physical activities, you can still hatch eggs by engaging in alternative indoor activities. For instance, using a stationary bike or treadmill can simulate walking or running, allowing you to accumulate distance towards hatching eggs. Alternatively, pacing around a room or walking on the spot can also contribute to egg hatching progress.\n[3] (en) 3Pokémon GO Hub-Information for Pokémon Go Community Day The Pokémon Go Hub server is a smaller server that doesn’t have a specific focus and instead covers pretty much every topic for the game. It has only 50k active members, however, sometimes joining a smaller server is easier. In this server, you can find meta-discussions on raiding, PvP, and breeding, to name a few. Since it isn’t such a larger server, getting support from other players can also be much easier here, as you don’t need to battle with other trainers to find the help you need!\n[4] (en) Before we dive into the details of this hack, let’s first understand the concept of egg hatching in Pokemon Go. In the game, players can obtain eggs from PokeStops, which are real-world locations marked on the game’s map. These eggs come in three different categories – 2km, 5km, and 10km – and require players to walk the designated distance to hatch them. The longer the distance, the higher the chance of hatching rare and powerful Pokemon. However, this also means that players have to walk a lot to hatch these eggs, which can be tedious for some.\n[5] (en) What exactly are the produce of the eggs when hatched? Serebii is a good source to see egg hatches though there are other sites who share them as well thanks to die-hard “Pokemon Go” addicts. Among the top Pokemon critters one stands to get with the 10KM class include Onix, Hitmonlee, Scyther, Eevee, Aerodactyl, Snorlax and Dratini. There are several other region-locked Pokemons (“Fartech’d” and “Tauros”) though some believe that these are done with the aid of the dreaded GPS spoofing methods.\n[6] (en) Code Technique | Benefits | GPS Spoofing | Access remote locations, catch region-specific Pokemon | Bots | Automate tasks, farm resources efficiently | Q: What are Pokemon Go codes? A: Pokemon Go codes are special codes provided by the game developers that can be redeemed for in-game items and rewards.\n[7] (en) Why Use Pokemon GO Hacks? While “hacks” might sound illicit or unethical, we’re not talking about cheating, GPS spoofing, or violating Niantic’s terms of service. Instead, these hacks are advanced gameplay tips and tricks designed to help players:\n[8] (en) Pokemon Go Spawning Points determines when Pokemon will be visible to players. Niantic servers make use of certain codes to make their appearance look random. 4 Pokemon GO Lies Players Need To Know Believe it or not, there are Pokemon GO tips and guides that are completely lies. Check out 4 of them here!\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"GPS spoofing\" itself or its known variants (\"GNSS jamming\", \"GPS-Störung\", \"brouillage GPS\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Pokemon Go Egg Hatching\",\n  \"description\": \"The cluster discusses how players in the Pokémon Go game hatch eggs by walking specific distances, and mentions related concepts like GPS spoofing and game hacks.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"egg hatching techniques\",\n    \"Pokemon Go distance walking\",\n    \"hatching eggs in Pokémon Go\",\n    \"Pokemon Go codes\",\n    \"GPS spoofing in Pokémon Go\",\n    \"Pokemon Go hacks\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 114,
+    "prompt_tokens": 1186,
+    "total_tokens": 1300,
+    "prompt_tokens_details": {
+      "cached_tokens": 120
+    }
+  },
+  "parsed": {
+    "label": "Pokemon Go Egg Hatching",
+    "description": "The cluster discusses how players in the Pokémon Go game hatch eggs by walking specific distances, and mentions related concepts like GPS spoofing and game hacks.",
+    "is_noise": false,
+    "search_terms": [
+      "egg hatching techniques",
+      "Pokemon Go distance walking",
+      "hatching eggs in Pokémon Go",
+      "Pokemon Go codes",
+      "Pokemon Go hacks"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "GPS spoofing in Pokémon Go"
+    ]
+  },
+  "seconds": 23.9
+}

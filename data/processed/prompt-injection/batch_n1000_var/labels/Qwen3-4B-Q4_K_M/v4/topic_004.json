@@ -1,0 +1,33 @@
+{
+  "topic": 4,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"prompt injection\"\nKnown variants of the seed (already searched): \"LLM jailbreak\", \"adversarial attack AI\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\neu, informed, proactive, staying, technologies, landscape, adopting, emerging, responsible, stay\n\n8 example paragraphs from the cluster (79 paragraphs in total, from 60 documents):\n[1] (en) Despite the increasing integration and reliance on LLMs, effective mitigations of these emerging threats are currently lacking. By raising awareness of these vulnerabilities and providing key insights into their implications, we aim to promote the safe and responsible deployment of these powerful models and the development of robust defenses that protect users and systems from potential attacks.\n[2] (en) While model designers continuously strengthen defenses through advanced training methodologies and robust guardrails, this creates an ongoing arms race between security researchers and potential attackers, not unlike traditional cybersecurity challenges.\n[3] (en) To manage these risks, the author suggests spreading awareness within the company, defining clear terms of service and acceptable use policies. It is also proposed to invest in defense measures, monitoring the model and user prompts, conducting red-team exercises, and narrowing the scope of the audience for the chatbot. By implementing these strategies, companies can better protect themselves and their users from potential risks associated with AI chatbots.\n[4] (en) - Adopting a more robust platform architecture - Creating multi-stage processing workflows These are some recommended strategies today, with more evolving alongside this new technology. As the technology and attack vectors evolve, so too must the defenses.\n[5] (en) While AI offers vast potential for car dealerships to innovate and excel, the threat of prompt injection attacks underscores the importance of robust cybersecurity measures. By understanding the risks posed by prompt injections and implementing proactive strategies to mitigate these threats, car dealerships can effectively navigate the AI landscape.\n[6] (en) Prompt injection attacks pose a significant threat to the trustworthiness and reliability of AI language models like ChatGPT. It is crucial to remain vigilant and proactive in implementing security measures to mitigate the risk of such attacks. By staying informed and adopting effective prevention strategies, we can help protect users and minimize the impact of prompt injection attacks.\n[7] (en) Prompt injection attacks pose a serious threat to organizations leveraging GenAI technologies. By understanding these risks and implementing proactive security measures, CISOs can safeguard their organizations from potential harm. Collaboration, knowledge sharing, and a secure-by-design approach are essential in mitigating these emerging threats.For comprehensive insights and strategies to mitigate GenAI prompt injection attacks, download the full report from Immersive Labs.\n[8] (en) This move serves as a reminder for website owners and developers to prioritize AI safety measures. By staying informed about emerging threats like prompt injection and adhering to evolving webmaster guidelines, we can collectively contribute to a safer and more trustworthy online experience.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"prompt injection\" itself or its known variants (\"LLM jailbreak\", \"adversarial attack AI\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"AI Security Threats and Mitigation\",\n  \"description\": \"The cluster discusses security threats related to AI models, including prompt injection attacks, and strategies for mitigating these risks.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"GenAI prompt injection attacks\",\n    \"AI model security defenses\",\n    \"AI chatbot threat mitigation\",\n    \"AI safety measures for chatbots\",\n    \"AI security best practices\",\n    \"AI threat landscape\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 111,
+    "prompt_tokens": 952,
+    "total_tokens": 1063,
+    "prompt_tokens_details": {
+      "cached_tokens": 114
+    }
+  },
+  "parsed": {
+    "label": "AI Security Threats and Mitigation",
+    "description": "The cluster discusses security threats related to AI models, including prompt injection attacks, and strategies for mitigating these risks.",
+    "is_noise": false,
+    "search_terms": [
+      "AI model security defenses",
+      "AI chatbot threat mitigation",
+      "AI safety measures for chatbots",
+      "AI security best practices",
+      "AI threat landscape"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "GenAI prompt injection attacks"
+    ]
+  },
+  "seconds": 19.7
+}

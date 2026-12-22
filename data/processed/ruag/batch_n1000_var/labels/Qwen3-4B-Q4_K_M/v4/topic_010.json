@@ -1,0 +1,32 @@
+{
+  "topic": 10,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"RUAG\"\nKnown variants of the seed (already searched): \"RUAG MRO\", \"RUAG International\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nthales, simulation, training, simulation training, france, training simulation, defence france, entrainement, agueris, franzosischen\n\n8 example paragraphs from the cluster (87 paragraphs in total, from 32 documents):\n[1] (deu) Über AGUERIS AGUERIS ist eine Gesellschaft nach französischem Recht mit Sitz in Vélizy-Villacoublay. Das Unternehmen ist auf die Herstellung innovativer, effizienter Simulatoren spezialisiert, die für die technische und taktische Schulung von Einzelpersonen, Gruppen, Zügen, Abteilungen oder Verbänden auf Waffensystemen (beispielsweise Geschützturm von Panzern) konzipiert sind. AGUERIS zählt zu den führenden Anbietern in diesem Sektor mit nachgewiesener Erfahrung im Bereich der virtuellen Simulatoren sowie der eingebetteten oder mobilen Simulation. Diese Simulatoren können ausserhalb der Ausbil …\n[2] (fra) Pouvez-vous fournir une description succincte de ce que recouvre le domaine de l’entraînement et de la simulation chez Thales ? Les trois principaux domaines dans lesquels nous opérons sont le développement et le support de simulateurs pour les marchés militaires aériens, terrestres et navals ; le développement et l'exploitation de simulateurs d'hélicoptères civils ; et la fourniture de services de formation opérationnelle aux forces armées.\n[3] (deu) CERBERE ist der Name des militärischen Simulationssystems der neusten Generation, das der Gefechtsausbildung der französischen Landstreitkräfte in Realumgebung dient. Das System ermöglicht es, mit digital ausgestatteten Truppenverbänden, im Anschluss an deren Training in den nationalen Ausbildungszentren, Gefechtsübungen mit hohem Realitätsgrad durchzuführen.\n[4] (en) It is also expected to enhance Thales’ relationship with the Swiss Army and enhance its capabilities in training and simulation for land forces. Thales executive vice-president Yannick Assouad said: “The training and simulation market is growing and increasingly digital. Greater use of simulation from concept definition to operations increases effectiveness and helps live training to address cost and environmental challenges.\n[5] (deu) RUAG Defence entstand aus der Zusammenlegung der bisherigen Divisionen Land Systems und Electronics. Im März 2012 wurde von Ascom der Bereich Defence Kommunikation übernommen. Im Herbst 2013 übernahm RUAG die französische GAVAP und schloss sie dem Bereich Training und Simulation der RUAG Defence an.\n[6] (ita) RUAG Defence France, una filiale di RUAG Simulation & Training e RUAG International, è un attore importante nella fornitura di sistemi di simulazione e attrezzature per la formazione delle forze terrestri. AGUERIS è la filiale francese del Gruppo John Cockerill ed è specializzata nella simulazione di formazione.\n[7] (en) Employee representative bodies of both Thales and RUAG International will be consulted as part of the project. The closing of the transaction is expected in 2022 upon completion of regulatory clearances process.\n[8] (en) “We are proud and delighted to have been chosen for this ambitious programme, which is essential for the training of land forces. The project will also enable Agueris to strengthen its presence in the army simulation market with an even more effective offering,” says Yves Jourde, CEO of Agueris. Photo courtesy RUAG Defence\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"RUAG\" itself or its known variants (\"RUAG MRO\", \"RUAG International\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Military Simulation and Training\",\n  \"description\": \"The cluster focuses on military training and simulation systems, including companies and programs involved in defense and military training in France.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"simulation training systems\",\n    \"defence france training\",\n    \"agueris simulation\",\n    \"thales military training\",\n    \"cERBERE simulation system\",\n    \"training simulation for land forces\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 107,
+    "prompt_tokens": 1217,
+    "total_tokens": 1324,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "parsed": {
+    "label": "Military Simulation and Training",
+    "description": "The cluster focuses on military training and simulation systems, including companies and programs involved in defense and military training in France.",
+    "is_noise": false,
+    "search_terms": [
+      "simulation training systems",
+      "defence france training",
+      "agueris simulation",
+      "thales military training",
+      "cERBERE simulation system",
+      "training simulation for land forces"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": []
+  },
+  "seconds": 24.4
+}

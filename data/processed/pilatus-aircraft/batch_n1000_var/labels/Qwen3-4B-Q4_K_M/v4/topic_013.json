@@ -1,0 +1,33 @@
+{
+  "topic": 13,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"Pilatus Aircraft\"\nKnown variants of the seed (already searched): \"Pilatus PC-21\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nsamoloty, jest, samolot, oraz, roku, przez, samolotow, dla, nie, takze\n\n8 example paragraphs from the cluster (35 paragraphs in total, from 13 documents):\n[1] (pol) Flight1 zwykle dopracowuje swoje modele. Wyposaża samoloty w oprogramowanie do generowania malowań oraz szablony malowań w plikach PSD, co znacznie ułatwia dostosowanie samolotu do potrzeb linii lotniczej. Bardzo dobrze przygotowany podręcznik prezentuje instrukcje dotyczące zarówno samego samolotu, jak i specyfiki działania symulatora. Zawarto w nim także procedury zwykłe i awaryjne.\n[2] (pol) Markus Bucher, dyrektor wykonawczy spółki Pilatus Aircaft, powiedział: Francuska ocena PC-21 jest wysoce profesjonalna, co po raz kolejny udowadnia nam, że oferujemy najlepszy na świecie system szkoleniowy na tym rynku. Cieszę się, że wojska lotnicze i kosmiczne zdecydowały się na kolejne PC-21.\n[3] (pol) PZL W-3A Sokół SAR - Czechy. PZL W-3 Sokół to jest śmigłowiec wielozadaniowy konstrukcji i produkcji polskiej produkowany przez PZL Świdnik. Budowany w wielu wariantach i od 1985 roku, wyprodukowano w około 150 egzemplarzy.\n[4] (pol) Do Krakowa samolot Vampire FB Mk.6 nb J-1142 przywieziono na platformie samochodowej, częściowo rozłożony. Po ponownym zmontowaniu został ustawiony w głównym hangarze muzeum. Podczas remontu hangaru muzeum (2018-2020) samolot Vampire FB Mk.6 nb J-1142 ustawiono na ekspozycji plenerowej i był zabezpieczony przed deszczem, za pomocą folii.\n[5] (pol) Podstawowe dane: Załoga: 2 pilotów, 1 oficer systemów bojowych Producent: Pilatus Aircraft Ltd Napęd: Pratt-Whitney PT6A-67B Moc: 1200shp Rozpiętość: 16,23m Długość: 14,4m Wysokość: 4,25m Prędkość: 270 węzłów\n[6] (pol) 16 lipca Pilatus Aircraft Ltd. poinformował, że dostarczy Siłom Powietrznym Francji drugą partię turbośmigłowych samolotów szkolno-treningowych PC-21, które dołączą do siedemnastu już eksploatowanych w tym kraju.\n[7] (pol) PC-12NGX może latać w każdych warunkach pogodowych i o każdej porze dnia i nocy, wysoko ponad zjawiskami meteorologicznymi. Nad bezpieczeństwem pasażerów czuwa w pełni cyfrowa awionika Honeywell Apex dedykowana wyłącznie do tego modelu oraz najbardziej niezawodny silnik turbinowy Pratt&Whitney PT-6A. Samolot niezwodny, serwisowany tylko co 600h. Co ważne, firma Pilatus Aircraft dba o jakość obsługi serwisowej regularnie szkoląc załogi autoryzowanych serwisów i monitorując jakość pracy.\n[8] (pol) Polecany artykuł: Produkowany jest przez szwajcarską firmę Pilatus Aircraft od 1994 roku i znalazł ok. dwóch tysięcy nabywców na całym świecie. Robert Lewandowski z żoną na wakacjach! ZDJĘCIA! Wersja, którą nabył Haaland, należy do najbardziej luksusowych oferowanych przez producenta i w jej wyposażeniu kabiny pasażerskiej - zaprojektowanej przez BMW - nie brakuje niczego dla najwyższego komfortu pasażerów. Według norweskiego maklera, który pośredniczył w transakcji, jest niczym najbardziej luksusowy samochód.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"Pilatus Aircraft\" itself or its known variants (\"Pilatus PC-21\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Pilatus Aircraft Models and Training\",\n  \"description\": \"The cluster discusses Pilatus Aircraft models, training systems, and related aviation topics.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"PC-21 training system\",\n    \"Pilatus Aircraft PC-21\",\n    \"Pilatus Aircraft training\",\n    \"Pilatus Aircraft PC-21 features\",\n    \"Pilatus Aircraft simulator\",\n    \"Pilatus Aircraft aviation training\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 116,
+    "prompt_tokens": 1435,
+    "total_tokens": 1551,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "parsed": {
+    "label": "Pilatus Aircraft Models and Training",
+    "description": "The cluster discusses Pilatus Aircraft models, training systems, and related aviation topics.",
+    "is_noise": false,
+    "search_terms": [
+      "PC-21 training system"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "Pilatus Aircraft PC-21",
+      "Pilatus Aircraft training",
+      "Pilatus Aircraft PC-21 features",
+      "Pilatus Aircraft simulator",
+      "Pilatus Aircraft aviation training"
+    ]
+  },
+  "seconds": 29.7
+}

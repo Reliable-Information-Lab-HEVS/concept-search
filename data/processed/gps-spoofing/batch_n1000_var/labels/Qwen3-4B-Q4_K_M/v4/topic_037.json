@@ -1,0 +1,33 @@
+{
+  "topic": 37,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"GPS spoofing\"\nKnown variants of the seed (already searched): \"GNSS jamming\", \"GPS-Störung\", \"brouillage GPS\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nads, probability, bias, probability false, alarm, false alarm, algorithm, tampering, tdoa, error\n\n4 example paragraphs from the cluster (27 paragraphs in total, from 4 documents):\n[1] (en) Figure 6 shows the contribution of different error sources, which also includes errors in the gravitational model, with modeling parameters illustrated in Figure 4. Interestingly, in this case, gravitational errors are the major\n[2] (en) f function is a linear function as is usually assumed for the computation of the Dilution of Precision in the GNSS system [ 39]. It follows that, for a GNSS jamming attack, we can assume that the ADS-B message will contain position data with errors on the three components (\n[3] (en) The map sources its information from reports of GNSS jamming disruption compiled from the Automatic Dependent Surveillance Broadcast (ADS-B) system. ADS-B is used by aircraft to share details of their flight and identity with air traffic controllers. Information on the aircraft’s location at any given moment is derived from the aircraft’s GNSS receiver. If that GNSS receiver experiences disruption to its signal, the ADS-B information could be corrupted.\n[4] (en) In this case, gyro bias is clearly the largest contributor into the position error drift, while contributions of other error sources are about an order of magnitude lower. The second example is coasting with navigation-grade INS over a GNSS jamming region. In this case, a simulated flight scenario includes (a) an initial INS alignment segment where the GNSS is available (10 minutes), and (b) a complete GNSS outage (10 to 30 minutes). The inertial is first pre-calibrated using GNSS measurements (pseudoranges and carrier phase) and then switches into a stand-alone mode after GNSS becomes jammed.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"GPS spoofing\" itself or its known variants (\"GNSS jamming\", \"GPS-Störung\", \"brouillage GPS\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"GNSS Disruption and Error Analysis\",\n  \"description\": \"The cluster discusses GNSS disruption, error sources, and their impact on navigation systems and ADS-B communications.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"GNSS jamming disruption\",\n    \"ADS-B position error\",\n    \"GNSS error sources\",\n    \"TDOA error analysis\",\n    \"inertial navigation system\",\n    \"gravitational model error\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 108,
+    "prompt_tokens": 795,
+    "total_tokens": 903,
+    "prompt_tokens_details": {
+      "cached_tokens": 120
+    }
+  },
+  "parsed": {
+    "label": "GNSS Disruption and Error Analysis",
+    "description": "The cluster discusses GNSS disruption, error sources, and their impact on navigation systems and ADS-B communications.",
+    "is_noise": false,
+    "search_terms": [
+      "ADS-B position error",
+      "GNSS error sources",
+      "TDOA error analysis",
+      "inertial navigation system",
+      "gravitational model error"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "GNSS jamming disruption"
+    ]
+  },
+  "seconds": 19.0
+}

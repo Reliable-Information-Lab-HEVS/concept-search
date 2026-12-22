@@ -1,0 +1,32 @@
+{
+  "topic": 17,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"building automation security\"\nKnown variants of the seed (already searched): \"Gebäudeautomation Sicherheit\", \"KNX\", \"BACnet\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\npo, licence, ze, instalaci, zde, rozhrani, ktere, od, pro, nasledne\n\n4 example paragraphs from the cluster (52 paragraphs in total, from 4 documents):\n[1] (rus) Вы ищете устройства с другими техническими характеристиками или более низкой цене? Отправьте запрос и мы с радостью подготовим ценовое предложение под Ваш проект! Запросы на коммерческие предложения B2B и сформированные заказы: <email-pii>\n[2] (ces) Mezi certifikovanými produkty se na stránkách knx.org nepodařilo nalézt tento výrobek, ale to nic neříká, zda použité rozhraní KNX/Loxone je nebo není certifikováno - asi by to chtělo nahlédnout přímo na tuto KNX \"kostku\", jaké má označení, případně se přímo dotázat výrobce. Pokud na sobě nese logo KNX, mělo by být certifikováno a zřejmě by na něm mělo být i logo jeho výrobce. Víme, že např. TECO Kolín sice není členem mezinárodní asociace KNX, ale používá rozhraní mezi svým systémem a KNX od jiného výrobce - člena asociace KNX. Podobně výrobce vzduchotechniky ATREA Jablonec nad Nisou může svo …\n[3] (hun) - A KNX Journal-ban történő ingyenes megjelenés a jelentkezéstől - A KNX Journal ingyenes példányai a hallgatók közötti terjesztésre - Jogosultság a KNX Association által szervezett KNX Képzési Központ Konferencián való részvételre\n[4] (ces) Panel je připojen ke směrovači přes rozhraní IP a komunikuje s domácí elektrárnou - domácí elektrárna se tak stává senzorem KNX. Pomocí datových bodů \"KNX Connect\" lze realizovat různé definované funkce.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"building automation security\" itself or its known variants (\"Gebäudeautomation Sicherheit\", \"KNX\", \"BACnet\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"KNX Security Systems\",\n  \"description\": \"The cluster focuses on KNX security systems, certifications, and related technical discussions.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"KNX certification\",\n    \"KNX security systems\",\n    \"KNX association\",\n    \"KNX Connect\",\n    \"KNX security certification\",\n    \"KNX security devices\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 95,
+    "prompt_tokens": 984,
+    "total_tokens": 1079,
+    "prompt_tokens_details": {
+      "cached_tokens": 120
+    }
+  },
+  "parsed": {
+    "label": "KNX Security Systems",
+    "description": "The cluster focuses on KNX security systems, certifications, and related technical discussions.",
+    "is_noise": false,
+    "search_terms": [],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "KNX certification",
+      "KNX security systems",
+      "KNX association",
+      "KNX Connect",
+      "KNX security certification",
+      "KNX security devices"
+    ]
+  },
+  "seconds": 32.0
+}

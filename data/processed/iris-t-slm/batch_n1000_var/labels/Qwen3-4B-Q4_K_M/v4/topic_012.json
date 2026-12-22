@@ -1,0 +1,33 @@
+{
+  "topic": 12,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"IRIS-T SLM\"\nKnown variants of the seed (already searched): \"IRIS-T\", \"Luftverteidigung mittlerer Reichweite\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nva, mot, nga, thu, bay, bo, voi, nam, cap, tam\n\n8 example paragraphs from the cluster (63 paragraphs in total, from 15 documents):\n[1] (vie) Các hệ thống vũ khí từ ngoài châu Âu đang gây tranh cãi, khi Tổng thống Pháp Emmanuel Macron đang tìm cách thuyết phục những nước châu Âu ký hợp đồng với ngành công nghiệp của EU thay vì chi tiền châu Âu cho các công ty Mỹ, Israel và Hàn Quốc.\n[2] (vie) Phía Ukraine cũng tiếp tục kêu gọi viện trợ đồng minh và cho biết sẽ mất nhiều tháng để đào tạo phi công trên các máy bay phương Tây. “Không có không quân yểm trợ thì không thể đạt được kết quả tốt trong cả hành động tấn công và phòng thủ” – phát ngôn viên lực lượng không quân Ukraine, ông Yuri Ignat nói với đài truyền hình TSN.\n[3] (vie) Đối với bản thân các hệ thống tên lửa phòng không, theo đại diện Diehl Defense, năm nay công ty có kế hoạch sản xuất 3 - 4 tổ hợp và đến năm 2025 sẽ đạt 8 hệ thống mỗi năm. Về tên lửa, Diehl Defense đã tăng gấp 3 lần sản lượng trong năm nay và có kế hoạch tăng gấp đôi con số này vào năm tới. Nhìn chung theo kế hoạch sơ bộ, công ty có kế hoạch chế tạo khoảng 400 đến 500 tên lửa vào năm 2024.\n[4] (vie) Berlin cho biết đã liên hệ với các quan chức ở Kyiv để đánh giá mức độ thiệt hại của Đại sứ quán. Tờ Wall Street Journal đưa tin Ngoại trưởng Đức Annalena Baerbock đã lên án vụ tấn công của Nga vào các thành phố lớn và dân thường là “điều đáng khinh bỉ và phi lý”.\n[5] (vie) anh ấy nói. Do đó, Steinmeier xác nhận rằng Đức đang chuẩn bị chuyển giao thêm XNUMX hệ thống phòng không IRIS-T cho Kyiv. Hệ thống tương tự đầu tiên ở Ukraine đã được triển khai và những lời ca ngợi đang được ca ngợi về nó, khiến cho một tên lính Mỹ khác ra khỏi tổ hợp của Đức. Hệ thống phòng không của Đức sẽ là loại thứ tư vũ khí, mà trong tương lai gần sẽ được tung hô bằng mọi cách có thể. Trước đây, đó là: máy bay không người lái Bayraktar TB2 của Thổ Nhĩ Kỳ, lựu pháo 155 mm M777 của Mỹ, HIMARS MLRS của Mỹ và bây giờ là hệ thống phòng không IRIS-T.\n[6] (vie) Mặc dù được phát triển từ thập niên 1990 và trải qua vài lần cải tiến, phiên bản IRIS-T đang được chuyển cho Ukraine, với giá mỗi chiếc khoảng 140 triệu EUR (136 triệu USD), là cực kỳ mới. Các thử nghiệm cuối cùng chỉ mới được tiến hành vào cuối năm 2021, và bản thân quân đội Đức (Bundeswehr) cũng chưa mua một hệ thống IRIS-T nào. Các phiên bản cũ hơn của hệ thống này trước đây từng được Thụy Điển và Na Uy mua.\n[7] (vie) Theo báo Mỹ The Drive, IRIS-T SLM là hệ thống phòng không tầm trung công nghệ cao, mới được quân đội Đức đưa vào biên chế trong vài năm gần đây. Tính đến 6/2023, Đức mới chỉ xác nhận cung cấp cho Ukraine 2 hệ thống phòng không loại này. Mỗi hệ thống IRIS-T SLM gồm một xe chở radar, một xe chỉ huy và 1 - 3 xe phóng. Mỗi xe phóng mang theo tối đa 8 tên lửa với tầm bắn xa 40km, tầm cao 20.000 mét.\n[8] (vie) Theo tờ new front, giá của một UAV “Lancet” là 1 triệu rúp tức khoảng 10.500 USD còn giá của một hệ thống phòng không IRIS-T của Đức là khoảng 140 triệu USD. Như vậy, chỉ 2 UAV Lancet của Nga giá khoảng 21 nghìn đô đã lấy đi gần 300 triệu USD từ phía Ukraine. Và cả 2 hệ thống IRIS-T SLM cùng radar giám sát mà Đức gửi đều bị hạ gục.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"IRIS-T SLM\" itself or its known variants (\"IRIS-T\", \"Luftverteidigung mittlerer Reichweite\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"German Medium-Range Air Defense Systems\",\n  \"description\": \"The cluster discusses the deployment and characteristics of the IRIS-T SLM air defense system, its delivery to Ukraine, and related military and defense topics.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"IRIS-T SLM\",\n    \"Diehl Defense\",\n    \"Ukraine air defense\",\n    \"Berlin Kyiv\",\n    \"Bayraktar TB2\",\n    \"HIMARS MLRS\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 117,
+    "prompt_tokens": 1376,
+    "total_tokens": 1493,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "parsed": {
+    "label": "German Medium-Range Air Defense Systems",
+    "description": "The cluster discusses the deployment and characteristics of the IRIS-T SLM air defense system, its delivery to Ukraine, and related military and defense topics.",
+    "is_noise": false,
+    "search_terms": [
+      "Diehl Defense",
+      "Ukraine air defense",
+      "Berlin Kyiv",
+      "Bayraktar TB2",
+      "HIMARS MLRS"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "IRIS-T SLM"
+    ]
+  },
+  "seconds": 30.6
+}

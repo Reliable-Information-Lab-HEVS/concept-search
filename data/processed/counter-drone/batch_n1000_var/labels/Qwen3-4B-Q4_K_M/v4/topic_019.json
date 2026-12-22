@@ -1,0 +1,33 @@
+{
+  "topic": 19,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"counter-drone\"\nKnown variants of the seed (already searched): \"Drohnenabwehr\", \"lutte anti-drones\", \"C-UAS\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nexperience, interagency, preferred, doctrine, years experience, support, skills, concepts, territorial sltt, matter expert\n\n8 example paragraphs from the cluster (56 paragraphs in total, from 17 documents):\n[1] (en) - policy development; - interagency coordination / driving implementation; - requirements, research, development, and testing and evaluation; - operations coordination; - external training, education and engagement; and\n[2] (en) Our focus is on developing practical skills and competencies that are directly relevant to the IAM industry. We want to design and deliver training programs that are aligned with the needs of the industry, while at the same time suitable for the students and professionals following the studies. In addition to technical skills, we also emphasize the importance of soft skills such as problem-solving, communication, and teamwork. We believe that a well-rounded skill set is essential for success in the IAM industry!\n[3] (en) en: If you are just starting out, it is essential to build core art and design, technology, and business skills with courses in creative writing, computer programming, digital prototyping, and user testing.\n[4] (en) – require limited logistic support for deployment and maintenance; – require minimum operator effort for decision making; – provide dynamic scalability of sensors and effectors; – facilitate the incorporation of counter UASs in security and defence systems for fixed and deployed asset;\n[5] (en) The objectives of Black Dart include: - assessing and validating existing and emerging air and missile defense capabilities and concepts specific to the C-UAS mission set; - advocating for soldiers' desired C-UAS capabilities; and\n[6] (en) - Identify Measures of Evaluation through key metrics and reports. - Support meetings among government agencies. - Track and Report planned UAS Security related activities. - Provide detailed and updated reports of C-UAS operational deployments.\n[7] (en) - Cyber warfare against UAS ground terminals and control stations; - Air-to-air weapons for short range air defense and longer-range air interdiction. - Expedite the development of joint allied C-UAS doctrine, currently in the drafting phase. An approved C-UAS doctrine would help streamline and add coherence to other C-UAS work strands, including the definition of common capability requirements, concepts of operation and employment, and TTPs;\n[8] (en) - Managing and tracking the implementation of C-UAS across the spectrum of Federal, State, and local governments to accomplish critical mission responsibilities and support key goals and objectives in ensuring the protection of critical infrastructure (facilities, personnel, and assets), and maintaining the safety of the NAS.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"counter-drone\" itself or its known variants (\"Drohnenabwehr\", \"lutte anti-drones\", \"C-UAS\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Counter-Drone Operations and Training\",\n  \"description\": \"The cluster focuses on the development, coordination, and training related to counter-drone operations, including doctrine, skills, and interagency support.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"C-UAS doctrine\",\n    \"interagency coordination for counter-drone\",\n    \"UAS security training\",\n    \"counter-drone operational concepts\",\n    \"C-UAS support meetings\",\n    \"UAS defense systems integration\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 119,
+    "prompt_tokens": 957,
+    "total_tokens": 1076,
+    "prompt_tokens_details": {
+      "cached_tokens": 122
+    }
+  },
+  "parsed": {
+    "label": "Counter-Drone Operations and Training",
+    "description": "The cluster focuses on the development, coordination, and training related to counter-drone operations, including doctrine, skills, and interagency support.",
+    "is_noise": false,
+    "search_terms": [
+      "UAS security training",
+      "UAS defense systems integration"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "C-UAS doctrine",
+      "interagency coordination for counter-drone",
+      "counter-drone operational concepts",
+      "C-UAS support meetings"
+    ]
+  },
+  "seconds": 24.3
+}

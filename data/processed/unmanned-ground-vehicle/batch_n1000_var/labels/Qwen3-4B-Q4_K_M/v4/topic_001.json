@@ -1,0 +1,32 @@
+{
+  "topic": 1,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"unmanned ground vehicle\"\nKnown variants of the seed (already searched): \"UGV\", \"Bodenroboter\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nthemis, milrem, milrem robotics, estonian, estonia, vaarsi, adder, estonian defence, defence, kuldar vaarsi\n\n8 example paragraphs from the cluster (228 paragraphs in total, from 87 documents):\n[1] (deu) Milrem Robotics ist ein estnisches Unternehmen der Verteidigungsindustrie mit Hauptfokus auf der Herstellung unbemannter Bodenfahrzeuge, der Entwicklung von robotergestützten Kampflösungen und Durchführung von Einsatzkonzepten und Kampfführungsanalysen auf\n[2] (en) The remotely controlled and optionally manned tracked propane tank hauler must be able to carry a 1,000 gallon propane tank. By signing the contract with Mac’s Trax, Milrem Robotics is expanding into the product development sales business. Product development services will be offered under the trademark Milrem Engineering.\n[3] (pol) Obserwatorium THeMIS zapewniło wizję i wzmocniło świadomość sytuacyjną batalionu. Zastosowanie zaczepu na uwięzi zapewniło jednostkom taktycznym 24-godzinną ciągłą obserwację obszaru operacyjnego, co jest niezbędne z punktu widzenia perspektywy orientacji sytuacyjnej oraz bezpieczeństwa pożarowego w czasie pokoju.\n[4] (en) The company has also launched the Digital Infantry Battlefield Solution (DIBS), which uses smart unmanned systems to analyse and provide new approaches to warfare strategies. Image: THeMIS ADDER will be ready for production by the end of this year. Photo: Milrem AS.\n[5] (en) “Detecting and disarming IED’s is a natural role for unmanned vehicles. With its innovative modular and flexible approach, THeMis makes it possible to use the same UGV platform for multiple purposes,” explains Kuldar Väärsi, Milrem Chief Executive Officer.\n[6] (en) The world’s first anti-tank UGV unveiled at IDEX 2019 - February 19, 2019 MBDA and MILREM Robotics unveiled the world’s first anti-tank unmanned ground vehicle (UGV) at IDEX 2019. The joint project integrates the Milrem Robotics THeMIS unmanned ground vehicle with the MBDA IMPACT system fitted with two MMP 5th generation battlefield engagement missiles and a self-defence machine gun. “This combination of two of the most modern technologies in their field is a very good example how robotic warfare systems will bring disruption to the battlefield and make some traditional technologies obsolete,” …\n[7] (en) The first prototype of the UGV was unveiled at the Defence Security and Equipment International 2015 (DSEI 2015) defence and security exhibition held in London in September 2015. A new variant of the THeMIS UGV, named THeMIS ADDER, was introduced at the Singapore Airshow 2016.\n[8] (en) Multiscope Rescue has been developed using know-how gained from designing and manufacturing Milrem Robotics’ well-known defence oriented UGV the THeMIS that has been rigorously tested during several military exercises in different climates.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"unmanned ground vehicle\" itself or its known variants (\"UGV\", \"Bodenroboter\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Unmanned Ground Vehicle Technology\",\n  \"description\": \"The cluster focuses on the development and application of unmanned ground vehicles in defense and military contexts.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"THeMIS\",\n    \"Milrem Robotics\",\n    \"Estonian defence\",\n    \"ADDER\",\n    \"Multiscope Rescue\",\n    \"TheMIS\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 97,
+    "prompt_tokens": 1111,
+    "total_tokens": 1208,
+    "prompt_tokens_details": {
+      "cached_tokens": 114
+    }
+  },
+  "parsed": {
+    "label": "Unmanned Ground Vehicle Technology",
+    "description": "The cluster focuses on the development and application of unmanned ground vehicles in defense and military contexts.",
+    "is_noise": false,
+    "search_terms": [
+      "THeMIS",
+      "Milrem Robotics",
+      "Estonian defence",
+      "ADDER",
+      "Multiscope Rescue",
+      "TheMIS"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": []
+  },
+  "seconds": 20.5
+}

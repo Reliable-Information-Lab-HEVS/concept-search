@@ -1,0 +1,13 @@
+2026-12-11 23:05:56,305 INFO query='Satellitenkonstellation' mode=all languages=all excluded datasets=['stackv2-edu', 'starcoder', 'starcoder-extras']: 1748 matching documents (exact count)
+2026-12-11 23:05:56,309 INFO reachable ranks 1..1748; page size 20; 10 main sample positions
+2026-12-11 23:05:57,551 INFO page 0 (ranks 1-20): 20 hits, 20 new -> 20/200 docs
+2026-12-11 23:05:59,750 INFO page 8 (ranks 161-180): 20 hits, 20 new -> 40/200 docs
+2026-12-11 23:06:02,064 INFO page 17 (ranks 341-360): 20 hits, 20 new -> 60/200 docs
+2026-12-11 23:06:05,744 INFO page 26 (ranks 521-540): 20 hits, 20 new -> 80/200 docs
+2026-12-11 23:06:11,193 INFO page 35 (ranks 701-720): 20 hits, 20 new -> 100/200 docs
+2026-12-11 23:06:13,362 INFO page 44 (ranks 881-900): 20 hits, 20 new -> 120/200 docs
+2026-12-11 23:06:15,744 INFO page 52 (ranks 1041-1060): 20 hits, 20 new -> 140/200 docs
+2026-12-11 23:06:18,214 INFO page 61 (ranks 1221-1240): 20 hits, 20 new -> 160/200 docs
+2026-12-11 23:06:20,348 INFO page 70 (ranks 1401-1420): 20 hits, 20 new -> 180/200 docs
+2026-12-11 23:06:22,589 INFO page 79 (ranks 1581-1600): 20 hits, 20 new -> 200/200 docs
+2026-12-11 23:06:23,627 INFO run batch_n200 done: 200 docs saved to data/raw/satellitenkonstellation/batch_n200.jsonl.gz

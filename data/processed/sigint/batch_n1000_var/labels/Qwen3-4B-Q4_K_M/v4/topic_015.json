@@ -1,0 +1,33 @@
+{
+  "topic": 15,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"SIGINT\"\nKnown variants of the seed (already searched): \"signals intelligence\", \"Funkaufklärung\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\ncollecte, renseignement, personnes, donnees, etats unis, unis, etats, informations, signaux, autres\n\n8 example paragraphs from the cluster (110 paragraphs in total, from 19 documents):\n[1] (fra) Bien qu'il précise que « les opinions exprimées sont uniquement les miennes et les erreurs de ma seule responsabilité », il ne s'agirait donc pas tant de l'initiative individuelle de celui qui, il y a 15 ans, avait critiqué la NSA. Mais, et probablement, d'une alliance objective entre la NSA et le contributeur du blog de référence pour ce qui est des questions de droit américain en termes de sécurité nationale, afin de vulgariser ce qu'elle autorise ses employés à surveiller, et comment, ou pas. Si vous voulez témoigner ou me contacter de façon sécurisée (voire anonyme), le mode d'emploi se tr …\n[2] (en) The timely launch of BlockTrace, a startup founded by a former Chainalysis Head of Training, comes as the European Cybercrime Centre (EC3) and other police agencies are looking for solutions in this area. [...]\n[3] (fra) La modeste Sous-section de l’examen a énormément contribué à l’effort de guerre, comme en témoigne le décret adopté en secret qui a vu naître, en août 1946, la DTCNR… qui allait devenir, un jour, le CST. La création de la DTCNR a été recommandée afin de permettre à 179 personnes aux talents et à l’expertise sans pareils, provenant de la XU et de la JDU, de poursuivre leur travail.\n[4] (fra) AQUACADE. Elle est dirigée par les services secrets australiens; à peu près la moitié des quelques 900 personnes qui y sont stationnées sont des Américains de la CIA et du NAVSECGRU. La station compte 18 antennes satellitaires, dont une d'un diamètre\n[5] (fra) La National Security Agency (NSA) est responsable de la collecte, du traitement et de l’analyse du SIGINT. Le SIGINT est toute information qui peut être dérivée de signaux électroniques, y compris les communications, les radars et autres émissions. La NSA utilise diverses méthodes pour collecter le SIGINT, notamment l’interception de communications, la collecte d’émissions radio et l’utilisation de satellites. La NSA dispose également d’un réseau de stations terrestres et de postes d’écoute dans le monde entier qui recueillent les SIGINT.\n[6] (fra) Jonathan Guiffard conclut en soulignant l’importance stratégique du renseignement dans un monde numérisé et suggère que l’Union européenne pourrait bénéficier d’une alliance SIGINT et Cyber pour renforcer sa position dans le paysage géopolitique.\n[7] (spa) La SIGINT, la modalidad de inteligencia que usará China en Cuba para espiar a Estados Unidos Los servicios de inteligencia de señales se dedican a hacer un análisis de todo tipo de cominucación privada, gubernamental o empresarial.\n[8] (fra) Des contrôles « beaucoup plus développés qu'à l'époque » Un deuxième changement important par rapport à l'annexe précédente est lié au premier changement : la nouvelle annexe SIGINT tient compte des extensions statutairement requises de l'infrastructure de conformité et de libertés civiles de la NSA. Depuis 2010, l'agence dispose en effet d'un directeur de la conformité, chargé de la conseiller au sujet des questions de protection de la vie privée et des libertés civiles.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"SIGINT\" itself or its known variants (\"signals intelligence\", \"Funkaufklärung\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"SIGINT Operations and Intelligence\",\n  \"description\": \"The cluster focuses on SIGINT collection, analysis, and its role in national security and intelligence operations.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"collecte de signaux\",\n    \"NSA SIGINT\",\n    \"DTCNR\",\n    \"CST\",\n    \"AQUACADE\",\n    \"renseignement numérisé\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 105,
+    "prompt_tokens": 1245,
+    "total_tokens": 1350,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "parsed": {
+    "label": "SIGINT Operations and Intelligence",
+    "description": "The cluster focuses on SIGINT collection, analysis, and its role in national security and intelligence operations.",
+    "is_noise": false,
+    "search_terms": [
+      "collecte de signaux",
+      "DTCNR",
+      "CST",
+      "AQUACADE",
+      "renseignement numérisé"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "NSA SIGINT"
+    ]
+  },
+  "seconds": 29.0
+}

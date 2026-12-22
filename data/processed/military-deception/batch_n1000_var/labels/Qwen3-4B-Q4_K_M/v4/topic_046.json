@@ -1,0 +1,33 @@
+{
+  "topic": 46,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"military deception\"\nKnown variants of the seed (already searched): \"Täuschung\", \"Tarnung\", \"decoy\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nmilitarische, bericht, uniform, branche, analyse, markt, detaillierte, cyber, marktes, report\n\n4 example paragraphs from the cluster (29 paragraphs in total, from 4 documents):\n[1] (deu) Kontaktiere uns: Market.Biz 420 Lexington Avenue Suite 300 New York City, Ny 10170, United States Usa/Canada Tel No: +1(857)4450045, +91 9130855334 Email: [email protected] Unsere Trendberichte Discover NSAIDs Market to grow at a much faster rate beyond 2020| Financial Analysis and Forecast: https://www.pharmiweb.com/press-release/2021-01-29/discover-nsaids-market-to-grow-at-a-much-faster-rate-beyond-2020-financial-analysis-and-forecast\n[2] (en) Segments Covered in the Report | By Function, By Platform | Report Scope | Market Trends, Drivers, and Restraints; Revenue Estimation and Forecast; Segmentation Analysis; Impact of COVID-19; Companies’ Strategic Developments; Market Share Analysis of Key Players; Company Profiling |\n[3] (deu) 2. Täuschung: Deutschlands überdurchschnittlichen Anstieg verschweigen Dazu dient auch die zweite Täuschung, die der WDR hier verbreitet, denn aus den SIPRI-Zahlen geht ebenfalls hervor, dass Deutschlands Waffenexporte mit 6,6% überdurchschnittlich stark gestiegen sind. Der Anstieg, der ja das zentrale Thema des SIPRI-Berichts darstellt, betrug in den USA 4% und Russland 3,8%. Obwohl der WDR als (angeblich) deutscher Sender selbstverständlich deutsche Rüstungsexporte in das Zentrum der Berichterstattung stellen müsste, werden deutsche Exporte erst zum Schluss des Beitrags überhaupt erwähnt, di …\n[4] (deu) Der Bericht zeigt deutlich, dass die Cyber-Täuschung Industrie hat ein intensives Wachstum seit 20XX mit vielen wichtigen Fortschritten mit der Branche verbunden erreicht. Diese Cyber-Täuschung Bericht ist bereit, eine eingehende Analyse der Branche von Spezialisten unterstützt.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"military deception\" itself or its known variants (\"Täuschung\", \"Tarnung\", \"decoy\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Military Deception and Cyber Operations\",\n  \"description\": \"The cluster focuses on military deception techniques, including cyber deception, and related market and industry analysis reports.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Cyber Deception Industry\",\n    \"Military Tarnung Analysis\",\n    \"NSAIDs Market Report\",\n    \"Market Trends in Cyber Täuschung\",\n    \"Military Deception Bericht\",\n    \"Deutsche Waffenexport Bericht\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 115,
+    "prompt_tokens": 948,
+    "total_tokens": 1063,
+    "prompt_tokens_details": {
+      "cached_tokens": 118
+    }
+  },
+  "parsed": {
+    "label": "Military Deception and Cyber Operations",
+    "description": "The cluster focuses on military deception techniques, including cyber deception, and related market and industry analysis reports.",
+    "is_noise": false,
+    "search_terms": [
+      "Cyber Deception Industry",
+      "NSAIDs Market Report",
+      "Deutsche Waffenexport Bericht"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "Military Tarnung Analysis",
+      "Market Trends in Cyber Täuschung",
+      "Military Deception Bericht"
+    ]
+  },
+  "seconds": 18.9
+}

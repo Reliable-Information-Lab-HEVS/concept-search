@@ -1,0 +1,35 @@
+{
+  "topic": 19,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"Skynex\"\nKnown variants of the seed (already searched): \"Oerlikon Skynex\", \"Rheinmetall Air Defence\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nxnumx, 特に, zak, ucav, development contract, idex, skyknight, ng, hawk, sipri\n\n8 example paragraphs from the cluster (48 paragraphs in total, from 15 documents):\n[1] (jpn) MENA地域における防衛市場の分析を行うTactical Reportは「日本の防衛産業企業数社がバーレーン軍の高官と接触、国産装備品の売り込みを開始した」と報じている。 EDGEと地上レーダーの共同生産が出来れば中東諸国へのセールにとって強力な足がかりになるかもしれない Tactical Reportは「日本の防衛産業企業数社は2021年初頭にバーレーン軍の高官と接触開始、国産装備品の売り込みを開始した。日本は電子戦システムを中心にアピールしている」と報じており、アラブ首長国連邦の防衛産業企業「EDGE」は地上レーダーの共同生産について幾つかの海外企業と交渉中で日本企業も含まれているらしい。\n[2] (jpn) 指揮所内の仕事 スカイネックス コンプレックスに関する資料は 2016 年に初めて発表され、それ以来、すべての主要な外国の展示会で常設展示されています。 この複合施設は観光客や専門家の注目を集めましたが、最近まで商業的な成功を収めることができませんでした。 そのような機器の最初の契約は、「プレミア」からXNUMX年後に登場しました。 この場合、XNUMXつの複合体のみの供給について話しています。 バッテリーパックについて話している場合、XNUMX、XNUMXの指揮所、XNUMXつの探知および追跡レーダー、およびXNUMXつ以下の戦闘モジュールのみが顧客に引き渡されます。\n[3] (jpn) このため、大規模な武力侵略が始まって以来、ロシア連邦は航空軍1個分の航空機と、陸軍航空隊の約13連隊（旅団）に相当するヘリコプターを失った。さらに、さまざまなタイプの敵の防空システムの損失は、すでに550個を超えている。このような損失にもかかわらず、今日、敵は大幅な航空優勢を維持し続けている。これは、わが軍の前進を複雑にし、敵対行為の本質を陣地戦の形態（positional form）に変える重要な要因のひとつである。\n[4] (jpn) ドイツ軍は25日「地上ベースにおける防空能力のギャップを埋めるため短距離及び超短距離を保護する防空システム（LVS NNbS）の開発契約を締結した」と発表、地上部隊に随伴可能な近距離防空システムの再取得に乗り出した。 参考：Decisive step’: Germany inks $1.3 billion short range air defense development contract 参考：Starting gun sounds for Germany’s advanced short- and very short-range air defence system – development contract awarded\n[5] (jpn) アメリカの SAM パトリオット、ウィキメディア コモンズによる写真 また XNUMX 月には、ドイツが Skynex 砲兵システム XNUMX 基を提供する意向であることが明らかになりました。 数日前、彼らは最初のそのような製品の譲渡を発表しました。 さらに、古いSkyguardモデルの同様の複合体を一緒に転送できます。 将来的には、そのような ZAK がさらにいくつか追加される予定です。 強制武装解除\n[6] (jpn) ドイツは2024年に71億ユーロの軍事支援を行うと約束、ショルツ首相は協定締結と同時に11億ユーロ相当の軍事支援パッケージ（RCH-155×36輌、弾薬12万発、SkyNex×2基、IRIS-Tなどを含む）を発表、フランスも2024年に30億ユーロの軍事支援を行うと約束していたが、イタリアとカナダも24日に安全保障に関する2国間協定を締結。 イタリアは「必要な支援を提供する（2024年分の支援金額は非公開）」と、カナダも「2024年に30億加ドル以上の軍事支援を行う」と約束し、英国が締結した協定に倣って「協定の有効期間は10年間」「双方が合意すれば延長も可能」「ウクライナがNATOに加盟した時点で安全保障上の義務は終了」という内容だ。\n[7] (jpn) Reach-SはトルコのバイラクタルTB2をひと回り小さくしたような無人戦闘機（UCAV）で、搭載エンジンもTB2が採用（現在は国産モデルに変更）していたRotax912を選択しているため主要スペック（離陸重量400kg/ペイロード120kg/見通し通信距離約200km）も似ており、完全にTB2と海外市場で競合する製品だ。 恐らく2日目以降も新しい装備品が発表されると思うが、航空ショーの初日に無人航空機の発表をぶつけたのは「世界的に航空機装備の注目がUAVやUCAVに集まっている」という証拠なのだろう。 余談だが今年2月に首都アブダビで開催中の防衛展示会「IDEX」で発表したUAE初の防空ミサイル「SkyKnight」の主要な開発が完了したとEDGEは発表しており、今後このミサイルは自国向けとは別にドイツのラインメタルへ供給され、拠点防空に特化した防空システム「Oerlikon SkyNex」に統合される予定だ。 ※アイキャッチ画像の出典：EDGE\n[8] (jpn) ドイツの軍需企業ラインメタル社はドローンの群れによる攻撃「スウォーム攻撃」に対抗するための防空システム35mm Skynex（スカイネックス）を開発。実際にドローンの群れを撃墜する様子を公開しました。 Skynexはラインメタル社が開発する「スカイシールド」や「スカイレンジャー」と防空システムの最新コンセプトになります。Skynexは6×6のトラックシャーシにスイスのOerlikon社の35mm エリコン・リボルバー砲Mk3とOerlikon Skymaster®コマンド＆コントロールシステムを搭載。 35mm エリコン・リボルバー砲Mk3の有効射程は4,000m、発射速度は毎分1,000発です。ガンモジュールにはXバンド追跡レーダーが装備されており、自律セクター検索機能はターゲットを検出、追跡、識別、分別まで行う三次元レーダーになっており、標的が航空機、ヘリコプター、無人機、ドローン、ロケット、ミサイル、迫撃砲弾なのかを識別分類します。追跡と照準は、統合された射撃統制プロセッサによって自動的に計算および実行されます。ターゲットの指定とエンゲージメントは、別の位置からリモート制御できるOerlikonSkymaster®コマンド＆コントロールシステムによって監視および確認されます。 デモでは接近する8機のドローンをSkynexが捕捉。標的の位置に合わせて設定されたプログラム可能な散 …\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"Skynex\" itself or its known variants (\"Oerlikon Skynex\", \"Rheinmetall Air Defence\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Air Defense Systems\",\n  \"description\": \"The cluster focuses on various air defense systems, including Skynex, its development, contracts, and related military equipment and programs.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"35mm Skynex\",\n    \"Oerlikon Skymaster\",\n    \"LVS NNbS development contract\",\n    \"SkyKnight missile\",\n    \"UCAV\",\n    \"IDEX 2024\",\n    \"ZAK\",\n    \"Rheinmetall Air Defence\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 131,
+    "prompt_tokens": 2266,
+    "total_tokens": 2397,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "parsed": {
+    "label": "Air Defense Systems",
+    "description": "The cluster focuses on various air defense systems, including Skynex, its development, contracts, and related military equipment and programs.",
+    "is_noise": false,
+    "search_terms": [
+      "Oerlikon Skymaster",
+      "LVS NNbS development contract",
+      "SkyKnight missile",
+      "UCAV",
+      "IDEX 2024",
+      "ZAK"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "35mm Skynex",
+      "Rheinmetall Air Defence"
+    ]
+  },
+  "seconds": 61.8
+}

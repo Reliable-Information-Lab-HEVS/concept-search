@@ -1,0 +1,33 @@
+{
+  "topic": 11,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"quantum key distribution\"\nKnown variants of the seed (already searched): \"QKD\", \"Quantenkommunikation\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nmarket, global market, forecast, growth, north america, report, global, america, region, north\n\n8 example paragraphs from the cluster (129 paragraphs in total, from 28 documents):\n[1] (en) Global quantum cryptography market was worth USD 0.55 billion in 2023 and is expected reach USD 5.00 billion by 2030 with a CAGR of 43.61% during the forecast period, i.e., 2025-2030. Growing concerns about the vulnerability of classical cryptographic systems to quantum computers, the rising sophistication of cyber threats, and the need for ultra-secure communication in fields like finance and government are driving the demand for quantum cryptography.\n[2] (en) - Middle East & Africa (MEA) - United Arab Emirates - Saudi Arabia - South Africa - Rest of Middle East & Africa (MEA) - South America - Rest of South America Transparency Market Research is a global market intelligence company, providing global business information reports and services. Our exclusive blend of quantitative forecasting and trends analysis provides forward-looking insight for thousands of decision makers. Our experienced team of Analysts, Researchers, and Consultants, use proprietary data sources and various tools and techniques to gather, and analyze information.\n[3] (en) IQT Research will publish 14 reports in 2021 in five categories as follows. Each of these reports contains granular market forecasts in value and volume terms, as well as analysis of markets and key players in each of the areas covered. Read More\n[4] (en) - Network Security - Application Security Application Overview, 2021-2031 (USD Billion) - Military and Defense Regional Overview, 2021-2031 (USD Billion) - Rest of Europe - Rest of Asia Pacific - Rest of South America Middle East and South Africa - South Africa\n[5] (en) - Quantum Key Distribution (QKD) Market 2019 Global Trend, Segmentation And Opportunities Forecast To 2025on October 17, 2019 at 5:32 am Press release from: Researchmoz Global Pvt Ltd. Quantum Key Distribution (QKD) Market report begins with an executive summary that highlights the Market Overview, Market Trends, Market Dynamics, ...\n[6] (en) - Regional analysis: Quantum Key Distribution (QKD) market breakdown by North & South America, Europe, Asia Pacific, Middle East, and the Rest of the World. - Growth opportunities: Analysis of growth opportunities in different applications and regions in the Quantum Key Distribution (QKD) Market.\n[7] (en) Chapter Six Quantum Key Distribution (QKD) Segment Market Analysis (by Type) Chapter Seven Quantum Key Distribution (QKD) Segment Market Analysis (by Application) Chapter Eight Quantum Key Distribution (QKD) Major Manufacturers Analysis\n[8] (en) Looking ahead, the quantum communication market is projected to exceed US$1.2 billion by 2034, with a compound annual growth rate (CAGR) of 28%. By attending the upcoming free-to-attend webinar on Quantum Communication Technology, participants can gain a deeper understanding of this industry’s potential, including quantum random number generator technologies and quantum key distribution’s role in quantum networks.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"quantum key distribution\" itself or its known variants (\"QKD\", \"Quantenkommunikation\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Quantum Cryptography Market Analysis\",\n  \"description\": \"The cluster focuses on market forecasts, growth trends, and regional analysis of quantum cryptography and key distribution technologies.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"quantum cryptography market forecast\",\n    \"QKD market growth analysis\",\n    \"global quantum security solutions\",\n    \"north america quantum communication\",\n    \"quantum key distribution report\",\n    \"quantum network security trends\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 109,
+    "prompt_tokens": 1088,
+    "total_tokens": 1197,
+    "prompt_tokens_details": {
+      "cached_tokens": 114
+    }
+  },
+  "parsed": {
+    "label": "Quantum Cryptography Market Analysis",
+    "description": "The cluster focuses on market forecasts, growth trends, and regional analysis of quantum cryptography and key distribution technologies.",
+    "is_noise": false,
+    "search_terms": [
+      "quantum cryptography market forecast",
+      "global quantum security solutions",
+      "north america quantum communication",
+      "quantum network security trends"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "QKD market growth analysis",
+      "quantum key distribution report"
+    ]
+  },
+  "seconds": 21.0
+}

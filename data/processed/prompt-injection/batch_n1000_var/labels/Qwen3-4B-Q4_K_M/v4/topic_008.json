@@ -1,0 +1,33 @@
+{
+  "topic": 8,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"prompt injection\"\nKnown variants of the seed (already searched): \"LLM jailbreak\", \"adversarial attack AI\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nregulatory, data breaches, legal, financial, financial losses, losses, breaches, reputational damage, penalties, damage\n\n8 example paragraphs from the cluster (57 paragraphs in total, from 27 documents):\n[1] (en) An attacker might prompt a news-generating AI to create an article claiming a major company is facing financial ruin. If this fake news is convincing enough, it could trigger a stock market sell-off or damage the company’s reputation.\n[2] (en) Misinformation and Disinformation: Attackers can manipulate the model to spread false or misleading information, potentially influencing public opinion or leading to harmful decision-making. Graphic Content: Malicious prompts might cause the AI to generate disturbing or violent imagery or descriptions, causing psychological distress to users.\n[3] (en) Prompt Leaking Attacks: Attackers exploit vulnerabilities to extract internal system prompts, potentially exposing sensitive or proprietary information and undermining the integrity of AI systems. Safeguarding the Future with AI\n[4] (en) By coercing the AI service, attackers can force the leakage of standard system prompts or execute unauthorized prompts, opening doors to various forms of exploitation. The implications of this EmailGPT vulnerability extend beyond data breaches. With the ability to submit malicious prompts, individuals can extract sensitive information, initiate spam campaigns, or fabricate misleading email content, contributing to disinformation efforts. Moreover, the vulnerability could lead to denial-of-service attacks and financial losses through repeated requests to the AI provider’s API.\n[5] (en) Prompt injection can significantly impact an organization, including data breaches and theft, system takeover, financial damages, and legal/compliance repercussions. Let’s look more closely at prompt injection — what it is, how it’s used, and how to remediate it.\n[6] (en) Different sectors are developing tailored approaches to address prompt injection risks. In the finance sector, banks and fintech companies are implementing strict input validation and multi-factor authentication for AI-powered services. Healthcare organisations are designing medical AI systems with rigorous prompt filtering to ensure patient data privacy and prevent unauthorised alterations to treatment recommendations. Educational institutions are developing sophisticated plagiarism detection systems that can identify attempts to use AI for cheating, including through prompt injection.\n[7] (en) - Customer Distrust: Users who experience or become aware of prompt injection attacks may distrust the organization’s products and services, potentially leading to decreased customer loyalty and revenue.\n[8] (en) - Data Breaches and Privacy Violations - Impact: Unauthorized access to sensitive data through prompt injection can lead to data breaches. Personal information, financial details, and proprietary business data are at risk, potentially resulting in significant legal and regulatory penalties.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"prompt injection\" itself or its known variants (\"LLM jailbreak\", \"adversarial attack AI\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"AI Security Risks\",\n  \"description\": \"The cluster discusses the security risks associated with AI systems, including data breaches, financial losses, and reputational damage caused by prompt injection and related attacks.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"AI system vulnerabilities\",\n    \"AI security threats\",\n    \"AI prompt injection attacks\",\n    \"AI data breaches\",\n    \"AI system takeover\",\n    \"AI system integrity\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 107,
+    "prompt_tokens": 943,
+    "total_tokens": 1050,
+    "prompt_tokens_details": {
+      "cached_tokens": 114
+    }
+  },
+  "parsed": {
+    "label": "AI Security Risks",
+    "description": "The cluster discusses the security risks associated with AI systems, including data breaches, financial losses, and reputational damage caused by prompt injection and related attacks.",
+    "is_noise": false,
+    "search_terms": [
+      "AI system vulnerabilities",
+      "AI security threats",
+      "AI data breaches",
+      "AI system takeover",
+      "AI system integrity"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "AI prompt injection attacks"
+    ]
+  },
+  "seconds": 18.7
+}

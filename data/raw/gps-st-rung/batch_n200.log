@@ -1,0 +1,7 @@
+2026-12-11 22:00:15,441 INFO query='GPS-Störung' mode=phrase languages=all excluded datasets=['stackv2-edu', 'starcoder', 'starcoder-extras']: 64 matching documents (exact count)
+2026-12-11 22:00:15,450 INFO reachable ranks 1..64; page size 20; 4 main sample positions
+2026-12-11 22:00:17,053 INFO page 0 (ranks 1-20): 20 hits, 20 new -> 20/200 docs
+2026-12-11 22:00:19,706 INFO page 1 (ranks 21-40): 20 hits, 20 new -> 40/200 docs
+2026-12-11 22:00:22,310 INFO page 2 (ranks 41-60): 20 hits, 20 new -> 60/200 docs
+2026-12-11 22:00:24,855 INFO page 3 (ranks 61-80): 4 hits, 4 new -> 64/200 docs
+2026-12-11 22:00:25,866 INFO run batch_n200 done: 64 docs saved to data/raw/gps-st-rung/batch_n200.jsonl.gz

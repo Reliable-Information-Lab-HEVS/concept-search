@@ -1,0 +1,35 @@
+{
+  "topic": 27,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"electronic warfare\"\nKnown variants of the seed (already searched): \"elektronische Kriegsführung\", \"guerre électronique\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nisrael, ch, israeli, turkey, yasur, roll, iaf, elta, aircraft engines, turkish\n\n8 example paragraphs from the cluster (37 paragraphs in total, from 13 documents):\n[1] (en) For over a year, Israel withstood the pressure but ultimately decided a few months ago to allow ELTA to supply the systems. A few weeks ago they were flown to Ankara and are currently being integrated into the Turkish Boeings. View original HAARETZ publication at: http://www.haaretz.com/news/diplomacy-defense/israel-supplies-turkey-with-military-equipment-for-first-time-since-gaza-flotilla-1.504299\n[2] (en) Israel uses a similar concept of operations with its G550 “Eitam” AEW&C aircraft and its G500 “Shavit\" electronic intelligence/warfare aircraft. These are some of Israel’s most prized low-density, high-demand assets, and are known to enable its fighter aircraft to make deep strikes into contested territory and come out unharmed time and time again.\n[3] (en) The Su-57 received this system back in 2014, but has undergone many changes since then, as a result of which its functionality has significantly increased. Himalayas minimize the use of stealthof technologies and actually turn them into fourth-generation aircraft.\n[4] (en) The ISV can be sling-loaded or carried internally in a CH-47 Chinook helicopter, meaning it can move much faster on the battlefield and even island-hop in the Pacific — a key tenet to operating in that region where Stryker systems aren’t well-suited.\n[5] (en) It's not clear exactly what the function of this system is but electronic warfare is the IAF's most critical support capability as it has helped its aircraft to regularly penetrate defended airspace over the decades with very minimal losses. The IAF's combat fleet is outfitted with advanced electronic warfare systems that are indigenous to Israel and the country's self-escort jamming pods are notoriously capable and exported around the globe. They are even used by American aggressors to better challenge fleet pilots during air combat war games.\n[6] (en) Israel’s leading security export products, according to the British reports, are drones, electronic warfare systems, radar and cockpit displays. Coba di cari mungkin ada nyempil nama Indonesia, Vanuatu, Philipin disitu\n[7] (en) September 13, 1995 Aide Memoire, South African Department of Foreign Affairs, Support for South African (Avitronics) Bid for the Supply of Electronic Warfare Equipment to Argentine Air Force Letter stating that the Department of Foreign Affairs has no political problem with a particular permit being granted.\n[8] (en) Israel Will Not Compromise over Electronic Warfare Equipment for JSF Israel’s defence ministry has made it clear that a demand to equip its air force’s future fleet of Lockheed Martin F-35 Joint Strike Fighters with Israeli-made electronic warfare systems will not be subject to any compromise. All the nation’s current strike aircraft, including Boeing F-15s and Lockheed F-16s, are equipped with locally developed electronic warfare systems. The issue was brought up again during recent talks with US officials, and presented by Israel as a \"no... TO READ THE FULL STORY Please note: That all field …\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"electronic warfare\" itself or its known variants (\"elektronische Kriegsführung\", \"guerre électronique\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Electronic Warfare Systems and Equipment\",\n  \"description\": \"The cluster focuses on the development, export, and use of electronic warfare systems and related military equipment by Israel and other countries.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"ELTA systems\",\n    \"G550 'Eitam' AEW&C aircraft\",\n    \"Shavit electronic intelligence/warfare aircraft\",\n    \"Israeli electronic warfare exports\",\n    \"CH-47 Chinook helicopter sling-loaded systems\",\n    \"Israeli-made electronic warfare systems\",\n    \"ELTA aircraft engines\",\n    \"Turkish Boeing integration\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 141,
+    "prompt_tokens": 1127,
+    "total_tokens": 1268,
+    "prompt_tokens_details": {
+      "cached_tokens": 119
+    }
+  },
+  "parsed": {
+    "label": "Electronic Warfare Systems and Equipment",
+    "description": "The cluster focuses on the development, export, and use of electronic warfare systems and related military equipment by Israel and other countries.",
+    "is_noise": false,
+    "search_terms": [
+      "ELTA systems",
+      "G550 'Eitam' AEW&C aircraft",
+      "Shavit electronic intelligence/warfare aircraft",
+      "CH-47 Chinook helicopter sling-loaded systems",
+      "ELTA aircraft engines",
+      "Turkish Boeing integration"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "Israeli electronic warfare exports",
+      "Israeli-made electronic warfare systems"
+    ]
+  },
+  "seconds": 23.1
+}

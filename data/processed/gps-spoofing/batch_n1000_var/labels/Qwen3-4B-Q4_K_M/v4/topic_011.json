@@ -1,0 +1,33 @@
+{
+  "topic": 11,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"GPS spoofing\"\nKnown variants of the seed (already searched): \"GNSS jamming\", \"GPS-Störung\", \"brouillage GPS\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\ncatch, physically, cheat, players, allows players, pokestops, game, gyms, gym, player\n\n8 example paragraphs from the cluster (62 paragraphs in total, from 43 documents):\n[1] (en) - Reporting spoofers contributes to keeping Pokemon Go enjoyable for all players Understanding the Basics of Pokemon Go Spoofing In Pokemon Go, some players cheat by spoofing their GPS. They trick the game into thinking they're somewhere else. This gives them an unfair boost over others, like catching rare Pokemon without effort.\n[2] (en) Pokémon Go quickly became a global phenomenon and was one of the most used mobile apps, reportedly having been downloaded by more than 100 million people worldwide. The game has popularized location-based and augmented reality gaming in the mobile devices. The game has also crated a lot of controversy about being the reason to cause accidents when people play it in all the locations. The game is also accused of causing public nuisance at some locations.\n[3] (en) In the image above, pulled from the official Ingress mapping site , you can see the two capture points in the exact same locations as those of the Pokémon gym and Pokéstop in the original Reddit screenshot.\n[4] (en) The Significance of GPS in Pokemon Go GPS, short for Global Positioning System, is a critical component of Pokemon Go as it allows the game to create an immersive virtual world that is seamlessly integrated with real-world locations. With GPS, players can explore their surroundings and discover Pokemon, PokeStops, and Gyms, which are strategically placed in real-world locations. GPS technology enables the game to accurately determine the player's location and display Pokemon in their vicinity, creating a captivating gameplay experience that blends the virtual and physical worlds.\n[5] (en) Pokémon Go Spoofing Pokémon Go spoofing is a common example of GPS spoofing. The Pokémon Go game is all about accumulating points by physically visiting specific locations. However, using GPS spoofing, people can cheat by convincing the Pokémon Go app that they have visited places they haven’t, resulting in incorrectly accumulated points.\n[6] (en) The Rise of GPS Spoofing in Pokemon Go When Pokemon Go was first released in 2016, it took the world by storm. Trainers were thrilled to venture into the real world and catch Pokemon using augmented reality technology. However, some players wanted to take shortcuts and access rare Pokemon without physically moving around. This desire led to the rise of GPS spoofing in Pokemon Go.\n[7] (en) GPS Spoofing Hack: One popular hack used in Pokemon Go is GPS spoofing, which allows players to trick their smartphone’s location data into creating movement within the game from anywhere around the world. This permits them to catch rare Pokemon without breaking sweat as they can spawn themselves virtually in places where they do not exist physically.\n[8] (en) A few years ago people thought that GPS spoofing was something that people wouldn’t do. It’s amazing that it has taken a game to trigger the interest and create multiple spoofing applications. It seems that Pokémon GO has almost created a sub economy.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"GPS spoofing\" itself or its known variants (\"GNSS jamming\", \"GPS-Störung\", \"brouillage GPS\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Pokemon Go GPS Spoofing\",\n  \"description\": \"The cluster discusses GPS spoofing in the context of the Pokémon Go game, focusing on how players can manipulate their location to gain unfair advantages.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Pokemon Go location hacking\",\n    \"GPS spoofing in Pokémon Go\",\n    \"Pokémon Go gyms and Pokéstops spoofing\",\n    \"GPS spoofing applications for Pokémon Go\",\n    \"Pokémon Go location manipulation\",\n    \"brouillage GPS Pokémon Go\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 127,
+    "prompt_tokens": 1056,
+    "total_tokens": 1183,
+    "prompt_tokens_details": {
+      "cached_tokens": 120
+    }
+  },
+  "parsed": {
+    "label": "Pokemon Go GPS Spoofing",
+    "description": "The cluster discusses GPS spoofing in the context of the Pokémon Go game, focusing on how players can manipulate their location to gain unfair advantages.",
+    "is_noise": false,
+    "search_terms": [
+      "Pokemon Go location hacking",
+      "Pokémon Go gyms and Pokéstops spoofing",
+      "Pokémon Go location manipulation"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "GPS spoofing in Pokémon Go",
+      "GPS spoofing applications for Pokémon Go",
+      "brouillage GPS Pokémon Go"
+    ]
+  },
+  "seconds": 95.2
+}

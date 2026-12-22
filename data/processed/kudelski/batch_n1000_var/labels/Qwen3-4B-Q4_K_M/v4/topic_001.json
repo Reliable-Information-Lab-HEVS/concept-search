@@ -1,0 +1,32 @@
+{
+  "topic": 1,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"Kudelski\"\nKnown variants of the seed (already searched): \"Kudelski Security\", \"Nagra\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\njag, och, att, med, pa, det, ett, ar, av, som\n\n8 example paragraphs from the cluster (412 paragraphs in total, from 105 documents):\n[1] (swe) Mat: För oss är god mat hörnstenen i varje samling, särskilt en för semestern. Lyckligtvis är helgdagar en bra tid att komma ikapp med vänner och familj och med undantag för julmiddag, aptitretare och tapasflöde a-plenty. яDe bästa sakerna med aptitretare och tapas: lätt att äta, kan göras innan handen lämnar dig för att mingla med dina gäster och snabbt och enkelt städa upp!\n[2] (swe) En man i teatergranna kläder stod vid ingången och skramlade med en penningbössa. — För nödens barn i Paris! framstötte han med entonig, snörvlande röst, i detsamma han fick se Marguerite och hennes dyrbara dräkt.\n[3] (swe) Att skriva kärleksdikter är lätt. Den här kunde vara hämtad direkt från Svensktoppen, eller? Sedermera har jag hamnat på Chalmers för att plugga fysik. Föreläsningarna och räkneövningarna är en ständig inspirationskälla eftersom man måste aktivera sig för att inte somna. Resultatet av en sådan räkneövning blev en gång denna prosa. Jag förväntar mig inte att någon ska förstå den eftersom jag naturligtvis är en missförstådd poet. Tentorna är en annan inspirationskälla.\n[4] (swe) Bedömningen sker fortlöpande muntligen och skriftligen. Vi kommer att bedöma din förmåga att resonera kring teknik och olika tekniska lösningar över tid samt din förmåga att delta aktivt i olika gruppuppgifter.\n[5] (swe) av dem i dag. Det känns lugnast om jag får spela dem utan att stressas av atrt någon eller några kommer i närheten. I dag såg det ut att bli väldigt lugnt. Jag hämtade vatten, kissade, tog med Doris ur bilen och rullade fram vagnen med klubborna till första utslagsmattan (en nackdel med korta hålen är att\n[6] (swe) Behöver du några hårprodukter? Vad sägs om en hudvårdsprodukt? Vad sägs om några badtillbehör att gå med allt? Vi har en fullständig produktlinje i alla dessa kategorier och har skapat dem för att matcha din personlighet. Gör dig redo för vintern genom att tänka dig med några fantastiska personliga vårdprodukter från Flying Tiger Copenhagen.\n[7] (swe) Bastrumklubba. Made in USA. Danmar Percussion grundades av Frank DeVito 1970 efter att ha spelat tillsammans med några av det största namnen i musikindustrin såsom Frank Sinatra, Elvis, Beach Boys, Sony & Cher, The Monkees och som en studiomusiker med Baja Marimba Band för att några några. Frank upptäckte att många av de kommersiellt tillverkade trumtillbehören inte höll måttet, så han började att utveckla sina egna. Detta ledde fram till att Danmar startade och gjorde Frank’s innovationer tillgängliga för trummisar.\n[8] (swe) Det finns massor av byråer som erbjuder dig denna tjänst. Men du måste vara lite försiktig när du väljer en. Här är några tips som kan hjälpa dig i din strävan: Ett. Du kan börja din sökning genom att leta upp på internet för några namn. Det är ett snabbt sätt som ger resultat också. En hel del av dessa organ har en egen hemsida som ger dig en detaljerad redovisning av de olika erbjudanden och system som de erbjuder.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"Kudelski\" itself or its known variants (\"Kudelski Security\", \"Nagra\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Music Instrument Manufacturing\",\n  \"description\": \"The cluster contains paragraphs about music instruments, manufacturing processes, and related industries.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Danmar Percussion\",\n    \"Frank DeVito\",\n    \"trumtillbehören\",\n    \"trummisar\",\n    \"trumpet parts\",\n    \"musical instruments manufacturing\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 97,
+    "prompt_tokens": 1414,
+    "total_tokens": 1511,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "parsed": {
+    "label": "Music Instrument Manufacturing",
+    "description": "The cluster contains paragraphs about music instruments, manufacturing processes, and related industries.",
+    "is_noise": false,
+    "search_terms": [
+      "Danmar Percussion",
+      "Frank DeVito",
+      "trumtillbehören",
+      "trummisar",
+      "trumpet parts",
+      "musical instruments manufacturing"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": []
+  },
+  "seconds": 26.3
+}

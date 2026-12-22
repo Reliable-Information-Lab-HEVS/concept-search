@@ -1,0 +1,33 @@
+{
+  "topic": 13,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"electronic warfare\"\nKnown variants of the seed (already searched): \"elektronische Kriegsführung\", \"guerre électronique\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nsniper, counter, urban, precision targeting, law enforcement, enforcement, detection methods, acoustic sensors, acoustic, swift\n\n5 example paragraphs from the cluster (58 paragraphs in total, from 5 documents):\n[1] (en) Passive Detection Systems Passive detection systems, such as infrared sensors and acoustic sensors, are designed to detect the thermal signatures and sound emissions of aircraft, even those with reduced radar cross-sections. These systems can complement traditional radar-based detection methods, providing a more comprehensive picture of the airspace and helping to identify the presence of stealth aircraft.\n[2] (en) The Counter Communications solutions detect threats by scanning the environment for potential radio frequency and identifying signals of interest through field-configurable parameters. Intelligent algorithms determine if the signal is a known threat. If confirmed, an audio and visual alarm alerts the operator. The system can be configured to respond automatically or require operator input to initiate a denial. If the system is operating in a passive mode, an operator will positively identify the threat following a detection using the multi-sensor target verification capability. Identification  …\n[3] (en) The 20x hybrid zoom and the 10x digital zoom allow the user to see a detailed picture and to display a visual grid to define the target. In addition, the use of a thermal camera allows for observation at night.\n[4] (en) Implementing these technologies on sixth-generation fighters, UAVs and surveillance aircraft would increase the capabilities of allied forces tenfold. Connectivity between the various units, combined with the use of sophisticated jamming techniques, would offer enhanced protection against adversary threats while increasing strike capability.\n[5] (en) In the stealthy realm of modern warfare, the realm of counter-sniper electronic warfare stands as a formidable guardian against unseen threats. Precision and agility are the core tenets defining the domain of counter-sniper equipment, where technologies converge to outsmart the invisible adversary. Amidst the whispers of impending danger, the essence of counter-sniper electronic warfare thrives on a delicate dance of detection, deception, and swift tactical response.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"electronic warfare\" itself or its known variants (\"elektronische Kriegsführung\", \"guerre électronique\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Electronic Warfare in Urban Environments\",\n  \"description\": \"The cluster focuses on the application of electronic warfare technologies in urban settings, including detection methods, counter-sniper systems, and precision targeting.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"counter-sniper electronic warfare\",\n    \"urban precision targeting\",\n    \"acoustic sensors detection\",\n    \"detection methods for urban warfare\",\n    \"electronic warfare in cities\",\n    \"swift tactical response systems\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 114,
+    "prompt_tokens": 831,
+    "total_tokens": 945,
+    "prompt_tokens_details": {
+      "cached_tokens": 119
+    }
+  },
+  "parsed": {
+    "label": "Electronic Warfare in Urban Environments",
+    "description": "The cluster focuses on the application of electronic warfare technologies in urban settings, including detection methods, counter-sniper systems, and precision targeting.",
+    "is_noise": false,
+    "search_terms": [
+      "urban precision targeting",
+      "acoustic sensors detection",
+      "detection methods for urban warfare",
+      "swift tactical response systems"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "counter-sniper electronic warfare",
+      "electronic warfare in cities"
+    ]
+  },
+  "seconds": 16.8
+}

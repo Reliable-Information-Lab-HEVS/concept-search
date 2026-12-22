@@ -1,0 +1,50 @@
+{
+  "input": [
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/supply-chain-attack/batch_n1000.jsonl.gz",
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/software-supply-chain/batch_n200.jsonl.gz",
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/lieferkettenangriff/batch_n200.jsonl.gz"
+  ],
+  "query": "supply chain attack",
+  "variants": [
+    "software supply chain",
+    "Lieferkettenangriff"
+  ],
+  "keyword_regex": "(?<!\\w)supply\\W+chain\\W+attack(?:s|es)?(?!\\w)|(?<!\\w)software\\W+supply\\W+chain(?:s|es)?(?!\\w)|(?<!\\w)lieferkettenangriff(?:s|es)?(?!\\w)",
+  "docs": 1258,
+  "docs_per_query": {
+    "supply chain attack": 1000,
+    "software supply chain": 199,
+    "Lieferkettenangriff": 59
+  },
+  "docs_without_keyword_in_text": 0,
+  "paragraphs_split": 13564,
+  "paragraphs_junk": 74,
+  "paragraphs_selected": 8786,
+  "duplicates_dropped": 1389,
+  "paragraphs_saved": 7397,
+  "role_counts": {
+    "keyword": 4218,
+    "neighbor": 3179
+  },
+  "median_chars": 342,
+  "max_chars": 1497,
+  "languages": {
+    "en": 7122,
+    "deu": 247,
+    "rus": 8,
+    "en,fr": 6,
+    "cmn": 3,
+    "eng": 2,
+    "tha": 2,
+    "hun": 2,
+    "tur": 2,
+    "en,id": 1
+  },
+  "params": {
+    "MIN_CHARS": 200,
+    "MAX_CHARS": 1500,
+    "MIN_KEEP": 40,
+    "MIN_ALPHA": 0.5,
+    "neighbors": 1
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "input": [
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/patriot-air-defence/batch_n1000.jsonl.gz",
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/patriot/batch_n200.jsonl.gz",
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/luftverteidigung-gr-sserer-reichweite/batch_n200.jsonl.gz"
+  ],
+  "query": "Patriot air defence",
+  "variants": [
+    "Patriot",
+    "Luftverteidigung grösserer Reichweite"
+  ],
+  "keyword_regex": "(?<!\\w)patriot\\W+air\\W+defence(?:s|es)?(?!\\w)|(?<!\\w)patriot(?:s|es)?(?!\\w)|(?<!\\w)luftverteidigung\\W+grosserer\\W+reichweite(?:s|es)?(?!\\w)",
+  "docs": 1310,
+  "docs_per_query": {
+    "Patriot air defence": 1000,
+    "Patriot": 199,
+    "Luftverteidigung grösserer Reichweite": 111
+  },
+  "docs_without_keyword_in_text": 6,
+  "paragraphs_split": 17674,
+  "paragraphs_junk": 117,
+  "paragraphs_selected": 7474,
+  "duplicates_dropped": 1058,
+  "paragraphs_saved": 6416,
+  "role_counts": {
+    "keyword": 4421,
+    "neighbor": 1995
+  },
+  "median_chars": 323.0,
+  "max_chars": 1498,
+  "languages": {
+    "en": 5807,
+    "deu": 470,
+    "rus": 30,
+    "ukr": 26,
+    "ron": 12,
+    "ind": 9,
+    "tha": 9,
+    "tur": 9,
+    "ces": 7,
+    "por": 7
+  },
+  "params": {
+    "MIN_CHARS": 200,
+    "MAX_CHARS": 1500,
+    "MIN_KEEP": 40,
+    "MIN_ALPHA": 0.5,
+    "neighbors": 1
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "topic": 8,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"graph analytics\"\nKnown variants of the seed (already searched): \"Graphanalyse\", \"knowledge graph intelligence\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\ncentrality, path, shortest, community detection, community, connectivity, nodes, shortest path, path analysis, centrality analysis\n\n8 example paragraphs from the cluster (136 paragraphs in total, from 74 documents):\n[1] (en) 3. Centrality Analysis: It enables estimation of how important a node is for the connectivity of the network. It determines the most influential people in a social network through ranking or finds out the most highly accessed web pages.\n[2] (en) 3. Centrality Analysis: Estimates the importance of a node for connectivity. 4. Community Analysis: This is a distance and density-based analysis of relationships used in groups of people, to find such groups that are frequently interacting with each other.\n[3] (en) - Network Analysis: Network analysis evaluates the density of relationships between nodes. It helps uncover which nodes frequently interact with each other, shedding light on the dynamics within the graph network.\n[4] (en) In this latest Data Science Central webinar, we will: • Describe the five categories of graph algorithms: Shortest Path, Centrality, Community Detection, Similarity, and Classification; • Explain how graphs provide an intuitive data model to improve the accuracy of supervised machine learning with new training data & power explainable AI;\n[5] (en) Graph Algorithms: Graph analytics involves a range of algorithms to analyze graph structures and uncover meaningful patterns. Topics such as breadth-first search, depth-first search, shortest path algorithms, centrality measures, and community detection algorithms provide essential tools for exploring relationships and characteristics within graphs.\n[6] (en) 1. Connectivity analysis Connectivity analysis is used to determine how strong the relationships are between different data points (nodes). It can be utilized in graph analytics to detect vulnerabilities or outlying activity, such as excessively high or low activity.\n[7] (en) 6. Solving Graph Measurement Problems - The points above have so far described how to use Graphs in ML pipelines. However, independently, ML approaches can be used to practically approach intractable graph analytics problems such as entity resolution or community detection where we can develop different methods for arriving at approximate graph isomorphisms.\n[8] (en) As graph analytics continues to gain traction across industries, community detection algorithms will undoubtedly play a crucial role in unlocking insights and driving innovation. You may have heard of “centrality measures.” Though it may sound fancy, it is a crucial concept in graph analytics.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"graph analytics\" itself or its known variants (\"Graphanalyse\", \"knowledge graph intelligence\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Graph Analysis Techniques\",\n  \"description\": \"The paragraphs discuss various methods and algorithms used in graph analytics, including centrality analysis, community detection, and shortest path algorithms.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"centrality analysis\",\n    \"community detection algorithms\",\n    \"shortest path algorithms\",\n    \"graph algorithms\",\n    \"network analysis techniques\",\n    \"centrality measures\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 102,
+    "prompt_tokens": 901,
+    "total_tokens": 1003,
+    "prompt_tokens_details": {
+      "cached_tokens": 111
+    }
+  },
+  "parsed": {
+    "label": "Graph Analysis Techniques",
+    "description": "The paragraphs discuss various methods and algorithms used in graph analytics, including centrality analysis, community detection, and shortest path algorithms.",
+    "is_noise": false,
+    "search_terms": [
+      "centrality analysis",
+      "community detection algorithms",
+      "shortest path algorithms",
+      "graph algorithms",
+      "network analysis techniques",
+      "centrality measures"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": []
+  },
+  "seconds": 17.3
+}

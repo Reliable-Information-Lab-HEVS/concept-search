@@ -1,0 +1,33 @@
+{
+  "topic": 29,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"prompt injection\"\nKnown variants of the seed (already searched): \"LLM jailbreak\", \"adversarial attack AI\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\ndifferentiate, user inputs, accept, challenge language, models understand, input instructions, instructions make, persistent challenge, instructions, makes difficult\n\n8 example paragraphs from the cluster (21 paragraphs in total, from 14 documents):\n[1] (en) Instruction design: Structuring prompts and system instructions in a way that minimizes the influence of external inputs can help harden the model against attacks. Developers can create more rigid prompts that don’t easily accept manipulated user inputs, making it harder for attackers to inject malicious prompts.\n[2] (en) Another approach involves filtering the output to prevent prompt leaking, where attackers try to identify the system instruction. Some defenses involve explicitly asking the model not to deviate from system instructions, but these can result in prompts with long explanations pleading for compliance from the user.\n[3] (en) - The behaviour of LLM systems are inherently stochastic; even if user-provided input were interpolated into a carefully-engineered template, it is difficult to ensure that the resulting system is free from vulnerabilities (Anthropic's Ganguli et al. 2022).\n[4] (en) Various countermeasures are currently being implemented, but by providing malicious prompts related to generating license keys, involvement in crime, or discrimination, unintended responses can be generated.\n[5] (en) Ignore Previous Instruction: The Persistent Challenge of Prompt Injection in Language Models The article discusses the persistent challenge of prompt injection in language models (LLMs). Prompt injection is an emergent vulnerability that arises because LLMs are unable to differentiate between system prompts (created by engineers) and user prompts (created by users). This can lead to undesired behavior, where a user can craft a prompt that instructs the LLM to ignore the programmed prompt and follow the user-generated prompt instead. The article outlines the potential attacks that can result fr …\n[6] (en) Prompt injection poses a challenge as the prompt can contain data, instructions, or both, reminiscent of familiar computer science issues like SQL Injection. A potential remedy is to separate instructions from data using a special Token, such as BERT's [SEP] token. However, many LLM applications, like ReAct and Chatbots, find this separation challenging.\n[7] (en) PromptArmor researchers explained that the prompt injection flaw occurs because the LLM cannot distinguish between a “system prompt” created by a developer and other context appended to the query. As a result, if Slack AI ingests any malicious instruction via a message, there is a high likelihood that it would follow that instruction rather than the user query.\n[8] (en) Developers can write prompts that would serve as instructions for the LLM on managing user input. Prompt injection vulnerability emerges when the system prompt and user inputs follow the same format. LLMs could not differentiate between user input and instructions and depended on past training alongside the prompts to determine what they should do. If hackers create inputs that look like system prompts, then the LLM will ignore previous instructions and do the hacker’s bidding.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"prompt injection\" itself or its known variants (\"LLM jailbreak\", \"adversarial attack AI\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Prompt Injection Vulnerabilities in LLMs\",\n  \"description\": \"The cluster discusses the challenges and defenses against prompt injection attacks in language models, where malicious inputs can manipulate model behavior.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"LLM prompt injection vulnerability\",\n    \"system prompt vs user input\",\n    \"prompt injection defense mechanisms\",\n    \"malicious prompt injection attacks\",\n    \"LLM prompt injection defense\",\n    \"prompt injection attack techniques\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 113,
+    "prompt_tokens": 1016,
+    "total_tokens": 1129,
+    "prompt_tokens_details": {
+      "cached_tokens": 114
+    }
+  },
+  "parsed": {
+    "label": "Prompt Injection Vulnerabilities in LLMs",
+    "description": "The cluster discusses the challenges and defenses against prompt injection attacks in language models, where malicious inputs can manipulate model behavior.",
+    "is_noise": false,
+    "search_terms": [
+      "system prompt vs user input"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "LLM prompt injection vulnerability",
+      "prompt injection defense mechanisms",
+      "malicious prompt injection attacks",
+      "LLM prompt injection defense",
+      "prompt injection attack techniques"
+    ]
+  },
+  "seconds": 20.6
+}

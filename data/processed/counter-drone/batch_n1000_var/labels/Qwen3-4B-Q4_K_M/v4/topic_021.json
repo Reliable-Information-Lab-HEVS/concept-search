@@ -1,0 +1,33 @@
+{
+  "topic": 21,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"counter-drone\"\nKnown variants of the seed (already searched): \"Drohnenabwehr\", \"lutte anti-drones\", \"C-UAS\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nraf, leonardo, orcus, royal air, posed hostile, italian, royal, following sightings, sightings gatwick, resume\n\n8 example paragraphs from the cluster (51 paragraphs in total, from 20 documents):\n[1] (en) In 2017, Leonardo announced the partnership with the UAE-based MVP Group (a leading security systems integrator) to provide integrated cyber security solutions in UAE. The two companies have agreed to offer customized services including risk management, analysis and prevention and systems design, implementation and certification, aiming to market joint offers at Emirati enterprises of all sizes and in all sectors, including to governmental organizations.\n[2] (en) The next stage of the UK’s Project Synergia counter-UAS system to protect UK military bases from drone attacks is being handed over to the UK’s Defence Equipment and Support (DE&S) in-service delivery team .\n[3] (en) General Atomics Aeronautical Systems, Inc. (GA‑ASI) has ground tested its Airborne Laser Communication System (ALCoS) which is compatible with military drones such as the MQ-9 Reaper, by establishing a link with a satellite in Geo-synchronous...\n[4] (en) The study program, managed by Defence Equipment & Support Future Capability Group, is considered by the UK Ministry of Defence to be extremely important for national security. The RAF will maintain ORCUS as a national standby capability that can be rapidly deployed anywhere in the country to support emergency services during situations involving rogue UAS.\n[5] (en) Our LDEW demonstrator programme can be used to test and evaluate a broad range of capabilities, including counter-unmanned aerial vehicle (C-UAV), counter-unmanned aircraft systems (C-UAS), HPRF (high power radio frequency), close support ground-based air defence (CSGBAD) and general support ground-based air defence (GSGBAD).\n[6] (en) Elements of Leonardo’s C-UAS equipment were previously operated by the RAF Force Protection Force in 2018 and 2019, following drone sightings at Gatwick and Heathrow airports, allowing airport operations to resume.\n[7] (en) Canadian Armed Forces taps Falcon Shield counter-drone system from LeonardoAir, Top / By Defence Industry Europe Leonardo has been awarded a contract by Public Services and Procurement Canada (PSPC) to provide its Falcon Shield C-UAS system for operation by the Canadian Armed Forces.\n[8] (en) A drone detection and neutralization system that detects, identifies, tracks and neutralizes different types of drones at a designated airspace developed by Elbit Systems The Royal Air Force has selected Leonardo to support the next stage of their research and development program, exploring the current and future threat posed by hostile drones, and evaluating a range of technologies for counter-drone capability. The three-year program will commence in early 2020. Leonardo counter-drone technology has already seen use with the RAF and is under contract for the Italian Army and Air Force. In 201 …\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"counter-drone\" itself or its known variants (\"Drohnenabwehr\", \"lutte anti-drones\", \"C-UAS\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Counter-Drone Systems and Technologies\",\n  \"description\": \"The cluster focuses on the development, deployment, and use of systems and technologies to detect, neutralize, and defend against unmanned aerial vehicles (UAVs) or drones.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"RAF ORCUS\",\n    \"C-UAS demonstrator programme\",\n    \"Leonardo Falcon Shield\",\n    \" Defence Equipment & Support Future Capability Group\",\n    \"sightings gatwick\",\n    \"royal air\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 126,
+    "prompt_tokens": 1044,
+    "total_tokens": 1170,
+    "prompt_tokens_details": {
+      "cached_tokens": 122
+    }
+  },
+  "parsed": {
+    "label": "Counter-Drone Systems and Technologies",
+    "description": "The cluster focuses on the development, deployment, and use of systems and technologies to detect, neutralize, and defend against unmanned aerial vehicles (UAVs) or drones.",
+    "is_noise": false,
+    "search_terms": [
+      "RAF ORCUS",
+      "Leonardo Falcon Shield",
+      "Defence Equipment & Support Future Capability Group",
+      "sightings gatwick",
+      "royal air"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "C-UAS demonstrator programme"
+    ]
+  },
+  "seconds": 27.5
+}

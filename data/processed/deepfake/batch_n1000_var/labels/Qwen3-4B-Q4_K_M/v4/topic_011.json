@@ -1,0 +1,33 @@
+{
+  "topic": 11,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"deepfake\"\nKnown variants of the seed (already searched): \"synthetic media\", \"Desinformation\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nrashmika, mandanna, rashmika mandanna, kaif, katrina, viral, bhatt, katrina kaif, actress, alia\n\n8 example paragraphs from the cluster (226 paragraphs in total, from 56 documents):\n[1] (en) \"Today, as a woman and as an actor, I am thankful for my family, friends and well wishers who are my protection and support system. But if this happened to me when I was in school or college, I genuinely can't imagine how could I ever tackle this. We need to address this as a community and with urgency before more of us are affected by such identity theft.\"\n[2] (en) , Blogilates tells her subscribers that someone decided to steal her brand-designed skorts, but that someone didn’t even try to create real ad videos or photos. They simply took her ad videos and replaced her face. The results are shocking!\n[3] (en) Shallowfakes can spread misinformation, mainly depicting the fake vulgarity of innocent victims. An Indian Journalist, Rana Ayyub, whose shallowfake porn video was leaked online, can be taken as an example.9\n[4] (en) The potential consequences of deepfake videos- including damage to reputations and erosion of public trust- highlight the importance of taking action to address this issue. The response of Amitabh Bachchan is a significant step towards this goal, and it will be interesting to see how his call for legal action contributes to the conversations around deepfake technology.\n[5] (en) The incident has also caught the attention of Bollywood star Amitabh Bachchan, who has called for legal action against those responsible for creating and sharing the deepfake video. This highlights the need for stricter regulations and consequences for those who engage in the creation and dissemination of deepfakes.\n[6] (en) Nora Fatehi, known for her extraordinary dance abilities and flexible acting, ended up at the focal point of contention when controlled recordings surfaced web-based, depicting her taking part in exercises she won't ever take an interest in. The recordings, made through the tricky utilization of deepfake innovation, started shock among fans and worry inside the business.\n[7] (en) Man Accused In Rashmika Mandanna Deepfake Case Arrested The man accused in the case related to actress Rashmika Mandanna's deepfake case was arrested on Saturday (January 20), said Delhi Police. After the video came into limelight, the Delhi Police filed a case in the matter under sections 465 (forgery) and 469 (harming reputation) of the Indian Penal Code, 1860, and sections 66C (identity theft) and 66E (privacy violation) of the Information Technology Act, 2000.\n[8] (en) AI Tools and Manipulation The emergence of deepfake technology has raised concerns about the potential for manipulation and deception. AI tools have become increasingly sophisticated, allowing individuals to alter images and videos with astonishing accuracy. In the case of the deepfake image of Katrina Kaif, AI algorithms were used to seamlessly replace her towel with a different outfit. This manipulation not only distorts the original context of the scene but also raises questions about the objectification of women in the film industry.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"deepfake\" itself or its known variants (\"synthetic media\", \"Desinformation\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Deepfake Technology and Its Impact on Entertainment\",\n  \"description\": \"The cluster discusses the impact of deepfake technology on the entertainment industry, focusing on issues like identity theft, misinformation, and legal responses.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Rashmika Mandanna deepfake case\",\n    \"Katrina Kaif deepfake video\",\n    \"Deepfake technology in Bollywood\",\n    \"AI-generated fake videos\",\n    \"Identity theft in entertainment\",\n    \"Deepfake legal cases\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 122,
+    "prompt_tokens": 1080,
+    "total_tokens": 1202,
+    "prompt_tokens_details": {
+      "cached_tokens": 110
+    }
+  },
+  "parsed": {
+    "label": "Deepfake Technology and Its Impact on Entertainment",
+    "description": "The cluster discusses the impact of deepfake technology on the entertainment industry, focusing on issues like identity theft, misinformation, and legal responses.",
+    "is_noise": false,
+    "search_terms": [
+      "AI-generated fake videos",
+      "Identity theft in entertainment"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "Rashmika Mandanna deepfake case",
+      "Katrina Kaif deepfake video",
+      "Deepfake technology in Bollywood",
+      "Deepfake legal cases"
+    ]
+  },
+  "seconds": 22.0
+}

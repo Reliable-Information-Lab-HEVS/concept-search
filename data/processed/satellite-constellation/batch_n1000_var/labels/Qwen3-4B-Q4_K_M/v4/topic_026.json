@@ -1,0 +1,32 @@
+{
+  "topic": 26,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"satellite constellation\"\nKnown variants of the seed (already searched): \"Satellitenkonstellation\", \"LEO constellation\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nworldview, imagery, digitalglobe, resolution, space imaging, skysat, european space, cm, datasheet, product\n\n8 example paragraphs from the cluster (31 paragraphs in total, from 16 documents):\n[1] (en) For many, one of the key steps to purchasing elevation data is understanding the costs. The prices below are for the least expensive Elevation1, Elevation4 and Elevation8 series data offered. Prices will increase for higher resolution and DTM production.\n[2] (en) The Pléiades Neo satellite is the first of a constellation of four satellites built and operated by Airbus. Each satellite will add half a million square kilometres per day at 30 cm native resolution. The satellites also have inter-satellite links with SpaceDataHighway (EDRS) Geostationary (GEO) satellites to acquire imagery 30 to 40 minutes after a tasking request. The next satellite, Pléiades Neo 4, is already in Kourou set to launch this summer.\n[3] (en) The very high resolution imagery captured by WorldView-4 is uploaded to European Space Imaging’s archive image library, available as a searchable online database. However customers can also request collection of the specific images they need via the service of direct satellite tasking. Flexibility, speed, and personalized customer service characterize the company’s approach to image collection.\n[4] (en) The item type is PlanetScope Scene Product. Multiple asset types are available for Scene products, each with differences in radiometric processing either-or rectification. Sensor and radiometric calibration were applied. Orthorectification removes terrain distortions. Visual product processing presents the imagery as natural color, optimized as seen by the human eye. Surface Reflectance Product Processing removes atmospheric effects. PlanetScope is a powerful tool for monitoring and understanding the Earth's surface.\n[5] (en) Here is a high-resolution satellite imagery sample of the Maxar's WorldView Satellite Constellation, perfect for detecting changes, creating maps, and monitoring tasks. Additional choices include KOMPSAT-3 and KOMPSAT-3A, which are operated by the Korea Aerospace Research Institute. These satellites offer high-quality images of Honduras, with a resolution of up to 38 centimeters. Satellogic's Aleph-1 satellite constellation has also developed a unique method to enhance the resolution of their images. By utilizing their exclusive processing techniques, they can improve the resolution of satelli …\n[6] (en) Detecting Objects from Space with Artificial Intelligence To reveal deeper insights into important activities taking place around the world, DigitalGlobe’s advanced satellite constellation collects nearly 4 million km2 of high-resolution earth imagery each day.\n[7] (en) One of the key advantages of Pléiades Neo is its agility, with satellites designed to react quickly to urgent imaging requests. This flexibility is critical for emergencies such as natural disasters, where real-time data can assist rescue and recovery efforts. Moreover, the satellite constellation is powered by Airbus’ extensive expertise in satellite technology, ensuring reliability and operational longevity.\n[8] (en) Landsat Program Satellite Satellite Imagery Ikonos Earth Observation Satellite Digitalglobe Global Precipitation Measurement Quickbird Communications Satellite Worldview2 Remote Sensing Satellite Constellation Worldview3 Spacecraft Landsat 8 PNG BackgroundHD PNG\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"satellite constellation\" itself or its known variants (\"Satellitenkonstellation\", \"LEO constellation\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Satellite Imaging and Data Products\",\n  \"description\": \"The cluster focuses on satellite imaging technologies, data products, and their applications in various fields.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"WorldView-4\",\n    \"Pléiades Neo\",\n    \"DigitalGlobe\",\n    \"PlanetScope\",\n    \"Skysat\",\n    \"European Space Imaging\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 98,
+    "prompt_tokens": 1094,
+    "total_tokens": 1192,
+    "prompt_tokens_details": {
+      "cached_tokens": 115
+    }
+  },
+  "parsed": {
+    "label": "Satellite Imaging and Data Products",
+    "description": "The cluster focuses on satellite imaging technologies, data products, and their applications in various fields.",
+    "is_noise": false,
+    "search_terms": [
+      "WorldView-4",
+      "Pléiades Neo",
+      "DigitalGlobe",
+      "PlanetScope",
+      "Skysat",
+      "European Space Imaging"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": []
+  },
+  "seconds": 21.4
+}

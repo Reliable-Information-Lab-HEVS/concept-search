@@ -1,0 +1,55 @@
+{
+  "query": "SCADA security",
+  "n_paragraphs": 5541,
+  "n_topics": 11,
+  "outlier_share": 0.644,
+  "outlier_share_keyword": 0.643,
+  "outlier_share_neighbor": 0.645,
+  "params": {
+    "umap": {
+      "n_neighbors": 15,
+      "n_components": 5,
+      "min_dist": 0.0,
+      "metric": "cosine",
+      "random_state": 42
+    },
+    "hdbscan": {
+      "min_cluster_size": 55,
+      "min_samples": null
+    },
+    "attempts": [
+      {
+        "min_cluster_size": 55,
+        "n_topics": 11,
+        "largest_share": 0.055
+      }
+    ],
+    "vectorizer": {
+      "ngram_range": [
+        1,
+        2
+      ],
+      "min_df": 2
+    },
+    "removed_keyword_words": [
+      "control",
+      "controles",
+      "controls",
+      "ics",
+      "icses",
+      "icss",
+      "industrial",
+      "industriales",
+      "industrials",
+      "scada",
+      "scadaes",
+      "scadas",
+      "security",
+      "securityes",
+      "securitys",
+      "system",
+      "systemes",
+      "systems"
+    ]
+  }
+}

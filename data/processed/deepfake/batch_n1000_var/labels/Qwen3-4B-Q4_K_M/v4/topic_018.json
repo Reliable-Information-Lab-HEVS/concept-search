@@ -1,0 +1,32 @@
+{
+  "topic": 18,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"deepfake\"\nKnown variants of the seed (already searched): \"synthetic media\", \"Desinformation\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\ndataset, paper, df, faceforensics, detection, dfdc, models, datasets, methods, propose\n\n8 example paragraphs from the cluster (174 paragraphs in total, from 80 documents):\n[1] (en) Facial Manipulation Detection | Analyzes facial movements and expressions for signs of manipulation. | DNN-based Classification | Employs deep neural networks to classify videos as real or fake based on learned features. |\n[2] (en) Dataset Comparison Empirical data shows that FaceForensics++ and DF-Mobio show the best results as they lead to the lowest error rates. The report suggests that these datasets could be used in tandem for testing/training. However, \"data and training fusion\" require a separate sturdy.\n[3] (en) Researchers were then given access to this data set to train their algorithms. Impressively on this data set, they achieved an accuracy rate as high as 82.56%. But when the same was tested against a dataset of unseen footages, they performed poorly with an average accuracy rate of 65.18%.\n[4] (en) And in 2020, researchers from Google and the University of California at Berkeley showed that even the handiest AI systems trained to issue apart between precise and artificial negate material had been susceptible to adversarial assaults that lead them to categorise false photos as precise.\n[5] (en) - [pdf] [arXiv] Adversarial Threats to DeepFake Detection: A Practical Perspective Facially manipulated images and videos or DeepFakes can be used maliciously to fuel misinformation or defame individuals. Therefore, detecting DeepFakes is crucial to increase the credibility of social media platforms and other media sharing web sites. State-of-the-art DeepFake detection techniques rely on neural network based classification models which are known to be vulnerable to adversarial examples. In this work, we study the vulnerabilities of state-of-the-art DeepFake detection methods from a practical s …\n[6] (en) Even though the area is quite young, there are already a few very good surveys on the topic: - Media Forensics and DeepFakes: an overview by Verdoliva - DeepFakes and Beyond: A Survey of Face Manipulation and Fake Detection by Tolosana et al.\n[7] (en) Their more promising strategy, however, is something called the deep image prior defense. Essentially this process tries to remove these sneaky perturbations from the images before feeding them to a detector. To develop this technique, the two creatively re-purposed algorithms originally written to improve image quality. While the deep image prior defense identified perturbed deepfakes with 95% accuracy, the algorithm is very slow. Processing just one image can take 20-30 minutes. “A pressing challenge is to find more efficient methods, potentially without neural networks, to improve deepfake  …\n[8] (en) Their more promising strategy, however, is something called the deep image prior defense. Essentially this process tries to remove these sneaky perturbations from the images before feeding them to a detector. To develop this technique, the two creatively re-purposed algorithms originally written to improve image quality. While the deep image prior defense identified perturbed deepfakes with 95% accuracy, the algorithm is very slow. Processing just one image can take 20-30 minutes. \"A pressing challenge is to find more efficient methods, potentially without neural networks, to improve deepfake  …\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"deepfake\" itself or its known variants (\"synthetic media\", \"Desinformation\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Deepfake Detection and Analysis\",\n  \"description\": \"The cluster focuses on techniques and datasets for detecting and analyzing deepfakes, including methods, models, and datasets used in research and development.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"faceforensics\",\n    \"dfdc\",\n    \"detection methods\",\n    \"deep image prior defense\",\n    \"face manipulation detection\",\n    \"df\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 104,
+    "prompt_tokens": 1118,
+    "total_tokens": 1222,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "parsed": {
+    "label": "Deepfake Detection and Analysis",
+    "description": "The cluster focuses on techniques and datasets for detecting and analyzing deepfakes, including methods, models, and datasets used in research and development.",
+    "is_noise": false,
+    "search_terms": [
+      "faceforensics",
+      "dfdc",
+      "detection methods",
+      "deep image prior defense",
+      "face manipulation detection",
+      "df"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": []
+  },
+  "seconds": 22.8
+}

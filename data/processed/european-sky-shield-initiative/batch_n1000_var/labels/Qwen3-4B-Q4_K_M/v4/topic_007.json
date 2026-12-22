@@ -1,0 +1,32 @@
+{
+  "topic": 7,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"European Sky Shield Initiative\"\nKnown variants of the seed (already searched): \"ESSI\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\npoland, tusk, polish, duda, dome, warsaw, donald, iron dome, iron, prime minister\n\n8 example paragraphs from the cluster (160 paragraphs in total, from 62 documents):\n[1] (en) This is a very recent initiative of German Chancellor Olaf Scholz, proposed in August 2022. It assumes coordination of the purchase of military equipment for anti-aircraft and missile defense. However, so far I do not see that this idea, despite numerous public statements, has translated into concrete actions and therefore into measurable benefits for Poland. Moreover, we cannot afford two such costly initiatives. After all, it is better to have such a system in our own hands and not always ask others to take care of your security. And we are much further ahead in building the anti-aircraft an …\n[2] (en) He also said Poland would press ahead with the deployment of Patriot missile systems and the development of other Polish-technology air defence systems such as Pilica, Narew and Wisła. Following his meeting with Slovak President Zuzanna Caputova on April 16, Duda expressed doubts over the proposal.\n[3] (en) European countries are preparing to disclose plans for a $4.3 billion Iron Dome-style air and missile defense system, Poland’s prime minister has announced. Donald Tusk told the Polish broadcaster AVN that the proposal, which involves the cooperation of 21 nations, would be presented to the European Council in a matter of days, according to the Kyiv Post.\n[4] (en) Despite these disagreements, Tusk emphasised that Poland is not seeking financial aid but rather better coordination. He noted that Poland spends 4 percent of its GDP on defence, the highest in NATO. “We ask for nothing,” Tusk said. “It is not my dream to see German tanks in Polish streets, for various historical reasons.” Instead, he called for improved cooperation among EU member states to avoid fragmented defence efforts.\n[5] (en) He had previously signed a 300-million-euro loan with the European Investment Bank to finance Poland's commitments under the European Sky Shield Initiative (ESSI), effectively ending the controversy surrounding Poland's participation in this project.\n[6] (en) He stressed that the Polish ESSI participation is not an alternative option, it is a complementary course of action alongside the existing programmes. “Everyone who will be able to help us protect the Polish skies will be viewed by me, as a potential partner and ally”, he said.\n[7] (en) All 15 received medical treatment at the scene. ICYMI: Poland should be part of several air defence systems, says PM Poland will cooperate with the European Sky Shield Initiative air defence umbrella and it makes sense for the country to be part of several air defence systems, prime minister Donald Tusk said on Tuesday.\n[8] (en) European leaders are planning a $4.3 billion Iron Dome-style defense system Plans for the European Sky Shield Initiative, first proposed in 2022, will be presented in a matter… The tattoo industry is facing a reckoning, with customers fed up with bad artists, overpricing, and sexism\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"European Sky Shield Initiative\" itself or its known variants (\"ESSI\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"European Air Defense Cooperation\",\n  \"description\": \"The cluster discusses a European military initiative focused on air and missile defense, particularly involving Poland and the Iron Dome system.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Iron Dome-style defense system\",\n    \"Polish anti-aircraft systems\",\n    \"European military cooperation\",\n    \"Pilica Narew Wisła systems\",\n    \"Poland military defense\",\n    \"Polish-technology air defense\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 114,
+    "prompt_tokens": 1050,
+    "total_tokens": 1164,
+    "prompt_tokens_details": {
+      "cached_tokens": 107
+    }
+  },
+  "parsed": {
+    "label": "European Air Defense Cooperation",
+    "description": "The cluster discusses a European military initiative focused on air and missile defense, particularly involving Poland and the Iron Dome system.",
+    "is_noise": false,
+    "search_terms": [
+      "Iron Dome-style defense system",
+      "Polish anti-aircraft systems",
+      "European military cooperation",
+      "Pilica Narew Wisła systems",
+      "Poland military defense",
+      "Polish-technology air defense"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": []
+  },
+  "seconds": 20.5
+}

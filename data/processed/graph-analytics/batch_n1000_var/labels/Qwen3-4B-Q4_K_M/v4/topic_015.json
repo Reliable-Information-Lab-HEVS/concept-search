@@ -1,0 +1,35 @@
+{
+  "topic": 15,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"graph analytics\"\nKnown variants of the seed (already searched): \"Graphanalyse\", \"knowledge graph intelligence\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\ncomputer, electrical, engineering, university, phd, computer science, professor, electrical engineering, institute, research\n\n8 example paragraphs from the cluster (48 paragraphs in total, from 36 documents):\n[1] (en) I am an applied mathematician and computer scientist with experience in algorithms, linear algebra, and graph theory. I recently started a job as a software engineer with the computational geometry team at Carbon 3D, a late-stage additive manufacturing start-up in Redwood City, CA.\n[2] (en) Meredith is the Founding Executive Director of the West Big Data Innovation Hub, a venture launched with support from the National Science Foundation to build and strengthen partnerships across industry, academia, nonprofits, and government. Based at the University of California – Berkeley, Dr. Lee collaborates globally as part of a national network of Big Data Innovation Hubs to address scientific and societal challenges. Her work focuses on translational data science, including initiatives in Smart and Connected Communities, Water, Disaster Recovery, Health, and Education.\n[3] (en) Child Family Professor of Engineering and Entrepreneurship Electrical and Computer Engineering Parallel computing, GPU computing, parallel algorithms/data structures/applications, parallel architectures\n[4] (en) LECTURE 2: 14:00-14:30: Dr. Robert Brijder (University of Hasselt, Belgium) in room 312 Title: Molecular Computing Abstract: The research field of molecular computing is concerned with designing (programming) molecular processes that perform computations. Molecular computing has exciting potential in nanoscience, biology, computer science, and medicine. In our talk we discuss how to program computations using chemical reactions and we also consider techniques to verify long-term behavior of chemical reaction networks.\n[5] (en) Martin Junghanns - University of Leipzig Martin is a PhD student and lecturer at the University of Leipzig. His area of research is distributed data management and processing with a focus on graph data, in particular techniques on graph data integration, declarative graph analytics and meaningful result representation. Besides that, he is interested in optimization techniques, like graph partitioning and replication.\n[6] (en) Oded Green is a research scientist at the Georgia Institute of Technology (Georgia Tech) in Computational Sciences and Engineering, where he also received his PhD. Oded received both his MSc in electrical engineering and his BSc in computer engineering from Technion – Israel Institute of Technology. Prior to coming to Georgia Tech, Oded spent some time working as the Chief Operating Officer and a research scientist for ArrayFire (Atlanta, GA) where he was responsible for the company’s product management and research directions. Oded's research primarily focuses on improving the performance and …\n[7] (en) In recognition of an outstanding PhD thesis that presents an original contribution to informatics or its applications. 2017, ETH Zurich Postdoctoral Fellowship. Research project: Automatic scaling of distributed streaming computations using graph analytics on real-time monitoring data.\n[8] (en) I am Jiawen Sun, a PhD student in High Performance Distributed Computing at the School of Electronics, Electrical Engineering and Computer Science, Queen’s University Belfast. My field of research is large scale graph analytics in big data analytics. This blog tries to tell people how and why I decided to go for a PhD in the UK and how big data in graph analytics has an exciting potential to change our lives for the better.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"graph analytics\" itself or its known variants (\"Graphanalyse\", \"knowledge graph intelligence\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Graph Analytics in Research and Education\",\n  \"description\": \"The cluster focuses on graph analytics in academic research, education, and industry, with mentions of universities, professors, PhD students, and research topics.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"distributed data management\",\n    \"parallel computing\",\n    \"graph partitioning\",\n    \"declarative graph analytics\",\n    \"computational geometry\",\n    \"Smart and Connected Communities\",\n    \"Big Data Innovation Hubs\",\n    \"University of California – Berkeley\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 124,
+    "prompt_tokens": 1096,
+    "total_tokens": 1220,
+    "prompt_tokens_details": {
+      "cached_tokens": 111
+    }
+  },
+  "parsed": {
+    "label": "Graph Analytics in Research and Education",
+    "description": "The cluster focuses on graph analytics in academic research, education, and industry, with mentions of universities, professors, PhD students, and research topics.",
+    "is_noise": false,
+    "search_terms": [
+      "distributed data management",
+      "parallel computing",
+      "graph partitioning",
+      "computational geometry",
+      "Smart and Connected Communities",
+      "Big Data Innovation Hubs",
+      "University of California – Berkeley"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "declarative graph analytics"
+    ]
+  },
+  "seconds": 21.9
+}

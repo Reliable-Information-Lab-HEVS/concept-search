@@ -1,0 +1,50 @@
+{
+  "input": [
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/fpv-drone/batch_n1000.jsonl.gz",
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/fpv-drohne/batch_n200.jsonl.gz",
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/drone-fpv/batch_n200.jsonl.gz"
+  ],
+  "query": "FPV drone",
+  "variants": [
+    "FPV-Drohne",
+    "drone FPV"
+  ],
+  "keyword_regex": "(?<!\\w)fpv\\W+drone(?:s|es)?(?!\\w)|(?<!\\w)fpv\\W+drohne(?:s|es)?(?!\\w)|(?<!\\w)drone\\W+fpv(?:s|es)?(?!\\w)",
+  "docs": 1395,
+  "docs_per_query": {
+    "FPV drone": 1000,
+    "FPV-Drohne": 198,
+    "drone FPV": 197
+  },
+  "docs_without_keyword_in_text": 17,
+  "paragraphs_split": 18854,
+  "paragraphs_junk": 256,
+  "paragraphs_selected": 10099,
+  "duplicates_dropped": 1081,
+  "paragraphs_saved": 9018,
+  "role_counts": {
+    "keyword": 5573,
+    "neighbor": 3445
+  },
+  "median_chars": 329.0,
+  "max_chars": 1500,
+  "languages": {
+    "en": 7668,
+    "deu": 799,
+    "ind": 113,
+    "fra": 82,
+    "spa": 79,
+    "tur": 39,
+    "ita": 38,
+    "nld": 34,
+    "rus": 33,
+    "vie": 24
+  },
+  "params": {
+    "MIN_CHARS": 200,
+    "MAX_CHARS": 1500,
+    "MIN_KEEP": 40,
+    "MIN_ALPHA": 0.5,
+    "neighbors": 1
+  }
+}

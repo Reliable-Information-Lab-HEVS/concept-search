@@ -1,0 +1,33 @@
+{
+  "topic": 29,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"dual-use technology\"\nKnown variants of the seed (already searched): \"Dual-Use\", \"Exportkontrolle\", \"double usage\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nalignment, tree, robustness, ai alignment, ai, superintelligent, instrumental, chances, going, clever\n\n6 example paragraphs from the cluster (31 paragraphs in total, from 6 documents):\n[1] (en) E.g. See Dan Hendrycks and Thomas Woodside's Pragmatic AI Safety, particularly this section. I'd still agree that more abstract work on \"what does it even mean for an AI to be aligned with human values?\" is less useful to other people, and we should try to have that research outrace the practical application of that research to motivation system design.\n[2] (en) Unless you are talking a one-time, single-use project within a business, there should be a process. Whether that process is managed and implemented by humans, AI, or a combination of the two, it needs to be designed by someone with a complex enough perspective to ask the right questions. Someone capable of asking the right questions and step back and say, 'What are we really trying to accomplish here? And is there a different way to look at it?'\n[3] (en) 31:20: \"The problem with open source is if something goes wrong you can't recall it. With a proprietary model if your bad actor starts using it in a bad way you can close the tap off . . . but once you open-source something there's no pulling it back. It's a one-way door, so you should be very sure when you do that.\"\n[4] (en) In Nexus, as you can likely tell from what I’ve written so far, the ideas seem more important than the words expressing them, which may say something about the underlying work. The book seems destined for TV, where the quality of its sentences won’t matter. I’m not unhappy to have read the book, but if you’ve not read Blindsight and like SF, start there. Still, I’ll read the next Naam novel after the Nexus trilogy. %d bloggers like this:\n[5] (en) On its web pages the Tbilisi CPHRL answers the question about whether there will be any weapons-related research with “No. The CPHRL will not be used to conduct any bio-weapons research.” But many would say that this is not a simple yes or no-question, because of what is called dual use: technology which is only meant for curing disease, might be turned into a weapon.\n[6] (en) Another important but tiresome task is earning Karma. You earn Karma when you vote for which industry or industries a blog belongs to. When you have 750 Karma, you are entitled to double usage of Artefacts in a 24 hour period. This can be big on highly valued blogs. But like I said, this a boring task. I try to vote about 10 times a day.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"dual-use technology\" itself or its known variants (\"Dual-Use\", \"Exportkontrolle\", \"double usage\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"AI Alignment and Dual-Use Concerns\",\n  \"description\": \"The cluster discusses concerns around AI alignment with human values, dual-use technology, and the risks of technology being misused.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"AI alignment with human values\",\n    \"dual-use technology risks\",\n    \"AI safety research\",\n    \"open-source technology risks\",\n    \"artefact double usage\",\n    \"bio-weapons research concerns\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 113,
+    "prompt_tokens": 997,
+    "total_tokens": 1110,
+    "prompt_tokens_details": {
+      "cached_tokens": 118
+    }
+  },
+  "parsed": {
+    "label": "AI Alignment and Dual-Use Concerns",
+    "description": "The cluster discusses concerns around AI alignment with human values, dual-use technology, and the risks of technology being misused.",
+    "is_noise": false,
+    "search_terms": [
+      "AI alignment with human values",
+      "AI safety research",
+      "open-source technology risks",
+      "bio-weapons research concerns"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "dual-use technology risks",
+      "artefact double usage"
+    ]
+  },
+  "seconds": 20.3
+}

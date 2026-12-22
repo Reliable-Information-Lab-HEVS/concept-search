@@ -1,0 +1,36 @@
+{
+  "run_id": "batch_n200",
+  "params": {
+    "query": "adversarial attack AI",
+    "n_docs": 200,
+    "languages": [],
+    "mode": "phrase",
+    "exclude_datasets": [
+      "stackv2-edu",
+      "starcoder",
+      "starcoder-extras"
+    ]
+  },
+  "started_utc": "2026-12-11T21:03:43.332310+00:00",
+  "status": "done",
+  "pages_done": [
+    0
+  ],
+  "failures": [],
+  "count": 3,
+  "count_languages": [],
+  "reachable_ranks": 3,
+  "page_size": 3,
+  "planned_pages": [
+    0
+  ],
+  "dropped_excluded_dataset": 0,
+  "finished_utc": "2026-12-11T21:03:57.360511+00:00",
+  "docs_saved": 3,
+  "sampled_ranks": [
+    1,
+    2,
+    3
+  ],
+  "output": "batch_n200.jsonl.gz"
+}

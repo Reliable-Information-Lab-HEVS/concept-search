@@ -1,0 +1,34 @@
+{
+  "topic": 27,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"Kudelski\"\nKnown variants of the seed (already searched): \"Kudelski Security\", \"Nagra\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nnexguard, watermarking, forensic, forensic watermarking, civolution, aws, nexguard forensic, watermark, pre release, content\n\n8 example paragraphs from the cluster (57 paragraphs in total, from 17 documents):\n[1] (en) The company, headquartered on the High Tech Campus in Eindhoven The Netherlands, was founded in 2008 as a spin out from Royal Philips Electronics and created an extensive portfolio of cutting edge digital watermarking and fingerprinting technologies based businesses which have been deployed world-wide in applications such as forensic watermarking for digital film and television content, television audience measurement, television broadcast monitoring, second screen synchronisation and TV-synced advertising. The company was backed from its foundation by Prime Ventures. +44 (0)20 7486 4900\n[2] (en) NexGuard’s Network ID solution inserts a unique invisible and robust forensic watermark in primary distribution feeds for linear TV, be it satellite or fiber. The watermark provides clear evidence of the distribution path to determine the source of illegally distributed signals (e.g. for live sports broadcasts). This allows the content owner to focus their anti-piracy efforts on the sources of significant piracy. The Network ID watermark also serves as proof of ownership to enable the take down of pirated streams (e.g. from social media).\n[3] (en) - In July 2015, US data science and advertising technology company 4C Insights acquired Civolution's Teletrax business, owning the world's largest television broadcast monitoring networks supporting applications for TV Analytics and TV-synchronized digital advertising.\n[4] (en) Is Forensic Watermarking supported with Chromecast and AirPlay? Yes. Both Chromecast and AirPlay are supported with the Brightcove web player and the Brightcove Native SDKs. With Chromecast, the watermark token is passed along to the cast receiver.\n[5] (en) en: Kudelski Group acquires NexGuard Labs from Civolution nl: Kudelski Group neemt NexGuard Labs over van Civolution\n[6] (en) • Technology can be seamlessly deployed in existing workflows with content owners and post-production houses thanks to partnerships with industry-leading transcoder vendors. NAGRA, a Kudelski Group company and the world's leading independent provider of content protection and multiscreen television solutions, announced today the launch of NexGuard ClipMark, the industry’s only forensic watermarking technology designed to detect the source of pre-release content leaks on very short video clips, down to thirty seconds. The launch marks a significant milestone for the movie and TV industry as it  …\n[7] (en) âWhen a leak is detected, the trail to find the perpetrator is immediately activated. It helps create information that can bring together a view of how and where hackers get content and the types of devices they use, âadds NAGRA.\n[8] (en) Information about NAGRA’s solution with AWS can be found in the blog, “Securing premium live content with NAGRA NexGuard forensic watermarking on AWS.” and its architecture is discussed further in the AWS This is My Architecture video.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"Kudelski\" itself or its known variants (\"Kudelski Security\", \"Nagra\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Forensic Watermarking in Media\",\n  \"description\": \"The cluster discusses forensic watermarking technology used in media content protection and distribution.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"forensic watermarking technology\",\n    \"NexGuard ClipMark\",\n    \"Civolution Teletrax\",\n    \"digital watermarking solutions\",\n    \"TV broadcast monitoring\",\n    \"NAGRA forensic watermarking\",\n    \"AWS content protection\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 111,
+    "prompt_tokens": 1055,
+    "total_tokens": 1166,
+    "prompt_tokens_details": {
+      "cached_tokens": 114
+    }
+  },
+  "parsed": {
+    "label": "Forensic Watermarking in Media",
+    "description": "The cluster discusses forensic watermarking technology used in media content protection and distribution.",
+    "is_noise": false,
+    "search_terms": [
+      "forensic watermarking technology",
+      "NexGuard ClipMark",
+      "Civolution Teletrax",
+      "digital watermarking solutions",
+      "TV broadcast monitoring",
+      "AWS content protection"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "NAGRA forensic watermarking"
+    ]
+  },
+  "seconds": 20.8
+}

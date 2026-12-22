@@ -1,0 +1,13 @@
+2026-12-11 23:01:09,407 INFO query='Nagra' mode=all languages=all excluded datasets=['stackv2-edu', 'starcoder', 'starcoder-extras']: 3868272 matching documents (exact count)
+2026-12-11 23:01:09,411 INFO reachable ranks 1..10000; page size 20; 10 main sample positions
+2026-12-11 23:01:10,906 INFO page 0 (ranks 1-20): 20 hits, 20 new -> 20/200 docs
+2026-12-11 23:01:13,450 INFO page 50 (ranks 1001-1020): 20 hits, 20 new -> 40/200 docs
+2026-12-11 23:01:15,794 INFO page 100 (ranks 2001-2020): 20 hits, 20 new -> 60/200 docs
+2026-12-11 23:01:18,772 INFO page 150 (ranks 3001-3020): 20 hits, 20 new -> 80/200 docs
+2026-12-11 23:01:21,438 INFO page 200 (ranks 4001-4020): 20 hits, 20 new -> 100/200 docs
+2026-12-11 23:01:24,050 INFO page 250 (ranks 5001-5020): 20 hits, 20 new -> 120/200 docs
+2026-12-11 23:01:26,775 INFO page 300 (ranks 6001-6020): 20 hits, 20 new -> 140/200 docs
+2026-12-11 23:01:29,326 INFO page 350 (ranks 7001-7020): 20 hits, 20 new -> 160/200 docs
+2026-12-11 23:01:32,198 INFO page 400 (ranks 8001-8020): 20 hits, 20 new -> 180/200 docs
+2026-12-11 23:01:34,776 INFO page 450 (ranks 9001-9020): 20 hits, 20 new -> 200/200 docs
+2026-12-11 23:01:35,801 INFO run batch_n200 done: 200 docs saved to data/raw/nagra/batch_n200.jsonl.gz

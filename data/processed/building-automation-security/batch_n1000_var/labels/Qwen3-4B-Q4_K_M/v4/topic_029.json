@@ -1,0 +1,33 @@
+{
+  "topic": 29,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"building automation security\"\nKnown variants of the seed (already searched): \"Gebäudeautomation Sicherheit\", \"KNX\", \"BACnet\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nnano, mango, ms tp, ms, tp, sub bus, sub, converter, info, yabe\n\n3 example paragraphs from the cluster (29 paragraphs in total, from 3 documents):\n[1] (en) I replied in the email and will post here as well: You’ll have to get the communication between your PC and the bacnet device going first. If its MSTP you’ll need a USB-485 converter. If its IP then just plug the device into your LAN. Use T3000 → tools → Bacnet tool to make sure you can see all the bacnet objects. Once you have that going you can try connecting to the T3 controller subnet. Just make sure the communication settings for the T3 controller match the device. You can use the network health dialog to check that the bytes are flowing.\n[2] (en) The T3-8o “Visible” BACnet Objects are OBJECT_ANALOG_VALUE:1 thru OBJECT_ANALOG_VALUE:17; 5. IP_ADR_1 6. IP_ADR_2 7. IP_ADR_3 8. IP_ADR_4 10. SUBMSK_2 11. SUBMSK_3 12. SUBMSK_4 Most of these OBJECT VARIABLES are not currently visible in YABA for the T3-XB (LB’s) which are currently installed and in trial…\n[3] (en) Mango connet with BACnet ms/tp device through PC RS-232 port I try to connet the BACnet MS/TP device through PC RS-232 port. The ms/tp controller conneted with rs-485 to rs-323 converter, then connect to PC rs-232 port.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"building automation security\" itself or its known variants (\"Gebäudeautomation Sicherheit\", \"KNX\", \"BACnet\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"BACnet Device Communication\",\n  \"description\": \"The paragraphs discuss technical aspects of connecting BACnet devices, including communication protocols, converters, and software tools for device configuration.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"BACnet MS/TP\",\n    \"RS-485 to RS-232 converter\",\n    \"T3000 Bacnet tool\",\n    \"SUBMSK\",\n    \"Mango BACnet\",\n    \"YABA T3-XB\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 124,
+    "prompt_tokens": 788,
+    "total_tokens": 912,
+    "prompt_tokens_details": {
+      "cached_tokens": 120
+    }
+  },
+  "parsed": {
+    "label": "BACnet Device Communication",
+    "description": "The paragraphs discuss technical aspects of connecting BACnet devices, including communication protocols, converters, and software tools for device configuration.",
+    "is_noise": false,
+    "search_terms": [
+      "RS-485 to RS-232 converter",
+      "SUBMSK",
+      "YABA T3-XB"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "BACnet MS/TP",
+      "T3000 Bacnet tool",
+      "Mango BACnet"
+    ]
+  },
+  "seconds": 28.0
+}

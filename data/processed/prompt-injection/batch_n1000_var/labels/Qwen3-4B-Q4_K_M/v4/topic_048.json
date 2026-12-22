@@ -1,0 +1,32 @@
+{
+  "topic": 48,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"prompt injection\"\nKnown variants of the seed (already searched): \"LLM jailbreak\", \"adversarial attack AI\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nauthorization, lambda function, lambda, generative application, amazon bedrock, end user, bedrock, identity, patient, data authorization\n\n3 example paragraphs from the cluster (15 paragraphs in total, from 3 documents):\n[1] (en) Intellectual Property Considerations: When utilizing generative AI models for commercial purposes, it’s crucial to carefully consider intellectual property aspects. Governance: Establishing a framework for data and model governance is crucial. This includes practices such as version control, monitoring, auditing, and defining a data usage policy, ensuring control over your data and models throughout their lifecycle. Legal considerations (existing and upcoming) extend to generative AI- training and usage. Your LLM strategy must comply with local and international laws.\n[2] (en) - Data store changes – Determine the designed or intended data access patterns, whether users accessed the data stores of your generative AI application, and whether they made changes to these data stores. You should also look for the addition or modification of agents to a generative AI application.\n[3] (en) \"username\": \"John Doe\", Note that the contents of the sessionAttributes key in the JSON input event are copied verbatim from the original call to InvokeAgent . The Lambda function now uses the JWT and end-user role identity information in the session attributes to authorize the user’s access to the requested data. Here, even if the user can perform a prompt injection and “convince” the LLM that he or she is a doctor and not a receptionist, the Lambda function has access to the true identity of the end user and filters the data accordingly. In this case, the user’s use of prompt injection or ja …\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"prompt injection\" itself or its known variants (\"LLM jailbreak\", \"adversarial attack AI\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"AI Governance and Data Security\",\n  \"description\": \"The cluster discusses governance, data security, and identity management in AI applications, focusing on authorization, data access, and user roles.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"data authorization\",\n    \"Lambda function\",\n    \"Amazon Bedrock\",\n    \"end user identity\",\n    \"generative application governance\",\n    \"data access patterns\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 102,
+    "prompt_tokens": 742,
+    "total_tokens": 844,
+    "prompt_tokens_details": {
+      "cached_tokens": 114
+    }
+  },
+  "parsed": {
+    "label": "AI Governance and Data Security",
+    "description": "The cluster discusses governance, data security, and identity management in AI applications, focusing on authorization, data access, and user roles.",
+    "is_noise": false,
+    "search_terms": [
+      "data authorization",
+      "Lambda function",
+      "Amazon Bedrock",
+      "end user identity",
+      "generative application governance",
+      "data access patterns"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": []
+  },
+  "seconds": 16.3
+}

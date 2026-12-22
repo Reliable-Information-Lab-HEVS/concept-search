@@ -1,0 +1,50 @@
+{
+  "input": [
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/skynex/batch_n1000.jsonl.gz",
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/oerlikon-skynex/batch_n200.jsonl.gz",
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/rheinmetall-air-defence/batch_n200.jsonl.gz"
+  ],
+  "query": "Skynex",
+  "variants": [
+    "Oerlikon Skynex",
+    "Rheinmetall Air Defence"
+  ],
+  "keyword_regex": "(?<!\\w)skynex(?:s|es)?(?!\\w)|(?<!\\w)oerlikon\\W+skynex(?:s|es)?(?!\\w)|(?<!\\w)rheinmetall\\W+air\\W+defence(?:s|es)?(?!\\w)",
+  "docs": 1272,
+  "docs_per_query": {
+    "Skynex": 1000,
+    "Oerlikon Skynex": 86,
+    "Rheinmetall Air Defence": 186
+  },
+  "docs_without_keyword_in_text": 25,
+  "paragraphs_split": 25518,
+  "paragraphs_junk": 244,
+  "paragraphs_selected": 5133,
+  "duplicates_dropped": 795,
+  "paragraphs_saved": 4338,
+  "role_counts": {
+    "keyword": 2352,
+    "neighbor": 1986
+  },
+  "median_chars": 353.0,
+  "max_chars": 1500,
+  "languages": {
+    "en": 2620,
+    "rus": 398,
+    "deu": 231,
+    "ukr": 226,
+    "spa": 80,
+    "jpn": 75,
+    "fra": 63,
+    "ita": 61,
+    "arb": 59,
+    "hun": 57
+  },
+  "params": {
+    "MIN_CHARS": 200,
+    "MAX_CHARS": 1500,
+    "MIN_KEEP": 40,
+    "MIN_ALPHA": 0.5,
+    "neighbors": 1
+  }
+}

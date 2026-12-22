@@ -1,0 +1,33 @@
+{
+  "topic": 10,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"satellite security\"\nKnown variants of the seed (already searched): \"Satellitensicherheit\", \"sécurité des satellites\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\ntrisept, tsel, mission, students, experimental, payloads, aboard, flight, missions, integration\n\n8 example paragraphs from the cluster (35 paragraphs in total, from 13 documents):\n[1] (en) “This experiment is providing a new batch of students the chance to interface and gain invaluable real-world experience with seasoned engineers in the space industry,” said Dr. David Long, an Engineering Professor with the BYU Center for Remote Sensing. “We are excited to work with TriSept and RocketStar to put our flight motion payload to the test and to work with flight-grade security software on its maiden voyage in space.”\n[2] (en) NASA's foray into virtual worlds of data showcases the agency's commitment to innovation and exploration. By utilizing technologies like VR and AR, NASA engineers have created immersive experiences that enable us to better understand and appreciate the wonders of space. Whether through virtual simulations of Martian landscapes or the use of VR to explore celestial data, these advancements have the potential to revolutionize space education and inspire the next generation of scientists and astronauts.Read More:\n[3] (en) BYU’s College of Engineering students will send up a sensor package dubbed Motron II, measuring motion, acceleration and vibration. The aim is to help mission operators with the design for small payload launches.\n[4] (en) The TriSept Secure Embedded Layer (TSEL) operating systemcapable of detecting, tracking and eliminating known and emerging vulnerabilities on conventional and small satellites, will undergo a series of environmental and operational tests during the thirteen-minute mission to the far reaches of space.\n[5] (en) “TriSept’s satellite security solution addresses open software vulnerabilities and outdated components, ensures basic security features are enabled, prevents unauthorized modifications and access, and proactively provides dynamic security system updates aboard the satellite,” said Steve Bjornaas, TriSept’s Director of Software Development. “The race is on to harden satellite infrastructure, and the industry appears more ready than ever to toughen its stance against rising cyber threats across space-based systems.”\n[6] (en) To address growing cyberthreats, TriSept is pairing its satellite security software, TriSept Security Enhanced Layer (TSEL), with SpiderOak’s OrbitSecure zero-trust software. TSEL “protects the satellites themselves,” while OrbitSecure “protects the data that goes from that satellite compute module to other compute modules or to the ground,” SpiderOak CEO Dave Pearah told SpaceNews. “Together we provide a complete end-to-end solution for space cybersecurity.\n[7] (en) TriSept Corporation has completed the integration of two experimental mission payloads running the company’s new TSEL satellite security operating software for a suborbital test flight aboard RocketStar’s launch vehicle that is set to liftoff from the Koehn Lake Bed in the Mojave Desert.\n[8] (en) Montgomery believes software-defined satellite security can be enhanced by implementing a RoT hardware component to verify software integrity and facilitate a trusted upload process for software updates. “The RoT hardware must be developed using high assurance evaluation standards and act as a security monitor to minimize the impact of software vulnerabilities. RoT is a critical component in implementing a system-wide zero trust architecture,” he says.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"satellite security\" itself or its known variants (\"Satellitensicherheit\", \"sécurité des satellites\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Satellite Security Solutions\",\n  \"description\": \"The cluster focuses on satellite security technologies, software solutions, and their implementation in space missions.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"TriSept Secure Embedded Layer\",\n    \"TSEL satellite security operating software\",\n    \"OrbitSecure zero-trust software\",\n    \"space cybersecurity solutions\",\n    \"satellite security software\",\n    \"RoT hardware component\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 105,
+    "prompt_tokens": 1065,
+    "total_tokens": 1170,
+    "prompt_tokens_details": {
+      "cached_tokens": 118
+    }
+  },
+  "parsed": {
+    "label": "Satellite Security Solutions",
+    "description": "The cluster focuses on satellite security technologies, software solutions, and their implementation in space missions.",
+    "is_noise": false,
+    "search_terms": [
+      "TriSept Secure Embedded Layer",
+      "OrbitSecure zero-trust software",
+      "space cybersecurity solutions",
+      "RoT hardware component"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "TSEL satellite security operating software",
+      "satellite security software"
+    ]
+  },
+  "seconds": 20.6
+}

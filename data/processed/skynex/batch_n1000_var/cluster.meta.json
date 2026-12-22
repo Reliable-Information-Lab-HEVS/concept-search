@@ -1,0 +1,59 @@
+{
+  "query": "Skynex",
+  "n_paragraphs": 4338,
+  "n_topics": 42,
+  "outlier_share": 0.295,
+  "outlier_share_keyword": 0.288,
+  "outlier_share_neighbor": 0.304,
+  "params": {
+    "umap": {
+      "n_neighbors": 15,
+      "n_components": 5,
+      "min_dist": 0.0,
+      "metric": "cosine",
+      "random_state": 42
+    },
+    "hdbscan": {
+      "min_cluster_size": 21,
+      "min_samples": null
+    },
+    "attempts": [
+      {
+        "method": "eom",
+        "min_cluster_size": 43,
+        "n_topics": 13,
+        "largest_share": 0.461
+      },
+      {
+        "method": "eom",
+        "min_cluster_size": 21,
+        "n_topics": 42,
+        "largest_share": 0.148
+      }
+    ],
+    "vectorizer": {
+      "ngram_range": [
+        1,
+        2
+      ],
+      "min_df": 2
+    },
+    "removed_keyword_words": [
+      "air",
+      "aires",
+      "airs",
+      "defence",
+      "defencees",
+      "defences",
+      "oerlikon",
+      "oerlikones",
+      "oerlikons",
+      "rheinmetall",
+      "rheinmetalles",
+      "rheinmetalls",
+      "skynex",
+      "skynexes",
+      "skynexs"
+    ]
+  }
+}

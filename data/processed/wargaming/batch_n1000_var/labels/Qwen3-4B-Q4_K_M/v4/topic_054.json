@@ -1,0 +1,32 @@
+{
+  "topic": 54,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"wargaming\"\nKnown variants of the seed (already searched): \"Kriegsspiel\", \"simulation militaire\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\neula, mod, world warships, warships, ip, world, , , , \n\n1 example paragraphs from the cluster (28 paragraphs in total, from 1 documents):\n[1] (kor) 2.08 고의 여부를 불문하고 지역, 주, 국가, 국제 차원의 법률, 규칙 또는 규정을 위반하는 행위. 2.09 타인의 특허권, 상표권, 영업 비밀, 저작권, 기타 소유권/재산권을 침해하는 사용자 콘텐츠를 게시, 전송하거나 전송을 용이하게 하는 행위. 2.10 귀하나 타인의 개인정보를 공개하는 사용자 콘텐츠를 워게이밍(Wargaming)의 커뮤니케이션 채널로 전송하는 행위.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"wargaming\" itself or its known variants (\"Kriegsspiel\", \"simulation militaire\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Wargaming Terms and Policies\",\n  \"description\": \"The cluster contains terms and policies related to the Wargaming platform, including user guidelines, content restrictions, and intellectual property issues.\",\n  \"is_noise\": false,\n  \"search_terms\": [\"world warships\", \"mod\", \"eula\", \"ip\", \"world\", \"warships\"],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 87,
+    "prompt_tokens": 595,
+    "total_tokens": 682,
+    "prompt_tokens_details": {
+      "cached_tokens": 113
+    }
+  },
+  "parsed": {
+    "label": "Wargaming Terms and Policies",
+    "description": "The cluster contains terms and policies related to the Wargaming platform, including user guidelines, content restrictions, and intellectual property issues.",
+    "is_noise": false,
+    "search_terms": [
+      "world warships",
+      "mod",
+      "eula",
+      "ip",
+      "world",
+      "warships"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": []
+  },
+  "seconds": 12.8
+}

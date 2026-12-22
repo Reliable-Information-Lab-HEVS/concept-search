@@ -1,0 +1,32 @@
+{
+  "topic": 52,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"prompt injection\"\nKnown variants of the seed (already searched): \"LLM jailbreak\", \"adversarial attack AI\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nllama, llama guard, guard, meta, safety model, stack, llama models, components including, standardised, components\n\n6 example paragraphs from the cluster (13 paragraphs in total, from 6 documents):\n[1] (en) Llama Stack will eventually form a series of standardized interfaces that define how toolchain components — for example, fine-tuning or synthetic data generation — or agentic applications should be built. Meta's hope is that by crowdsourcing these efforts such interfaces will become the industry standard.\n[2] (en) The Llama Guard model is interesting: it’s a fine-tune of Llama 2 7B designed to help spot “toxic” content in input or output from a model, effectively an openly released alternative to OpenAI’s moderation API endpoint.\n[3] (en) Llama stack: This is a proposed set of standardised interfaces for building tools and applications within the Llama ecosystem, aiming to improve interoperability and collaboration. Community building and ecosystem support\n[4] (en) No, not every kind of chatbot is a good fit for Llama Guard. It is intended to prevent prompt injection vulnerabilities and identify inappropriate content, such as violence, hate speech, and criminal planning. It acts as an input-output safeguard model tailored for human-AI discussions. However, when requested as a chat model, Llama Guard might produce offensive language because there isn't any safety fine-tuning for that use case.\n[5] (en) In line with responsible AI development, Meta is enhancing its offerings with new security and safety tools, such as the Llama Guard 3 multilingual safety model and Prompt Guard prompt injection filter. Additionally, Meta has issued a request for comments on the Llama Stack API, a standardised interface designed to simplify the integration of Llama models into third-party projects.\n[6] (en) Safety features: Includes Llama Guard for content moderation and Prompt Guard to prevent prompt injection attacks Use Cases of Meta Llama AI assistants and chatbots: Power conversational AI applications across messaging platforms and virtual assistants\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"prompt injection\" itself or its known variants (\"LLM jailbreak\", \"adversarial attack AI\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Llama Security Ecosystem\",\n  \"description\": \"The cluster discusses security measures and standardized interfaces related to the Llama AI models, including safety models and prompt injection prevention.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Llama Stack\",\n    \"Llama Guard\",\n    \"Prompt Guard\",\n    \"standardised interfaces\",\n    \"safety model\",\n    \"llama guard 3\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 102,
+    "prompt_tokens": 824,
+    "total_tokens": 926,
+    "prompt_tokens_details": {
+      "cached_tokens": 114
+    }
+  },
+  "parsed": {
+    "label": "Llama Security Ecosystem",
+    "description": "The cluster discusses security measures and standardized interfaces related to the Llama AI models, including safety models and prompt injection prevention.",
+    "is_noise": false,
+    "search_terms": [
+      "Llama Stack",
+      "Llama Guard",
+      "Prompt Guard",
+      "standardised interfaces",
+      "safety model",
+      "llama guard 3"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": []
+  },
+  "seconds": 16.9
+}

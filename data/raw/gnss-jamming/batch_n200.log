@@ -1,0 +1,13 @@
+2026-12-11 21:59:46,168 INFO query='GNSS jamming' mode=phrase languages=all excluded datasets=['stackv2-edu', 'starcoder', 'starcoder-extras']: 2658 matching documents (exact count)
+2026-12-11 21:59:46,173 INFO reachable ranks 1..2658; page size 20; 10 main sample positions
+2026-12-11 21:59:47,776 INFO page 0 (ranks 1-20): 20 hits, 20 new -> 20/200 docs
+2026-12-11 21:59:50,252 INFO page 13 (ranks 261-280): 20 hits, 20 new -> 40/200 docs
+2026-12-11 21:59:52,900 INFO page 26 (ranks 521-540): 20 hits, 20 new -> 60/200 docs
+2026-12-11 21:59:55,444 INFO page 39 (ranks 781-800): 20 hits, 20 new -> 80/200 docs
+2026-12-11 21:59:57,970 INFO page 53 (ranks 1061-1080): 20 hits, 20 new -> 100/200 docs
+2026-12-11 22:00:00,479 INFO page 66 (ranks 1321-1340): 20 hits, 20 new -> 120/200 docs
+2026-12-11 22:00:02,841 INFO page 79 (ranks 1581-1600): 20 hits, 20 new -> 140/200 docs
+2026-12-11 22:00:05,210 INFO page 93 (ranks 1861-1880): 20 hits, 20 new -> 160/200 docs
+2026-12-11 22:00:07,802 INFO page 106 (ranks 2121-2140): 20 hits, 20 new -> 180/200 docs
+2026-12-11 22:00:10,578 INFO page 119 (ranks 2381-2400): 20 hits, 20 new -> 200/200 docs
+2026-12-11 22:00:11,598 INFO run batch_n200 done: 200 docs saved to data/raw/gnss-jamming/batch_n200.jsonl.gz

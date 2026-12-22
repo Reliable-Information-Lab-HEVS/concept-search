@@ -1,0 +1,33 @@
+{
+  "topic": 37,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"quantum computing threat\"\nKnown variants of the seed (already searched): \"Quantencomputer\", \"Q-Day\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nartikel, weitere, kannst, ratsel, beitrage, diesem thema, methode, dokument, zwecke, wasser\n\n8 example paragraphs from the cluster (19 paragraphs in total, from 14 documents):\n[1] (en) All rights reserved. You can register yourself on the website to receive press releases directly via e-mail to your own e-mail account. Mein Wunsch für diesen Bereich Wir freuen uns über Ihre Vorschläge zur Verbesserung unseres Services.\n[2] (deu) © Fernando Calvo* für Terra Mystica Foto: CC BY 2.0 IBM Research * Die Beiträge unterliegen dem Urheberrechtsschutz und das Kopieren ist laut unseren Urheberrechtsbestimmungen nur für nichtkommerzielle Zwecke und dem deutlichen Hinweis auf den Autor und Direktlink zu http://terra-mystica.jimdofree.com gestattet.\n[3] (deu) Bitte beachte unsere Community-Richtlinien Wir freuen uns über kontroverse Diskussionen, die gerne auch mal hitzig geführt werden dürfen. Beleidigende, grob anstößige, rassistische und strafrechtlich relevante Äußerungen und Beiträge tolerieren wir nicht. Bitte achte darauf, dass du keine Texte veröffentlichst, für die du keine ausdrückliche Erlaubnis des Urhebers hast. Ebenfalls nicht erlaubt ist der Missbrauch der Webangebote unter t3n.de als Werbeplattform. Die Nennung von Produktnamen, Herstellern, Dienstleistern und Websites ist nur dann zulässig, wenn damit nicht vorrangig der Zweck der  …\n[4] (deu) Sollten Sie Fragen zu Themen wie E-Mail-Verschlüsselung, Hardware-Beschaffung oder Unternehmenstools für die Logistik haben, können Sie dagegen schon jetzt auf das Fachwissen unserer Experten aus dem IT-SERVICE.NETWORK setzen. Unsere Fachleute informieren Sie gern über kaufmännische Software, ERP-Systeme, neue Hard- und Software sowie viele weitere wichtige Themen der Unternehmens-IT. Nehmen Sie einfach unverbindlich Kontakt auf.\n[5] (deu) Weitere Artikel auf wissenschaft.de Tanzendes Gold Die Entdeckung der Langsamkeit Auf der Suche nach Lebensspuren Klimavorhersagen mit dem Quantencomputer? Eine Gesundheit für alle Wärme aus der Tiefe\n[6] (deu) Lexikon Nordelbische evangelisch-lutherische Kirche 1977 aus den bisher selbständigen Landeskirchen Schleswig-Holstein, Hamburg, Lübeck, Eutin (u. dem Kirchenkreis Harburg von Hannover) vereinigte Kirche.\n[7] (deu) Wusstest du, dass sich viele Vulkane unter Wasser befinden? Bricht solch ein Vulkan aus, kann eine neue Insel entstehen. Mehr Artikel zu diesem Thema Weitere Artikel aus der Wissensbibliothek Weitere Lexikon Artikel\n[8] (deu) Schwarz auf Weiß Dieser Beitrag ist zuerst in unserer Magazinreihe „IT & Karriere“ erschienen. Einen Überblick mit freien Download-Links zu sämtlichen Einzelheften bekommen Sie online im Pressezentrum des MittelstandsWiki.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"quantum computing threat\" itself or its known variants (\"Quantencomputer\", \"Q-Day\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Quantum Computing and Related Topics\",\n  \"description\": \"The cluster contains articles and documents discussing quantum computing, related topics, and various IT and business topics.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Quantencomputer\",\n    \"wasser\",\n    \"zwecke\",\n    \"beiträge\",\n    \"dokument\",\n    \"thema\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 96,
+    "prompt_tokens": 1150,
+    "total_tokens": 1246,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "parsed": {
+    "label": "Quantum Computing and Related Topics",
+    "description": "The cluster contains articles and documents discussing quantum computing, related topics, and various IT and business topics.",
+    "is_noise": false,
+    "search_terms": [
+      "wasser",
+      "zwecke",
+      "beiträge",
+      "dokument",
+      "thema"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "Quantencomputer"
+    ]
+  },
+  "seconds": 22.6
+}

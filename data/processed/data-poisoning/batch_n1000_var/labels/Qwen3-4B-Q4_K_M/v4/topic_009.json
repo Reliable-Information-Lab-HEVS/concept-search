@@ -1,0 +1,33 @@
+{
+  "topic": 9,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"data poisoning\"\nKnown variants of the seed (already searched): \"training data poisoning\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nnightshade, tool, artists, image, pixels, images, chicago, university chicago, art, ai companies\n\n8 example paragraphs from the cluster (67 paragraphs in total, from 25 documents):\n[1] (en) The Mission Against Unauthorized Use Artist Empowerment Nightshade’s primary mission is to empower artists by providing them with a means to protect their work from being misused by AI companies. Through concealed alterations, artists can safeguard their creations and maintain control over their artistry.\n[2] (en) Poisoning this data involves subtly tweaking parts of it such that the AI gets confused. Pixel values in images could be altered ever so slightly. Imperceptible to the human eye, but enough to mislead the AI.\n[3] (en) To counter unauthorized scraping, researchers have developed ‘Nightshade,’ a tool that delicately alters pixels to disrupt computer vision without altering the image’s human perception. The consequences of ‘poisoned’ data manifest in unexpected ways. For instance, a request for a Monet-style image might yield a Picasso-style result. This disruption extends to broader categories, affecting keywords related to the ‘poisoned’ images.\n[4] (en) Adding another layer to the defense, Zhao's team has also developed the Glaze tool, a companion tool that allows artists to mask their unique styles, safeguarding them against AI infringement. Glaze AI art protection and Nightshade operate similarly by subtly altering image pixels, making these changes imperceptible to the human eye. Still, these tweaks are significant enough to bamboozle machine-learning models into misinterpreting the artwork.\n[5] (en) On January 18, it was released: Nightshade has received 250,000 downloads in the first five days of its release. Some see data poisoning as a human rebellion against the technology threatening their livelihood. Others poison their content to protect their brand against the risk of poor-quality reproductions floating around. But for small and independent creators, data poisoning is a practical method to protect their work and professional identity from being repurposed for free.\n[6] (en) A new programme called Nightshade could assist artists in preventing generative AI models from using their work without their consent. These models, which have attracted widespread notice this year, are based on enormous libraries of previously created works of art and have astounding possibilities for producing visual representations. When data is given into an image generator, Nightshade deploys optimised, prompt-specific data poisoning techniques to taint the information needed to train AI models.\n[7] (en) Get involved with our crowdsourced digital platform to deliver impact at scale Stay up to date: - Nightshade is a “data poisoning tool” developed at the University of Chicago to confuse AI programs that generate images.\n[8] (en) AI training data poisoning is a form of cybersecurity threat that targets the integrity of machine learning models by deliberately inserting misleading or harmful data into the training set. This tactic can compromise the model’s accuracy, leading to incorrect or manipulated outputs. Nightshade, a tool developed by Ben Zhao’s team at the University of Chicago, is a prime example of why training data poisoning attacks threaten the reliability of trusted LLMs (Large Language Models). Nightshade allows artists to subtly alter the pixels in their images, rendering them as “poisoned” data for AI mo …\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"data poisoning\" itself or its known variants (\"training data poisoning\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Artists' Data Protection Tools\",\n  \"description\": \"The cluster discusses tools and methods used by artists to protect their work from AI companies and generative AI models through data poisoning techniques.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Nightshade tool\",\n    \"artistic data protection\",\n    \"AI art defense mechanisms\",\n    \"University of Chicago data poisoning\",\n    \"image pixel manipulation\",\n    \"artists' AI copyright defense\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 110,
+    "prompt_tokens": 1072,
+    "total_tokens": 1182,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "parsed": {
+    "label": "Artists' Data Protection Tools",
+    "description": "The cluster discusses tools and methods used by artists to protect their work from AI companies and generative AI models through data poisoning techniques.",
+    "is_noise": false,
+    "search_terms": [
+      "Nightshade tool",
+      "artistic data protection",
+      "AI art defense mechanisms",
+      "image pixel manipulation",
+      "artists' AI copyright defense"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "University of Chicago data poisoning"
+    ]
+  },
+  "seconds": 22.5
+}

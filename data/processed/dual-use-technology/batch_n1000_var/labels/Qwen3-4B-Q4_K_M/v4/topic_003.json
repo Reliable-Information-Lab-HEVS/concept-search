@@ -1,0 +1,35 @@
+{
+  "topic": 3,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"dual-use technology\"\nKnown variants of the seed (already searched): \"Dual-Use\", \"Exportkontrolle\", \"double usage\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nindia, indian, delhi, new delhi, obama, membership, nuclear, nsg, nuclear deal, regimes\n\n8 example paragraphs from the cluster (207 paragraphs in total, from 75 documents):\n[1] (en) Indian Foreign Secretary Ranjan Mathai on Wednesday spelled out his government's case for admission into four elite international export control regimes, the Times of India reported (see GSN, March 27).\n[2] (en) “We will be able to make a significant announcement about the modernisation of export controls systems between the US and India,” secretary of commerce Gary Locke told HT . He refused to share details, saying: “I am not going to take away from the announcement ... everyone will be pleased by the announcement to be made next week.”\n[3] (en) \"India has never been a source of proliferation of sensitive technologies and we are determined to further strengthen our export control systems to keep them on par with the highest international standards.\" Singh said in remarks at this week's Nuclear Security Summit in Seoul (see related GSN story, today).\n[4] (en) Home > News > India's proposals on nuclear deal to be conveyed this week February 18th, 2007 India's proposals on nuclear deal to be conveyed this week Concerned over certain elements in the newly-enacted United States law on civil nuclear cooperation with it, India will present its proposals to be incorporated in the bilateral agreement that is under negotiation to operationalise the deal.\n[5] (en) There are three components to the export control negotiations. The Entities List: Has Indian defence and Department of Atomic Energy organisations, including nuclear power plants and fuel reprocessing and enrichment facilities on it. They can't be sold any dual-use item by US firms.\n[6] (en) \"On his upcoming trip, I think that the best India can hope for is a consolidation of the relationship established under President Bush.\" An increasingly confident India wants recognition of its global weight. It wants a permanent seat on the UN Security Council and for the United States to allow exports of dual-use technology, banned after India's nuclear tests in 1998.\n[7] (en) Obama’s assurance comes in the backdrop of bickering between the two countries over dual use technology which has been denied to India for decades, particularly after it was put on the so-called entities list.\n[8] (en) US in getting India a NSG waiver that allowed the supply of nuclear plants and fuel as well as dual-use technology. The import of nuclear fuel will enable India to \"dedicate more of its scarce uranium resources to producing material for weapons\", they claimed.India will get access to advanced nuclear technologies from NSG members that \"could be used by it to expand and upgrade its nuclear weapons programme\", they added.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"dual-use technology\" itself or its known variants (\"Dual-Use\", \"Exportkontrolle\", \"double usage\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Dual-Use Technology and Export Controls\",\n  \"description\": \"The cluster focuses on export control regimes, nuclear deals, and dual-use technology discussions involving India and the US.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"nuclear deal\",\n    \"export control regimes\",\n    \"NSG waiver\",\n    \"India-US nuclear cooperation\",\n    \"entities list\",\n    \"nuclear security summit\",\n    \"dual-use technology restrictions\",\n    \"India nuclear tests 1998\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 121,
+    "prompt_tokens": 988,
+    "total_tokens": 1109,
+    "prompt_tokens_details": {
+      "cached_tokens": 118
+    }
+  },
+  "parsed": {
+    "label": "Dual-Use Technology and Export Controls",
+    "description": "The cluster focuses on export control regimes, nuclear deals, and dual-use technology discussions involving India and the US.",
+    "is_noise": false,
+    "search_terms": [
+      "nuclear deal",
+      "export control regimes",
+      "NSG waiver",
+      "India-US nuclear cooperation",
+      "entities list",
+      "nuclear security summit",
+      "India nuclear tests 1998"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "dual-use technology restrictions"
+    ]
+  },
+  "seconds": 22.6
+}

@@ -1,0 +1,32 @@
+{
+  "topic": 0,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"RUAG\"\nKnown variants of the seed (already searched): \"RUAG MRO\", \"RUAG International\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nbundesrat, schweizer, vbs, schweiz, entflechtung, sei, vom, habe, daten, armee\n\n8 example paragraphs from the cluster (955 paragraphs in total, from 191 documents):\n[1] (deu) Transparenz ist gefordert Um mit gutem Beispiel voranzugehen, legt die GSoA den Medien ihr eigenes Budget offen. Momentan rechnet die GSoA mit einem Kampagnen-Budget von rund 198'000 Franken. Darin eingerechnet sind Lohnkosten, Drucksachen etc. Die GSoA finanziert ihr Budget ausschliesslich mit Privatspenden.\n[2] (deu) Angesichts des schlechten Rechnungsergebnisses und der potentiell erheblich negativen Auswirkungen der Corona-Pandemie entspricht der Bundesrat dem Antrag, auf die Ausschüttung einer Dividende zu verzichten.\n[3] (deu) Das RCT stellte zwei Uplink-Verbindungen für Befehle zur Verfügung, eine primäre und eine sekundäre als Backup. Im Gegensatz zu den stationären Kontrollzentren beispielsweise amerikanischer Predator-Drohnen befanden sich die Ranger-Kontrolleinheiten auf LKWs und waren somit mobil.\n[4] (deu) Wenn die jetzt bekannten Sicherheitsmängel behoben seien, sollen \"externe Spezialisten die IT weiterhin regelmässig mit simulierten Angriffen und Audits überprüfen\", so der CEO. Ausserdem prüfe das Unternehmen, ob der CISO künftig Mitglied der Geschäftsleitung sein soll.\n[5] (deu) Armee im Vordergrund Trotz erschwerter Rahmenbedingungen habe das Unternehmen den Leistungsauftrag des Bundes vollumfänglich erfüllt, hiess es weiter. Bei Ruag Schweiz stehen die Leistungen für die Armee im Vordergrund. Der Bundesrat nahm an seiner Sitzung vom vergangenen Freitag vom Bericht Kenntnis. Die strategischen Ziele seien grösstenteils erreicht, attestierte er dem Unternehmen.\n[6] (deu) «Es ist erwiesen, dass lesbische Frauen aufgrund ihrer Diskriminierung suchtgefährdeter sind als heterosexuelle Frauen. Und es ist Fakt, dass die RUAG Kriegsmaterial in Länder exportiert, die die Rechte von Frauen und Queers mit Füssen treten», so das E-Mail, das an die LOS-Mitglieder verschickt wurde. 2016 etwa wollte die RUAG den Minenwerfer vom Typ Cobra via Finnland nach Katar liefern, wie u. a. Watson berichtete. In dem arabischen Land wurde erst kürzlich in einer regierungsnahen Zeitung vor der «Bewerbung» von Homosexualität über soziale Medien gewarnt (MANNSCHAFT berichtete).\n[7] (deu) \"Im Zuge des Datentransfers bei der Entflechtung wurden sämtliche Daten von RUAG MRO einem intensiven, mehrstufigen Prüfverfahren unterzogen, nach den geltenden Vorgaben analysiert, die Data Ownership verifiziert und entsprechend klassifiziert.\" Unsere Fragen wie dies getan wurde, beantwortete Ruag bis anhin nicht.\n[8] (deu) Singapur, Australien oder Paris Dazu gehören Kosten für internationale Flugshows in Singapur, Australien oder Paris. Aber auch Sponsoring von Veranstaltungen wie «Air 14» oder Organisationen wie das Militärflugzeugmuseum in Payerne. Die Ruag begründete dies mit der Möglichkeit der Kunden- und Lieferantenpflege.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"RUAG\" itself or its known variants (\"RUAG MRO\", \"RUAG International\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"RUAG Corporate Activities\",\n  \"description\": \"The cluster contains documents discussing RUAG's corporate activities, including budgeting, security, military contracts, and international operations.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"schweizer armee contracts\",\n    \"bundesrat approval\",\n    \"data transfer procedures\",\n    \"military logistics\",\n    \"international flight shows\",\n    \"security audits\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 104,
+    "prompt_tokens": 1252,
+    "total_tokens": 1356,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "parsed": {
+    "label": "RUAG Corporate Activities",
+    "description": "The cluster contains documents discussing RUAG's corporate activities, including budgeting, security, military contracts, and international operations.",
+    "is_noise": false,
+    "search_terms": [
+      "schweizer armee contracts",
+      "bundesrat approval",
+      "data transfer procedures",
+      "military logistics",
+      "international flight shows",
+      "security audits"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": []
+  },
+  "seconds": 24.3
+}

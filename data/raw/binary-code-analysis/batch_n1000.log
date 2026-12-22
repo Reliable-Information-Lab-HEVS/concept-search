@@ -1,0 +1,13 @@
+2026-12-11 22:26:43,258 INFO query='binary code analysis' mode=phrase languages=all excluded datasets=['stackv2-edu', 'starcoder', 'starcoder-extras']: 3933 matching documents (exact count)
+2026-12-11 22:26:43,262 INFO reachable ranks 1..3933; page size 100; 10 main sample positions
+2026-12-11 22:26:45,929 INFO page 0 (ranks 1-100): 100 hits, 100 new -> 100/1000 docs
+2026-12-11 22:26:49,556 INFO page 4 (ranks 401-500): 100 hits, 100 new -> 200/1000 docs
+2026-12-11 22:26:53,044 INFO page 8 (ranks 801-900): 100 hits, 100 new -> 300/1000 docs
+2026-12-11 22:26:56,660 INFO page 12 (ranks 1201-1300): 100 hits, 100 new -> 400/1000 docs
+2026-12-11 22:27:00,098 INFO page 16 (ranks 1601-1700): 100 hits, 100 new -> 500/1000 docs
+2026-12-11 22:27:03,216 INFO page 20 (ranks 2001-2100): 100 hits, 100 new -> 600/1000 docs
+2026-12-11 22:27:06,600 INFO page 24 (ranks 2401-2500): 100 hits, 100 new -> 700/1000 docs
+2026-12-11 22:27:10,173 INFO page 28 (ranks 2801-2900): 100 hits, 100 new -> 800/1000 docs
+2026-12-11 22:27:14,267 INFO page 32 (ranks 3201-3300): 100 hits, 100 new -> 900/1000 docs
+2026-12-11 22:27:19,282 INFO page 36 (ranks 3601-3700): 100 hits, 100 new -> 1000/1000 docs
+2026-12-11 22:27:20,315 INFO run batch_n1000 done: 1000 docs saved to data/raw/binary-code-analysis/batch_n1000.jsonl.gz

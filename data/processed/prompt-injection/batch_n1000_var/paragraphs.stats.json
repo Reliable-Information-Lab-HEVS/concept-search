@@ -1,0 +1,50 @@
+{
+  "input": [
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/prompt-injection/batch_n1000.jsonl.gz",
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/llm-jailbreak/batch_n200.jsonl.gz",
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/adversarial-attack-ai/batch_n200.jsonl.gz"
+  ],
+  "query": "prompt injection",
+  "variants": [
+    "LLM jailbreak",
+    "adversarial attack AI"
+  ],
+  "keyword_regex": "(?<!\\w)prompt\\W+injection(?:s|es)?(?!\\w)|(?<!\\w)llm\\W+jailbreak(?:s|es)?(?!\\w)|(?<!\\w)adversarial\\W+attack\\W+ai(?:s|es)?(?!\\w)",
+  "docs": 1094,
+  "docs_per_query": {
+    "prompt injection": 1000,
+    "LLM jailbreak": 91,
+    "adversarial attack AI": 3
+  },
+  "docs_without_keyword_in_text": 2,
+  "paragraphs_split": 15094,
+  "paragraphs_junk": 51,
+  "paragraphs_selected": 5604,
+  "duplicates_dropped": 1129,
+  "paragraphs_saved": 4475,
+  "role_counts": {
+    "keyword": 2359,
+    "neighbor": 2116
+  },
+  "median_chars": 336,
+  "max_chars": 1499,
+  "languages": {
+    "en": 4281,
+    "deu": 48,
+    "tur": 42,
+    "spa": 20,
+    "rus": 12,
+    "eng": 11,
+    "pol": 9,
+    "ita": 9,
+    "fra": 8,
+    "cmn": 5
+  },
+  "params": {
+    "MIN_CHARS": 200,
+    "MAX_CHARS": 1500,
+    "MIN_KEEP": 40,
+    "MIN_ALPHA": 0.5,
+    "neighbors": 1
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "topic": 14,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"European Sky Shield Initiative\"\nKnown variants of the seed (already searched): \"ESSI\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\ngem, nspa, comlog, gem missiles, patriot, mbda, production, patriot gem, joint venture, venture\n\n8 example paragraphs from the cluster (79 paragraphs in total, from 34 documents):\n[1] (en) PAC-2 GEM-T: Upgraded missiles maintaining efficacy Developed in the 1990s, the PAC-2 GEM-T missiles represent a substantial upgrade over their predecessors, significantly boosting their capability to counter ballistic missiles while preserving the classic fragmentation warhead design.\n[2] (deu) Nach Aussage von Thomas Gottschild, Geschäftsführer MBDA Deutschland, ermöglicht das Auftragsvolumen seinem Unternehmen den Aufbau einer Produktionslinie für Patriot-Flugkörper in Deutschland sowie die Fertigung wichtiger Subkomponenten. Die Kooperation COMLOG für Patriot-Flugkörper sei derzeit die einzige ihrer Art außerhalb der USA.\n[3] (en) Boost in Production and Economies of Scale The NATO Support and Acquisition Agency (NSPA), who placed the order on behalf of the four European nations, asserts that this order is projected to ramp up the production of GEM-T (guidance enhanced missile) interceptors in Europe. This will, in turn, lead to economies of scale, which will lower costs in the long run. The GEM-T interceptors are slated for production in Schrobenhausen, Bavaria.\n[4] (en) Stacy A. Cummings, General Manager NSPA: “This contract demonstrates that NSPA, as a primary enabler of the Alliance, can successfully deliver effective and cost-efficient multinational solutions to nations, while reinforcing European industrial capacities. Through close Euro-Atlantic cooperation between allies and industry, NSPA has enabled the consolidation of requirements through the award of this complex contract. Customer nations have achieved economies of scale, reduced their logistics footprint, and are obtaining capable solutions and support under a proven turnkey legal framework.”\n[5] (deu) MBDA Deutschland hat unter anderem mit den Flugkörpern GEM-T für Patriot und RAM Block 2B zum Ergebnis beigetragen. Erwähnenswert seien die Kooperationen mit Raytheon und IAI, die zu einer Beitragsfähigkeit von MBDA mit Blick auf European Sky Shield Initiative (ESSI) führe, so ein Sprecher von MBDA Deutschland. Für die Zukunft sei MBDA gut aufgestellt mit einem Auftragsbestand 22,3 Milliarden Euro. Redaktion / gwh\n[6] (deu) Die NATO Support and Procurement Agency (NSPA) hat COMLOG, ein Joint Venture von Raytheon, einem Unternehmen von RTX (NYSE: RTX), und MBDA, mit ihrem ersten Vertrag im Rahmen der European Sky Shield Initiative (ESSI) beauftragt. Der Vertrag der NSPA hat einen Gesamtwert von 5,1 Mrd. Euro und umfasst mehrere Nutzerstaaten, darunter Deutschland, die Niederlande, Rumänien und Spanien.\n[7] (en) The NATO Support and Procurement Agency (NSPA) has forged a pivotal agreement with COMLOG, a joint venture between Raytheon (an RTX business) and MBDA, marking a significant milestone under the European Sky Shield Initiative (ESSI). The contract, valued up to $5.6 billion, is dedicated to aiding a coalition of nations, including Germany, the Netherlands, Romania, and Spain. It aims to supply a collective quantity of up to 1,000 Patriot® GEM-T missiles, contingent on the exercise of all options.\n[8] (en) Awarded under the European Sky Shield Initiative, the contract includes the testing of updated components and the delivery of test equipment and spares to support sustainment efforts for the system, RTX said.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"European Sky Shield Initiative\" itself or its known variants (\"ESSI\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"European Missile Defense Cooperation\",\n  \"description\": \"The cluster discusses multinational cooperation in missile defense systems, including production, joint ventures, and procurement under the European Sky Shield Initiative.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"PAC-2 GEM-T missiles\",\n    \"COMLOG joint venture\",\n    \"MBDA Deutschland\",\n    \"Patriot GEM-T interceptors\",\n    \"NATO Support and Procurement Agency\",\n    \"European Sky Shield Initiative (ESSI) partners\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 122,
+    "prompt_tokens": 1191,
+    "total_tokens": 1313,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "parsed": {
+    "label": "European Missile Defense Cooperation",
+    "description": "The cluster discusses multinational cooperation in missile defense systems, including production, joint ventures, and procurement under the European Sky Shield Initiative.",
+    "is_noise": false,
+    "search_terms": [
+      "PAC-2 GEM-T missiles",
+      "COMLOG joint venture",
+      "MBDA Deutschland",
+      "Patriot GEM-T interceptors",
+      "NATO Support and Procurement Agency"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "European Sky Shield Initiative (ESSI) partners"
+    ]
+  },
+  "seconds": 24.9
+}

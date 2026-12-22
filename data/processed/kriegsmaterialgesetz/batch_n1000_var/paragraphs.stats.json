@@ -1,0 +1,48 @@
+{
+  "input": [
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/kriegsmaterialgesetz/batch_n1000.jsonl.gz",
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/war-material-act/batch_n200.jsonl.gz",
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/arms-exports-switzerland/batch_n200.jsonl.gz"
+  ],
+  "query": "Kriegsmaterialgesetz",
+  "variants": [
+    "war material act",
+    "arms exports Switzerland"
+  ],
+  "keyword_regex": "(?<!\\w)kriegsmaterialgesetz(?:s|es)?(?!\\w)|(?<!\\w)war\\W+material\\W+act(?:s|es)?(?!\\w)|(?<!\\w)arms\\W+exports\\W+switzerland(?:s|es)?(?!\\w)",
+  "docs": 973,
+  "docs_per_query": {
+    "Kriegsmaterialgesetz": 758,
+    "war material act": 189,
+    "arms exports Switzerland": 26
+  },
+  "docs_without_keyword_in_text": 4,
+  "paragraphs_split": 21004,
+  "paragraphs_junk": 67,
+  "paragraphs_selected": 3310,
+  "duplicates_dropped": 360,
+  "paragraphs_saved": 2950,
+  "role_counts": {
+    "neighbor": 1738,
+    "keyword": 1212
+  },
+  "median_chars": 419.0,
+  "max_chars": 1500,
+  "languages": {
+    "deu": 2437,
+    "en": 459,
+    "rus": 32,
+    "ces": 6,
+    "cmn": 5,
+    "nld": 4,
+    "en,de": 4,
+    "ukr": 3
+  },
+  "params": {
+    "MIN_CHARS": 200,
+    "MAX_CHARS": 1500,
+    "MIN_KEEP": 40,
+    "MIN_ALPHA": 0.5,
+    "neighbors": 1
+  }
+}

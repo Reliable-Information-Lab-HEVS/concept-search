@@ -1,0 +1,33 @@
+{
+  "topic": 4,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"SCADA security\"\nKnown variants of the seed (already searched): \"industrial control system\", \"ICS security\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nrisk, assessment, ot, risk assessment, organizations, cybersecurity, level risk, threats, environment, assets\n\n8 example paragraphs from the cluster (204 paragraphs in total, from 135 documents):\n[1] (en) ICS Risk Assessment, where the authors describe standard ICS risk assessment frameworks; how to define business objectives, threat targets, impacts and risk scores; and identifying assets, network topology, and vulnerabilities without impacting production systems.\n[2] (en) - Exercises: Opportunities for organizations to test systems and train staff to ensure incident response plans mitigate risk properly. - Cybersecurity event: An observable occurrence in a system or network. Networks don’t always have adverse consequences.\n[3] (en) - Example Calculations - Tolerable Risk - Modification-Small Site - Modification-Medium Site - Modification-Large Site - Modification-Remote Site - Seven Steps to be carried out - Secondary Risk Assessment\n[4] (en) The 80-page 2011 Annual Report includes detailed analysis of the 220 incidents recorded in the RISI database from 2001 through the end of 2011. The analysis identifies where and when the incidents occurred while also identifying the types of incidents and the threat agents that executed them including the methods and techniques used to gain entry. The financial and operational impact on the victims is also analyzed.\n[5] (en) Three steps for performing an ICS security audit Cyber Security Lock Companies looking to protect an industrial control system (ICS) should audit their assets, network, and data flows to better determine how safe a system is, and what more needs to be done. The threat landscape for industrial automation and Industrial Internet of Things (IIoT) systems is evolving as connectivity between disparate devices and networks grows. It is crucial that organizations plan and execute effective defense-in-depth (DID) strategies and invest in the continued evaluation and adjustment of their security measur …\n[6] (en) Skip to content ↓ | Skip to navigation ↓ As the year approaches the end, it is a time to reflect on 2016 and industrial control systems (ICS) security. Why ICS security? Because securing ICS should be everyone’s concern. Consider the impact on this critical infrastructure and what it means to you.\n[7] (en) Safe & Successful Industrial Automation & Optimization Industrial control systems are critical to the operation of many industrial processes and infrastructures. They enable greater levels of automation and optimization, leading to improved efficiency and reduced costs. While effective in most cases, ICS are also vulnerable to cyber attacks, and organizations must implement strong security measures to protect these systems from threats. By implementing a defense-in-depth approach, designing ICS with security in mind, and training employees on best practices for ICS security, organizations can  …\n[8] (en) Similarly, implementing reference models like the Purdue Model can help organizations limit the scope of what an adversary can do or access within their converged enterprise. A strong network architecture, similar to that of the Purdue Model, improves overall ICS cybersecurity and provides a foundation for additional security measures to be incorporated overtime. By partnering with a CPS security provider, like Claroty, organizations can successfully implement concepts such as the Purdue Model to ensure the success of their industrial control systems cybersecurity strategy.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"SCADA security\" itself or its known variants (\"industrial control system\", \"ICS security\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Industrial Control System Security\",\n  \"description\": \"The cluster focuses on security measures, risk assessments, and threats related to industrial control systems.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"ICS security audit\",\n    \"defense-in-depth strategies\",\n    \"Purdue Model\",\n    \"risk assessment frameworks\",\n    \"cybersecurity incident response\",\n    \"ICS threat landscape\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 98,
+    "prompt_tokens": 1075,
+    "total_tokens": 1173,
+    "prompt_tokens_details": {
+      "cached_tokens": 112
+    }
+  },
+  "parsed": {
+    "label": "Industrial Control System Security",
+    "description": "The cluster focuses on security measures, risk assessments, and threats related to industrial control systems.",
+    "is_noise": false,
+    "search_terms": [
+      "defense-in-depth strategies",
+      "Purdue Model",
+      "risk assessment frameworks",
+      "cybersecurity incident response",
+      "ICS threat landscape"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "ICS security audit"
+    ]
+  },
+  "seconds": 25.0
+}

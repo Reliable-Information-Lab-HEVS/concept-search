@@ -1,0 +1,32 @@
+{
+  "topic": 16,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"deepfake\"\nKnown variants of the seed (already searched): \"synthetic media\", \"Desinformation\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\ndecoder, encoder, target, target person, autoencoders, autoencoder, neural, trained, latent, person\n\n8 example paragraphs from the cluster (192 paragraphs in total, from 140 documents):\n[1] (en) There also are artificial intelligence (AI) algorithms known as encoders that are used in face-swapping and face-replacement technology. This involves running thousands of face shots of two people through an encoder to find their similarities. A decoder, or second AI algorithm, then retrieves and swaps these face images to enable someone’s real face to be superimposed onto another person’s body.\n[2] (en) The autoencoder is a deep learning AI program tasked with studying the video clips to understand what the person looks like from a variety of angles and environmental conditions, and then mapping that person onto the individual in the target video by finding common features.\n[3] (en) The compressed image of Subject A is input into the decoder of Subject B. The decoder then reconstructs the face of Subject B with the facial expressions and orientation of Subject A. This process is continuously and meticulously refined until the most \"realistic\" product is achieved.\n[4] (en) Deep learning algorithms are particularly useful for analysing images. For example, to classify the first image as a person, segment the second into person/background, and recognise objects in the third.\n[5] (en) - Autoencoders: Autoencoders are neural networks that encode input data into a compressed representation and then decode it back into its original form. They can be used for tasks like image denoising and reconstruction, making them valuable for deepfake generation.\n[6] (en) How does deepfake in Cameo work? Snapchat utilizes a simple selfie as the source material, and later it allows the users to select any looping video where they could feature. Snapchat’s Cameo then deforms the entire face of the user and matches it with the original actor. Further, Cameo overlays the picture of the user in the video, and it makes the user feel like they are the ones who are playing the role. However, Cameo cannot fool anyone as it is not polished.\n[7] (en) How to Generate Deepfakes? Generating a deepfake typically involves a process known as deep learning, where a computer model, a deepfake maker, is trained to understand how to take the facial expressions of one person and map them onto someone else. This process requires a substantial amount of data, including images and videos of the person you wish to mimic, to train the AI effectively.\n[8] (en) Figure 3: Bob and Alice. Bob (source) and Alice (target) result in the deepfake on the right. Two Types of Information in a Face To better understand the process of creating a deepfake, we can divide the information in a picture of a face into two types: local information and global information. Local information refers to characteristics of a particular person. This is information that defines the style of a person and can be used to clearly distinguish between individuals. For example, imagine that you knew Bob and Alice personally. Then, if you were shown the pictures of Bob and Alice in Fi …\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"deepfake\" itself or its known variants (\"synthetic media\", \"Desinformation\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Deepfake Generation Techniques\",\n  \"description\": \"The paragraphs discuss the technical processes and algorithms involved in generating deepfakes, focusing on neural networks, encoders, decoders, and image reconstruction.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"autoencoder\",\n    \"face-swapping technology\",\n    \"neural network encoding\",\n    \"deep learning face mapping\",\n    \"target person reconstruction\",\n    \"latent space mapping\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 108,
+    "prompt_tokens": 1048,
+    "total_tokens": 1156,
+    "prompt_tokens_details": {
+      "cached_tokens": 110
+    }
+  },
+  "parsed": {
+    "label": "Deepfake Generation Techniques",
+    "description": "The paragraphs discuss the technical processes and algorithms involved in generating deepfakes, focusing on neural networks, encoders, decoders, and image reconstruction.",
+    "is_noise": false,
+    "search_terms": [
+      "autoencoder",
+      "face-swapping technology",
+      "neural network encoding",
+      "deep learning face mapping",
+      "target person reconstruction",
+      "latent space mapping"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": []
+  },
+  "seconds": 20.4
+}

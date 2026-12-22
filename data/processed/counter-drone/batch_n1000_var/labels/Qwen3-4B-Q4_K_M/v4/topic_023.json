@@ -1,0 +1,33 @@
+{
+  "topic": 23,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"counter-drone\"\nKnown variants of the seed (already searched): \"Drohnenabwehr\", \"lutte anti-drones\", \"C-UAS\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nmesmer, jonathan hunter, jonathan, hunter, department, epe, protocol manipulation, manipulation, brisbane, stop redirect\n\n8 example paragraphs from the cluster (43 paragraphs in total, from 17 documents):\n[1] (en) Jonathan Hunter, chief executive officer of Department 13, said that no drone solution can take down others the way the MESMER does. “MESMER is designed to secure commercial, public or government airspace from the increasing threat of drones. It utilises unrivalled protocol manipulation technology, enabling it to take control of drones and land them safely in a defined exclusion zone,” he said.\n[2] (en) “We think that using a constructive approach to counter enemy drones—and being able to guide them safely away from secure sites—is a fruitful strategy for a variety of military and civilian stakeholders alike,” adds Hunter.\n[3] (en) “Mitigation capabilities,” says Jonathan Hunter, CEO of Department 13, “are therefore limited.” Oleg Vornik, chief financial officer of DroneShield, however, says: “This is expected to change shortly as governments start to recognise that critical infrastructure facilities such as airports need to be able to defend themselves against drones.”\n[4] (en) Note, however, that uptake of D13’s technologies are yet to be formalised and therefore those looking to add D13 to their portfolio should consider all factors and seek professional financial advice. Mesmer demonstrations in Australia\n[5] (en) Fellow ASX-listed American company Department 13 this month unveiled its counter-drone device Mesmer, which “mesmerises” intrusive drones by manipulating their radio transmission protocols. With Mesmer, Department 13 can manipulate radio transmission protocols that are used to control drones. This is made possible because most commercial drone radio controls operate in established frequency bands and use standard command protocols. The company wanted a counter-drone method that reduced the risk of any potential danger to nearby personnel or infrastructure.\n[6] (en) Department 13 International Ltd (ASX:D13) has appointed Phoenix Group as the Latin American distributor for its flagship counter-drone technology - MESMER. The Latin American market is a natural landing point for MESMER, as the ability of criminal organisations to disrupt global trade through drones is a threat in this region. The Phoenix Group is a security company that provides security services to transportation companies including the prevention of piracy, stowaways, terrorism, narcotics smuggling and other unique services.\n[7] (en) Mesmer® D13 Counter-drone System in Action Department 13 Mesmer Program HD (1:40) Mesmer® D13 Counter-drone System in a hypothetical drone mitigation scenario. Mesmer® D13 Counter-drone System - Drone Concerns\n[8] (en) CEO Jonathan Hunter says the additional funding will enable Department 13 to accelerate delivery of the worlds first commercial counter-drone technology system to December 2016. MESMER is an advanced technology system that allows its operator to covertly identify, track and intercept radio frequency transmissions from a drone pilot and safely take control of the drone within a specific zone and neutralise the drone as a threat.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"counter-drone\" itself or its known variants (\"Drohnenabwehr\", \"lutte anti-drones\", \"C-UAS\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Counter-Drone Technology\",\n  \"description\": \"The cluster discusses a counter-drone system called Mesmer developed by Department 13, which uses protocol manipulation to control and neutralize drones.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"MESMER technology\",\n    \"Department 13 counter-drone\",\n    \"protocol manipulation drone system\",\n    \"D13 counter-drone\",\n    \"Mesmer drone mitigation\",\n    \"jonathan hunter counter-drone\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 118,
+    "prompt_tokens": 1078,
+    "total_tokens": 1196,
+    "prompt_tokens_details": {
+      "cached_tokens": 122
+    }
+  },
+  "parsed": {
+    "label": "Counter-Drone Technology",
+    "description": "The cluster discusses a counter-drone system called Mesmer developed by Department 13, which uses protocol manipulation to control and neutralize drones.",
+    "is_noise": false,
+    "search_terms": [
+      "MESMER technology",
+      "protocol manipulation drone system",
+      "Mesmer drone mitigation"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "Department 13 counter-drone",
+      "D13 counter-drone",
+      "jonathan hunter counter-drone"
+    ]
+  },
+  "seconds": 26.9
+}

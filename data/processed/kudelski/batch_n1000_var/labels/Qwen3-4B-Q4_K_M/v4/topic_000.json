@@ -1,0 +1,33 @@
+{
+  "topic": 0,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"Kudelski\"\nKnown variants of the seed (already searched): \"Kudelski Security\", \"Nagra\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nrecorder, stefan, tape, sound, recording, audio, film, portable, iv, recorders\n\n8 example paragraphs from the cluster (533 paragraphs in total, from 128 documents):\n[1] (fra) La vie est un muscle. Le présent, un terrain de sport. L’enregistreur portable, une forme d’altère. Quand on enregistre, avec un enregistreur portable, on sort du studio, on travaille ses muscles. L’enregistrement en studio dans les années 50 est en noir et blanc.\n[2] (en) “At the time,” he says, “the local Praga authorities were offering huge discounts of up to 80% for those involved in arts and culture, and we were totally bowled over when we saw the stairs.” Moving into a top floor space in 2011, the name 81 Stopni was chosen as a reference to the number of steps. Home to six studios as well as an offbeat gallery area currently preparing for an exhibition titled Cloud Studies, it’s nothing if not an uber-cool reflection of contemporary Praga. Shared with graphic designers, filmmakers, sculptors and painters, over 40 shows have been organized in its eight year …\n[3] (por) Em 1959, Jean Rouch, que já havia realizado vários filmes etnográficos na África, conheceMichel Brault, canadense que havia participado do movimento documentarista Candid Eye utilizando câmeras leves e som sincrônico. Rouch convidou Brault para fotografar Crônica de um Verão, que filmou comEdgar Morin no verão de 1960 em Paris. Crônica de um Verão foi o primeiro filme documentário feito na Europa com equipamento leve e som direto e foi deflagrador do movimento chamado Cinema Verité ou Cinema Verdade.\n[4] (en) Ambassador Pierre-André Dunbar: commended the fight for freedom of Kosciuszko and explained how the same ideals inspired Toussaint Louverture’s fight to liberate Saint-Domingue in 1791, which later became Haiti, from the horrors of slavery and oppression. Louverture had to face the legions of Napoleon who relied on income from the lucrative sugar cane and coffee trade that slave labour made possible. Interestingly, Napoleon’s army included Polish legions that refused to fight against slaves that wanted their freedom and they joined the rebellion. When Haiti was liberated they were given Haitia …\n[5] (en) An exceptional inventor and a pioneer, Stefan Kudelski revolutionized the world of sound recording by developing a range of world-renowned recorders used in the radio, motion picture, television and security industries.\n[6] (en) The analogue section is quite unique. The proven solutions adopted for the Nagra HD DAC have been taken over and improved. Like the HD PREAMP, it uses a dual-mono topology. The analogue signal coming out of the D/A board is taken to a symmetrical current amplifier that dramatically lower its impedance. This unique stage bears very special performance with a rise time in the order of 1800 V / µS into the 28 H inductive load of the inter-stage transformers. It makes no use of feedback nor it provides any gain.\n[7] (en) CORNISH: So you could be nimble with a Nagra. THOM: Absolutely. You could say that it was one of the tools that made the French new wave possible by allowing the young directors in the late '50s and early '60s in France and elsewhere to shoot a scene almost anywhere they could think of shooting one because they had this beautiful little Swiss-made recorder made by Mr. Kudelski.\n[8] (deu) 1960: Nagra SN – (Série Noire) brieftaschengroßes Miniaturtonbandgerät für 0,15-Zoll-Band (3,81 mm), bis 1971 nur an den US-Geheimdienst geliefert, danach Produktion auch ziviler Versionen, z. B. Nagra SNN – Mono, Vollspur, Bandgeschwindigkeit 3¾ i. p. s. (9,525 cm/s)\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"Kudelski\" itself or its known variants (\"Kudelski Security\", \"Nagra\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Audio Recording Technology and History\",\n  \"description\": \"The cluster focuses on audio recording technology, its historical development, and related cultural and artistic contexts.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"portable recorder\",\n    \"sound recording history\",\n    \"film recording techniques\",\n    \"stefan kudelski\",\n    \"nagra hd dac\",\n    \"cloud studies exhibition\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 101,
+    "prompt_tokens": 1326,
+    "total_tokens": 1427,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "parsed": {
+    "label": "Audio Recording Technology and History",
+    "description": "The cluster focuses on audio recording technology, its historical development, and related cultural and artistic contexts.",
+    "is_noise": false,
+    "search_terms": [
+      "portable recorder",
+      "sound recording history",
+      "film recording techniques",
+      "cloud studies exhibition"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "stefan kudelski",
+      "nagra hd dac"
+    ]
+  },
+  "seconds": 24.6
+}

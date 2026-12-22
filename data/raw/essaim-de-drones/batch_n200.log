@@ -1,0 +1,13 @@
+2026-12-11 22:45:08,649 INFO query='essaim de drones' mode=phrase languages=all excluded datasets=['stackv2-edu', 'starcoder', 'starcoder-extras']: 440 matching documents (exact count)
+2026-12-11 22:45:08,654 INFO reachable ranks 1..440; page size 20; 10 main sample positions
+2026-12-11 22:45:10,210 INFO page 0 (ranks 1-20): 20 hits, 20 new -> 20/200 docs
+2026-12-11 22:45:12,949 INFO page 2 (ranks 41-60): 20 hits, 20 new -> 40/200 docs
+2026-12-11 22:45:15,693 INFO page 4 (ranks 81-100): 20 hits, 20 new -> 60/200 docs
+2026-12-11 22:45:18,323 INFO page 6 (ranks 121-140): 20 hits, 20 new -> 80/200 docs
+2026-12-11 22:45:20,662 INFO page 8 (ranks 161-180): 20 hits, 20 new -> 100/200 docs
+2026-12-11 22:45:23,360 INFO page 11 (ranks 221-240): 20 hits, 20 new -> 120/200 docs
+2026-12-11 22:45:25,977 INFO page 13 (ranks 261-280): 20 hits, 20 new -> 140/200 docs
+2026-12-11 22:45:28,590 INFO page 15 (ranks 301-320): 20 hits, 20 new -> 160/200 docs
+2026-12-11 22:45:31,313 INFO page 17 (ranks 341-360): 20 hits, 20 new -> 180/200 docs
+2026-12-11 22:45:33,892 INFO page 19 (ranks 381-400): 20 hits, 20 new -> 200/200 docs
+2026-12-11 22:45:34,924 INFO run batch_n200 done: 200 docs saved to data/raw/essaim-de-drones/batch_n200.jsonl.gz

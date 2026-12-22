@@ -1,0 +1,50 @@
+{
+  "input": [
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/zero-knowledge-proof/batch_n1000.jsonl.gz",
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/zero-knowledge-beweis/batch_n200.jsonl.gz",
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/preuve-divulgation-nulle/batch_n200.jsonl.gz"
+  ],
+  "query": "zero-knowledge proof",
+  "variants": [
+    "Zero-Knowledge-Beweis",
+    "preuve à divulgation nulle"
+  ],
+  "keyword_regex": "(?<!\\w)zero\\W+knowledge\\W+proof(?:s|es)?(?!\\w)|(?<!\\w)zero\\W+knowledge\\W+beweis(?:s|es)?(?!\\w)|(?<!\\w)preuve\\W+a\\W+divulgation\\W+nulle(?:s|es)?(?!\\w)",
+  "docs": 1397,
+  "docs_per_query": {
+    "zero-knowledge proof": 1000,
+    "Zero-Knowledge-Beweis": 200,
+    "preuve à divulgation nulle": 197
+  },
+  "docs_without_keyword_in_text": 10,
+  "paragraphs_split": 21802,
+  "paragraphs_junk": 292,
+  "paragraphs_selected": 10962,
+  "duplicates_dropped": 2738,
+  "paragraphs_saved": 8224,
+  "role_counts": {
+    "keyword": 4709,
+    "neighbor": 3515
+  },
+  "median_chars": 351.0,
+  "max_chars": 1500,
+  "languages": {
+    "en": 6379,
+    "fra": 801,
+    "deu": 797,
+    "ind": 63,
+    "ita": 32,
+    "dan": 30,
+    "rus": 26,
+    "pol": 14,
+    "por": 13,
+    "jpn": 11
+  },
+  "params": {
+    "MIN_CHARS": 200,
+    "MAX_CHARS": 1500,
+    "MIN_KEEP": 40,
+    "MIN_ALPHA": 0.5,
+    "neighbors": 1
+  }
+}

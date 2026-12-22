@@ -1,0 +1,32 @@
+{
+  "topic": 41,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"counter-drone\"\nKnown variants of the seed (already searched): \"Drohnenabwehr\", \"lutte anti-drones\", \"C-UAS\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nmaturation, standards, prices, industry standards, maturation industry, industry, defense contractors, players, mergers acquisitions, stabilization\n\n6 example paragraphs from the cluster (22 paragraphs in total, from 6 documents):\n[1] (en) One of the key competitive strategies employed by market players is the formation of strategic partnerships and collaborations. By partnering with technology providers, defense contractors, and government agencies, companies can enhance their product capabilities and access new market opportunities. These collaborations enable the integration of complementary technologies and the development of more robust and versatile C-UAV systems. Additionally, partnerships with government agencies and regulatory bodies help companies navigate the complex legal and regulatory landscape, ensuring compliance …\n[2] (en) More from Studio A range of new data-focused technologies are transforming military operations, many originating in the commercial sector. While rapidly evolving technological trends promise to transform military operations, close collaboration with a trusted partner remains essential.\n[3] (en) 3. Market Players: The counter-drone market is characterized by the presence of a diverse range of players. These players are continuously innovating and collaborating to develop comprehensive and integrated counter-drone solutions tailored to meet the evolving needs of end-users across various sectors.\n[4] (en) Additionally, the increased demand for C-UAS technologies has driven innovation and efficiency in production processes, further contributing to price stabilization. As the market for counter-drone solutions continues to grow, prices are expected to remain stable or even decrease, making these technologies more accessible to a wider range of users, including commercial and private sectors.\n[5] (en) With directed energy weapons (DEWs) for example, the journey from concept and theory to selling products took less than 10 years. As the industry continues to grow, and C-UASs are more widely available, it is likely that international standards will be imposed upon the industry. Companies active within this segment of the aerospace and defence industry will need to rapidly align their products with these standards as they emerge.\n[6] (en) Beard says her company is providing supply-chain architecture, review, and design for production manufacturability, and creative inventory modeling to make it easier to scale C-UAS products and bring them to a wider market.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"counter-drone\" itself or its known variants (\"Drohnenabwehr\", \"lutte anti-drones\", \"C-UAS\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Counter-Drone Industry Trends\",\n  \"description\": \"The cluster discusses the industry trends, partnerships, and standards related to counter-drone technologies and solutions.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"strategic partnerships in counter-drone\",\n    \"industry standards for C-UAS\",\n    \"defense contractors and counter-drone\",\n    \"mergers acquisitions in counter-drone\",\n    \"maturation industry for counter-drone\",\n    \"Drohnenabwehr industry standards\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 121,
+    "prompt_tokens": 869,
+    "total_tokens": 990,
+    "prompt_tokens_details": {
+      "cached_tokens": 122
+    }
+  },
+  "parsed": {
+    "label": "Counter-Drone Industry Trends",
+    "description": "The cluster discusses the industry trends, partnerships, and standards related to counter-drone technologies and solutions.",
+    "is_noise": false,
+    "search_terms": [],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "strategic partnerships in counter-drone",
+      "industry standards for C-UAS",
+      "defense contractors and counter-drone",
+      "mergers acquisitions in counter-drone",
+      "maturation industry for counter-drone",
+      "Drohnenabwehr industry standards"
+    ]
+  },
+  "seconds": 27.3
+}

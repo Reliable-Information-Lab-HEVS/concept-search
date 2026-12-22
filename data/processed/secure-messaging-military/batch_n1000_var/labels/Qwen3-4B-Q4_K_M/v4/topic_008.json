@@ -1,0 +1,33 @@
+{
+  "topic": 8,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"secure messaging military\"\nKnown variants of the seed (already searched): \"tactical communication\", \"Threema\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\ncredentials, mdm, management cockpit, cockpit, work app, management, subscription, activation, manually, parameters\n\n4 example paragraphs from the cluster (44 paragraphs in total, from 4 documents):\n[1] (en) Make contacts available In the management cockpit, you can specify contacts that will be added to the contact lists of all users of the subscription. To manually add contacts, navigate to “App customizing > Contacts”, and click on “Add”. To automatically make all users of the subscription available to each other, set “Enable new users automatically” to “On”.\n[2] (en) How can existing licenses be reallocated? The management cockpit allows you to generate and manage user licenses. In the Credentials section, you can generate, withdraw, and reallocate licenses. Ceci peut également être utile\n[3] (en) Users can now set up the app in a few steps and adjust it to their preference. Thanks to Threema MDM, you can preconfigure the app for your users. If you don’t use an MDM system for the app’s deployment, Threema MDM is a convenient way of controlling the app’s settings in the management cockpit. With Threema MDM, the same parameters that are available when using a regular MDM system can be configured, please refer to the documentation of available parameters for more detailed information.\n[4] (en) Division Manager IT Retail “The ways to integrate Threema Work into one’s own systems are brilliant.” The onboarding process couldn’t be easier: New users receive their credentials in a fully automated manner.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"secure messaging military\" itself or its known variants (\"tactical communication\", \"Threema\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Threema MDM Management\",\n  \"description\": \"The cluster discusses the management and configuration of Threema MDM for user licenses and app settings in a subscription-based system.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Threema MDM configuration\",\n    \"subscription management cockpit\",\n    \"license reallocation Threema\",\n    \"credentials management Threema\",\n    \"MDM system integration\",\n    \"work app customization Threema\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 115,
+    "prompt_tokens": 725,
+    "total_tokens": 840,
+    "prompt_tokens_details": {
+      "cached_tokens": 112
+    }
+  },
+  "parsed": {
+    "label": "Threema MDM Management",
+    "description": "The cluster discusses the management and configuration of Threema MDM for user licenses and app settings in a subscription-based system.",
+    "is_noise": false,
+    "search_terms": [
+      "subscription management cockpit",
+      "MDM system integration"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "Threema MDM configuration",
+      "license reallocation Threema",
+      "credentials management Threema",
+      "work app customization Threema"
+    ]
+  },
+  "seconds": 16.3
+}

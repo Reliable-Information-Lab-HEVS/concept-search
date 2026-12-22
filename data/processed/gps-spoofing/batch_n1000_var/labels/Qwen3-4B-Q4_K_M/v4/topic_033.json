@@ -1,0 +1,33 @@
+{
+  "topic": 33,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"GPS spoofing\"\nKnown variants of the seed (already searched): \"GNSS jamming\", \"GPS-Störung\", \"brouillage GPS\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\npp, ieee, vol pp, gatsis, vol, ieee transactions, ieee trans, smart grid, taha, trans\n\n8 example paragraphs from the cluster (29 paragraphs in total, from 10 documents):\n[1] (en) M. D. Zoltowski and A. S. Gecan (1995). “Advanced Adaptive Null Steering Concepts for GPS” MILCOM 1995, San Diego, California, 5-8 Nov 1995. Leave your response! You must be logged in to post a comment.\n[2] (en) O. S. Tehrani, M. Ashourian, and P. Moallem, \"An FPGA-based implementation of fixed-point standard-LMS algorithm with low resource utilization and fast convergence,\" International Review on Computers and Software, vol. 5, no. 4, pp. 436-444, 2010. O. Sharifi-Tehrani, \"Design, Simulation and Fabrication of Microstrip Hairpin and Interdigital BPF for 2.25 GHz Unlicensed Band,\" Majlesi Journal of Telecommunication Devices, vol. 6, no. 4, 2017.\n[3] (en) M. D. Zoltowski and A. S. Gecan (1995). “Advanced Adaptive Null Steering Concepts for GPS” MILCOM 1995, San Diego, California, 5-8 Nov 1995. The paper was presented in ENC-GNSS 2014, Rotterdam, Netherlands, 15-17 April. Leave your response! You must be logged in to post a comment.\n[4] (en) **2020**, 14, 643–651. [Google Scholar] [CrossRef] - Alotaibi, E.T.; Alqefari, S.S.; Koubaa, A. LSAR: Multi-UAV collaboration for search and rescue missions. IEEE Access **2019**, 7, 55817–55832. [Google Scholar] [CrossRef] - Kelner, J.M.; Ziółkowski, C. Portable beacon system for emergency mountain landing pad. In Proceedings of the 2019 European Navigation Conference (ENC), Warsaw, Poland, 9–12 April 2019; pp. 1–5. [Google Scholar] [CrossRef]\n[5] (en) - J. Lee, A. F. Taha, N. Gatsis, and D. Akopian, “Tuning-Free, Low Memory Robust Estimator to Mitigate GPS Spoofing Attacks,” IEEE Control Systems Letters, vol. 4, no. 1, pp. 145–150, Jan. 2020. - M. Bazrafshan, N. Gatsis, and H. Zhu, “Optimal Power Flow with Step-Voltage Regulators in Multi-Phase Distribution Networks,” IEEE Transactions on Power Systems, vol. 34, no. 6, Nov. 2019, pp. 4228–4239.\n[6] (en) - Y. Fan, Z. Zhang, M. Trinkle, A. D. Dimitrovski, J. B. Song, and H. Li, “A cross-layer defense mechanism against GPS spoofing attacks on PMUs in smart grids,” IEEE Trans. Smart Grid, vol. 6, no.6, Nov. 2015.\n[7] (en) (2) AC 20-165A, Airworthiness Approval of Automatic Dependent Surveillance–Broadcast (ADS-B) Out Systems, November 7, 2012. (4) Darabseh, A., Bitsikas, E., and Tedongmo, B., “Detecting GNSS Jamming Incidents in OpenSky Data,”. EPiC Series in Computing, Volume 67, 2019, Pages 97-108.\n[8] (en) **2008**, 96, 1902–1917. [Google Scholar] [CrossRef] - Ioannides, R.T.; Pany, T.; Gibbons, G. Known vulnerabilities of global navigation satellite systems, status, and potential mitigation techniques. Proc. IEEE\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"GPS spoofing\" itself or its known variants (\"GNSS jamming\", \"GPS-Störung\", \"brouillage GPS\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"GPS Spoofing and Related Security Threats\",\n  \"description\": \"The cluster focuses on GPS spoofing, GNSS jamming, and related security threats in the context of smart grids, power systems, and navigation systems.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"smart grid security\",\n    \"power system protection\",\n    \"GNSS integrity\",\n    \"GNSS jamming detection\",\n    \"ADS-B systems\",\n    \"cross-layer defense mechanism\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 115,
+    "prompt_tokens": 1363,
+    "total_tokens": 1478,
+    "prompt_tokens_details": {
+      "cached_tokens": 1362
+    }
+  },
+  "parsed": {
+    "label": "GPS Spoofing and Related Security Threats",
+    "description": "The cluster focuses on GPS spoofing, GNSS jamming, and related security threats in the context of smart grids, power systems, and navigation systems.",
+    "is_noise": false,
+    "search_terms": [
+      "smart grid security",
+      "power system protection",
+      "GNSS integrity",
+      "ADS-B systems",
+      "cross-layer defense mechanism"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "GNSS jamming detection"
+    ]
+  },
+  "seconds": 12.2
+}

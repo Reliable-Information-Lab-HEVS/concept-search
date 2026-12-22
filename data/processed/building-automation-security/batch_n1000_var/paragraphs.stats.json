@@ -1,0 +1,53 @@
+{
+  "input": [
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/building-automation-security/batch_n1000.jsonl.gz",
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/geb-udeautomation-sicherheit/batch_n200.jsonl.gz",
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/knx/batch_n200.jsonl.gz",
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/bacnet/batch_n200.jsonl.gz"
+  ],
+  "query": "building automation security",
+  "variants": [
+    "Gebäudeautomation Sicherheit",
+    "KNX",
+    "BACnet"
+  ],
+  "keyword_regex": "(?<!\\w)building\\W+automation\\W+security(?:s|es)?(?!\\w)|(?<!\\w)gebaudeautomation\\W+sicherheit(?:s|es)?(?!\\w)|(?<!\\w)knx(?:s|es)?(?!\\w)|(?<!\\w)bacnet(?:s|es)?(?!\\w)",
+  "docs": 1410,
+  "docs_per_query": {
+    "building automation security": 1000,
+    "Gebäudeautomation Sicherheit": 10,
+    "KNX": 200,
+    "BACnet": 200
+  },
+  "docs_without_keyword_in_text": 12,
+  "paragraphs_split": 16215,
+  "paragraphs_junk": 108,
+  "paragraphs_selected": 5839,
+  "duplicates_dropped": 554,
+  "paragraphs_saved": 5285,
+  "role_counts": {
+    "keyword": 3424,
+    "neighbor": 1861
+  },
+  "median_chars": 337,
+  "max_chars": 1493,
+  "languages": {
+    "en": 4333,
+    "deu": 324,
+    "fas": 168,
+    "rus": 92,
+    "fin": 58,
+    "nld": 57,
+    "ces": 52,
+    "fra": 30,
+    "ita": 28,
+    "ron": 16
+  },
+  "params": {
+    "MIN_CHARS": 200,
+    "MAX_CHARS": 1500,
+    "MIN_KEEP": 40,
+    "MIN_ALPHA": 0.5,
+    "neighbors": 1
+  }
+}

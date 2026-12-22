@@ -1,0 +1,33 @@
+{
+  "topic": 32,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"Skynex\"\nKnown variants of the seed (already searched): \"Oerlikon Skynex\", \"Rheinmetall Air Defence\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nsystemes, obus, ministre, aerienne, selon, systemes defense, defense aerienne, suisse, societe, pays\n\n8 example paragraphs from the cluster (30 paragraphs in total, from 15 documents):\n[1] (fra) - La nouvelle a été annoncée par le ministre Pistorius juste avant la réunion à Bruxelles de la coalition Ramstein, qui regroupe les pays qui fournissent déjà des armes à l’Ukraine. Selon l’Allemand, les contrats ont été signés, et la production commencera immédiatement. Le journal allemand Suddeutsche Zeitung avait précédemment écrit que Rheinmetall fabriquerait un total de 300.000 obus dans son usine de Basse-Saxe.\n[2] (fra) Entre optimisme et pessimisme Membre du Groupe pour une Suisse sans armée (GSsA), Adi Feller est plus pessimiste quant à l’issue de la conférence. Selon lui, des progrès ne sont possibles que d’une manière limitée. «S’il y a finalement un accord, il sera basé sur le plus petit dénominateur commun», dit-il. Les pays qui cherchent à contourner l’interdiction des livraisons d’armes en raison de la violation des droits humains trouveront une excuse pour le faire, selon lui.\n[3] (fra) L’accord de sécurité entre Paris et Kiev, qui fait suite aux engagements pris en marge du sommet du G7 de Vilnius en juillet 2023, devrait lui aussi principalement porter sur trois volets : octroi de nouveaux équipements à l’Ukraine, formation de militaires et contribution au renforcement de l’industrie de défense du pays.\n[4] (fra) Dans le même temps, le ministère allemand de la Défense a déjà déclaré que la Bundeswehr avait atteint sa limite dans la fourniture d'armes à l'Ukraine à partir de ses propres stocks. Selon le chef du département militaire, Kristen Lambrecht, les arsenaux de l'armée sont vides et il n'y a que suffisamment de munitions pour quelques jours de batailles à part entière.\n[5] (fra) LE SYSTEME SKYNEX DEPLOYE EN UKRAINE Les systèmes Skyranger et Skynex développés et produits par Rheinmetall seraient déjà présents sur le sol ukrainien. Armin Papperger, le CEO de la firme allemande a confirmé cette information dans une interview au média allemand Focus. Cette confirmation intervient quelques semaines après l'annonce de la commande de deux systèmes Skynex par un client étranger dont l'identité n'avait pas été révélée au moment de l'annonce. Après les Gepard livrés au printemps dernier, ce nouveau système confirme la prééminence des équipements allemands sur ce segment, avec d …\n[6] (fra) Parmi les biens exportés récemment figure en bonne place un lot de canons antiaériens destinés à protéger les stades de la coupe du monde de football. L'an dernier, le journal «Blick» avait révélé la signature d'un contrat de 246 millions de francs entre Doha et l'entreprise Rheinmetall Air Defence, filiale suisse du l'allemand Rheinmetall.\n[7] (ron) P.P.S. Pe langa constructia unei fabrici de tancuri Panther in Ucraina, Germania urmatorilor 5 ani va contribui si la dezvoltarea unui scut european anti-racheta de ultima generatie (IRIS-T SLM/SLX, Oerlikon Skynex, etc). Productia acestor siteme va fi alocata (partial sau integral) pe flancul estic al UE. De asemenea, si productie de componente pentru dezvoltarea platformei FCAS (future combat system).\n[8] (fra) En outre, l’Allemagne a annoncé un programme d’aide de 1,1 milliard d’euros à l’Ukraine, qui comprend deux systèmes de défense aérienne SKYNEX supplémentaires dotés de munitions, des missiles pour systèmes de défense aérienne, 18 obusiers automoteurs à roues RCH 155 supplémentaires, 18 obusiers automoteurs Panzerhaubitze 2000, plus 120 000 obus de 122 mm, neuf véhicules blindés de génie DACHS et 40 drones Vector.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"Skynex\" itself or its known variants (\"Oerlikon Skynex\", \"Rheinmetall Air Defence\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Defense Systems and Aid to Ukraine\",\n  \"description\": \"The cluster discusses defense systems, military aid, and related policies towards Ukraine.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Rheinmetall Air Defence\",\n    \"Skynex system\",\n    \"defense systems for Ukraine\",\n    \"ministre de la Défense\",\n    \"obus delivery to Ukraine\",\n    \"IRIS-T SLM/SLX\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 111,
+    "prompt_tokens": 1469,
+    "total_tokens": 1580,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "parsed": {
+    "label": "Defense Systems and Aid to Ukraine",
+    "description": "The cluster discusses defense systems, military aid, and related policies towards Ukraine.",
+    "is_noise": false,
+    "search_terms": [
+      "defense systems for Ukraine",
+      "ministre de la Défense",
+      "obus delivery to Ukraine",
+      "IRIS-T SLM/SLX"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "Rheinmetall Air Defence",
+      "Skynex system"
+    ]
+  },
+  "seconds": 28.6
+}

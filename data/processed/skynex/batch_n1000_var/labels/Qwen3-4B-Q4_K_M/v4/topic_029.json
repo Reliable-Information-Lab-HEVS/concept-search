@@ -1,0 +1,32 @@
+{
+  "topic": 29,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"Skynex\"\nKnown variants of the seed (already searched): \"Oerlikon Skynex\", \"Rheinmetall Air Defence\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nsurveillance radars, ammunition leopard, aid, detection systems, tanks, drone detection, military aid, ammunition, slm, marder\n\n8 example paragraphs from the cluster (35 paragraphs in total, from 28 documents):\n[1] (en) The delivery – a timely one in that it focuses on air defence as a key Ukrainian priority – was supplemented by an undisclosed number of IRIS-T SLM missiles, two more TRML-4D air surveillance radars and other defence equipment.\n[2] (kat) გარდა ამისა, სამხედრო დახმარების პაკეტში შედის 10 საბრძოლო მანქანა საბრძოლო მასალებით და სათადარიგო ნაწილებით, ორი ჯავშანტექნიკა, ნაღმის გამწმენდი მანქანა და სხვა ტექნიკა. სამხედრო დახმარების ახალ პაკეტშია ასევე საარტილერიო საბრძოლო მასალა, ტანკსაწინააღმდეგო ნაღმები, სახმელეთო სათვალთვალო რადარები, სატვირთო მანქანები, მიკროავტობუსები, ჯიპები და ა.შ.\n[3] (en) The US is also providing eight National Advanced Surface-to-Air Missile Systems (NASAMS) to Ukraine, and Germany will provide four IRIS-T Surface Launched Medium Range (SLM) ground-based air-defence systems.\n[4] (en) Kyiv has called for more air defense systems for Ukraine after Russia launched mass air attacks against the country on winter holidays, killing and injuring dozens of civilians. Germany’s latest shipment includes two air surveillance radars TRML-4D, 30 drone detection systems, missiles for IRIS-T air defense systems, 10 ground surveillance radars GO12, 155mm artillery ammunition, and munitions for firearms.\n[5] (en) In addition to the Marders, Germany will provide Ukraine with a diversified arsenal, including IRIS-T (SL) missiles, a Skynex air defense system (as previously discussed on Army Recognition), ground surveillance radars, artillery ammunition, and more. Each element of this military aid package will play a key role in strengthening Ukraine's defensive capabilities.\n[6] (en) Additionally, Berlin sent two mine-clearing tanks, a bridge-laying tank, trucks, assault rifles, combat helmets, and winter camouflage nets and ponchos. Looking forward, the German government plans to deliver even more military support to Ukraine. This includes four more IRIS-T air defense systems, another Skynex system with ammunition, 20 more drone detection systems, thousands of anti-tank mines, and other aid.\n[7] (en) Among the items provided are 1 SKYNEX air defense system, a quantity of IRIS-T SLM missiles for air defense, ammunition for tanks and anti-aircraft guns, as well as various types of vehicles and engineering equipment. The aid also includes essential supplies such as boat motors, lighting equipment, and medical kits.\n[8] (en) On December 18, the largest German defense corporation Rheinmetall received another order for artillery ammunition for Ukraine from the government. On December 22, Germany handed Ukraine a new package of military aid: three Gepard anti-aircraft self-propelled guns, ammunition, drones and special equipment. On January 4, Germany handed Ukraine the Skynex air defense system and IRIS-T SLM air defense missiles.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"Skynex\" itself or its known variants (\"Oerlikon Skynex\", \"Rheinmetall Air Defence\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Military Aid to Ukraine\",\n  \"description\": \"The cluster discusses military aid provided to Ukraine, focusing on air defense systems, surveillance radars, and other defense equipment.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"air defense systems for Ukraine\",\n    \"IRIS-T SLM missiles\",\n    \"TRML-4D air surveillance radars\",\n    \"Marders anti-aircraft systems\",\n    \"German military aid to Ukraine\",\n    \"Ukrainian military equipment\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 120,
+    "prompt_tokens": 1350,
+    "total_tokens": 1470,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "parsed": {
+    "label": "Military Aid to Ukraine",
+    "description": "The cluster discusses military aid provided to Ukraine, focusing on air defense systems, surveillance radars, and other defense equipment.",
+    "is_noise": false,
+    "search_terms": [
+      "air defense systems for Ukraine",
+      "IRIS-T SLM missiles",
+      "TRML-4D air surveillance radars",
+      "Marders anti-aircraft systems",
+      "German military aid to Ukraine",
+      "Ukrainian military equipment"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": []
+  },
+  "seconds": 41.2
+}

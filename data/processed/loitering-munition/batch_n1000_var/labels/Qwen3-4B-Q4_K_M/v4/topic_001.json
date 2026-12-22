@@ -1,0 +1,33 @@
+{
+  "topic": 1,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"loitering munition\"\nKnown variants of the seed (already searched): \"Kamikaze-Drohne\", \"munition rôdeuse\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nainsi, systeme, charge, arme, militaire, premiere, artillerie, aerien, utilise, caesar\n\n8 example paragraphs from the cluster (308 paragraphs in total, from 110 documents):\n[1] (fra) L\"édition 2012 du Salon de Farnborough vient à peine d'ouvrir ses portes et le missilier européen MBDA présente les résultats de son initiative Concept Visions visant à esquisser les contours des systèmes d'armes de demain. Parmi eux, le CVS301 Vigilus qui est un\n[2] (fra) KX s'associe à SRC UK pour fournir des solutions avancées de gestion et d'analyse des données au secteur de la défense, grâce à l'intégration de l'intelligence artificielle et de l'apprentissage automatique.\n[3] (arb) يمكن أن تحدث الضربة من أي اتجاه وفي أي زاوية هجومية،نظام ROTEM هي أول ذخيرة تكتيكية للإقلاع والهبوط (VTOL) تم اختبارها في القتال واستخدامها في العمليات من قبل العديد من جيوش العالم كجهاز تسكع أو تجوال صغير يعتمد على منصة طائرات بدون طيار ومضاعف قوة للقوات التكتيكية في نطاق سيناريوهات القتال ، بما في ذلك العمليات والمناورات الأمنية.\n[4] (fra) Existe-t-il une très grande variété de drones ? Oui. Un drone aérien dédié au renseignement pourra rester en vol 24 heures, sans pilote à bord, en remplissant sa mission de collecte de données. D’autres sont destinés au combat ou au guidage de l’artillerie. Les micro-drones quadcoptères (avec quatre hélices) sont utilisés par les armées russe et ukrainienne pour « nettoyer » une tranchée en larguant des grenades à la verticale des combattants ciblés, avec une précision centimétrique. Ces drones sont souvent des drones commerciaux industriels transformés en lance-grenade, via un système rudimen …\n[5] (fra) L’US Army travaille sur un projet assez proche, appelé « Lethal Miniature Aerial Missile System » [LMAMS]. Il s’agit de doter les fantassins d’une munition « rôdeuse » afin de détruire les cibles n’étant pas en visibilité directe, comme… les tireurs d’élite.\n[6] (por) Ao mesmo tempo, o Switchblade 300 é um aparelho silencioso, sendo pouco provável que o som de seu funcionamento tenha um fator para detectar a sua presença no campo de batalha. #Ukraine: For the first time we see the self-contained ground launch of US-supplied Switchblade 300 loitering munitions by the Ukrainian forces- these drones are starting to be used more widely in the East and are great against non-armoured targets and infantry. pic.twitter.com/ZAUPyLePOk — 🇺🇦 Ukraine Weapons Tracker (@UAWeapons) May 25, 2022\n[7] (fra) La munition Hero-30 d'UVision a été employée lors d'essais en environnement maritime. OTAN. UVision a annoncé fin juin que sa munition rôdeuse, rencontre entre une munition et un drone, avait été employée lors d'essais en mer par un pays membre de l'OTAN. Les essais ont été menés avec succès et ont permis de démontrer les capacités du Hero-30 et d'étendre son champ d'action à l'environnement marin.\n[8] (fra) Utilisateurs Armée de l'air américaine Forces armées ukrainiennes (au moins 121 systèmes à livrer) Références Munition rôdeuse Drone américain Drone des Forces armées des États-Unis Arme militaire fabriquée aux États-Unis\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"loitering munition\" itself or its known variants (\"Kamikaze-Drohne\", \"munition rôdeuse\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Loitering Munition Technology\",\n  \"description\": \"The cluster discusses various aspects of loitering munition systems, including their design, applications, and testing in military environments.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"VTOL weapon system\",\n    \"drone-based munition\",\n    \"loitering missile\",\n    \"Kamikaze-Drohne\",\n    \"Switchblade 300\",\n    \"Hero-30 munition\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 118,
+    "prompt_tokens": 1347,
+    "total_tokens": 1465,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "parsed": {
+    "label": "Loitering Munition Technology",
+    "description": "The cluster discusses various aspects of loitering munition systems, including their design, applications, and testing in military environments.",
+    "is_noise": false,
+    "search_terms": [
+      "VTOL weapon system",
+      "drone-based munition",
+      "loitering missile",
+      "Switchblade 300",
+      "Hero-30 munition"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "Kamikaze-Drohne"
+    ]
+  },
+  "seconds": 26.9
+}

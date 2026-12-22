@@ -1,0 +1,13 @@
+2026-12-11 22:31:53,389 INFO query='training data poisoning' mode=phrase languages=all excluded datasets=['stackv2-edu', 'starcoder', 'starcoder-extras']: 1336 matching documents (exact count)
+2026-12-11 22:31:53,392 INFO reachable ranks 1..1336; page size 20; 10 main sample positions
+2026-12-11 22:31:55,233 INFO page 0 (ranks 1-20): 20 hits, 20 new -> 20/200 docs
+2026-12-11 22:31:58,249 INFO page 6 (ranks 121-140): 20 hits, 20 new -> 40/200 docs
+2026-12-11 22:32:01,294 INFO page 13 (ranks 261-280): 20 hits, 20 new -> 60/200 docs
+2026-12-11 22:32:04,088 INFO page 20 (ranks 401-420): 20 hits, 20 new -> 80/200 docs
+2026-12-11 22:32:07,194 INFO page 26 (ranks 521-540): 20 hits, 20 new -> 100/200 docs
+2026-12-11 22:32:10,638 INFO page 33 (ranks 661-680): 20 hits, 20 new -> 120/200 docs
+2026-12-11 22:32:13,781 INFO page 40 (ranks 801-820): 20 hits, 20 new -> 140/200 docs
+2026-12-11 22:32:17,234 INFO page 46 (ranks 921-940): 20 hits, 20 new -> 160/200 docs
+2026-12-11 22:32:20,461 INFO page 53 (ranks 1061-1080): 20 hits, 20 new -> 180/200 docs
+2026-12-11 22:32:24,306 INFO page 60 (ranks 1201-1220): 20 hits, 20 new -> 200/200 docs
+2026-12-11 22:32:25,319 INFO run batch_n200 done: 200 docs saved to data/raw/training-data-poisoning/batch_n200.jsonl.gz

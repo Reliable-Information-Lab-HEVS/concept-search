@@ -1,0 +1,42 @@
+{
+  "run_id": "batch_n1000",
+  "params": {
+    "query": "secure messaging military",
+    "n_docs": 1000,
+    "languages": [],
+    "mode": "phrase",
+    "exclude_datasets": [
+      "stackv2-edu",
+      "starcoder",
+      "starcoder-extras"
+    ]
+  },
+  "started_utc": "2026-12-11T22:10:02.527314+00:00",
+  "status": "done",
+  "pages_done": [
+    0
+  ],
+  "failures": [],
+  "count": 9,
+  "count_languages": [],
+  "reachable_ranks": 9,
+  "page_size": 9,
+  "planned_pages": [
+    0
+  ],
+  "dropped_excluded_dataset": 0,
+  "finished_utc": "2026-12-11T22:10:14.245713+00:00",
+  "docs_saved": 9,
+  "sampled_ranks": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "output": "batch_n1000.jsonl.gz"
+}

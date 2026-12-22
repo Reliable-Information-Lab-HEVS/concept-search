@@ -1,0 +1,33 @@
+{
+  "topic": 9,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"European Sky Shield Initiative\"\nKnown variants of the seed (already searched): \"ESSI\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\ninformation, data, experience, education, children, domain, services, test, resilience, characteristics\n\n8 example paragraphs from the cluster (119 paragraphs in total, from 28 documents):\n[1] (en) We achieve this by: - working in partnership with parents and carers, providing information, advice and support - promoting high standards and expectations for children and young people with sensory impairments\n[2] (en) I am a professional journalist and content creator with extensive experience writing for news websites. I currently work as an author at Gadget Onus, where I specialize in covering hot news topics. My written pieces have been published on some of the biggest media outlets around the world, including The Guardian and BBC News.\n[3] (en) (Vblink) - Vblink 777 Login Vpower Download, 777 be casino fishing video games 2015. “ The goal is for workers and employees to truly enjoy the results of the country's development; so that every New Year's Eve, Spring is a time of reunion, happy reunion of workers and workers with their beloved families, the Prime Minister said.\n[4] (en) Out of CS261 is would like to get insight into what it takes to get extreme-performance out of simulation software in different architectures. In particular, I would like to know more about the following topics:\n[5] (en) Purchases: If you make a purchase from Essi Systems, Inc. or from a merchant partner of Essi Systems, Inc., and the information you give such as your credit card number and contact information is provided to Essi Systems, Inc. and/or the merchants. This is to enable transactions to take place.\n[6] (en) - ESSI 323 Transition and Self-Determination for Learners with Autism Spectrum Disorders - ESSI 324 Field Experience and Portfolio in Working with Learners with Autism Spectrum Disorders Emotional and Behavioral Disorders\n[7] (en) Psigometriese eienskappe van die ESSI-lees- en speltoets AbstractIn drawing up the ESSI reading and spelling test, four phases were followed. In an earlier article, the development work that took place during the first three phases was discussed. This article focuses on the last phase during which the psychometric characteristics of the ESSI reading and spelling test were investigated. Firstly, the skewedness of the test scores on all the tests (vocabulary lists) was investigated. The results showed that there was a reasonable measure of symmetrical distribution of scores on all the Afrikaans  …\n[8] (en) Edublox Re-Assessment, 24 November 2012 Kadin was again tested on the Essi Reading and Spelling Test, this time on a Grade 4, 4th term level. She scored 15 out of 20 for the Essi Reading Test, which equals a stanine of 5 (AVERAGE). She scored 9 out of 20 for the Essi Spelling Test, which equals a stanine of 4 (AVERAGE). On the informal paragraph reading test Kadin could now read 131 words per minute. Kadin is still in a mainstream school, where she is coping.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"European Sky Shield Initiative\" itself or its known variants (\"ESSI\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"ESSI Program and Testing\",\n  \"description\": \"The cluster contains information about the ESSI program, its testing methods, and related educational and psychological characteristics.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"ESSI reading and spelling test\",\n    \"psychometric characteristics of ESSI\",\n    \"transition and self-determination for learners with autism\",\n    \"field experience and portfolio in working with learners with autism\",\n    \"ESSI 323\",\n    \"ESSI 324\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 123,
+    "prompt_tokens": 1063,
+    "total_tokens": 1186,
+    "prompt_tokens_details": {
+      "cached_tokens": 107
+    }
+  },
+  "parsed": {
+    "label": "ESSI Program and Testing",
+    "description": "The cluster contains information about the ESSI program, its testing methods, and related educational and psychological characteristics.",
+    "is_noise": false,
+    "search_terms": [
+      "transition and self-determination for learners with autism",
+      "field experience and portfolio in working with learners with autism"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "ESSI reading and spelling test",
+      "psychometric characteristics of ESSI",
+      "ESSI 323",
+      "ESSI 324"
+    ]
+  },
+  "seconds": 21.3
+}

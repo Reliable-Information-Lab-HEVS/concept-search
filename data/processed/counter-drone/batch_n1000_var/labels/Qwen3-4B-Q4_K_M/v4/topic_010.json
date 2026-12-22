@@ -1,0 +1,32 @@
+{
+  "topic": 10,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"counter-drone\"\nKnown variants of the seed (already searched): \"Drohnenabwehr\", \"lutte anti-drones\", \"C-UAS\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\njco, pentagon, budget, joint small, fiscal, small unmanned, dod, systems office, office, office jco\n\n8 example paragraphs from the cluster (85 paragraphs in total, from 44 documents):\n[1] (en) “No one system is going to be able to defeat all these threats,\" Army Maj. Gen. Sean Gainey, Director of the JCO, said at the Association of the U.S. Army's main annual conference in October. \"If somebody has that system, come see me. I’m looking to talk to you, and we have some money that we’ll be ready to invest in.\"\n[2] (en) In 2021, the department additionally issued its Counter-Small Unmanned Aircraft Systems (C-sUAS) Strategy. In the document, Christopher C Miller, then Acting Secretary of Defense, noted that although ‘sUAS were previously viewed as hobbyist toys’, now ‘it is evident that the potential for hazards or threats has the ability to impact the Joint Force’.\n[3] (en) Additionally, Ellen Lord, the undersecretary of defense for acquisition and sustainment, has asked the JCO to look at the feasibility of establishing a single source for training targets “to help reduce costs, reduce lead times and streamline the waiver process,” Soule said. “All services already have sources for where they go now. So potentially we could find a way to find some synergies and efficiencies.”\n[4] (en) The JCO and the Rapid Capabilities office have also established three common test ranges and a task force to identify possible urban test locations. Army officials expect to have up to two test events per year, with the first slated for the second quarter of fiscal 2021.\n[5] (en) The Pentagon wants a counter-drone SWAT team to be put together asap by Defense Digital Service (DDS) to detect, hack, and jam enemy drones – with wide potential applications for Joint All-Domain Command & Control.\n[6] (en) Drone Defense Stories February 20 The Pentagon wants a counter-drone SWAT team to be put together asap by Defense Digital Service (DDS) to detect, hack, and jam enemy drones – with wide potential applications for Joint All-Domain Command & Control.\n[7] (en) The P-HEL's employment comes as the U.S. military seeks to bolster its air defence capabilities to protect service members abroad not just with expensive conventional munitions but effective, lower-cost, counter-drone solutions that can knock incoming threats out of the sky without breaking the bank.\n[8] (en) The fiscal year 2019 budget request for counter-drone systems came in at about $1 billion, with $900 million enacted. But Dan Gettinger, co-director of the Center for the Study of the Drone, which has tracked spending related to unmanned systems at the Pentagon every year since 2013, noted that the fiscal year 2020 request is about $500 million.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"counter-drone\" itself or its known variants (\"Drohnenabwehr\", \"lutte anti-drones\", \"C-UAS\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Counter-Drone Systems and Strategies\",\n  \"description\": \"The cluster discusses military efforts to develop and implement counter-drone systems, strategies, and funding for defense against unmanned aerial threats.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"JCO\",\n    \"C-sUAS Strategy\",\n    \"Rapid Capabilities office\",\n    \"Joint All-Domain Command & Control\",\n    \"P-HEL\",\n    \"Defense Digital Service (DDS)\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 113,
+    "prompt_tokens": 1046,
+    "total_tokens": 1159,
+    "prompt_tokens_details": {
+      "cached_tokens": 122
+    }
+  },
+  "parsed": {
+    "label": "Counter-Drone Systems and Strategies",
+    "description": "The cluster discusses military efforts to develop and implement counter-drone systems, strategies, and funding for defense against unmanned aerial threats.",
+    "is_noise": false,
+    "search_terms": [
+      "JCO",
+      "C-sUAS Strategy",
+      "Rapid Capabilities office",
+      "Joint All-Domain Command & Control",
+      "P-HEL",
+      "Defense Digital Service (DDS)"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": []
+  },
+  "seconds": 28.2
+}

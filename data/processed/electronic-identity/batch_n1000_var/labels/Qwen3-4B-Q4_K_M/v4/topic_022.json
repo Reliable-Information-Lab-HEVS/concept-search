@@ -1,0 +1,32 @@
+{
+  "topic": 22,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"electronic identity\"\nKnown variants of the seed (already searched): \"E-ID\", \"identité électronique\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nregister, middleware, pin code, ezug app, ezug, card reader, sdk, app smartphone, itsme, hospital\n\n8 example paragraphs from the cluster (37 paragraphs in total, from 21 documents):\n[1] (en) - Follow the three-step plan to register your smartphone. 1. Download the CoZo-app in the Google Play Store or Apple Store. 2. Open the CoZo-app in your smartphone. 3. Scan the QR code that you see on your computer screen.\n[2] (en) • Where possible, start with pedigree animals that you will apply for BCMS directly yourself, then pedigree animals that you wish us to register and send to BCMS and finally nonpedigrees that you wish us to send to BCMS only.\n[3] (en) Follow the steps on our website: - Enter your phone number and email address. Confirm your details. - Insert your eID card in the card reader. Validate your identity data. For this step, it is essential to install the Connective software or plug-in and that of your card reader if this has not yet been done.\n[4] (en) National Bank of Belgium Central Individual Credit Register Boulevard de Berlaimont 14 At the counters of the National Bank (boulevard de Berlaimont 3, 1000 Brussels), presenting your identity card. You will receive a summary of the data registered in your name (lender’s name, contract number, amount borrowed and contract situation).\n[5] (en) - Via the website, if you have an electronic identity card (eID), a pin code and card reader (for Windows users). - Via the eHealth platform or another of the country’s health networks. Be aware, only the registration via the pdf form or via the Brussels Health Netwerok will grant you access to your shared health record.\n[6] (en) The required software application (middleware) can be downloaded for free on the LuxTrust website How do you electronically sign or authenticate yourself online? After you have installed the application (middleware) and the electronic identity card (eID) is detected by your card reader, a pin request (secret code) will pop up on the screen. You must then enter your PIN code for the first time.\n[7] (en) - You will be able to complete your registration at the kiosks if you meet the following conditions: - You have your electronic identity card with you o You are coming for a single consultation - You have already registered here in the past o Your identity details or GP details have not changed\n[8] (en) For instance, it requires up-to-date browsers and libraries for encrypting data.They are distributed under the Mozilla Firefox End-User Software License Agreement, which can be found here.To install JSS : When the certificate is provided as a file, the following steps are needed for loading it in your Mozilla Firefox. If it is not, the certificate can still be imported and exported into this format using Internet Explorer, or by using openssl.This page contains informations about how to use a certificate or your electronic identity card (e ID card) for making digital signatures.If you are usin …\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"electronic identity\" itself or its known variants (\"E-ID\", \"identité électronique\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Electronic Identity Registration\",\n  \"description\": \"The cluster focuses on the process and tools involved in registering electronic identity cards and related systems.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"CoZo-app\",\n    \"Connective software\",\n    \"LuxTrust website\",\n    \"ezug app\",\n    \"itsme\",\n    \"Brussels Health Network\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 94,
+    "prompt_tokens": 1059,
+    "total_tokens": 1153,
+    "prompt_tokens_details": {
+      "cached_tokens": 113
+    }
+  },
+  "parsed": {
+    "label": "Electronic Identity Registration",
+    "description": "The cluster focuses on the process and tools involved in registering electronic identity cards and related systems.",
+    "is_noise": false,
+    "search_terms": [
+      "CoZo-app",
+      "Connective software",
+      "LuxTrust website",
+      "ezug app",
+      "itsme",
+      "Brussels Health Network"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": []
+  },
+  "seconds": 19.4
+}

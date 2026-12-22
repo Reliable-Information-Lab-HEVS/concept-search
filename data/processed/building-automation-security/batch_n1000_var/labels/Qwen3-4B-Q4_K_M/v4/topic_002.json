@@ -1,0 +1,33 @@
+{
+  "topic": 2,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"building automation security\"\nKnown variants of the seed (already searched): \"Gebäudeautomation Sicherheit\", \"KNX\", \"BACnet\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nfunktionen, ets, gerate, gira, zwischen, protokoll, eib, gibt, rf, neue\n\n8 example paragraphs from the cluster (181 paragraphs in total, from 36 documents):\n[1] (deu) - die meisten Haushalte sind mit WLAN ausgestattet - sehr viele Geräte und Systeme bieten die Möglichkeit an ein LAN angeschlossen zu werden - die Verbindung zwischen WLAN und LAN ist nahezu immer schon gegeben\n[2] (deu) Das Seminar dient zur Prüfungsvorbereitung „Fachkraft für Rauchwarnmelder nach DIN 14676“. Eine \"Fachkraft für Rufanlagen\" ist eine Person, die geschultes Fachwissen hat, um eine Rufanlage nach den geltenden Normen aufzubauen, zu prüfen und deren Funktionstüchtigkeit zu bescheinigen. In diesem Seminar wird ihnen das notwendige Fachwissen vermittelt.\n[3] (deu) Die Alarmzentralen INTEGRA ermöglichen, die Funktionen der Einbruch- und Überfallmeldetechnik und der Hausautomation im Rahmen eines Systems zu realisieren. Solch eine Lösung bietet eine breitere Funktionalität als die Verwendung mehrerer separater Systeme. Es ist nicht nur bequem, sondern auch kosteneffektiv, weil dieselben Geräte mehrere Funktionen ausführen können. Sehr wichtig ist auch der Komfort der täglichen Bedienung. Bei der Entwicklung von INTEGRA-Systemen wurde großer Wert auf die Erstellung von Geräten gelegt, die eine intuitive und benutzerfreundliche tägliche Bedienung des System …\n[4] (deu) Achtung! Bei der 30XA(S), Maschinengröße 1702 werden bauartbedingt 2 Gateways pro Maschine benötigt! Bitte wenden Sie sich an unser Regelungabteilung-Abteilung, wenn Sie Gateways für ältere Maschinen, die nicht mehr hergestellt werden, benötigen (siehe Kontakte).\n[5] (deu) Es ist auf verschiedenen Medien einsetzbar: Twisted Pair, Funk und IP sind möglich. Weltweit unterstützen mehrere zehntausend gelistet Partner das System. KNX lässt sich darüber hinaus gut und sinnvoll mit Sub-Bussystemen kombinieren und erweitern (DALI, DMX, 1-Wire, EnOcean, SMI usw.) Fazit. Du merkst, KNX, bzw. ein Smart Home allgemein, bietet sehr viele Vorteile. Viele Argumente. Loxone Air Komponenten sind also per Funk mit dem Miniserver verbunden und kommen gänzlich ohne Steuerleitungen aus. Anwendungsbereich hierfür im Neubau ist z.B. die Anbindung von Rauchmeldern, Wassersensoren oder  …\n[6] (deu) - Neue Geräte und Funktionen machen die Gebäudesystemtechnik mit EIB/KNX so vielfältig wie nie zuvor. - Die Anbindung und Integration neuer Techniken und Medien wird vereinfacht. - Die Zukunftssicherheit wird durch die Integration neuer\n[7] (deu) Schritt 1: In den Kommunikationseinstellungen der ETS5 sicherstellen, dass die KNX USB-Datenschnittstelle die aktuelle Programmierschnittstelle ist. Die physikalische Adresse der KNX USB-Datenschnittstelle ist für den folgenden Updatevorgang zu notieren (z. B.: 1.1.250).\n[8] (deu) Die deutlich einfachere Variante, als ETS komplett zu umgehen, ist, ETS ausschließlich für die Programmierung der KNX Teilnehmer zu benutzen. Alle anderen Aufgaben wie die Planung, Dokumentation und Konfiguration des Systems kann mit einem ETS kompatiblen Ersatzprogramm geschehen, welches genau auf Ihre Bedürfnisse zugeschnitten ist.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"building automation security\" itself or its known variants (\"Gebäudeautomation Sicherheit\", \"KNX\", \"BACnet\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Building Automation Integration\",\n  \"description\": \"The cluster focuses on the integration of building automation systems with security and communication protocols.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"KNX integration\",\n    \"EIB/KNX systems\",\n    \"BACnet compatibility\",\n    \"Gebäudeautomation Sicherheit\",\n    \"Funk protokoll\",\n    \"INTEGRA Alarmzentralen\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 105,
+    "prompt_tokens": 1322,
+    "total_tokens": 1427,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "parsed": {
+    "label": "Building Automation Integration",
+    "description": "The cluster focuses on the integration of building automation systems with security and communication protocols.",
+    "is_noise": false,
+    "search_terms": [
+      "Funk protokoll",
+      "INTEGRA Alarmzentralen"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "KNX integration",
+      "EIB/KNX systems",
+      "BACnet compatibility",
+      "Gebäudeautomation Sicherheit"
+    ]
+  },
+  "seconds": 48.3
+}

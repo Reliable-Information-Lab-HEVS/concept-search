@@ -1,0 +1,33 @@
+{
+  "topic": 39,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"GPS spoofing\"\nKnown variants of the seed (already searched): \"GNSS jamming\", \"GPS-Störung\", \"brouillage GPS\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\napp android, rating, months ago, popular app, rooted, ago, pokemon account, rooted phones, pokemon apps, android\n\n8 example paragraphs from the cluster (26 paragraphs in total, from 15 documents):\n[1] (en) In this article, we would like to recommend two Pokemon Go location spoofers for iOS and Android users, you can choose one that is suitable for you. Fake Pokémon Go Location on iOS by Tenorshare iAnyGo\n[2] (en) How To Open Samsung Remote In 7 Steps [Complete Guide] Best VR Gadgets For Android: Top 9 Picks For Tech Enthusiasts How to Block Windows Update on Chuwi Hi10 Pro Corning Gorilla Glass Victus 2 vs Corning Gorilla Glass 6\n[3] (en) while there are hundreds of Pokemon spoofing apps, and picking the best one may be a challenge. That’s why we did thorough research study and selected the top 5 location spoofers for Android and iOS devices.\n[4] (en) Fake GPS Location – the most popular Android spoofing app iOS Roaming Guide – a free app for Pokémon GO and Apple fans Fake GPS – contrary to Fake Taxi, it gets you to Pokémons Mock Locations (fake GPS path) – a premium option for spoofing Pokémon GO position\n[5] (en) - Continuous GPS spoofing can lead to increased battery consumption, affecting overall performance during prolonged use. Part 3. How to Use FGL Pro App for Pokemon Go Now that you have a proper insight into FGL Pro and all its features, it is time to try it. In this tutorial, we will use the Pokemon Go app as an example to spoof the location. Here’s how to use FGL Pro for Pokemon Go.\n[6] (en) fake gps location google play store The app does have a clunky and simplistic design which can be hard to get around at first. It is only available for Android phones. 2. Mock Locations Mock Locations is another Android GPS spoofing app that is popular among a million Pokémon trainers. This app works with Google maps and is designed to be user-friendly. It also allows you to create fake routes and breakpoints to make it seem like you have taken a break from walking to disguise your spoofing.\n[7] (en) While Fly GPS has proven to be a reliable and user-friendly choice for many, it's essential to explore alternatives and find the one that best suits your needs. Whether it's Location Changer, Aiseesoft AnyCoord, iPoGo, or Auto Paste · Location Spoofer, each of these options comes with its unique features and capabilities. As you venture into the realm of GPS spoofing and Pokémon GO, remember to prioritize fair play and responsible usage to ensure a fun and engaging experience for all trainers. Happy hunting! Copyright © samsung-messages-backup.com All Rights Reserved.\n[8] (en) Fake GPS location – Android This tool is, without a doubt, the greatest Pokemon GPS spoofing app for Android smartphones. It can efficiently modify the region in which you play Pokemon GO in a matter of seconds, and it does so without causing any damage to your device. To our great relief, there is no charge whatsoever!\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"GPS spoofing\" itself or its known variants (\"GNSS jamming\", \"GPS-Störung\", \"brouillage GPS\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Pokemon GPS Spoofing Apps\",\n  \"description\": \"The cluster focuses on Android apps used for GPS spoofing in the context of Pokémon GO.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Pokemon GO location spoofers\",\n    \"Android GPS spoofing app\",\n    \"Fake GPS location Android\",\n    \"Location Changer app\",\n    \"Aiseesoft AnyCoord\",\n    \"iPoGo app\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 106,
+    "prompt_tokens": 1079,
+    "total_tokens": 1185,
+    "prompt_tokens_details": {
+      "cached_tokens": 120
+    }
+  },
+  "parsed": {
+    "label": "Pokemon GPS Spoofing Apps",
+    "description": "The cluster focuses on Android apps used for GPS spoofing in the context of Pokémon GO.",
+    "is_noise": false,
+    "search_terms": [
+      "Pokemon GO location spoofers",
+      "Fake GPS location Android",
+      "Location Changer app",
+      "Aiseesoft AnyCoord",
+      "iPoGo app"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "Android GPS spoofing app"
+    ]
+  },
+  "seconds": 24.5
+}

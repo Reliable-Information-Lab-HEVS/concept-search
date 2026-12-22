@@ -1,0 +1,62 @@
+{
+  "query": "wargaming",
+  "n_paragraphs": 8844,
+  "n_topics": 64,
+  "outlier_share": 0.387,
+  "outlier_share_keyword": 0.395,
+  "outlier_share_neighbor": 0.371,
+  "params": {
+    "umap": {
+      "n_neighbors": 15,
+      "n_components": 5,
+      "min_dist": 0.0,
+      "metric": "cosine",
+      "random_state": 42
+    },
+    "hdbscan": {
+      "min_cluster_size": 22,
+      "min_samples": null
+    },
+    "attempts": [
+      {
+        "method": "eom",
+        "min_cluster_size": 88,
+        "n_topics": 5,
+        "largest_share": 0.479
+      },
+      {
+        "method": "eom",
+        "min_cluster_size": 44,
+        "n_topics": 5,
+        "largest_share": 0.479
+      },
+      {
+        "method": "eom",
+        "min_cluster_size": 22,
+        "n_topics": 64,
+        "largest_share": 0.075
+      }
+    ],
+    "vectorizer": {
+      "ngram_range": [
+        1,
+        2
+      ],
+      "min_df": 2
+    },
+    "removed_keyword_words": [
+      "kriegsspiel",
+      "kriegsspieles",
+      "kriegsspiels",
+      "militaire",
+      "militairees",
+      "militaires",
+      "simulation",
+      "simulationes",
+      "simulations",
+      "wargaming",
+      "wargaminges",
+      "wargamings"
+    ]
+  }
+}

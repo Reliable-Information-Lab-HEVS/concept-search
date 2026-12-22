@@ -1,0 +1,33 @@
+{
+  "topic": 13,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"IRIS-T SLM\"\nKnown variants of the seed (already searched): \"IRIS-T\", \"Luftverteidigung mittlerer Reichweite\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nsavunma, hava, hava savunma, almanya, ukrayna, savunma sistemi, nın, menzilli, sistemi, sisteminin\n\n8 example paragraphs from the cluster (61 paragraphs in total, from 19 documents):\n[1] (tur) Projenin amacı ise, anti-balistik füze kabiliyetini de içeren, karaya konuşlu entegre bir Avrupa hava savunma sistemi inşa etmek. Şu anda, 19 ülke projeye katılıyor ve Türkiye ile Yunanistan'ın katılımıyla bu sayı 21'e çıkacak.\n[2] (tur) YENİ DESTEK Ayrıca Almanya'nın Ukrayna'ya yeni bir askeri yardım paketi hazırlığında olduğu bildirildi. Alman hükümetine ait \"www.bundesregierung.de\" internet sitesindeki Ukrayna'ya gönderilen silah listesine göre, Almanya Ukrayna'ya 105 Leopard 1A5 tankı ve 30 Marder zırhlı muharebe aracının teslimatı için çalışıyor.\n[3] (tur) Slovenya Savunma Bakanı Marjan Šarec, ülkesinin Almanya’dan IRIS-T SLM Orta İrtifa Hava Savunma Füzesi Sistemi almayı düşündüğünü açıkladı. Slovenya, Almanya ile görüşmelere başladı. IRIS-T SLM Orta İrtifa Hava Savunma Füze Sistemi, Ukrayna savaşında sevk edilmesinin ardından adından çokça söz ettirmeye başlayan sistemler arasında bulunuyor. Şimdiye kadar Ukrayna Silahlı Kuvvetleri tarafından, IRIS-T SLM kullanılarak onlarca seyir füzesi ve çeşitli hava aracının imha edildiği iddia ediliyor.\n[4] (tur) Açıklamada, Alman hükümetinin silah ve malzemeleri teslim edene kadar teslimat tarihi vermediği belirtildi. Almanya ayrıca geçtiğimiz hafta Kiev’e belirsiz sayıda IRIS-T SLM füzesi, 30 zırhlı piyade hareketlilik aracı (DINGO), dört ek anti-drone sensörü ve karıştırıcı, beş tank taşıyıcı traktör M1070 Oshkosh birimi ve bir adet teslim ettiğini duyurdu. ek kaldırma aracı.\n[5] (tur) İki sistemin maliyeti, geçen yıl Rusya-Ukrayna Savaşı başladıktan hemen sonra Alman hükümetinin savunma harcamaları için ayırdığı 100 milyar euroluk fondan karşılanacak. Arrow-3’ün yaklaşık 4 milyar euro, Iris-T SLM sisteminin de 1 milyar euroya mal olacağı tahmin ediliyor.\n[6] (tur) IRIS-T SLM hava savunma sisteminin füzeleri aktif radar arayıcı başlığa ve ara safha veribağı güdümüne sahipler ve 250km menzilli çok fonksiyonlu TRML-4D AESA radarı tarafından güdümlendiriliyorlar. Ukrayna’nın elindeki diğer hava savunma sistemlerine kıyasla karşı tedbirlere daha dayanıklı olan IRIS-T SLM, büyük kalibreli roketler ile güdümlü mühimmatlara karşı da savunma yapabilmesiyle diğer sistemlere göre büyük bir kabiliyet artışı sağlıyor.\n[7] (tur) Paylaşım için teşekkürler. TAI Hürkuşu ekleyebilen oldumu. Kurulum açıklamasında aşağıdaki \"Sıkıştırılmış dosyayı açıp \"texture.hurkus\" klasörünü c:\\<FSX klasörünüzün yolunu yazınız>\\SimObjects\\Airplanes\\IRIS T-6A Texan II SP2 altına kopyalayınız. Aşağıdaki hazır konfigrasyonu aircraft.cfg dosyasının içine ekleyiniz. fltsim.xx deki xx yerine ardışık sırada gelen sayıyı yazınız.\n[8] (tur) Almanya ayrıca Ukrayna’ya sekiz adet otomatik yükleme ünitesine sahip iki adet 8×6 kamyon teslim etti. Daha önce Ukrayna Savunma Bakanı Oleksiy Reznikov, Ukrayna’nın Almanya’dan ikinci IRIS-T uçaksavar füze sistemini teslim alacağını açıklamıştı.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"IRIS-T SLM\" itself or its known variants (\"IRIS-T\", \"Luftverteidigung mittlerer Reichweite\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"European Air Defense Systems\",\n  \"description\": \"The cluster discusses the deployment and use of the IRIS-T SLM air defense system, particularly in Ukraine and other European countries.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"hava savunma sistemi\",\n    \"IRIS-T SLM Orta İrtifa Hava Savunma Füzesi Sistemi\",\n    \"Ukrayna savaşında IRIS-T SLM\",\n    \"Almanya Ukrayna askeri yardım\",\n    \"Savunma Bakanları IRIS-T SLM\",\n    \"TRML-4D AESA radar\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 152,
+    "prompt_tokens": 1482,
+    "total_tokens": 1634,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "parsed": {
+    "label": "European Air Defense Systems",
+    "description": "The cluster discusses the deployment and use of the IRIS-T SLM air defense system, particularly in Ukraine and other European countries.",
+    "is_noise": false,
+    "search_terms": [
+      "hava savunma sistemi",
+      "Almanya Ukrayna askeri yardım",
+      "TRML-4D AESA radar"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "IRIS-T SLM Orta İrtifa Hava Savunma Füzesi Sistemi",
+      "Ukrayna savaşında IRIS-T SLM",
+      "Savunma Bakanları IRIS-T SLM"
+    ]
+  },
+  "seconds": 33.8
+}

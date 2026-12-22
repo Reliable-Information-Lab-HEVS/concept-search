@@ -1,0 +1,33 @@
+{
+  "topic": 35,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"deepfake\"\nKnown variants of the seed (already searched): \"synthetic media\", \"Desinformation\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\neen, het, van, te, dat, voor, zijn, op, maken, niet\n\n7 example paragraphs from the cluster (82 paragraphs in total, from 7 documents):\n[1] (nld) Zo viel een nepvideo van de Socialistische Partij Anders waarin Donald Trump België adviseerde om uit het klimaatakkoord te stappen niet echt in goede aarde bij het publiek. Het gevaar van nepnieuws is dat mensen minder vertrouwen krijgen in het nieuws en in de media. Dit fenomeen wordt reality apathy genoemd. Door constant in aanraking te komen met nepnieuws en er niet van op aan te kunnen dat het waar is wat mensen zien wordt een soort resistentie opgebouwd.\n[2] (nld) Voor iedere deepfake in onze lijst hebben we gelijk een webshop opgezocht waar je het product tegen de laagste prijs kan kopen. Niet alleen helpen we je zo om een goede vergelijking tussen deepfakes te maken, ook helpen we je zo geld te besparen!\n[3] (nld) Corona. Hét woord dat we de afgelopen tijd wellicht honderd keer voorbij hebben zien komen. Het virus heeft nou eenmaal een grote impact op ons leven. Naast de vele nadelen die het virus ons heeft gebracht, is er ook een positieve kant. Wereldwijd is namelijk te zien dat er een versnelling is in technologische ontwikkelingen, met als doel het bestrijden van het coronavirus. Maar zijn er ook technologieën die een negatieve invloed hebben tijdens deze coronacrisis? Bij mij komt er direct een technologie omhoog: deepfake. Maar hoeveel invloed heeft deepfake op ons tijdens de pandemie en heeft de  …\n[4] (nld) waarmee, op een laagdrempelige manier, Deepfake toegepast kan worden in de postproductie van programma’s van de NPO. ML6 concludeert in hun verslag dat het mogelijk is om een dergelijke tool te bouwen voor video’s die voldoen aan bepaalde voorwaarden. Zo moet het doel-gezicht vrij zijn van obstructies en mogen er geen zijaanzichten voorkomen. Daarnaast zal een database van bron-gezichten aangelegd moeten worden. De EO vindt deze voorwaarden haalbaar en denkt dat een dergelijke tool in de praktijk bruikbaar zal zijn voor de omroepen binnen de NPO. Een mogelijke vervolgstap op dit onderzoek zou  …\n[5] (nld) Tip van de Mediacoach: Met deep fake kun je worden wie je wil In een deepfake-video kun je iemand iets laten zeggen wat diegene niet daadwerkelijk heeft gezegd. Hoe weet je dan nog wat echt en wat nep is?\n[6] (nld) De discussie rondom deepfakes is een mooi voorbeeld van de kansen en bedreigingen van artificiële intelligentie. In de masterclass Privacy in Perspectief wordt ingegaan op de kansen en bedreigingen van onder meer artificiële intelligentie, big data en gezichtsherkenning. Hier leert u hoe u deze mogelijkheden van digitale technologie in uw organisatie benut, terwijl u tegelijkertijd de privacybelangen van individuen respecteert. Klik om u aan te melden voor de Masterclass Privacy in Perspectief.\n[7] (nld) “Landgenoten. Mijn politiek adviseurs hebben me ten strengste afgeraden deze toespraak te houden”, begint de deepfake versie van Mark Rutte. “Afgeraden om u vanaf deze plek toe te spreken over de klimaatcrisis.” En zo gaat het ruim 6 minuten lang door. Het lijkt een officiële persconferentie vanuit zijn torentje, maar niets is minder waar.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"deepfake\" itself or its known variants (\"synthetic media\", \"Desinformation\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Deepfake Technology and Its Implications\",\n  \"description\": \"The cluster discusses the concept, applications, and societal impacts of deepfake technology, including its use in media, politics, and technology.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"deepfake video\",\n    \"synthetic media manipulation\",\n    \"NPO postproduction tool\",\n    \"deepfake political propaganda\",\n    \"fake news detection\",\n    \"Mark Rutte deepfake\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 112,
+    "prompt_tokens": 1293,
+    "total_tokens": 1405,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "parsed": {
+    "label": "Deepfake Technology and Its Implications",
+    "description": "The cluster discusses the concept, applications, and societal impacts of deepfake technology, including its use in media, politics, and technology.",
+    "is_noise": false,
+    "search_terms": [
+      "NPO postproduction tool",
+      "fake news detection"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "deepfake video",
+      "synthetic media manipulation",
+      "deepfake political propaganda",
+      "Mark Rutte deepfake"
+    ]
+  },
+  "seconds": 26.3
+}

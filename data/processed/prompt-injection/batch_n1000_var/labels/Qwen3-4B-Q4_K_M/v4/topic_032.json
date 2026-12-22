@@ -1,0 +1,32 @@
+{
+  "topic": 32,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"prompt injection\"\nKnown variants of the seed (already searched): \"LLM jailbreak\", \"adversarial attack AI\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nlangchain, arbitrary code, python, langchain allows, palchain, arbitrary, execute arbitrary, python code, eval, json\n\n5 example paragraphs from the cluster (21 paragraphs in total, from 5 documents):\n[1] (en) Parsing JSON in Python A common issue identified involved code using Python's eval function to parse the response from an LLM, which was expected to be JSON. This method of parsing JSON appears to be a holdover from before the Python standard library contained the json\n[2] (en) Inside the from_math_prompt() method of the PALChain class, the security mechanism employed by LangChain Experimental is configured with two flags: These flags control whether package imports or command execution functions are permitted, respectively. Figure 5 shows these checks:\n[3] (en) An issue in LanChain-ai Langchain v.0.0.245 allows a remote attacker to execute arbitrary code via the evaluate function in the numexpr library. An issue in langchain v.0.0.171 allows a remote attacker to execute arbitrary code via the via the a json file to the load_prompt parameter.\n[4] (en) A high impact example was found in MathGPT, which by design converts a natural language question into Python code that is then executed. This allowed for a nontraditional command injection vulnerability.\n[5] (en) But the second failure mode is way worse. This bug combines with prompt injection to allow arbitrary remote code execution on your servers, if you expose one of the code execution chains to users. This includes Python code execution if you use PAL chain and math chain. And you can get SQL injection if you use SQLDatabaseChain.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"prompt injection\" itself or its known variants (\"LLM jailbreak\", \"adversarial attack AI\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Arbitrary Code Execution in AI Systems\",\n  \"description\": \"The paragraphs discuss vulnerabilities in AI systems that allow arbitrary code execution through methods like Python's eval function and LangChain's PALChain.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"LangChain arbitrary code execution\",\n    \"Python eval function security flaw\",\n    \"PALChain code execution vulnerability\",\n    \"MathGPT code injection vulnerability\",\n    \"LangChain v.0.0.245 security issue\",\n    \"arbitrary code execution in AI systems\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 128,
+    "prompt_tokens": 747,
+    "total_tokens": 875,
+    "prompt_tokens_details": {
+      "cached_tokens": 114
+    }
+  },
+  "parsed": {
+    "label": "Arbitrary Code Execution in AI Systems",
+    "description": "The paragraphs discuss vulnerabilities in AI systems that allow arbitrary code execution through methods like Python's eval function and LangChain's PALChain.",
+    "is_noise": false,
+    "search_terms": [
+      "LangChain arbitrary code execution",
+      "Python eval function security flaw",
+      "PALChain code execution vulnerability",
+      "MathGPT code injection vulnerability",
+      "LangChain v.0.0.245 security issue",
+      "arbitrary code execution in AI systems"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": []
+  },
+  "seconds": 17.2
+}

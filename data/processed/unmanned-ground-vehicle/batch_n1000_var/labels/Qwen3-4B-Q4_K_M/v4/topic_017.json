@@ -1,0 +1,33 @@
+{
+  "topic": 17,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"unmanned ground vehicle\"\nKnown variants of the seed (already searched): \"UGV\", \"Bodenroboter\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nrheinmetall, mission master, master, sp, master sp, rheinmetall mission, thales, rockets, mission, rheinmetall canada\n\n8 example paragraphs from the cluster (63 paragraphs in total, from 28 documents):\n[1] (en) In the demonstration, several Mission Master control modes were showcased, including follow-me, autonomous navigation, and convoy modes. READ: Spanish shipbuilder Navantia shortlisted for Polish Navy’s frigate programme\n[2] (en) In April 2022, Rheinmetall’s Mission Master SP ‘used laser-guided FZ275 rockets from Thales in a live-fire exercise‘ in a demonstration attended by delegations from Belgium, Denmark, Sweden, Norway, the Netherlands, and Poland. In the same month, the United Kingdom ordered seven Mission Masters from Rheinmetall.\n[3] (en) The company said the Mission Master SP – Fire Support, armed with two seven-tube 70 mm rocket launchers mounted on a Fieldranger Multi weapon station, fired at a 4×4 vehicle 4 km away. The demonstration was attended by delegations from Belgium, Denmark, Sweden, Norway, the Netherlands, and Poland.\n[4] (en) Rheinmetall has direct or indirect holdings in 156 companies and offices or production facilities in 129 locations across 32 countries, including South Africa, Italy and Canada. Historically, Rheinmetall was the second largest arms manufacturer for Nazi Germany and has been implicated in the use of Jewish slave labour during the war.\n[5] (en) Rheinmetall is a world-renowned manufacturer of state-of-the-art UGV, with a strong focus on autonomous and modular warfare solutions. After initial successful trials in the Nether¬lands and Scotland, Rheinmetall’s Mission Master is now joining a two-year CD&E programme to further develop these innovative operational concepts, where adaptability and autonomy are the key criteria. In shaping these operational concepts, the RAS unit and Rheinmetall will be collaborating with innovative Dutch enterprises, knowledge centres and universities.\n[6] (en) Unmanned ground vehicle The Mission Master unmanned ground vehicle (UGV) is produced by Rheinmetall to support multiple mission requirements of troops in difficult terrain conditions. The UGV is based on the 8×8 Argo all-terrain vehicle platform manufactured by Canadian firm Ontario Drive Gear (ODG). It was first unveiled at the Eurosatory 2018 defence and security exhibition in Paris, France.\n[7] (en) The Mission Master SP was the first UGV to be developed by Rheinmetall Canada in 2017 and has since been deployed during multiple live military exercises by land forces, including the German, USA, Royal Dutch, and Polish armies. Various NATO partners, such as the UK and the USA have also acquired this UGV.\n[8] (en) German Rheinmetall, one of the bidders for the tracked IFV tender, is also developing its Unmanned Ground Vehicle, which is called Mission Master. It is a multifunctional vehicle designed for example for CBRN missions, reconnaissance, search or as a communication node. It can also be used to transport cargo. In the future, its installation with weapon systems cannot be ruled out.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"unmanned ground vehicle\" itself or its known variants (\"UGV\", \"Bodenroboter\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Unmanned Ground Vehicle Systems\",\n  \"description\": \"The cluster discusses various unmanned ground vehicles, particularly the Rheinmetall Mission Master, its variants, and related military applications and demonstrations.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Rheinmetall Mission Master\",\n    \"Mission Master SP\",\n    \"Rheinmetall Canada UGV\",\n    \"Thales rockets FZ275\",\n    \"Bodenroboter\",\n    \"Rheinmetall Canada\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 123,
+    "prompt_tokens": 1098,
+    "total_tokens": 1221,
+    "prompt_tokens_details": {
+      "cached_tokens": 114
+    }
+  },
+  "parsed": {
+    "label": "Unmanned Ground Vehicle Systems",
+    "description": "The cluster discusses various unmanned ground vehicles, particularly the Rheinmetall Mission Master, its variants, and related military applications and demonstrations.",
+    "is_noise": false,
+    "search_terms": [
+      "Rheinmetall Mission Master",
+      "Mission Master SP",
+      "Thales rockets FZ275",
+      "Rheinmetall Canada"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "Rheinmetall Canada UGV",
+      "Bodenroboter"
+    ]
+  },
+  "seconds": 21.9
+}

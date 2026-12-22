@@ -1,0 +1,33 @@
+{
+  "topic": 1,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"hypersonic missile\"\nKnown variants of the seed (already searched): \"Hyperschallwaffe\", \"missile hypersonique\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nkorea, north, north korea, korean, kim, south korea, north korean, south, jong, kim jong\n\n8 example paragraphs from the cluster (669 paragraphs in total, from 161 documents):\n[1] (en) “Assessment of the test by South Korean and United States intelligence was ongoing, but initial analysis showed Tuesday’s test, in which the projectile reached a speed of Mach 10 was of a more advanced weapon than the test North Korea conducted last Thursday, the South Korean Joint Chiefs said,” according to CNN.\n[2] (en) The extra highly effective, agile missile is designed to strike faraway U.S. targets within the area, particularly the U.S. Pacific territory of Guam, residence to U.S. navy bases. Kim cited the strategic worth of the brand new missile, which he claimed was able to focusing on the U.S. mainland, and stated that “enemies know higher about it.” He additionally applauded “the good success within the necessary check.”\n[3] (en) Thomas-Greenfield reiterated calls for countries around the world to enforce sanctions, and for North Korea to return to talks and abandon its missiles and nuclear weapons. North Korea has said it is open to talk, but only if the United States and others drop \"hostile policies\" such as sanctions and military drills.\n[4] (en) KCNA knows the new missile is called Hwasong-8. During this first test launch, North Korean defense scientists confirmed the ability to control navigation and missile stability. “Test results have proved that all specifications meet the design requirements,” KCNA said.\n[5] (en) Hypersonic missiles typically reach speeds five times faster than Mac 5 or sound. After the Hwasong-8 test in 2021, the South Korean military estimated the missile to be in its early stages of development.\n[6] (en) North Korea claimed that a missile test in late September involved a new hypersonic missile. That weapon appears to have been on display at a big event this week. KCNA via REUTERS North Korea showed off what appears to be a hypersonic missile at a defense exhibition in Pyongyang.\n[7] (en) In the wake of the test, the US sanctioned a number of North Koreans as well as a Russian national and a Russian firm, which Washington accused of helping Pyongyang obtain “weapons of mass destruction or their means of delivery.” Responding to the penalties, North Korea vowed a “stronger and certain reaction,” arguing that the development of its hypersonic missile program was its “legitimate right.”\n[8] (en) Pyongyang: North Korea says it has conducted another hypersonic missile test, under the watch of its leader Kim Jong-un. North Korea’s leader Kim Jong Un personally oversaw the successful test of a hypersonic missile and called on scientists to accelerate efforts to build up the country’s “military muscle”, state media reported on Wednesday.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"hypersonic missile\" itself or its known variants (\"Hyperschallwaffe\", \"missile hypersonique\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"North Korean hypersonic missile tests\",\n  \"description\": \"The cluster focuses on hypersonic missile tests conducted by North Korea, their implications, and international reactions.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"North Korean hypersonic missile test\",\n    \"Hwasong-8 missile test\",\n    \"Kim Jong-un hypersonic missile\",\n    \"North Korea hypersonic missile development\",\n    \"South Korean reaction to North Korean hypersonic missile\",\n    \"KCNA hypersonic missile test\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 120,
+    "prompt_tokens": 1013,
+    "total_tokens": 1133,
+    "prompt_tokens_details": {
+      "cached_tokens": 118
+    }
+  },
+  "parsed": {
+    "label": "North Korean hypersonic missile tests",
+    "description": "The cluster focuses on hypersonic missile tests conducted by North Korea, their implications, and international reactions.",
+    "is_noise": false,
+    "search_terms": [
+      "Hwasong-8 missile test"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "North Korean hypersonic missile test",
+      "Kim Jong-un hypersonic missile",
+      "North Korea hypersonic missile development",
+      "South Korean reaction to North Korean hypersonic missile",
+      "KCNA hypersonic missile test"
+    ]
+  },
+  "seconds": 20.2
+}

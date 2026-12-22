@@ -1,0 +1,33 @@
+{
+  "topic": 4,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"unmanned ground vehicle\"\nKnown variants of the seed (already searched): \"UGV\", \"Bodenroboter\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nbot, kinder, lernen, bots, vorwarts, denken, klasse, blue, spieler, pro\n\n8 example paragraphs from the cluster (121 paragraphs in total, from 48 documents):\n[1] (deu) Eigenschaften des Pro-Bot: - Der Pro-Bot kann sowohl von Hand als auch mit zusätzlicher Software programmiert werden. - Mit dem Pro-Bot können bis zu 200 Schritte programmiert werden. - Kann mit den Pfeiltasten oder den Zifferntasten programmiert werden, sodass sich komplexere Routen planen lassen.\n[2] (deu) Anschaffung BeeBots können entweder einzeln oder im Klassenset (sechs BeeBots) gekauft werden. Die Bienen werden über einen Akku mit Energie versorgt und können über das beiliegende USB Kabel am PC aufgeladen werden. Speziell für Klassensets gibt es auch eine Ladestation in Form einer Bienenwabe. Somit können alle sechs BeeBots gleichzeitig geladen werden.\n[3] (deu) Die meisten angewanden KI-Programme entstehen an Hochschulen in Forschungsprogrammen und werden bei Eignung anschließend für den Unterricht an Schulen adaptiert. Bisher kommt ausschließlich die sogenannte schwache KI zur Anwendung, die auf klar definierte Aufgaben ausgerichtet ist.\n[4] (deu) In der Box findest du - 2 Blue-Bots - 2 Ladekabel Informationen zum Bee-Bot Ein- und Ausschalten: Der Ein- und Ausschaltknopf des Bee-Bots befindet sich auf der unteren Seite. Dort kannst du auch einstellen, ob der Ton ein- oder ausgeschaltet sein soll. Wird der Roboter ausgeschaltet, dann werden jegliche gespeicherten Programme gelöscht. Nach ca. 5 Minuten wird der Schlafmodus aktiviert.\n[5] (deu) Der \"Bee-Bot\" bietet einen einfachen und spielerischen Zugang zu den Themen Programmierung, Robotik und Technik im Allgemeinen. Es handelt sich hierbei um einen Bodenroboter in Form einer Biene, der mit insgesamt sieben Tasten, die direkt auf der Biene angebracht sind, gesteuert werden kann. So können einfache Bewegungsabläufe aus bis zu 40 Elementen programmiert werden, um ihn durch Labyrinthe und Parcours und über Bodenmatten mit unterschiedlichen Motiven zu manövrieren.\n[6] (deu) Über die Karten besteht die Möglichkeiten von Wiederholungen (Schlaufen) und wenn/dann Programmierungen. Kinder lernen bei der Arbeit mit einem Bodenroboter vorauszudenken, Geschehnisse einzuschätzen, entsprechende Entscheidungen abzuleiten und eigene Strategien zur Problemlösung zu entwickeln. Die Robo Schnecke ist in blau oder orange erhältlich (keine Farbauswahl möglich). L: 95,00 mm B: 60,00 mm H: 75,00 mm\n[7] (deu) Bei dem Spiel geht es darum, so viele Felder auf der Wegstrecke abzufahren, wie man als Zahl gewürfelt hat. Gewonnen hat der Spieler, der zuerst passend auf das Zielfeld fährt. In diesem Spiel kannst du Bee-Bot oder Colby einsetzen. Bitte denke daran, dass beide Bodenroboter unterschiedliche Rastermatten benötigen (siehe “DAS BRAUCHST DU“).\n[8] (deu) Fünf Schulen erhalten nach einer gemeinsamen Schulung und einem Folgeworkshop am Schulstandort für jeweils zwei Monate das „EIS“-Set, bestehend aus Klassensets der Bodenroboter „BeeBots“, Lego WeDo-Baukästen, iPads und didaktischem Begleitmaterial.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"unmanned ground vehicle\" itself or its known variants (\"UGV\", \"Bodenroboter\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Educational Robotics\",\n  \"description\": \"The cluster focuses on educational robots used in schools for teaching programming, robotics, and technical concepts.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Bee-Bot\",\n    \"Blue-Bot\",\n    \"Pro-Bot\",\n    \"Bee-Bots\",\n    \"Bodenroboter\",\n    \"Kinder lernen\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 98,
+    "prompt_tokens": 1302,
+    "total_tokens": 1400,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "parsed": {
+    "label": "Educational Robotics",
+    "description": "The cluster focuses on educational robots used in schools for teaching programming, robotics, and technical concepts.",
+    "is_noise": false,
+    "search_terms": [
+      "Bee-Bot",
+      "Blue-Bot",
+      "Pro-Bot",
+      "Bee-Bots",
+      "Kinder lernen"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "Bodenroboter"
+    ]
+  },
+  "seconds": 25.1
+}

@@ -1,0 +1,68 @@
+{
+  "query": "prompt injection",
+  "n_paragraphs": 4475,
+  "n_topics": 56,
+  "outlier_share": 0.508,
+  "outlier_share_keyword": 0.497,
+  "outlier_share_neighbor": 0.52,
+  "params": {
+    "umap": {
+      "n_neighbors": 15,
+      "n_components": 5,
+      "min_dist": 0.0,
+      "metric": "cosine",
+      "random_state": 42
+    },
+    "hdbscan": {
+      "min_cluster_size": 11,
+      "min_samples": null
+    },
+    "attempts": [
+      {
+        "min_cluster_size": 44,
+        "n_topics": 2,
+        "largest_share": 0.98
+      },
+      {
+        "min_cluster_size": 22,
+        "n_topics": 3,
+        "largest_share": 0.98
+      },
+      {
+        "min_cluster_size": 11,
+        "n_topics": 56,
+        "largest_share": 0.051
+      }
+    ],
+    "vectorizer": {
+      "ngram_range": [
+        1,
+        2
+      ],
+      "min_df": 2
+    },
+    "removed_keyword_words": [
+      "adversarial",
+      "adversariales",
+      "adversarials",
+      "ai",
+      "aies",
+      "ais",
+      "attack",
+      "attackes",
+      "attacks",
+      "injection",
+      "injectiones",
+      "injections",
+      "jailbreak",
+      "jailbreakes",
+      "jailbreaks",
+      "llm",
+      "llmes",
+      "llms",
+      "prompt",
+      "promptes",
+      "prompts"
+    ]
+  }
+}

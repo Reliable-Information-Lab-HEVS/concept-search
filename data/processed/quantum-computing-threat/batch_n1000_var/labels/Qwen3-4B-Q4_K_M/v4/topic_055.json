@@ -1,0 +1,33 @@
+{
+  "topic": 55,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"quantum computing threat\"\nKnown variants of the seed (already searched): \"Quantencomputer\", \"Q-Day\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nhoc, ban, bi, van, chu, vi, va, gui, bo, mon\n\n3 example paragraphs from the cluster (12 paragraphs in total, from 3 documents):\n[1] (vie) Khoảng 16h ngày 11/2, anh Cao Hồng Q. (22 tuổi, trú tại xã Diễn Phúc, huyện Diễn Châu, Nghệ An) đến nhà nghỉ A.P. ở thị trấn Diễn Châu thuê phòng nghỉ, đồng thời bảo chủ nhà nghỉ đến 18h ngày 12/2 thì lên phòng gọi dậy để bắt xe đi vào miền Nam.\n[2] (vie) Sau khi thực hiện hành vi thú tính, đối tượng nhanh chóng bỏ đi. Riêng chị Nhung đến công an trình báo sự việc. Hiện, cơ quan công an đang điều tra, xác minh đối tượng thực hiện táo tợn giữa ban ngày. - Nam thanh niên rút dao đâm chết chủ tiệm cầm đồ trong mùa World Cup - Bắt hung thủ giết chủ nợ trói chân tay, phi tang xác - Mang mìn đến nhà bố vợ cũ tự sát, 3 người ở Thái Bình thương vong\n[3] (vie) Một học sinh trong lớp 8A4, bức xúc nhắn với các bạn trong lớp: “Tôi nói mấy bạn nghe, phụ huynh của học sinh từng học thầy Q. nên bênh thầy ấy, chỉ có mình là người trong cuộc thì mới biết. Thầy Q. nói lớp mình đi kiện thầy, trong khi đó mình chỉ xin đổi giáo viên bộ môn thôi mà. Có lớp mà thầy Q. dạy còn mong thầy nghỉ việc, thầy vẫn đánh mấy bạn này và thách mấy bạn đi kiện. Hôm nay mình sẽ rút đơn xin đổi giáo viên vì mình gửi đã lâu mà nhà trường chưa chịu giải quyết, nếu mấy bạn thiệt hại gì thì mình không chịu trách nhiệm nữa. Nhà trường cứ nói là phải tin thầy Q. không đánh chúng mình  …\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"quantum computing threat\" itself or its known variants (\"Quantencomputer\", \"Q-Day\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Quantum Computing Threats and Incidents\",\n  \"description\": \"The cluster contains news articles and reports about quantum computing threats, incidents, and related events.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"quantum computing threat incidents\",\n    \"Q-Day events\",\n    \"Quantencomputer incidents\",\n    \"quantum computing security breaches\",\n    \"quantum computing threats in news\",\n    \"quantum computing security vulnerabilities\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 108,
+    "prompt_tokens": 819,
+    "total_tokens": 927,
+    "prompt_tokens_details": {
+      "cached_tokens": 112
+    }
+  },
+  "parsed": {
+    "label": "Quantum Computing Threats and Incidents",
+    "description": "The cluster contains news articles and reports about quantum computing threats, incidents, and related events.",
+    "is_noise": false,
+    "search_terms": [
+      "quantum computing security breaches",
+      "quantum computing threats in news",
+      "quantum computing security vulnerabilities"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "quantum computing threat incidents",
+      "Q-Day events",
+      "Quantencomputer incidents"
+    ]
+  },
+  "seconds": 16.4
+}

@@ -1,0 +1,4 @@
+2026-12-11 22:06:29,715 INFO query='Satellitensicherheit' mode=all languages=all excluded datasets=['stackv2-edu', 'starcoder', 'starcoder-extras']: 9 matching documents (exact count)
+2026-12-11 22:06:29,720 INFO reachable ranks 1..9; page size 9; 1 main sample positions
+2026-12-11 22:06:30,928 INFO page 0 (ranks 1-9): 9 hits, 9 new -> 9/200 docs
+2026-12-11 22:06:31,953 INFO run batch_n200 done: 9 docs saved to data/raw/satellitensicherheit/batch_n200.jsonl.gz

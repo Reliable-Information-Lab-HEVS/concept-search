@@ -1,0 +1,33 @@
+{
+  "topic": 15,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"military deception\"\nKnown variants of the seed (already searched): \"Täuschung\", \"Tarnung\", \"decoy\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\ntarnen, bedeutung, mimikry, tiere, wort, umgebung, tieren, synonym, verstecken, dich\n\n8 example paragraphs from the cluster (69 paragraphs in total, from 21 documents):\n[1] (deu) Hier findest Du Wörter mit einer ähnlichen Bedeutung wie tarnen.Mit Hilfe eines strukturalen Wort-Analyse-Algorithmus durchsucht unsere Suchfunktion das Synonym-Lexikon nach der Wortfamilie oder Wörtern im Umfeld von tarnen.Wörter mit einem ähnlichen Wortstamm wie tarnen werden gruppiert angezeigt, Wörter mit der größten Trefferrelevanz werden weiter oben gelistet Wenn dein Krafttier der Fuchs ist, kannst du dich über eine großartige Kraftquelle freuen. Welche Bedeutung und Botschaft der Fuchs hat, erfährst du hier\n[2] (deu) „Die Kunst des Verborgenseins“ – Verborgen vor den Elementen von Mutter Natur. Und damit geschützt. „Geheimes Tun und Befähigung“ – Überlegenes Verhalten im Gelände und jene Fähigkeiten, die der Elite gemein sind.\n[3] (deu) Weitere Formen der Tarnung Manche Arten der Schmetterlinge tarnen ihren Kopf (und damit ihre potenzielle Fluchtrichtung) durch eine fühlerartige... Die asiatische Lackschildlaus Tachardia lacca besiedelt u. a. Bäume der Gattung Ficus. Sie bohren Blätter an, saugen.. Tarnung w, Anpassung in Morphologie, Färbung oder Wahl des Untergrunds zur Verringerung des Risikos, von Räubern leicht wahrgenommen und als Beute erkannt zu werden. Die Form und Farbmerkmale, die zur Tarnung führen, werden als Tarntracht (Camouflage, kryptophylaktische Tracht; Schutztracht ) bezeichnet Tarnung (Biologie) Tarnung,  …\n[4] (deu) Embryonale Entwicklung Sehen Sie in diesem Video beeindruckende Aufnahmen von der embryonalen Entwicklung im Mutterleib. Täuschung und Tarnung Täuschung und Tarnung sind oft eine gute Strategie, um sich vor Feinden zu schützen und das Überleben in der Natur zu sichern. Die Meister der Tarnung sind die Kraken. Sehen Sie hier ein beeindruckendes Beispiel für perfekte Tarnung.\n[5] (deu) Substantiv/Nomen Wenn du in der Wildnis überleben willst, ist Tarnung ein Schlüsselbegriff. Tarnung bedeutet, sich so zu verkleiden oder zu verhalten, dass du mit deiner Umgebung verschmilzt. Im Survival-Kontext ist Tarnung essentiell, um unentdeckt zu bleiben, sei es vor wilden Tieren oder anderen Menschen.\n[6] (deu) Suche nach ein anderes Wort für Tarnung bzw. ein Synonym für Tarnung ergab folgende Ergebnisse in 1er Wortgruppe: Letzte Wort-Suchen: Ein anderes Wort für Tarnung oder Ein Synonym für Tarnung - Was versteht man eigentlich darunter?\n[7] (deu) Tarnung defilading {Subst.} Tarnung blind {Subst.} (cover) Beispielsätze Beispielsätze für \"Tarnung\" auf Englisch Diese Sätze sind von externen Quellen und können mitunter Fehler enthalten. bab.la ist für diese Inhalte nicht verantwortlich. Hier kannst Du mehr darüber lesen.\n[8] (deu) Tarnung ist ein entscheidender Faktor bei der Krähenjagd, da Krähen äußerst wachsam sind. Spezielle Tarnbekleidung in natürlichen Farbtönen und mit geräuschloser Oberfläche hilft Dir dabei, Dich optimal an die Umgebung anzupassen und Dich unbemerkt anzupirschen. Ergänze Deine Ausrüstung mit Tarnhandschuhen, Tarnnetzen und Tarnmasken, um Deine Tarnung zu perfektionieren und Deine Sichtbarkeit zu minimieren.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"military deception\" itself or its known variants (\"Täuschung\", \"Tarnung\", \"decoy\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Military Deception and Camouflage\",\n  \"description\": \"The cluster focuses on military deception, camouflage, and related concepts in both biological and tactical contexts.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Tarntracht\",\n    \"Camouflage\",\n    \"Tarnung (Biologie)\",\n    \"Tarnung (Military)\",\n    \"Tarnung (Biological)\",\n    \"Tarnung (Survival)\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 108,
+    "prompt_tokens": 1378,
+    "total_tokens": 1486,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "parsed": {
+    "label": "Military Deception and Camouflage",
+    "description": "The cluster focuses on military deception, camouflage, and related concepts in both biological and tactical contexts.",
+    "is_noise": false,
+    "search_terms": [
+      "Tarntracht",
+      "Camouflage"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "Tarnung (Biologie)",
+      "Tarnung (Military)",
+      "Tarnung (Biological)",
+      "Tarnung (Survival)"
+    ]
+  },
+  "seconds": 26.4
+}

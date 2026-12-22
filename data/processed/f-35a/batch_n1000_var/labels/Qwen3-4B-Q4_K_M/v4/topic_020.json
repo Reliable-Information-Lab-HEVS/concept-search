@@ -1,0 +1,32 @@
+{
+  "topic": 20,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"F-35A\"\nKnown variants of the seed (already searched): \"F-35\", \"Kampfflugzeug\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nva, đau, bay, cac, đa, nay, ban, voi, bo, đoi\n\n8 example paragraphs from the cluster (131 paragraphs in total, from 24 documents):\n[1] (vie) Theo ASDF, phi công Hosomi dường như bình tình trong suốt quá trình liên lạc. Máy bay của anh được cho là lao thẳng xuống biển với vận tốc 1.100km/h. Nhật Bản đã ngừng tìm kiếm máy bay gặp nạn sau khi tìm thấy một mảnh vỡ kèm hộp đen của máy bay. Tuy nhiên, thiết bị đã bị hư hại nặng. Ngày 7.6, Bộ Quốc phòng Nhật Bản xác nhận phi công Akinori Hosomi đã qua đời và cho biết các phần thi thể của anh được tìm thấy ở khu vực có mảnh vỡ máy bay.\n[2] (vie) Sau khi máy bay bị mất tích, Mỹ và Nhật ngay lập tức triển khai lực lượng tìm kiếm và giữ kín thông tin liên quan vì lo ngại các nước như Trung Quốc hoặc Nga tìm thấy và lấy được công nghệ về loại máy bay tiên tiến này.\n[3] (vie) (Nguồn: scmp.com) Một quan chức quân sự Hàn Quốc cho hay, hai tiêm kích chiến đấu đầu tiên sẽ \"được triển khai tác chiến vào tháng Tư hoặc tháng Năm,\" còn 10 chiếc khác sẽ sẵn sàng triển khai vào cuối năm nay.\n[4] (vie) Theo tuyên bố của Ủy ban giám sát quản lý thuộc Hạ viện Thụy Sĩ, cơ quan này sẽ điều tra tính hợp pháp và một số khía cạnh được tư vấn về quy trình đánh giá để lựa chọn máy bay chiến đấu mới của quân đội Thụy Sĩ. Công việc này sẽ bắt đầu vào tháng 2/2022 và kết quả sẽ được công bố trong thời gian thích hợp. Ủy ban giám sát mong muốn làm rõ một số điểm gây ra sự chỉ trích từ dư luận. Tiểu ban của ủy ban sẽ tập trung vào các phương pháp được sử dụng để đánh giá tính cạnh tranh của các loại máy bay, việc tôn trọng các nguyên tắc về quyền mua sắm công.\n[5] (vie) Ngay khi tiến vào khu vực phía Nam biển Bắc, lực lượng Nga đã phát hiện có ít nhất một chiếc tiêm kích tàng hình F-35A Lightning II của không quân hoàng gia Anh đang tiến lại gần. Mặc dù vậy, chiếc tiêm kích tàng hình tối tân F-35A trên đã không áp sát tốp máy bay chiến đấu Nga mà nó chỉ lặng lẽ quan sát rồi rời đi không lâu sau đó.\n[6] (vie) Bộ trưởng Quốc phòng Nhật Bản Takeshi Iwaya thông báo sẽ ngừng toàn bộ hoạt động của 12 tiêm kích F-35A còn lại trong biên chế JASDF, chiếc thứ 14 đang bay thử sau khi lắp ráp tại thành phố Nagoya cũng sẽ bị cấm bay.\n[7] (vie) Nguyên nhân là do Bộ Quốc phòng Mỹ ban lệnh cấm di chuyển quốc tế đối với sĩ quan và binh lính để phòng tránh và ngăn ngừa lây lan dịch COVID-19. Trên thực tế, máy bay F-35A được vận chuyển đến Hàn Quốc bằng phương thức ferry flight, tức chuyến bay một chiều chỉ gồm một người lái duy nhất. Nhưng do lệnh cấm di chuyển của Lầu Năm Góc đối với toàn bộ sĩ quan và binh lính, phương thức này đã không được chấp thuận.\n[8] (vie) Mỹ đã loại Thổ Nhĩ Kỳ khỏi dự án F-35 và giữ lại toàn bộ phi đội F-35A của Ankara tại căn cứ không quân Luke ở bang Arizona. Chính phủ Thổ Nhĩ Kỳ tuyên bố sẽ không thực hiện yêu cầu của Mỹ về việc phá hủy các tổ hợp S-400, đồng thời đe dọa mua tiêm kích Nga để thay thế F-35.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"F-35A\" itself or its known variants (\"F-35\", \"Kampfflugzeug\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"F-35A Incidents and Deployments\",\n  \"description\": \"The cluster contains information about incidents, deployments, and related activities involving the F-35A aircraft, including search operations, technical specifications, and international relations.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"F-35A crash investigation\",\n    \"F-35A deployment schedule\",\n    \"F-35A international relations\",\n    \"F-35A technical specifications\",\n    \"F-35A search and recovery\",\n    \"F-35A military operations\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 139,
+    "prompt_tokens": 1262,
+    "total_tokens": 1401,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "parsed": {
+    "label": "F-35A Incidents and Deployments",
+    "description": "The cluster contains information about incidents, deployments, and related activities involving the F-35A aircraft, including search operations, technical specifications, and international relations.",
+    "is_noise": false,
+    "search_terms": [],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "F-35A crash investigation",
+      "F-35A deployment schedule",
+      "F-35A international relations",
+      "F-35A technical specifications",
+      "F-35A search and recovery",
+      "F-35A military operations"
+    ]
+  },
+  "seconds": 47.6
+}

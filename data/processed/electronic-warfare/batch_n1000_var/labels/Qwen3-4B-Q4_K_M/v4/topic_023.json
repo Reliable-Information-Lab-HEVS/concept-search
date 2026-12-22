@@ -1,0 +1,33 @@
+{
+  "topic": 23,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"electronic warfare\"\nKnown variants of the seed (already searched): \"elektronische Kriegsführung\", \"guerre électronique\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nopenpr, content, reuters, thomson reuters, thomson, logo, hours ago, press, release, property\n\n8 example paragraphs from the cluster (43 paragraphs in total, from 38 documents):\n[1] (en) — Gina Harkins can be reached at <email-pii>. Follow her on Twitter @ginaaharkins. Show Full Article © Copyright 2020 Military.com. All rights reserved. This material may not be published, broadcast, rewritten or redistributed.\n[2] (en) Featured Image Courtesy of Wikimedia Commons PLEASE SUBSCRIBE TO CONTINUE READING. Your subscription is important and supports our editorial integrity and our 100% veteran writing team. Advertisers these days are afraid of being associated with controversial news outlets, like us, that take a stand. Your subscription is vital to ensuring we can continue to publish the courageous apolitical news we are known and respected for as former combat veterans.Subscribe or login\n[3] (en) The article of record as published may be found at https://www.jstor.org/stable/10.2307/26843894 RightsThis publication is a work of the U.S. Government as defined in Title 17, United States Code, Section 101. Copyright protection is not available for this work in the United States.\n[4] (en) |External Links: USPTO, USPTO Assignment, Espacenet| The invention described herein may be manufactured and used by or for the Government of the United States for all governmental purposes without the payment of any royalty.\n[5] (en) August 15, 2018 | Ashley Tressel The Army’s Rapid Equipping Force this month will complete testing of tactical vehicles equipped with electronic warfare offensive and defensive capabilities for delivery to soldiers this fall. The REF and its partners developed the new vehicles, composed of an EW system mounted on the Mine-Resistant Ambush Protected vehicle “in… Continue reading Army delivering EW vehicles to FORSCOM this fall\n[6] (en) from Indian Defence Update https://ift.tt/2nah5t2 Himshakti EW:- India Indigenous Electronic Warfare System Himshakti EW:- India Indigenous Electronic Warfare System Reviewed by Unknown on 07:50:00 Rating: 5 No comments: Defense Alert. Powered by Blogger.\n[7] (en) Tag Archives: UAV Science Fiction: Electronic Warfare and Cyberspace When one writes futuristic science fiction–or any other science-related genre–one has to rely on modern scientific fact to support future fiction. Most science fiction story telling relies on conflict. Think Star Wars, the Star Trek syndicates, Battlestar Galactica, Superman, Batman, Voyage to the Bottom of the Sea, Armageddon, Stargate series, Twilight Zone, and many more.\n[8] (en) (First reported by The Washington Free Beacon)http://freebeacon.com/national-security/asia-times-ship-collisions-raise-specter-chinese-electronic-warfare/ (August 29, 2017) Want more BFT? Leave us a voicemail on our page or follow us on Twitter @BFT_Podcast and Facebook @BluntForceTruthPodcast. We want to hear from you! There’s no better place to get the #BluntForceTruth.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"electronic warfare\" itself or its known variants (\"elektronische Kriegsführung\", \"guerre électronique\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Electronic Warfare Systems and Developments\",\n  \"description\": \"The cluster contains articles and news about electronic warfare systems, their development, testing, and deployment, along with related topics like military technology and defense.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"tactical vehicles with electronic warfare capabilities\",\n    \"Himshakti EW\",\n    \"UAV Science Fiction: Electronic Warfare and Cyberspace\",\n    \"Army delivering EW vehicles to FORSCOM\",\n    \"USPTO Assignment\",\n    \"Electronic Warfare offensive and defensive capabilities\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 131,
+    "prompt_tokens": 1120,
+    "total_tokens": 1251,
+    "prompt_tokens_details": {
+      "cached_tokens": 119
+    }
+  },
+  "parsed": {
+    "label": "Electronic Warfare Systems and Developments",
+    "description": "The cluster contains articles and news about electronic warfare systems, their development, testing, and deployment, along with related topics like military technology and defense.",
+    "is_noise": false,
+    "search_terms": [
+      "Himshakti EW",
+      "Army delivering EW vehicles to FORSCOM",
+      "USPTO Assignment"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "tactical vehicles with electronic warfare capabilities",
+      "UAV Science Fiction: Electronic Warfare and Cyberspace",
+      "Electronic Warfare offensive and defensive capabilities"
+    ]
+  },
+  "seconds": 22.3
+}

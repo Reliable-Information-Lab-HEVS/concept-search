@@ -1,0 +1,32 @@
+{
+  "topic": 28,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"FPV drone\"\nKnown variants of the seed (already searched): \"FPV-Drohne\", \"drone FPV\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nholy stone, holy, stone, foldable, altitude hold, kids, return, stone rc, camera live, return home\n\n8 example paragraphs from the cluster (59 paragraphs in total, from 17 documents):\n[1] (en) On the 29th of September 1907, the Breguet brothers reached a height of 24 inches (60 cm) with the Gyroplane No.1. More than a century later and four-propeller flight systems similar to the Breguet’s design are racing at 80 mp/h (130 km/h) against each other. The big difference however, is that these are often no bigger than the palm of your hand.\n[2] (en) Potensic T25 Drone with Camera for Adults, 2K GPS FPV Camera Drone with Backpack, 3 Batteries, Auto Return Home, Follow Me, Waypoint Fly, Altitude Hold, 2022 Upgraded Holy Stone GPS Drone with 1080P HD Camera FPV Live Video for Adults and Kids, Quadcopter HS110G Upgraded Version with Extra Spare Parts Drone Accessories Kits\n[3] (en) - 6 Axis gyro stability: enables the user to more easily control the drone and adds in-flight stability. Holy Stone HS200 price The Holy Stone HS200 is available at the manufacturer price of $229 (see on Amazon) Discover more racing drones with our drones comparison engine.\n[4] (en) BrickPi Candy Sorter – Sort Halloween Candy with Google Cloud Vision and the Raspberry Pi Double Monkey Fist Knot JolliCube (8x8x8 LED Cube) With MD_Cubo Library Mini Drone - Crash and Remake Mobile controlled car using Arduino+Bluetooth Module\n[5] (en) - 4. Holy Stone HS120D FPV Drone with Camera for Adults 1080p HD Live Video and GPS Return Home, RC Quadcotper Helicopter for Kids Beginners 18 Min Flight Time Long Range with Follow Me Selfie Functions\n[6] (en) 4. Holy Stone HS510 This drone is an absolute deal-breaker for photography enthusiasts. It is the best photography companion you could ask for with its incredible 4K video resolution at 16 fps and 2.7K at 25fps. It is the best outdoor drone since it's lightweight (less than 250 gms) and foldable making it easy to carry everywhere. The brushless motor for the propellers increases the aerodynamic efficiency and is quieter than other brushed motor drones. The Holystone HS510 comes with a 7.6V Li-Po 1500 mAh battery, which has the capacity of 16 minutes of flight time in a single charge. But given …\n[7] (en) - Incredibly fast - Equipped with a HD camera - Controllable LED lights - Intuitive controller and app - Semi-protected propellers Holy Stone HS200 FPV Drone Holy Stone?s HS200 FPV drone combines a variety of features its predecessors are supplied with. It?s outfitted with LED lights, though they are not as customizable, it boasts FPV real-time footage transmission, it sports a 120-degree FOV HD camera, and it rocks gravity-sensor and altitude-hold modes.\n[8] (en) - The 1MP HD camera allows you to take photos and record video. Safe and Secure Payment Fast Shipping Nationwide Help and Support - <email-pii> Gadget Man Ireland Syma X25-Pro Drone This Syma X25PRO Wifi FPV drone is equipped with 2.4G 4CH transmitter and 6-Axis gyro for your easy and stable control, adjustable 720P HD camera and WIFI real-time images transmission system for video/picture taking.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"FPV drone\" itself or its known variants (\"FPV-Drohne\", \"drone FPV\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"FPV Drone Technology and Products\",\n  \"description\": \"The cluster focuses on FPV drones, their features, and related products, including technical specifications, camera capabilities, and user features like return home and altitude hold.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Holy Stone HS200\",\n    \"altitude hold drone\",\n    \"return home feature\",\n    \"foldable drone\",\n    \"FPV camera drone\",\n    \"Holy Stone HS510\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 117,
+    "prompt_tokens": 1224,
+    "total_tokens": 1341,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "parsed": {
+    "label": "FPV Drone Technology and Products",
+    "description": "The cluster focuses on FPV drones, their features, and related products, including technical specifications, camera capabilities, and user features like return home and altitude hold.",
+    "is_noise": false,
+    "search_terms": [
+      "Holy Stone HS200",
+      "altitude hold drone",
+      "return home feature",
+      "foldable drone",
+      "FPV camera drone",
+      "Holy Stone HS510"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": []
+  },
+  "seconds": 25.0
+}

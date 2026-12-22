@@ -1,0 +1,70 @@
+{
+  "query": "electronic warfare",
+  "n_paragraphs": 8921,
+  "n_topics": 99,
+  "outlier_share": 0.343,
+  "outlier_share_keyword": 0.359,
+  "outlier_share_neighbor": 0.31,
+  "params": {
+    "umap": {
+      "n_neighbors": 15,
+      "n_components": 5,
+      "min_dist": 0.0,
+      "metric": "cosine",
+      "random_state": 42
+    },
+    "hdbscan": {
+      "min_cluster_size": 11,
+      "min_samples": null
+    },
+    "attempts": [
+      {
+        "min_cluster_size": 89,
+        "n_topics": 4,
+        "largest_share": 0.826
+      },
+      {
+        "min_cluster_size": 44,
+        "n_topics": 4,
+        "largest_share": 0.832
+      },
+      {
+        "min_cluster_size": 22,
+        "n_topics": 6,
+        "largest_share": 0.826
+      },
+      {
+        "min_cluster_size": 11,
+        "n_topics": 99,
+        "largest_share": 0.094
+      }
+    ],
+    "vectorizer": {
+      "ngram_range": [
+        1,
+        2
+      ],
+      "min_df": 2
+    },
+    "removed_keyword_words": [
+      "electronic",
+      "electronices",
+      "electronics",
+      "electronique",
+      "electroniquees",
+      "electroniques",
+      "elektronische",
+      "elektronischees",
+      "elektronisches",
+      "guerre",
+      "guerrees",
+      "guerres",
+      "kriegsfuhrung",
+      "kriegsfuhrunges",
+      "kriegsfuhrungs",
+      "warfare",
+      "warfarees",
+      "warfares"
+    ]
+  }
+}

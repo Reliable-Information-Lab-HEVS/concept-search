@@ -1,0 +1,33 @@
+{
+  "topic": 24,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"F-35A\"\nKnown variants of the seed (already searched): \"F-35\", \"Kampfflugzeug\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nisrael, israeli, israel air, iaf, adir, deal, syria, israeli air, idf, iai\n\n8 example paragraphs from the cluster (93 paragraphs in total, from 33 documents):\n[1] (en) Global Military UAV Market Forecast to 2022 \"These 5 th Generation aircraft will greatly enhance the IAF's ability to defend the State of Israel from the serious threats we face,\" said Aharon Marmarosh , director, Israel Ministry of Defense Mission in New York .\n[2] (en) Despite the downed F-16 and Syria's threats, Israeli Prime Minister Benjamin Netanyahu vowed to continue to wield his air force against Iranian-backed targets in Syria when he feels they get too close to his borders.\n[3] (en) The fifth-generation fighter is scheduled to be delivered to the IAF later this year. Israel Ministry of Defense Mission New York director Aharon Marmarosh said: \"These fifth-generation aircraft will greatly enhance the IAF's ability to defend the State of Israel from the serious threats we face.\"\n[4] (en) Global Digital Glass Military Aircraft Cockpit Systems Sales Market Report 2016 \"These 5 th Generation aircraft will greatly enhance the IAF's ability to defend the State of Israel from the serious threats we face,\" said Aharon Marmarosh , director, Israel Ministry of Defense Mission in New York .\n[5] (en) Final Approval for F-35 PurchaseF-35 purchase from U.S. gets final approval, Netanyahu says deal will “significantly” improve IDF capability. Israel Moves Forward on F-35 – with Israeli FeaturesIsrael moves forward on F-35 purchase after getting permission to install Israeli features, may build F-35 wings.\n[6] (en) Update: Israel MOD Formally Orders the F-35A Stealth Fighters Israel will be the first country to receive the F-35 through the United States government’s Foreign Military Sales process. beginning in 2015. In August 2010...\n[7] (en) Israel to be First in World with F-35 Fighter JetsLockheed Martin Aircraft announces Israel will be the first nation to receive its F-35 stealth fighter jets. Panetta’s Visit Sealed F-35 War Plane Sale to IsraelThe Pentagon approved Israeli electronic warfare equipment for the F-35 stealth fighter jet, whose wings will be built by Israel.\n[8] (en) In August 2019, 1st Lt. Catherine Stark was named as the first female Marine to be assigned to the U.S. Navy's F-35C fleet replacement squadron. The F-35I Adir (Hebrew: אדיר, meaning \"Awesome\", or \"Mighty One\") is an F-35A with Israeli modifications. A senior Israel Air Force official said, \"The aircraft will be designated F-35I, as there will be unique Israeli features installed in them\". The U.S. initially refused to allow such modifications, then agreed to let Israel integrate its own electronic warfare systems, such as sensors and countermeasures. The main computer will have a plug-and-pla …\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"F-35A\" itself or its known variants (\"F-35\", \"Kampfflugzeug\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"F-35A in Israeli Defense\",\n  \"description\": \"The cluster discusses the F-35A stealth fighter jet's role in Israel's defense, including its acquisition, modifications, and military applications against threats from Syria and Iran.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Israeli air force F-35 modifications\",\n    \"IAF F-35 stealth fighter jets\",\n    \"F-35I Adir aircraft\",\n    \"Israel F-35 deal Syria\",\n    \"Israel IAF F-35 capabilities\",\n    \"Israeli electronic warfare F-35\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 144,
+    "prompt_tokens": 1079,
+    "total_tokens": 1223,
+    "prompt_tokens_details": {
+      "cached_tokens": 117
+    }
+  },
+  "parsed": {
+    "label": "F-35A in Israeli Defense",
+    "description": "The cluster discusses the F-35A stealth fighter jet's role in Israel's defense, including its acquisition, modifications, and military applications against threats from Syria and Iran.",
+    "is_noise": false,
+    "search_terms": [
+      "F-35I Adir aircraft"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "Israeli air force F-35 modifications",
+      "IAF F-35 stealth fighter jets",
+      "Israel F-35 deal Syria",
+      "Israel IAF F-35 capabilities",
+      "Israeli electronic warfare F-35"
+    ]
+  },
+  "seconds": 39.3
+}

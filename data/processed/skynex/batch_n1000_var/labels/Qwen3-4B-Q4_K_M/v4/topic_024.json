@@ -1,0 +1,35 @@
+{
+  "topic": 24,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"Skynex\"\nKnown variants of the seed (already searched): \"Oerlikon Skynex\", \"Rheinmetall Air Defence\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nsingapore, firms, corruption, corporation, military industries, blacklisted, companies, india, blacklist, industries\n\n8 example paragraphs from the cluster (40 paragraphs in total, from 21 documents):\n[1] (en) Singapore Technologies Kinetics Ltd is the third gun-manufacturer after the Swedish AB Bofors and South Africa’S Denel to be barred from defence-related contracts offered by New Delhi. The ban has also thrown the Army’s artillery acquisition plan into disarray, as the force had already conducted extensive trials of the guns offered by the Singapore Technologies for the three tenders it had floated for 155 mm howitzers for the mountains, the plains and self-propelled guns for the deserts in 2008.\n[2] (en) India has emerged as the world's top arms importer, but deal after deal has been held up by graft claims and a tortuous procurement process. The acquisition of the light reconnaissance helicopters has a troubled history. The government scrapped an earlier tender process, widely expected to go to Eurocopter's Fennec in 2007, because of allegations of unfair field trials.\n[3] (en) suppliers of ordnance factories before a special court in Kolkata in May last year. Based on the evidence available so far, the CBI charge sheeted T S Kissan Company Limited from Delhi and R K Machine\n[4] (fra) Deux autres entreprises placées sur liste noire sont indiennes: RK Machine Tools Ltd et TS Kisan and Co Private Ltd. Le bureau central des enquêtes a recommandé de placer les entreprises sur liste noire au regard des preuves fournies contre elles, a déclaré lundi le ministère indien de la Défense dans un communiqué.\n[5] (en) Two of the leading contenders, Singapore Technologies Kinetics and Rheinmetall Air Defence, were then blacklisted earlier this month for their alleged role in a 2009 corruption scandal at the government-run Ordnance Factory Board, while the Delhi High Court blocked a proposed $647 million contract to procure 145 M777 155-mm howitzers manufactured by BAE Systems, and laser pointing systems built by Selex.\n[6] (deu) Nach schweren Korruptionsvorwürfen in Indien wurde Rheinmetall Air Defence (eine Tochter der Rhenmetall AG) 2012 auf den Index gesetzt und von weiteren Geschäftstätigkeiten mit der indischen Regierung ausgeschlossen. Rheinemtall stritt die Vorwürfe vehement ab. Transparency International UK warf der Rheinmetall AG anschließend vor, die Öffentlichkeit nicht ausreichend über ihre Anti-Korruptionsmaßnahmen zu informieren.[1]\n[7] (en) The other major changes likely to be made in the DPP-2016 could involve the policy on blacklisting of overseas defense companies. on charges of alleged corruption. Between 2009 and 2012, defense companies including based Singapore Technologies Kinetics, of Singapore, Israel Military Industries, (IMI) of Israel, Rheinmetall Air Defence (RAD) of Switzerland and Corporation Defence of Russia have been debarred from doing defense business in India for the next 10 ten years on charges of alleged corruption. In 2005, Denel of South Africa was blacklisted and in 2014 AgustaWestland's contract for pur …\n[8] (en) India has blacklisted Rheinmetall Air Defence (RAD) for a period of 10 years due to corruption allegations4. - Transparency International (2013): Defence Companies anti corruption index: Rheinmetall; June (accessed 01.10.2014) [↩]\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"Skynex\" itself or its known variants (\"Oerlikon Skynex\", \"Rheinmetall Air Defence\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Defense corruption in India\",\n  \"description\": \"The cluster discusses corruption allegations and blacklisting of defense companies in India, including Singapore Technologies Kinetics and Rheinmetall Air Defence.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"India defense corruption\",\n    \"blacklisted defense companies\",\n    \"Singapore Technologies Kinetics\",\n    \"Rheinmetall Air Defence corruption\",\n    \"India arms procurement scandals\",\n    \"RK Machine Tools Ltd\",\n    \"TS Kisan and Co Private Ltd\",\n    \"Ordnance Factory Board corruption\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 131,
+    "prompt_tokens": 1225,
+    "total_tokens": 1356,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "parsed": {
+    "label": "Defense corruption in India",
+    "description": "The cluster discusses corruption allegations and blacklisting of defense companies in India, including Singapore Technologies Kinetics and Rheinmetall Air Defence.",
+    "is_noise": false,
+    "search_terms": [
+      "India defense corruption",
+      "blacklisted defense companies",
+      "Singapore Technologies Kinetics",
+      "India arms procurement scandals",
+      "RK Machine Tools Ltd",
+      "TS Kisan and Co Private Ltd",
+      "Ordnance Factory Board corruption"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "Rheinmetall Air Defence corruption"
+    ]
+  },
+  "seconds": 35.0
+}

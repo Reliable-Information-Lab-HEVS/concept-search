@@ -1,0 +1,33 @@
+{
+  "topic": 10,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"Patriot air defence\"\nKnown variants of the seed (already searched): \"Patriot\", \"Luftverteidigung grösserer Reichweite\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\njeep, lifespan, vehicle, reliability, maintenance, longevity, model, issues, driving, repairs\n\n8 example paragraphs from the cluster (89 paragraphs in total, from 9 documents):\n[1] (en) The HX2 is the latest version in the HX series that meets the requirements of a modern logistic vehicle such as maximum mobility, ruggedness and versatility, according to the company. Designed to be equipped with additional force protection solutions to protect the crew, the HX2 can travel even in some of the ‘worst roads and toughest terrain’.\n[2] (en) Driving Conditions and Habits Your driving conditions and habits also impact how long your Jeep Patriot will last. Vehicles that frequently endure extreme weather conditions, such as hot summers or cold winters, may experience more wear and tear. Additionally, aggressive driving habits, such as constant hard braking and rapid acceleration, can put extra strain on the vehicle’s components and reduce its lifespan. Driving responsibly and avoiding harsh conditions whenever possible can help prolong the life of your Jeep Patriot.\n[3] (en) What are the common problems associated with the Jeep Patriot? The Jeep Patriot has been known to have issues with the transmission, suspension, and electrical system. Additionally, some owners have reported problems with the engine and drivetrain.\n[4] (en) - Unveiling the Jeep Patriot – A Timeline of Development - Market Positioning – The Patriot's Place in the SUV Landscape - Analyzing Reliability – What the Ratings Reveal - Year-by-Year Variability – Model Specific Concerns\n[5] (en) Kelley Blue Book ® - 2010 Jeep Patriot Overview Overview: EDITORS' NOTES Based on the same platform, the 2010 Jeep Patriot and Compass have similar... Edmunds.com 2010 Jeep Patriot Overview What makes a patriot a patriot? Loyalty. Passion. Conviction. Probably some other stuff we could think of if we had Mel Gibson's filmography on...\n[6] (en) - It is a great value for the money. The Jeep Patriot is a well-priced SUV that offers a great combination of features and performance. - It has excellent off-road capabilities. The Jeep Patriot has a powerful engine and great 4-wheel-drive system, making it ideal for off-roading.\n[7] (en) Used Jeep Patriot Dallas TX When it comes to buying your next used car, we here at Certified Autoplex want to assist you every step of the way, including one of the most important parts of this process: conducting research. You want to be as informed as possible by getting information on a lot of different models, in order to be sure you are getting exactly what you want from the next vehicle. We help you with this by highlighting various vehicles in our inventory. Here, we will be detailing the Jeep Patriot.\n[8] (en) The best way to fix leaking hoses is to replace them, but if you don't have time, a stop leak product might work for you2008 Jeep Patriot Sport 2.4L 4 Cyl. A few key tips will make jacking up your car much safer2008 Jeep Patriot Sport 2.4L 4 Cyl. Animals love the sweet smell of antifreeze, too bad it's toxic! Fix your minor leaks2008 Jeep Patriot Sport 2.4L 4 Cyl.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"Patriot air defence\" itself or its known variants (\"Patriot\", \"Luftverteidigung grösserer Reichweite\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Jeep Patriot vehicle issues\",\n  \"description\": \"The cluster discusses the Jeep Patriot vehicle, its reliability, maintenance, and common issues faced by owners.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Jeep HX2 reliability\",\n    \"Jeep Patriot lifespan issues\",\n    \"Jeep Patriot transmission problems\",\n    \"Jeep Patriot off-road capabilities\",\n    \"Jeep Patriot maintenance costs\",\n    \"Jeep Patriot driving conditions\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 111,
+    "prompt_tokens": 1112,
+    "total_tokens": 1223,
+    "prompt_tokens_details": {
+      "cached_tokens": 122
+    }
+  },
+  "parsed": {
+    "label": "Jeep Patriot vehicle issues",
+    "description": "The cluster discusses the Jeep Patriot vehicle, its reliability, maintenance, and common issues faced by owners.",
+    "is_noise": false,
+    "search_terms": [
+      "Jeep HX2 reliability"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "Jeep Patriot lifespan issues",
+      "Jeep Patriot transmission problems",
+      "Jeep Patriot off-road capabilities",
+      "Jeep Patriot maintenance costs",
+      "Jeep Patriot driving conditions"
+    ]
+  },
+  "seconds": 28.3
+}

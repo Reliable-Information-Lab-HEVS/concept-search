@@ -1,0 +1,33 @@
+{
+  "topic": 9,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"electronic identity\"\nKnown variants of the seed (already searched): \"E-ID\", \"identité électronique\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nstack, reduce, tree, shift, parser, terminals, predictive, input, language, string\n\n8 example paragraphs from the cluster (80 paragraphs in total, from 18 documents):\n[1] (en) Terminology electronic surface single style docking interface comparison of the different cooperation process interface definitions and instructions Request Params system-level parameters Common parameter interface parameters Response Params java chestnuts similar articles\n[2] (en) parse tree for a related string y, such that the number of insertions, deletions, and changes of tokens required to transform x into y is as small as possible • Too costly Yu-Chen Kuo**4.2 Context-Free Grammars**• stmtifexprthenstmtelsestmt • Terminals: tokens • if, then, else • Noterminals: set of strings • expr, stmt • Start symbol • stmt • Productions Yu-Chen Kuo**Example 4.2**expr expr op expr expr (expr) expr - expr expr id op + op - op * op / op • Terminals: id, +, -, *, / .\n[3] (en) # Qlik Sense App Development New Contributor III ## Set analysis question, more elegant solution? Hi All, Wondering if anyone has a more elegant solution to the below. 17 set analysis scenarios, to return 'Rank' field numbers, and then finding the minimum 'Rank' field number within the resulting range of fields.\n[4] (en) Excel Jet SQL doesn't support Replace, but luckily it is supported in Tableau extracts! I formatted id (fired_event) as text in Excel. (This is why I re-attached workbook as v2) 1 of 1 people found this helpful\n[5] (en) Simple way to generate a graph, from a list of edges `val from_fun : ``?eq:('id -> 'id -> bool) ->` ?hash:('id -> int) -> ('id -> ('v * ('e * 'id) list) option) -> ('id, 'v, 'e) t Convenient semi-lazy implementation of graphs\n[6] (en) 36 Key idea: suppress useless reductions grammar: E → E+id | id id 1 ++id 3 id 5 37 The intuition 37 Use CYK edges (aka reductions), plus more edges. Idea: We ask “What CYK edges can possibly start in node 0?” 1)those reducing to the start non-terminal 2)those that may produce non-terminals needed by (1) 3)those that may produce non-terminals needed by (2), etc 37 id 1 ++ E-->id id 3 E --> T 0 + id id 5 grammar: E --> T + id | id T --> E T 0 --> E\n[7] (en) - those that may produce non-terminals needed by (2), etc E--> T0 + id grammar: E --> T + id| id T --> E E-->id T0--> E id1 + id3 + id5 37 37 Example (1) Initial predicted edges: grammar: E --> T + id | id\n[8] (en) Example – 4 E→E+E E→E*E E→(E) E→id 1/p: id1+id2+id3 Right most derivation E →E+E →E+E*E →E+E*id3 →E+id2* id3 →id1+id2*id3 Parsing using Bottom-up approach: Go from left to right id1+id2*id3 E+id2*id3 E+E*id3\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"electronic identity\" itself or its known variants (\"E-ID\", \"identité électronique\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Parsing and Grammar Analysis\",\n  \"description\": \"The cluster focuses on parsing techniques, grammar structures, and related computational concepts.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"parse tree\",\n    \"context-free grammars\",\n    \"CYK algorithm\",\n    \"shift-reduce parser\",\n    \"terminal symbols\",\n    \"non-terminal symbols\",\n    \"bottom-up parsing\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 97,
+    "prompt_tokens": 1167,
+    "total_tokens": 1264,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "parsed": {
+    "label": "Parsing and Grammar Analysis",
+    "description": "The cluster focuses on parsing techniques, grammar structures, and related computational concepts.",
+    "is_noise": false,
+    "search_terms": [
+      "parse tree",
+      "context-free grammars",
+      "CYK algorithm",
+      "shift-reduce parser",
+      "terminal symbols",
+      "non-terminal symbols",
+      "bottom-up parsing"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": []
+  },
+  "seconds": 22.7
+}

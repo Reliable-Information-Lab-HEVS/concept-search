@@ -1,0 +1,13 @@
+2026-12-11 22:55:31,343 INFO query='Rheinmetall Air Defence' mode=phrase languages=all excluded datasets=['stackv2-edu', 'starcoder', 'starcoder-extras']: 3191 matching documents (exact count)
+2026-12-11 22:55:31,348 INFO reachable ranks 1..3191; page size 20; 10 main sample positions
+2026-12-11 22:55:33,421 INFO page 0 (ranks 1-20): 20 hits, 20 new -> 20/200 docs
+2026-12-11 22:55:36,366 INFO page 16 (ranks 321-340): 20 hits, 20 new -> 40/200 docs
+2026-12-11 22:55:40,814 INFO page 32 (ranks 641-660): 20 hits, 20 new -> 60/200 docs
+2026-12-11 22:55:43,445 INFO page 48 (ranks 961-980): 20 hits, 20 new -> 80/200 docs
+2026-12-11 22:55:46,075 INFO page 64 (ranks 1281-1300): 20 hits, 20 new -> 100/200 docs
+2026-12-11 22:55:48,908 INFO page 80 (ranks 1601-1620): 20 hits, 20 new -> 120/200 docs
+2026-12-11 22:55:52,041 INFO page 96 (ranks 1921-1940): 20 hits, 20 new -> 140/200 docs
+2026-12-11 22:55:54,640 INFO page 112 (ranks 2241-2260): 20 hits, 20 new -> 160/200 docs
+2026-12-11 22:55:57,224 INFO page 128 (ranks 2561-2580): 20 hits, 20 new -> 180/200 docs
+2026-12-11 22:56:00,274 INFO page 144 (ranks 2881-2900): 20 hits, 20 new -> 200/200 docs
+2026-12-11 22:56:01,297 INFO run batch_n200 done: 200 docs saved to data/raw/rheinmetall-air-defence/batch_n200.jsonl.gz

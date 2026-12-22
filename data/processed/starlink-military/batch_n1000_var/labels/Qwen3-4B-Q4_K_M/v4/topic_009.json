@@ -1,0 +1,33 @@
+{
+  "topic": 9,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"Starlink military\"\nKnown variants of the seed (already searched): \"Starlink Ukraine\", \"satellite internet war\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nreal time, particularly, communication, remote, real, traditional, high, data, ability provide, personnel\n\n7 example paragraphs from the cluster (14 paragraphs in total, from 7 documents):\n[1] (en) The gaming industry is yet another field that heavily relies on the low latency and high-speed capabilities of 5G networks. These features are essential in delivering immersive gaming experiences and facilitating multiple-player games. Ultimately, 5G networks enhance the overall gaming experience.\n[2] (en) Military satellites are a measure of the nation’s military strength, operability, and the ability to attack or defend itself. These satellites give the military real-time data of movement of troops and arsenal in the enemy borders. They also facilitate high-bandwidth communication over secure channels, track and target enemy encroachment or intruding vehicles, and other military functions. Military space capability comprises Satellites for excellent imagery intelligence (photo and synthetic aperture radar), signals intelligence (COMINT, ELINT) satellite constellations, early warning for Ballis …\n[3] (en) Starlink is a network of low Earth orbit satellites that provide high-speed internet access to users around the world. The satellites are designed to provide low-latency, high-bandwidth internet connectivity, making them ideal for military and defense applications.\n[4] (en) Starlink is a low-orbit satellite constellation that provides internet access to users across the world. It is also being used for other purposes such as Earth Observation, which can be used for various applications including environmental monitoring, disaster relief, and even military surveillance.\n[5] (en) In addition to improved internet connectivity, Starlink also offers a significant increase in bandwidth. This means that the military can transmit and receive large amounts of data quickly and efficiently. This is particularly important for intelligence and surveillance operations, where large amounts of data must be collected, analyzed, and disseminated in real-time.\n[6] (en) In addition to its communication capabilities, Starlink also has the potential to enhance situational awareness for military operations. With its ability to provide high-resolution imagery and video in real-time, military commanders can gain a better understanding of the battlefield and make more informed decisions. This can be particularly useful in situations where traditional intelligence-gathering methods, such as spy planes or drones, may not be feasible or effective.\n[7] (en) Starlink is a satellite-based internet service developed by SpaceX. Its network of satellites can deliver fast, reliable internet to remote areas of the world that don’t have access to traditional wired connections. The company launched its first batch of Starlink satellites in May 2019, and since then, its network has grown to more than 1,000 satellites.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"Starlink military\" itself or its known variants (\"Starlink Ukraine\", \"satellite internet war\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Military Satellite Communication\",\n  \"description\": \"The cluster discusses the use of satellite technology, particularly Starlink, for military communication, real-time data transmission, and defense applications.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"military satellite communication\",\n    \"satellite internet for defense\",\n    \"real-time military data transmission\",\n    \"Starlink military applications\",\n    \"high-bandwidth military networks\",\n    \"satellite imagery for warfare\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 111,
+    "prompt_tokens": 954,
+    "total_tokens": 1065,
+    "prompt_tokens_details": {
+      "cached_tokens": 113
+    }
+  },
+  "parsed": {
+    "label": "Military Satellite Communication",
+    "description": "The cluster discusses the use of satellite technology, particularly Starlink, for military communication, real-time data transmission, and defense applications.",
+    "is_noise": false,
+    "search_terms": [
+      "military satellite communication",
+      "satellite internet for defense",
+      "real-time military data transmission",
+      "high-bandwidth military networks",
+      "satellite imagery for warfare"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "Starlink military applications"
+    ]
+  },
+  "seconds": 19.5
+}

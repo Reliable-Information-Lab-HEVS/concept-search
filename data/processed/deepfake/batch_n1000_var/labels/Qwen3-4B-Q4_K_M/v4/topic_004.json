@@ -1,0 +1,33 @@
+{
+  "topic": 4,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"deepfake\"\nKnown variants of the seed (already searched): \"synthetic media\", \"Desinformation\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nhitpaw, step, voice changer, changer, ai voice, spice, ice spice, file, ice, billie\n\n8 example paragraphs from the cluster (336 paragraphs in total, from 56 documents):\n[1] (en) Steps to Use Hitpaw Voice Changer: Visit the official Hitpaw website and download the Hitpaw Voice Changer software. Follow the installation instructions to set up the software on your computer. 1.Import Audio File:\n[2] (en) To that finish, listed below are 5 ideas that may allow you to begin distinguishing actuality from deep fakes (for now). 1. Observe decision and high quality variations between facial parts and the remainder of the video\n[3] (en) Step4Choose a Voiceover for the Image After adding the script, navigate to the “Choose a Voiceover” section, and look for the \"Me\" tab. Moving forward, tap on the “Clone a new voice” button to add voiceover to your portraits.\n[4] (en) - 👤 The presenter plans to release an advanced tutorial for more detailed instructions. - 🔗 Links to resources and further tutorials are promised to be provided in the video description. Q & A What is the main topic of the video?\n[5] (en) Part 5: Final Thought In conclusion, Faith Ordway deepfake technology is a fascinating and powerful tool that can create realistic and entertaining content with the voice and face of the popular TikTok star. However, it also poses some ethical and legal challenges that need to be addressed and respected. If you want to try making your own Faith Ordway deepfake videos, you can follow our step by step guide and use the recommended AI tools: HitPaw Voice Changer. HitPaw Voice Changer is especially useful and easy to use, as it can generate Faith Ordway’s AI voice in seconds. You can download it f …\n[6] (en) By merging several deepfake models, creators can effectively blend diverse facial features, expressions, and backgrounds, thereby producing remarkably misleading content. Step 8: Combine Frame Pictures With Video\n[7] (en) In this age of deepfake technology, there is a need for responsible content creation and consumption on different platforms. Part 4: FAQs of Ice Spice Deepfake Q1. How do I make my voice sound like Ice Spice?\n[8] (en) This deepfake clearly shows that Megan Fox fits into every style! Now, the whole tutorial about DeepSwap.ai is over. The steps are quite simple, aren’t they? It’s your time to give it a shot and enjoy making your unique deepfakes!\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"deepfake\" itself or its known variants (\"synthetic media\", \"Desinformation\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Deepfake Creation Tools and Techniques\",\n  \"description\": \"The cluster focuses on tools, steps, and methods related to creating deepfakes using AI voice changers and other software.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Hitpaw Voice Changer\",\n    \"AI voice generator\",\n    \"deepfake tutorial\",\n    \"voice cloning software\",\n    \"deepfake step by step\",\n    \"Ice Spice deepfake\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 109,
+    "prompt_tokens": 945,
+    "total_tokens": 1054,
+    "prompt_tokens_details": {
+      "cached_tokens": 110
+    }
+  },
+  "parsed": {
+    "label": "Deepfake Creation Tools and Techniques",
+    "description": "The cluster focuses on tools, steps, and methods related to creating deepfakes using AI voice changers and other software.",
+    "is_noise": false,
+    "search_terms": [
+      "Hitpaw Voice Changer",
+      "AI voice generator",
+      "voice cloning software"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "deepfake tutorial",
+      "deepfake step by step",
+      "Ice Spice deepfake"
+    ]
+  },
+  "seconds": 18.7
+}

@@ -1,0 +1,56 @@
+{
+  "query": "SIGINT",
+  "n_paragraphs": 9924,
+  "n_topics": 22,
+  "outlier_share": 0.249,
+  "outlier_share_keyword": 0.256,
+  "outlier_share_neighbor": 0.239,
+  "params": {
+    "umap": {
+      "n_neighbors": 15,
+      "n_components": 5,
+      "min_dist": 0.0,
+      "metric": "cosine",
+      "random_state": 42
+    },
+    "hdbscan": {
+      "min_cluster_size": 49,
+      "min_samples": null
+    },
+    "attempts": [
+      {
+        "method": "eom",
+        "min_cluster_size": 99,
+        "n_topics": 4,
+        "largest_share": 0.705
+      },
+      {
+        "method": "eom",
+        "min_cluster_size": 49,
+        "n_topics": 22,
+        "largest_share": 0.207
+      }
+    ],
+    "vectorizer": {
+      "ngram_range": [
+        1,
+        2
+      ],
+      "min_df": 2
+    },
+    "removed_keyword_words": [
+      "funkaufklarung",
+      "funkaufklarunges",
+      "funkaufklarungs",
+      "intelligence",
+      "intelligencees",
+      "intelligences",
+      "sigint",
+      "sigintes",
+      "sigints",
+      "signals",
+      "signalses",
+      "signalss"
+    ]
+  }
+}

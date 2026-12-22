@@ -1,0 +1,13 @@
+2026-12-11 23:10:23,960 INFO query='tactical communication' mode=phrase languages=all excluded datasets=['stackv2-edu', 'starcoder', 'starcoder-extras']: 22208 matching documents (exact count)
+2026-12-11 23:10:23,965 INFO reachable ranks 1..10000; page size 20; 10 main sample positions
+2026-12-11 23:10:25,965 INFO page 0 (ranks 1-20): 20 hits, 20 new -> 20/200 docs
+2026-12-11 23:10:28,747 INFO page 50 (ranks 1001-1020): 20 hits, 20 new -> 40/200 docs
+2026-12-11 23:10:31,336 INFO page 100 (ranks 2001-2020): 20 hits, 20 new -> 60/200 docs
+2026-12-11 23:10:33,819 INFO page 150 (ranks 3001-3020): 20 hits, 20 new -> 80/200 docs
+2026-12-11 23:10:36,366 INFO page 200 (ranks 4001-4020): 20 hits, 20 new -> 100/200 docs
+2026-12-11 23:10:38,978 INFO page 250 (ranks 5001-5020): 20 hits, 20 new -> 120/200 docs
+2026-12-11 23:10:41,952 INFO page 300 (ranks 6001-6020): 20 hits, 20 new -> 140/200 docs
+2026-12-11 23:10:44,892 INFO page 350 (ranks 7001-7020): 20 hits, 20 new -> 160/200 docs
+2026-12-11 23:10:47,608 INFO page 400 (ranks 8001-8020): 20 hits, 20 new -> 180/200 docs
+2026-12-11 23:10:50,558 INFO page 450 (ranks 9001-9020): 20 hits, 20 new -> 200/200 docs
+2026-12-11 23:10:51,575 INFO run batch_n200 done: 200 docs saved to data/raw/tactical-communication/batch_n200.jsonl.gz

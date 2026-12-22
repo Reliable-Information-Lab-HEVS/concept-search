@@ -1,0 +1,33 @@
+{
+  "topic": 23,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"zero-knowledge proof\"\nKnown variants of the seed (already searched): \"Zero-Knowledge-Beweis\", \"preuve à divulgation nulle\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nprove party, party, prover prove, party prover, party know, know value, party prove, party verifier, conveying, statement true\n\n8 example paragraphs from the cluster (54 paragraphs in total, from 49 documents):\n[1] (en) To give you an intuition of when the difference matters, here is a rule of thumb: • If you just want to prove that \"some property is verified\" (for example: \"the ciphertext you sent me contains a bit\"), zero-knowledge proofs (of membership) suffice.\n[2] (en) What is a zero knowledge protocol? A **zero-knowledge proof**or**zero-knowledge protocol**is a method by which one party (the prover) can prove to another party (the verifier) that a given statement is true while the prover avoids conveying any additional information apart from the fact that the statement is indeed true. — WikipediaWhy does the reporter have to flip a coin and interact with Mick, when he can watch him enter from side and leave from the other side?\n[3] (en) A technique from cryptography, where you show that you have some particular piece of information without revealing anything about it beyond the fact that you have it. An example of a zero-knowledge proof is Discrete Logarithm Signatures, where the signer proves that he knows e from a calculation (g^e mod p) without revealing any information about e. Another example is the SRP password protocol. Log in or registerto write something here or to contact authors.\n[4] (en) # What is Zero-Knowledge Proof in crypto? Jul 22, 2022 Zero-knowledge proof is a mathematical concept that allows one party to prove to another party that they know a certain piece of information, without revealing any other information.\n[5] (en) How Does zkEVM Proof Work? zkEVM proof uses zero-knowledge proofs to verify the correctness of EVM code. A zero-knowledge proof is a cryptographic technique that allows one party to prove to another party that a statement is true without revealing any information beyond the validity of the statement itself.\n[6] (en) Zero-knowledge proof is a mathematical concept that allows one party to prove to another party that they know a certain piece of information, without revealing any other information. ## Summary - Zero-knowledge proof is a technique that allows one party to prove to another party that they know a certain piece of information, without revealing any other information.\n[7] (en) A zero-knowledge proof is a protocol in which one party (the prover) can convince another party (the verifier) that some given statement is true People also ask What is a zero-knowledge proof? What is a real life example of zero-knowledge proof?\n[8] (en) What is zero-knowledge proof? By Kluma | InterestingCrypto | 12 Jul 2020 What is zero-knowledge proof? Zero-disclosure evidence is a cryptographic protocol that allows one side (the prover) to confirm the truth of the statement to the other side (the verifier), without disclosing any additional information about it (neither the content nor the source from which the prover learned about the veracity). the definition was first proposed by researchers at the Massachusetts Institute of Technology (MIT) Shafi Goldwasser, Silvio Mikali, and Charles Rakoff in the scientific article “Complexity of Evi …\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"zero-knowledge proof\" itself or its known variants (\"Zero-Knowledge-Beweis\", \"preuve à divulgation nulle\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Zero-Knowledge Proofs in Cryptography\",\n  \"description\": \"The cluster discusses the concept and applications of zero-knowledge proofs in cryptography, focusing on how one party can prove a statement is true without revealing additional information.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"prover verifier protocol\",\n    \"conveying statement true\",\n    \"discrete logarithm signatures\",\n    \"zkEVM proof\",\n    \"SRP password protocol\",\n    \"zero-knowledge proof crypto\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 120,
+    "prompt_tokens": 1121,
+    "total_tokens": 1241,
+    "prompt_tokens_details": {
+      "cached_tokens": 121
+    }
+  },
+  "parsed": {
+    "label": "Zero-Knowledge Proofs in Cryptography",
+    "description": "The cluster discusses the concept and applications of zero-knowledge proofs in cryptography, focusing on how one party can prove a statement is true without revealing additional information.",
+    "is_noise": false,
+    "search_terms": [
+      "prover verifier protocol",
+      "conveying statement true",
+      "discrete logarithm signatures",
+      "zkEVM proof",
+      "SRP password protocol"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "zero-knowledge proof crypto"
+    ]
+  },
+  "seconds": 23.2
+}

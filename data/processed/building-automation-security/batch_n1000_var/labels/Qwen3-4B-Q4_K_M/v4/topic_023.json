@@ -1,0 +1,33 @@
+{
+  "topic": 23,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"building automation security\"\nKnown variants of the seed (already searched): \"Gebäudeautomation Sicherheit\", \"KNX\", \"BACnet\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nexplorer, ptp, cas, discovering, debugging, ip ethernet, ethernet ms, eia, smc cloud, discover\n\n8 example paragraphs from the cluster (43 paragraphs in total, from 21 documents):\n[1] (en) ARCNET – A token bus standard using single-source chips to handle network communications. ARCNET runs on a variety of media at different speeds – from 150 kbit/s on RS485 up to 7.5 mbit/s over coaxial cable or fiber optics.\n[2] (en) BACnet PTP (point to point) PTP is unique to BACnet and provides for bury networked communications over modems and voice grade phone lines. PTP changes something (to help someone) takes care of someone modern modem protocols (V.32bis and V.42) and also supports direct cable connections using the EIA-232 signaling standard. Speed is limited to from 9.6kbit/s to 56.0kbit/s.\n[3] (en) Tracer BACnet Setup Tool is a powerful communication module. BACnet Interoperability Testing Services, Inc. The software is aimed at developers starting to investigate the BACnet protocol. Discover every connected BACnet device on the network .\n[4] (en) Other computer platforms (PCs) equipped with BACnet software and an RS-485 port can also be used to communicate with a WattNode BACnet power and energy submeter. This can be useful for testing, configuration, and in applications where a BAS is not available. WattNode BACnet submeters can also be interfaced to an Ethernet network using a BACnet MSTP to BACnet IP communications adapter.\n[5] (en) The information in this page is targeted at the TS-7680. The TS-7680 was designed from the ground up to support many features common to BACnet networks, including RS-485, two 10/100 ethernet interfaces, and the ability to operate at 24 VAC or VDC input.\n[6] (en) The BACnet protocol consists of a number of data link/physical layers referred to as BACnet flavors. They include BACnet IP, BACnet MSTP, BACnet ARCNET, BACnet Ethernet, BACnet IPv6, BACnet PTP, and ZigBee.\n[7] (en) List of Intesis BACnet Gateways BACnet System Block Diagram CAS BACnet Explorer is the perfect utility for testing, debugging and discovering BACnet® networks and devices. It is great for network diagnostics and discovering who is the problem. No more pointing fingers.\n[8] (en) BACnet devices can read/write to the BACnet Server. It's most common use would be as a gateway for a Non BACnet system to allow other BAcnet Devices to monitor and control the Non BACnet system. It supports BACnet/IP, BACnet Ethernet, BACnet MSTP, BACnet PTP and the Anex H Data Link Layers.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"building automation security\" itself or its known variants (\"Gebäudeautomation Sicherheit\", \"KNX\", \"BACnet\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"BACnet Network Communication\",\n  \"description\": \"The paragraphs discuss various aspects of BACnet communication protocols, including network testing, device discovery, and compatibility with different media and interfaces.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"BACnet PTP\",\n    \"BACnet MSTP\",\n    \"BACnet IP\",\n    \"BACnet Explorer\",\n    \"discovering BACnet devices\",\n    \"ethernet ms\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 113,
+    "prompt_tokens": 1080,
+    "total_tokens": 1193,
+    "prompt_tokens_details": {
+      "cached_tokens": 120
+    }
+  },
+  "parsed": {
+    "label": "BACnet Network Communication",
+    "description": "The paragraphs discuss various aspects of BACnet communication protocols, including network testing, device discovery, and compatibility with different media and interfaces.",
+    "is_noise": false,
+    "search_terms": [
+      "ethernet ms"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "BACnet PTP",
+      "BACnet MSTP",
+      "BACnet IP",
+      "BACnet Explorer",
+      "discovering BACnet devices"
+    ]
+  },
+  "seconds": 487.3
+}

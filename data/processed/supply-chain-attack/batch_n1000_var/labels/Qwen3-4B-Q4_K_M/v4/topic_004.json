@@ -1,0 +1,32 @@
+{
+  "topic": 4,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"supply chain attack\"\nKnown variants of the seed (already searched): \"software supply chain\", \"Lieferkettenangriff\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nnpm, package, packages, js, pypi, python, node, npm package, malicious packages, malicious npm\n\n8 example paragraphs from the cluster (136 paragraphs in total, from 71 documents):\n[1] (en) - The legit package has 1,000x more monthly downloads than the typo package For example, look at how we handle the bowserify package which is a typo. Yes. Socket has caught multiple instances of npm malware that we reported and had removed from npm. We will have more to share on this front soon.\n[2] (en) （dependency tree of pip package matplotlib) If there is one package in the dependency tree compromised, for example, \"six\", then any Python script that invoke matplotlib for graphing might be running malicious script when the script executing.\n[3] (en) This page has lack of content yet. The PoC is available thanks to the researcher who discovered the threat. Attackers may insert their malicious npm package into package-lock.json in the target project.\n[4] (en) - ReversingLabs exposes the VMConnect campaign, revealing North Korean hackers’ use of deceptive Python packages in PyPI. - Malicious Python package, tablediter, evades detection by delaying its malicious activities, marking an advancement in cyber threat tactics in North korean hackers.\n[5] (en) The development comes almost two months after researchers demonstrated a novel supply chain attack called “dependency confusion” that’s designed to execute unauthorized code inside a target’s internal software build system.\n[6] (en) Over 100 Malicious AI/ML Models Found on Hugging Face Platform As many as 100 malicious artificial intelligence (AI)/machine learning (ML) models have been discovered in the Hugging Face platform. These include instances where loading a pickle file leads to code execution, software supply chain security firm JFrog said.\n[7] (en) Cybersecurity researchers have uncovered a significant software supply chain attack involving the Python Package Index (PyPI) repository. Malicious packages mimicking widely recognized artificial intelligence (AI) models, OpenAI's ChatGPT, and Anthropic's Claude were used to distribute a sophisticated malware known as JarkaStealer.\n[8] (en) Twenty-six open-source projects hosted on GitHub repositories were found to be infected with malware and capable of serving up weaponized code to potential developers in a potential supply chain attack, the GitHub Security Lab has disclosed.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"supply chain attack\" itself or its known variants (\"software supply chain\", \"Lieferkettenangriff\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Malicious Package Distribution\",\n  \"description\": \"The cluster focuses on the distribution of malicious software through open-source package repositories, including npm, PyPI, and GitHub.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"malicious npm package\",\n    \"malicious pyPI package\",\n    \"malicious github package\",\n    \"malicious package distribution\",\n    \"malicious ai model package\",\n    \"malicious package lock json\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 109,
+    "prompt_tokens": 912,
+    "total_tokens": 1021,
+    "prompt_tokens_details": {
+      "cached_tokens": 116
+    }
+  },
+  "parsed": {
+    "label": "Malicious Package Distribution",
+    "description": "The cluster focuses on the distribution of malicious software through open-source package repositories, including npm, PyPI, and GitHub.",
+    "is_noise": false,
+    "search_terms": [
+      "malicious npm package",
+      "malicious pyPI package",
+      "malicious github package",
+      "malicious package distribution",
+      "malicious ai model package",
+      "malicious package lock json"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": []
+  },
+  "seconds": 18.4
+}

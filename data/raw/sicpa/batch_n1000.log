@@ -1,0 +1,13 @@
+2026-12-11 22:59:26,060 INFO query='SICPA' mode=all languages=all excluded datasets=['stackv2-edu', 'starcoder', 'starcoder-extras']: 8564 matching documents (exact count)
+2026-12-11 22:59:26,066 INFO reachable ranks 1..8564; page size 100; 10 main sample positions
+2026-12-11 22:59:28,927 INFO page 0 (ranks 1-100): 100 hits, 100 new -> 100/1000 docs
+2026-12-11 22:59:31,425 INFO page 8 (ranks 801-900): 100 hits, 100 new -> 200/1000 docs
+2026-12-11 22:59:34,013 INFO page 17 (ranks 1701-1800): 100 hits, 100 new -> 300/1000 docs
+2026-12-11 22:59:36,312 INFO page 25 (ranks 2501-2600): 100 hits, 100 new -> 400/1000 docs
+2026-12-11 22:59:39,100 INFO page 34 (ranks 3401-3500): 100 hits, 100 new -> 500/1000 docs
+2026-12-11 22:59:41,862 INFO page 43 (ranks 4301-4400): 100 hits, 100 new -> 600/1000 docs
+2026-12-11 22:59:44,812 INFO page 51 (ranks 5101-5200): 100 hits, 100 new -> 700/1000 docs
+2026-12-11 22:59:48,046 INFO page 60 (ranks 6001-6100): 100 hits, 100 new -> 800/1000 docs
+2026-12-11 22:59:51,371 INFO page 68 (ranks 6801-6900): 100 hits, 100 new -> 900/1000 docs
+2026-12-11 22:59:55,602 INFO page 77 (ranks 7701-7800): 100 hits, 100 new -> 1000/1000 docs
+2026-12-11 22:59:56,623 INFO run batch_n1000 done: 1000 docs saved to data/raw/sicpa/batch_n1000.jsonl.gz

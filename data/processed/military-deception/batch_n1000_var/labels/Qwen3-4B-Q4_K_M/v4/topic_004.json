@@ -1,0 +1,33 @@
+{
+  "topic": 4,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"military deception\"\nKnown variants of the seed (already searched): \"Täuschung\", \"Tarnung\", \"decoy\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nnormandy, invasion, day, overlord, operation overlord, operation, landings, bodyguard, fortitude, allied\n\n8 example paragraphs from the cluster (173 paragraphs in total, from 97 documents):\n[1] (en) During World War II, a ghost army fooled Adolf Hitler. A travelling roadshow of inflatable tanks, cannons and aeroplanes, largely manned by actors and artists, impersonated the Allied Army near the front line. Doing this drew attention away from the US troops, spreading the German forces thin and giving the Allies a tactical advantage.\n[2] (en) The Battle of Normandy lasted longer than expected but was a decisive triumph for the Allies, making way for the independence of France from the Nazi clutches and later on, the liberation of western Europe.\n[3] (en) The operation was originally scheduled to begin on June 5, when a full moon and low tides were expected to coincide with good weather, but storms forced a 24-hour delay. What happened on D-Day? The amphibious landings -- codenamed Operation Overlord -- were preceded by an extensive bombing campaign to damage German defenses.\n[4] (en) While there was a detailed agenda for the Normandy landings, there were a few things that were not achieved when their attack began. Yet, allied troops seem to be victorious in the end. Over 10,000 military service people died with thousands injured. At one point there were dummies used with parachutes to deceive Germans. Few wonder if victory would have been the end result if the weather and elements of deception didn’t play key roles. Copyright (c) 2012-2017 - 2012egnconference.com. All rights reserved. | Helping college and graduate students write better essays.\n[5] (en) Just after D-Day in 1944, the U.S. Army sent a battalion called the 603rd Camouflage Engineers into Europe. No ordinary grunts — this battalion was made up of artists and actors — armed with rubber tanks, phony artillery, ersatz uniforms, and a cache of sound effects. Their mission: to deceive the enemy. Their strategy was to impersonate different army units, conjure fake deployments and troop movements, fool spies, and generally create the biggest military deception since the Trojan Horse.\n[6] (en) Normandy Landings Page 1 of 14 - About 137 Essays • Essay On Normandy Landing The Normandy landing was the operation that happened on Tuesday, June 6, 1944. Where the Allied troops invaded Normandy in \"Operation Overlord\" during World War II. Also known as D-Day, it was the largest seaborne attack in history and the most ambitious military assault (History). D-Day was the most important turning point during WWII, requiring much preparation by the US and Allies, excellent execution of the planned attack on D-Day itself, and through the effect it had helped the Allies gain a strong foothold in F …\n[7] (en) US troops landing on Omaha beach during the Normandy landings Planning for D-Day began more than a year in advance, and the Allies carried out substantial military deception -- codenamed Operation Bodyguard -- to confuse the Germans as to when and where the invasion would take place.\n[8] (en) Planning for our invasion of German-occupied France began in 1942. In an attempt to mislead the Germans and maintain the secrecy of the details of the D-Day invasion, the Allies conducted a military deception, code-named Operation Bodyguard. It included fake radio transmissions, double agents, and a ‘phantom army’ commanded by American General George Patton.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"military deception\" itself or its known variants (\"Täuschung\", \"Tarnung\", \"decoy\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"World War II Allied Deception Operations\",\n  \"description\": \"The cluster discusses military deception strategies used by the Allies during World War II, particularly during the Normandy landings and related operations.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Operation Overlord\",\n    \"Operation Bodyguard\",\n    \"Normandy landings\",\n    \"D-Day invasion\",\n    \"Allied military deception\",\n    \"Täuschung\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 108,
+    "prompt_tokens": 1185,
+    "total_tokens": 1293,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "parsed": {
+    "label": "World War II Allied Deception Operations",
+    "description": "The cluster discusses military deception strategies used by the Allies during World War II, particularly during the Normandy landings and related operations.",
+    "is_noise": false,
+    "search_terms": [
+      "Operation Overlord",
+      "Operation Bodyguard",
+      "Normandy landings",
+      "D-Day invasion"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "Allied military deception",
+      "Täuschung"
+    ]
+  },
+  "seconds": 23.7
+}

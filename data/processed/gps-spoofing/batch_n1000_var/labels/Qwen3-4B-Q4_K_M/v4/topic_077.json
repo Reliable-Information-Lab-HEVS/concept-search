@@ -1,0 +1,33 @@
+{
+  "topic": 77,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"GPS spoofing\"\nKnown variants of the seed (already searched): \"GNSS jamming\", \"GPS-Störung\", \"brouillage GPS\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nsurge pricing, drivers, scammers, rides, dlc, fake rides, disguise location, devices game, pokemon ingress, means tricking\n\n8 example paragraphs from the cluster (10 paragraphs in total, from 8 documents):\n[1] (en) When one of the scam victims complained to Uber, he “was told he had to wait until Monday when he could talk to a representative in person at one of its driver hubs,” although eventually Uber “agreed to credit the $653.88 back to his account as a ‘one-time repayment courtesy.’”\n[2] (en) What this means is that they are tricking the ridesharing platform, be it Uber, Lyft or any of the others, into thinking that their car is somewhere it is not. Here’s how drivers are gaming the system. Note that I have never actually done this myself. But after talking to and reading about many drivers in addition to my own observations, this is the information I can pass onto you.\n[3] (en) Here’s how drivers are gaming the system. Note that I have never actually done this myself. But after talking to and reading about many drivers in addition to my own observations, this is the information I can pass onto you.\n[4] (en) • Gamers – especially Pokémon GO and Ingress players – are known to spoof the GPS of their devices for in-game rewards and DLC exclusive to specific locations. • Ride-share and taxi drivers have been known to use GPS spoofing in hopes of earning more money by spoofing themselves in areas with active surge pricing. It can also be used to disguise their location while committing criminal activities.\n[5] (en) Taxi and ride-sharing services When it comes to taxi and ride-sharing services, GPS spoofing is often committed by the drivers themselves. This can be to fake their location — and alibi — to commit a crime. They might also spoof their coordinates to place themselves in areas with surge pricing to bring home a larger paycheck. Bottom line: It’s bad for passengers and bad for business.\n[6] (en) From CNET, June 14th, 2018: Uber fights off scammers every day. Here's how it learned the tricks For a while, scammers have been getting away with fake rides on Uber, lining their own pockets with money from stolen credit cards, the company said. ... Uber has been using machine-learning tools to keep pace with the crooks, relying on data coming in from millions of people using the app every day. Ting Chen, Uber's data science manager, said it has more than 600 different signals as red flags warning it of new scams. See link to complete article above. Also, there is a video on how Uber detects  …\n[7] (en) - Gamers – especially Pokémon GO and Ingress players – are known to spoof the GPS of their devices for in-game rewards and DLC exclusive to specific locations. - Ride-share and taxi drivers have been known to use GPS spoofing in hopes of earning more money by spoofing themselves in areas with active surge pricing. It can also be used to disguise their location while committing criminal activities.\n[8] (en) Additionally, Grab has also assured us that significant investment into technology has been made to combat such instances from happening, with the fraud rate on the platform being less then 1%. Some explanation was also given on the illegal methods used to game the system, including GPS spoofing to fake their location details on the Grab map, along with sideloaded apps that allow drivers to ignore ride requests without incurring any penalties.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"GPS spoofing\" itself or its known variants (\"GNSS jamming\", \"GPS-Störung\", \"brouillage GPS\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"GPS spoofing in ride-sharing and gaming\",\n  \"description\": \"The cluster discusses GPS spoofing used by drivers and gamers to manipulate location data for financial gain or criminal activities.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"ride-sharing location manipulation\",\n    \"Pokémon GO GPS spoofing\",\n    \"surge pricing location fraud\",\n    \"device GPS deception\",\n    \"ride-sharing driver location falsification\",\n    \"Ingress GPS spoofing\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 113,
+    "prompt_tokens": 1155,
+    "total_tokens": 1268,
+    "prompt_tokens_details": {
+      "cached_tokens": 120
+    }
+  },
+  "parsed": {
+    "label": "GPS spoofing in ride-sharing and gaming",
+    "description": "The cluster discusses GPS spoofing used by drivers and gamers to manipulate location data for financial gain or criminal activities.",
+    "is_noise": false,
+    "search_terms": [
+      "ride-sharing location manipulation",
+      "surge pricing location fraud",
+      "device GPS deception",
+      "ride-sharing driver location falsification"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "Pokémon GO GPS spoofing",
+      "Ingress GPS spoofing"
+    ]
+  },
+  "seconds": 23.2
+}

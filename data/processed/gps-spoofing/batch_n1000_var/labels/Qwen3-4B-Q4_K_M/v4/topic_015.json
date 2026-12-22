@@ -1,0 +1,33 @@
+{
+  "topic": 15,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"GPS spoofing\"\nKnown variants of the seed (already searched): \"GNSS jamming\", \"GPS-Störung\", \"brouillage GPS\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nprivacy, illegal, security companies, legal, hidden, merchandise, profile clients, guard high, clients expensive, expensive merchandise\n\n8 example paragraphs from the cluster (57 paragraphs in total, from 32 documents):\n[1] (en) ③ Use smarter software applications Besides location information, there are other pieces of information available, such as maps, traffic conditions, weather, etc. These pieces of information can be compared with location information to detect abnormal or erroneous location information.\n[2] (en) Reasons Why You Need a GPS Location Spoofer Now that we have an understanding of what GPS location spoofing is, let’s explore why anyone would need it. The reasons are more diverse than one might assume.\n[3] (en) The main rationale behind using fake location services is to protect one’s privacy. With the ever-increasing concerns regarding data privacy and tracking, people are turning to these services to prevent location-based applications from collecting personal information. It allows them to maintain anonymity and control over their online presence.\n[4] (en) Extramarital affairs and other infidelity can be caught with hidden cameras Hidden Cameras Common Uses For Hidden Cameras What are some common uses for hidden cameras (also called spy cameras?) You might be surprised. Having a hidden camera can be used to monitor events and individuals when you are not around. It lets you have a true picture of what is going on. Is spying on someone with a hidden camera legal? Aren’t these things considered spy gadgets? It depends on the circumstances and local laws. There are many instances where you are well within your rights to employ hidden camera technol …\n[5] (en) App developers may use GPS spoofing to test the location features of their applications in different geographic areas. However, it is important to use these techniques ethically and comply with current regulations.\n[6] (en) Privacy and Anonymity Some people may use GPS spoofing to protect their privacy and anonymity by hiding their location information from GPS-based tracking systems or location-based apps. Safety and Security\n[7] (en) Is GPS Spoofing Legal? The legality of GPS spoofing varies by region and context. In many places, spoofing for personal use, such as for privacy protection or testing purposes, may not be illegal; however, using it for malicious intent or to bypass laws can result in legal consequences. It’s crucial to understand your local laws regarding GPS manipulation and ensure that your activities remain compliant.\n[8] (en) On the opposite end, some individuals might spoof their own location as a means to protect their location privacy or personal data from being tracked. By downloading a GPS-spoofing app, a person can fool other apps into thinking that their device isn’t at its physical location.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"GPS spoofing\" itself or its known variants (\"GNSS jamming\", \"GPS-Störung\", \"brouillage GPS\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"GPS Spoofing and Privacy\",\n  \"description\": \"The cluster discusses GPS spoofing for privacy protection, legal considerations, and its use in various applications.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"privacy protection through location spoofing\",\n    \"hidden location tracking prevention\",\n    \"GPS spoofing for personal security\",\n    \"legal aspects of location manipulation\",\n    \"spying on individuals with hidden cameras\",\n    \"GPS-Störung for privacy\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 114,
+    "prompt_tokens": 975,
+    "total_tokens": 1089,
+    "prompt_tokens_details": {
+      "cached_tokens": 120
+    }
+  },
+  "parsed": {
+    "label": "GPS Spoofing and Privacy",
+    "description": "The cluster discusses GPS spoofing for privacy protection, legal considerations, and its use in various applications.",
+    "is_noise": false,
+    "search_terms": [
+      "privacy protection through location spoofing",
+      "hidden location tracking prevention",
+      "legal aspects of location manipulation",
+      "spying on individuals with hidden cameras"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "GPS spoofing for personal security",
+      "GPS-Störung for privacy"
+    ]
+  },
+  "seconds": 49.9
+}

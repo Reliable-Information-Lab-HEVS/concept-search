@@ -1,0 +1,33 @@
+{
+  "topic": 15,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"loitering munition\"\nKnown variants of the seed (already searched): \"Kamikaze-Drohne\", \"munition rôdeuse\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nfirefly, spike, rafael, spike firefly, spike missiles, rugged, spike family, idf, firefly miniature, miniature\n\n8 example paragraphs from the cluster (53 paragraphs in total, from 24 documents):\n[1] (en) The Firefly is operated with a tablet and unpacked from a tube. It is rugged and can return to the user with the click of a button. It also has an abort capability and its sensors enable it to fly without running into telephone wires or trees or other elements it might encounter. It has around fifteen minutes of flying time. Rafael sees it as a building block for future operations, such as deploying it with vehicles.\n[2] (en) Weighing only 3 kilograms and able to be deployed within seconds, “The impact of FireFly on the infantry is revolutionary, fundamentally changing small infantry tactics,” the statement said of the portable, agile system.\n[3] (en) The length and depth of the weapon are 80mm each, while its height is 400mm. It has three extractable legs that give full and safe returnability to the operator. The FireFly loitering weapon has the ability to operate in either autonomous or main-in-the-loop modes. In the autonomous mode, the weapon navigates using predefined waypoints and flight plans. In the main-in-the-loop mode of operation, the weapon is controlled by a single operator from the ground control unit.\n[4] (en) Watch Spike Firefly miniature loitering drones of #Israel Defense Force in search for the #Palestinian terrorists in West Bank today. Each one of them has 3kg of explosives in its warheads which is enough to hunt one or two terrorists. pic.twitter.com/7AehABxrkU\n[5] (en) Middle East & Africa The US Army is considering acquiring the Spike FireFly tactical mini-drone developed by Israel’s Rafael Advanced Defense Systems, according to a report by Breaking Defense. Described as a “miniature electro-optical tactical loitering munition,” the drone was among the cutting-edge technologies demonstrated during Army Expeditionary Warrior Experiment 2022.\n[6] (en) The impact of FireFly on the Infantry is revolutionary, fundamentally changing small Infantry tactics. The FireFly weapon system kit includes 3 miniature LMs (Loitering Munitions) and a CU (Control Unit) based on a ruggedized tablet with a military standard bidirectional data link.\n[7] (en) - Spike FireFly – miniature, portable, BLOS (Beyond Line Of Sight), rotored, close-combat loitering munition that meets for mounted and dismounted ground forces - BNET – new generation Ultra-high Broadband tactical radio on-the-move, based on the patented Multi Frequency-channel reception technology, with\n[8] (en) Israel’s MoD (Ministry of Defense) has placed an order for RAFAEL’s SPIKE FireFly (known in the Israel Defense Forces as “MAOZ”) loitering munition. A loitering munition also knowns as a suicide drone or kamikaze drone is a weapon system category in which the munition loiters around the target area for some time, searches for targets, and attacks once a target is located.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"loitering munition\" itself or its known variants (\"Kamikaze-Drohne\", \"munition rôdeuse\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Loitering Munition Technology\",\n  \"description\": \"The cluster discusses various aspects of loitering munition systems, including their design, functionality, and military applications.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Spike Firefly\",\n    \"Rafael loitering munition\",\n    \"loitering munition mini drone\",\n    \"BLOS loitering munition\",\n    \"RAFAEL SPIKE FireFly\",\n    \"miniature loitering munition\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 123,
+    "prompt_tokens": 1093,
+    "total_tokens": 1216,
+    "prompt_tokens_details": {
+      "cached_tokens": 121
+    }
+  },
+  "parsed": {
+    "label": "Loitering Munition Technology",
+    "description": "The cluster discusses various aspects of loitering munition systems, including their design, functionality, and military applications.",
+    "is_noise": false,
+    "search_terms": [
+      "Spike Firefly",
+      "RAFAEL SPIKE FireFly"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "Rafael loitering munition",
+      "loitering munition mini drone",
+      "BLOS loitering munition",
+      "miniature loitering munition"
+    ]
+  },
+  "seconds": 21.8
+}

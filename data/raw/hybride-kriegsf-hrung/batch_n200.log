@@ -1,0 +1,13 @@
+2026-12-11 22:04:42,309 INFO query='hybride Kriegsführung' mode=phrase languages=all excluded datasets=['stackv2-edu', 'starcoder', 'starcoder-extras']: 579 matching documents (exact count)
+2026-12-11 22:04:42,314 INFO reachable ranks 1..579; page size 20; 10 main sample positions
+2026-12-11 22:04:44,108 INFO page 0 (ranks 1-20): 20 hits, 20 new -> 20/200 docs
+2026-12-11 22:04:46,684 INFO page 2 (ranks 41-60): 20 hits, 20 new -> 40/200 docs
+2026-12-11 22:04:49,315 INFO page 5 (ranks 101-120): 20 hits, 20 new -> 60/200 docs
+2026-12-11 22:04:51,742 INFO page 8 (ranks 161-180): 20 hits, 20 new -> 80/200 docs
+2026-12-11 22:04:54,328 INFO page 11 (ranks 221-240): 20 hits, 20 new -> 100/200 docs
+2026-12-11 22:04:56,974 INFO page 14 (ranks 281-300): 20 hits, 20 new -> 120/200 docs
+2026-12-11 22:04:59,806 INFO page 17 (ranks 341-360): 20 hits, 20 new -> 140/200 docs
+2026-12-11 22:05:02,211 INFO page 20 (ranks 401-420): 20 hits, 20 new -> 160/200 docs
+2026-12-11 22:05:04,664 INFO page 23 (ranks 461-480): 20 hits, 20 new -> 180/200 docs
+2026-12-11 22:05:07,272 INFO page 26 (ranks 521-540): 20 hits, 20 new -> 200/200 docs
+2026-12-11 22:05:08,307 INFO run batch_n200 done: 200 docs saved to data/raw/hybride-kriegsf-hrung/batch_n200.jsonl.gz

@@ -1,0 +1,34 @@
+{
+  "topic": 28,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"prompt injection\"\nKnown variants of the seed (already searched): \"LLM jailbreak\", \"adversarial attack AI\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\ncvs, probabilities, dataset, threshold, classifier, logits, domain specific, cv, job applications, bert\n\n7 example paragraphs from the cluster (23 paragraphs in total, from 7 documents):\n[1] (en) detectors to run, start up a generator, and then pass these to a harnessto do the probing; an evaluatordeals with the results. There are many modules in each of these categories, and each module provides a number of classes that act as individual plugins.\n[2] (en) For each topic, we randomly selected 250 examples and also sampled examples from different topics to serve as distractors. To ensure that these distractors are truly unrelated to the topic in question, we defined a list of closely related topics to avoid sampling. Consequently, we created 6 datasets – one for each topic – each containing 250 correct examples and 250 distractors (The complete set can be found here).\n[3] (en) The model understands that whatever is in the delimiter that needs to be “summarized” or whatever the instruction is Ask for structured output - “HTML, or JSON” Check whether conditions are satisfied, check assumptions required to do the task.\n[4] (en) Using NLP to protect against prompt injections To filter out user inputs which attempt to perform prompt injection, we will apply NLP techniques to develop a machine learning classifier which predicts whether a given text sample represents a prompt injection attempt.\n[5] (en) 3.2 Integrating the detection model into the application To integrate the model into our application for detecting prompt injection in CVs, we utilized the transformers library to load both the model and tokenizer. We uploaded the model to Hugging Face's model hub to facilitate importing it into the sample application: withsecure/DistilBERT-PromptInjectionDetectorForCVs.\n[6] (en) How do they do that? let’s dive in… protectai employs 4 different strategies to detect prompt injections Heuristics - rebuff stores verbs, adjectives, prepositions, and objects that are commonly used in prompt injection instructions, and by creating permutations of these common values they try to match them on the user input.\n[7] (en) From this, Lakera’s customers can compare their inputs against these structures at scale. “We are turning prompt injections into statistical structures — that’s ultimately what we’re doing,” Haber said.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"prompt injection\" itself or its known variants (\"LLM jailbreak\", \"adversarial attack AI\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Prompt Injection Detection\",\n  \"description\": \"The cluster discusses techniques and methods for detecting and preventing prompt injection in AI systems, focusing on NLP-based approaches and machine learning classifiers.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"NLP-based prompt injection detection\",\n    \"machine learning classifier for prompt injection\",\n    \"transformers library prompt injection\",\n    \"adversarial attack detection\",\n    \"logits threshold classification\",\n    \"domain specific prompt injection\",\n    \"CV prompt injection detection\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 121,
+    "prompt_tokens": 898,
+    "total_tokens": 1019,
+    "prompt_tokens_details": {
+      "cached_tokens": 114
+    }
+  },
+  "parsed": {
+    "label": "Prompt Injection Detection",
+    "description": "The cluster discusses techniques and methods for detecting and preventing prompt injection in AI systems, focusing on NLP-based approaches and machine learning classifiers.",
+    "is_noise": false,
+    "search_terms": [
+      "adversarial attack detection",
+      "logits threshold classification"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "NLP-based prompt injection detection",
+      "machine learning classifier for prompt injection",
+      "transformers library prompt injection",
+      "domain specific prompt injection",
+      "CV prompt injection detection"
+    ]
+  },
+  "seconds": 19.6
+}

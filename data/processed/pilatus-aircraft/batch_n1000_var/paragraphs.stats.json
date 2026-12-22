@@ -1,0 +1,47 @@
+{
+  "input": [
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/pilatus-aircraft/batch_n1000.jsonl.gz",
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/pilatus-pc-21/batch_n200.jsonl.gz"
+  ],
+  "query": "Pilatus Aircraft",
+  "variants": [
+    "Pilatus PC-21"
+  ],
+  "keyword_regex": "(?<!\\w)pilatus\\W+aircraft(?:s|es)?(?!\\w)|(?<!\\w)pilatus\\W+pc\\W+21(?:s|es)?(?!\\w)",
+  "docs": 1197,
+  "docs_per_query": {
+    "Pilatus Aircraft": 1000,
+    "Pilatus PC-21": 197
+  },
+  "docs_without_keyword_in_text": 6,
+  "paragraphs_split": 13045,
+  "paragraphs_junk": 209,
+  "paragraphs_selected": 3881,
+  "duplicates_dropped": 494,
+  "paragraphs_saved": 3387,
+  "role_counts": {
+    "neighbor": 1804,
+    "keyword": 1583
+  },
+  "median_chars": 354,
+  "max_chars": 1498,
+  "languages": {
+    "en": 2434,
+    "deu": 196,
+    "rus": 187,
+    "fra": 168,
+    "spa": 117,
+    "por": 75,
+    "ita": 52,
+    "pol": 49,
+    "hun": 20,
+    "ind": 14
+  },
+  "params": {
+    "MIN_CHARS": 200,
+    "MAX_CHARS": 1500,
+    "MIN_KEEP": 40,
+    "MIN_ALPHA": 0.5,
+    "neighbors": 1
+  }
+}

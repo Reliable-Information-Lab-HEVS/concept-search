@@ -1,0 +1,33 @@
+{
+  "topic": 27,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"unmanned ground vehicle\"\nKnown variants of the seed (already searched): \"UGV\", \"Bodenroboter\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nros, husky, jackal, atak, api, topics, hardware platform, gesture, clearpath, ros compatible\n\n8 example paragraphs from the cluster (47 paragraphs in total, from 21 documents):\n[1] (en) But what does he actually want to use Husky for? He’s looking for a helping hand for his projects and hopes that with a mounted arm, Husky will be the perfect workshop assistant. However, we don’t want to spoil the whole video for you so you can watch the full story below:\n[2] (en) When we sell programmable robots without a remote control method, we often use an open loop approach and program them to cycle through a set of preset movements, e.g. drive forward, drive backwards, turn left, turn right. The robots in the following video are examples of this.\n[3] (en) “The Husky is perfectly suited to the rugged terrain that will be faced on this, and future Mars research missions,” says Matthew Rendall, CEO of Clearpath Robotics. “Having Clearpath platforms involved in, and trusted for, such important work is a great feeling.”\n[4] (en) Outdoor mobile robots You will find here the heavy weights of mobile robotics (but also some lighter models)! Weatherproof, all terrain and able to carry heavy payloads, those outdoor robotic platforms can be used for research projects in the following fields: exploration, security, farming, or even the mining industry!\n[5] (en) |Create a ROS interface to the UGV Often interfacing via CAN bus motor controllers and UGV controller |Create a ROS driver including UGV kinematics with ROS-control |Accepts velocity input, commands motor controllers, provides other status feedback\n[6] (en) Topics Published by Autonomy: The set of ROS Topics published by OutdoorNav Software, to be subscribed to by the UGV. Topics Subscribed to by Autonomy: The set of ROS Topics subscribed to by OutdoorNav Software, typically published by the client for directing OutdoorNav operation.\n[7] (en) We’ve been keeping a huge secret and now we’re ready to share it… Earlier this year, Army Research Labs (ARL) contracted us to design an affordable, portable research platform for outdoor use. Working with them during the development phase, their team provided feedback for iteration on the platform’s performance and capabilities. And now, it’s ready to release to the world. Introducing the newest addition to Clearpath’s black and yellow robot family: Jackal Unmanned Ground Vehicle!\n[8] (en) Interested in meeting a real mobile robot, both weatherproof and all-terrain, that’s as fast on a dirt road as on the lino in your kitchen? Check out the Jackal Unmanned Ground Vehicle, a robust, rapid, compact and what’s more extremely flexible robotised platform!\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"unmanned ground vehicle\" itself or its known variants (\"UGV\", \"Bodenroboter\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Unmanned Ground Vehicle Applications\",\n  \"description\": \"The cluster discusses unmanned ground vehicles, their use in research, robotics, and outdoor environments, along with related technologies like ROS and hardware platforms.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Husky UGV\",\n    \"ROS compatible robot\",\n    \"Jackal Unmanned Ground Vehicle\",\n    \"Clearpath Robotics UGV\",\n    \"Bodenroboter\",\n    \"OutdoorNav Software\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 115,
+    "prompt_tokens": 989,
+    "total_tokens": 1104,
+    "prompt_tokens_details": {
+      "cached_tokens": 114
+    }
+  },
+  "parsed": {
+    "label": "Unmanned Ground Vehicle Applications",
+    "description": "The cluster discusses unmanned ground vehicles, their use in research, robotics, and outdoor environments, along with related technologies like ROS and hardware platforms.",
+    "is_noise": false,
+    "search_terms": [
+      "ROS compatible robot",
+      "OutdoorNav Software"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "Husky UGV",
+      "Jackal Unmanned Ground Vehicle",
+      "Clearpath Robotics UGV",
+      "Bodenroboter"
+    ]
+  },
+  "seconds": 19.8
+}

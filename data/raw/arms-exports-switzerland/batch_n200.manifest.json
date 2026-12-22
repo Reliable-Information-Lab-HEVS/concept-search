@@ -1,0 +1,62 @@
+{
+  "run_id": "batch_n200",
+  "params": {
+    "query": "arms exports Switzerland",
+    "n_docs": 200,
+    "languages": [],
+    "mode": "phrase",
+    "exclude_datasets": [
+      "stackv2-edu",
+      "starcoder",
+      "starcoder-extras"
+    ]
+  },
+  "started_utc": "2026-12-11T22:04:00.769499+00:00",
+  "status": "done",
+  "pages_done": [
+    0,
+    1
+  ],
+  "failures": [],
+  "count": 27,
+  "count_languages": [],
+  "reachable_ranks": 27,
+  "page_size": 20,
+  "planned_pages": [
+    0,
+    1
+  ],
+  "dropped_excluded_dataset": 0,
+  "finished_utc": "2026-12-11T22:04:16.312809+00:00",
+  "docs_saved": 27,
+  "sampled_ranks": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27
+  ],
+  "output": "batch_n200.jsonl.gz"
+}

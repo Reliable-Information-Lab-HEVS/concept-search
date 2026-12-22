@@ -1,0 +1,33 @@
+{
+  "topic": 12,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"Skynex\"\nKnown variants of the seed (already searched): \"Oerlikon Skynex\", \"Rheinmetall Air Defence\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\ncbi, case, accused, allen, arrested, money, proceedings, influence, initiated, court\n\n8 example paragraphs from the cluster (58 paragraphs in total, from 23 documents):\n[1] (en) The CBI booked the company, Verma and unknown persons under section eight and 12 of the Prevention of Corruption Act, CBI sources said.After registering an FIR in the case, the agency sleuths searched 10 premises of Verma and his alleged associates like Vicky Chaudhry, Arjun Arora and a Rheinmetall representative MK Sahni in Delhi and Gurgaon.\n[2] (en) They said the new set of documents Allen has provided include those related to aircraft acquisition deals, minutes of some crucial meetings besides other confidential information claiming them to have been provided by Verma.\n[3] (en) Verma and his wife are currently lodged in the Tihar Jail and are in judicial custody till July 18. Verma is also an accused in the Naval War Room leak case in which commercial naval secrets were leaked to foreign companies. Ravi Shankaran, kin of former naval chief Arun Prakash, is also an accused in this case.\n[4] (en) \"Both the accused are remanded in the CBI custody till June 16,\" Special CBI Judge Talwant Singh said. Verma and his newly-wed Romanian wife, Ancia Neascu, were arrested yesterday by the CBI after registration of a fresh case by the agency against them.\n[5] (en) India targets Swiss-based arms firm in corruption probe By Satarupa Bhattacharjya and Arup Roychoudhury NEW DELHI (Reuters) - An Indian businessman was charged on Saturday with attempting to bribe government officials in connection with allegations that Swiss-based Rheinmetall Air Defence AG paid him $530,000 to use his influence to stop the company from being blacklisted.\n[6] (en) CBI has booked Verma and his Romanian wife Anca Neacsu for allegedly taking $5.30 lakh from Swiss firm Rheinmetall Air Defence (RAD) AG for using his \"influence\" to stall the blacklisting proceedings initiated by the government against it after the Ordnance Factory Board (OFB) scam came to light. Both are in judicial custody. The agency also last week slapped a case of alleged forgery against Verma. The Enforcement Directorate has also arrested the couple in a money laundering case.\n[7] (en) On the other hand, Allen had sent complaints of alleged money laundering and other related crimes against Verma to various investigating agencies of India as well as the US. CBI has already booked Verma and his Romanian wife Ancea Neascu for allegedly taking $5.30 lakh from Swiss firm Rheinmetall Air Defence AG for using his \"influence\" to stall the blacklisting proceedings initiated by the government against it after the Ordnance Factory Board scam had surfaced. Both are currently in judicial custody. The agency last week slapped a case of alleged forgery against him as well. The Enforcement  …\n[8] (en) The court refused to accept Aggarwal's contention saying it was \"misconceived\" as the object of the legislation is to effectively combat corruption among public servants. In the new case, Verma has been accused of taking USD 530,000 from Rheinmetall Air Defence AG (RAD) for using his influence to stall the blacklisting proceedings initiated by the government against it after the Ordnance Factory Board scam had surfaced.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"Skynex\" itself or its known variants (\"Oerlikon Skynex\", \"Rheinmetall Air Defence\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Corruption and Legal Proceedings\",\n  \"description\": \"The cluster focuses on corruption cases involving a businessman and legal proceedings related to alleged bribery and influence peddling.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"corruption case involving Verma\",\n    \"Rheinmetall Air Defence corruption\",\n    \"CBI investigation into bribery\",\n    \"judicial custody for Verma\",\n    \"influence peddling allegations\",\n    \"Ordnance Factory Board scam\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 116,
+    "prompt_tokens": 1162,
+    "total_tokens": 1278,
+    "prompt_tokens_details": {
+      "cached_tokens": 120
+    }
+  },
+  "parsed": {
+    "label": "Corruption and Legal Proceedings",
+    "description": "The cluster focuses on corruption cases involving a businessman and legal proceedings related to alleged bribery and influence peddling.",
+    "is_noise": false,
+    "search_terms": [
+      "corruption case involving Verma",
+      "CBI investigation into bribery",
+      "judicial custody for Verma",
+      "influence peddling allegations",
+      "Ordnance Factory Board scam"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "Rheinmetall Air Defence corruption"
+    ]
+  },
+  "seconds": 28.6
+}

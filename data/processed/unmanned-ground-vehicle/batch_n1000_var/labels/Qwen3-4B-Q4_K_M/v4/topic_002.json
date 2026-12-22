@@ -1,0 +1,35 @@
+{
+  "topic": 2,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"unmanned ground vehicle\"\nKnown variants of the seed (already searched): \"UGV\", \"Bodenroboter\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nrussian, uran, ukraine, singapore, ukrainian, russia, marker, syria, hanwha defense, hanwha\n\n8 example paragraphs from the cluster (171 paragraphs in total, from 98 documents):\n[1] (en) The MPUGV will be a two-ton vehicle used to support infantry units, transport supplies and ammunition, for casualty evacuation, and reconnaissance. The improved prototype is expected to be unveiled in July.\n[2] (en) During a study of reconnaissance capabilities, it was revealed that the electro-optic stations allow reconnaissance and identification of targets at a range of no more than 2 km. The OCH-4 optical station does not allow detecting optical observation and targeting devices of the enemy and gives out multiple interferences on the ground and in the airspace in the surveillance sector.\n[3] (en) It is worth mentioning that Alexander Lukashenko, the President of Belarus, has highly estimated the work of designers from BSVT – New Technologies LLC. The demonstration of the Berserk robotic system took place on 5 October 2018 at one of the firing ranges in Brest region, where the Belarusian leadership acquainted themselves with the new and upgraded products of military-industrial complex of the country. “This is the highest fire accuracy. The robot is very good. We will manufacture, fine-tune and put them into service,” the head of state said. Official source http://vpk.gov.by\n[4] (en) It's official: The U.S. military <3s drones. Whether it's on the land, in the sea, in the air; a really, really big drone or one that can launch from a submarine; the U.S. military definitely has a thing for drones. So what's next? How about a drone that drives and flies? Sure, why not?\n[5] (en) During the news conference in Kaduna, NAF commandant Toni Adokwe claimed the UGV would help Nigerian security with battle against insurgency. He also recalled that the Unmanned Aerial Vehicle (UAV), the first drone of its kind in Africa, was launched last year by President Goodluck Jonathan.\n[6] (en) The I-UGV is to feature a payload capacity of 500 kg and a cruising radius of 100 kilometers. The South Korean Army plans to trial the I-UGV in coming months in effort to help review the vehicle’s operational effectiveness. “Joining DSEI 2021 is a great opportunity to showcase Hanwha Defense’s sophisticated defence solutions and evolving technologies to the world,” said Son Jae-il, CEO and President of Hanwha Defense. “With a remarkable success in the European market for the past years, in particular, we are fully committed to offering innovative and trusted defence solutions to customers in t …\n[7] (en) In 2019, Hanwha Defense completed the development of a 4×4 multi-purpose unmanned ground vehicle, the first of its kind in South Korea, to support infantry troops in different combat situations. The 1.5-ton vehicle operates on electricity to perform multiple missions, such as surveillance, logistics transport, evacuation of casualties, and combat engagement. A newer 6×6 version, dubbed the Intelligence UGV, is set to be unveiled in July ahead of pilot operations in the Army’s drone-bot combat unit. The Intelligent UGV is to showcase upgraded performances, as it would have a payload capacity of …\n[8] (en) Videos of this makeshift UGV, armed with a machine gun and a pair of Rocket Propelled Grenades (RPG) externally, went around on various Telegram groups. Appearing to be put together hastily, it still might have significant utility if used well against Ukrainian trenches, infantry, and built-up areas.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"unmanned ground vehicle\" itself or its known variants (\"UGV\", \"Bodenroboter\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Unmanned Ground Vehicle Applications\",\n  \"description\": \"The cluster discusses various applications, developments, and uses of unmanned ground vehicles in military and security contexts across different countries.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"hanwha defense ugv\",\n    \"berserk robotic system\",\n    \"mpugv reconnaissance\",\n    \"urain ukraine\",\n    \"russian ugv\",\n    \"south korea ugv\",\n    \"intelligent ugv\",\n    \"urban combat ugv\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 125,
+    "prompt_tokens": 1196,
+    "total_tokens": 1321,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "parsed": {
+    "label": "Unmanned Ground Vehicle Applications",
+    "description": "The cluster discusses various applications, developments, and uses of unmanned ground vehicles in military and security contexts across different countries.",
+    "is_noise": false,
+    "search_terms": [
+      "berserk robotic system",
+      "mpugv reconnaissance",
+      "urain ukraine"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "hanwha defense ugv",
+      "russian ugv",
+      "south korea ugv",
+      "intelligent ugv",
+      "urban combat ugv"
+    ]
+  },
+  "seconds": 25.2
+}

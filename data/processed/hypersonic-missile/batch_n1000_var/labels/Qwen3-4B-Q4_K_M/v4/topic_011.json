@@ -1,0 +1,32 @@
+{
+  "topic": 11,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"hypersonic missile\"\nKnown variants of the seed (already searched): \"Hyperschallwaffe\", \"missile hypersonique\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\ngpi, mda, glide phase, phase, interceptor, northrop, tracking, phase interceptor, threats, northrop grumman\n\n8 example paragraphs from the cluster (90 paragraphs in total, from 35 documents):\n[1] (en) “The awards are an important step toward increasing the capacity of our missile defense system and providing a new capability to the warfighter,” Vice Admiral Jon Hill, director of the US’ Missile Defense Agency, said.\n[2] (en) Though somewhat confusing, the contract allows L3 Harris and Northrop Grumman to build a “space segment” that consists of “two planes with seven space vehicles per plane—14 satellites from each performer for a total of 28 satellites in four planes—to collect infrared data and provide network communications. Each agreement includes a launch services segment for launch preparation, and a ground segment for operations and sustainment.”\n[3] (en) Overhead Persistent Infrared Program The sensor will eventually be integrated with the OPIR multi-layered constellation of satellites that communicate to detect and track enemy missiles through their heat signatures.\n[4] (en) The Pentagon has selected the primes to further develop the US military’s advanced missile defence capability. Northrop Grumman and Raytheon have secured a firm fixed price other transaction (OT) agreement modification by the Missile Defense Agency (MDA), enabling the companies to continue their development of the Glide Phase Interceptor (GPI) system.\n[5] (en) The contract signed by Northrop Grumman and Raytheon requires them to “continue to develop further and improve their idea leading to a system requirements review and prototype.” The Missile Defense Agency requested $225 million for hypersonic missile defense in its fiscal 2023 budget request, while $318 million for other hypersonic defenses was included among its unfunded requirements. The MDA Chief Vice Adm John Hill stated that the increased funds would be used for GPI in congressional testimony delivered in May.\n[6] (en) Northrop Grumman Secures Contract for Hypersonic Interceptor Development Northrop Grumman has been selected to advance the Glide Phase Interceptor (GPI) development, a critical defence system designed to counter hypersonic missile threats. This project, backed by the U.S. and Japan, aims to strengthen missile defence capabilities against hypersonic weapons, which can travel at speeds of at least Mach 5 and maneuver unpredictably, making them difficult to intercept.\n[7] (en) 23 Nov 2021 The OpFires Project will use throttleable rocket motors on hypersonic missiles to achieve varying ranges ... 20 Nov 2021 Raytheon has been selected by the Missile Defense Agency (MDA) as one of the companies to develop and test the first interceptor specifically designed to defeat hypersonic threats.\n[8] (en) Under the terms of the agreement, Millennium Space Systems will spearhead the construction of eight satellites equipped with cutting-edge infrared and optical sensors. These satellites will not only be responsible for detecting and tracking hypersonic missiles but will also encompass the provision of ground system infrastructure and operational support for in-orbit activities.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"hypersonic missile\" itself or its known variants (\"Hyperschallwaffe\", \"missile hypersonique\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Hypersonic Missile Defense Systems\",\n  \"description\": \"The cluster focuses on missile defense systems and technologies designed to counter hypersonic missile threats, including development projects, contracts, and technical aspects.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Glide Phase Interceptor\",\n    \"OPIR multi-layered constellation\",\n    \"Missile Defense Agency\",\n    \"Throttleable rocket motors\",\n    \"Hypersonic threats\",\n    \"Space segment\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 114,
+    "prompt_tokens": 1059,
+    "total_tokens": 1173,
+    "prompt_tokens_details": {
+      "cached_tokens": 118
+    }
+  },
+  "parsed": {
+    "label": "Hypersonic Missile Defense Systems",
+    "description": "The cluster focuses on missile defense systems and technologies designed to counter hypersonic missile threats, including development projects, contracts, and technical aspects.",
+    "is_noise": false,
+    "search_terms": [
+      "Glide Phase Interceptor",
+      "OPIR multi-layered constellation",
+      "Missile Defense Agency",
+      "Throttleable rocket motors",
+      "Hypersonic threats",
+      "Space segment"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": []
+  },
+  "seconds": 20.4
+}

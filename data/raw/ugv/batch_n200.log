@@ -1,0 +1,13 @@
+2026-12-11 22:48:12,847 INFO query='UGV' mode=all languages=all excluded datasets=['stackv2-edu', 'starcoder', 'starcoder-extras']: 54235 matching documents (exact count)
+2026-12-11 22:48:12,855 INFO reachable ranks 1..10000; page size 20; 10 main sample positions
+2026-12-11 22:48:14,184 INFO page 0 (ranks 1-20): 20 hits, 20 new -> 20/200 docs
+2026-12-11 22:48:16,355 INFO page 50 (ranks 1001-1020): 20 hits, 20 new -> 40/200 docs
+2026-12-11 22:48:18,812 INFO page 100 (ranks 2001-2020): 20 hits, 20 new -> 60/200 docs
+2026-12-11 22:48:21,406 INFO page 150 (ranks 3001-3020): 20 hits, 20 new -> 80/200 docs
+2026-12-11 22:48:24,026 INFO page 200 (ranks 4001-4020): 20 hits, 20 new -> 100/200 docs
+2026-12-11 22:48:27,833 INFO page 250 (ranks 5001-5020): 20 hits, 20 new -> 120/200 docs
+2026-12-11 22:48:30,603 INFO page 300 (ranks 6001-6020): 20 hits, 20 new -> 140/200 docs
+2026-12-11 22:48:33,519 INFO page 350 (ranks 7001-7020): 20 hits, 20 new -> 160/200 docs
+2026-12-11 22:48:35,880 INFO page 400 (ranks 8001-8020): 20 hits, 20 new -> 180/200 docs
+2026-12-11 22:48:40,133 INFO page 450 (ranks 9001-9020): 20 hits, 20 new -> 200/200 docs
+2026-12-11 22:48:41,162 INFO run batch_n200 done: 200 docs saved to data/raw/ugv/batch_n200.jsonl.gz

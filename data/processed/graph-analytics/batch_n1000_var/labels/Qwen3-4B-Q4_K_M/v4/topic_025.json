@@ -1,0 +1,33 @@
+{
+  "topic": 25,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"graph analytics\"\nKnown variants of the seed (already searched): \"Graphanalyse\", \"knowledge graph intelligence\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nadvantages, easier, biased, disadvantages, appealing, data organization, saves, easier work, merging data, easier understand\n\n8 example paragraphs from the cluster (30 paragraphs in total, from 22 documents):\n[1] (en) And if you have a graph, then it is often useful to be able to perform graph analytics. A few words before going on As you will see, it is quite straightforward to perform graph analytics with Grakn. There are two caveats though:\n[2] (en) Some advantages of graph analytics: • It shaves off time in data organization and requires less effort in data analytics processes like the merging of data sources • Is visually appealing and easier to understand than other data analytics boards\n[3] (en) Alternatively, you could maintain multiple environments for graph analytics, but then your algorithms aren’t integrated with – nor optimized for – a graph data model. This bulky approach is less efficient, less productive, more costly and greatly increases the risk of errors.\n[4] (en) Advantages of using Graph Analytics Using graph analytics saves time as time is taken to organize data, and merging more data sources can easily be done with minimal effort. Graph analytics are hence easier to work with than the traditional techniques being used. Modelling the data and its storage becomes rather easy when graph analytics are used. The created graphs are highly appealing visually; hence the working and happenings of the data are much easier to understand, even for somebody with a non-technical background. When understood in the right manner with the correct meaning derived from …\n[5] (en) Some potential disadvantages of graph analytics include: - Limited data types: Graph data structures are best suited for representing data in which the relationships between data points are as important as the data itself. If the data being analyzed does not have significant relationships or connections, graph analytics may not be the most effective approach.\n[6] (en) However, graph analytics is a useful tool that’s able to rise to the challenges of scale. Aided by graph methods, it’s possible to do diverse tasks such as impact analysis, data reliability and fixing redundancies. Memgraph provides dynamic graph algorithms so that you don’t have to slow down.\n[7] (en) Advantages of graph analytics There are many advantages of graph analytics. The first being that it saves a lot of time in data organization by helping users interpret more data in less time. This application also makes data much easier and efficient to work with. For example, users can model, store and retrieve data all at the same time. Furthermore, graphs are simple, efficient, and a lot more visually appealing than other data sets making this a cohesive tool for large amounts of data.\n[8] (en) One key limitation of graph analytics is that it relies heavily on the quality and structure of the underlying data. If the data is incomplete, inaccurate, or biased in some way, graph analytics can produce misleading results. Additionally, graph analytics is generally best suited for analyzing small- to medium-sized graphs. Graph analytics may need help to keep up and produce meaningful insights when dealing with large or complex networks.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"graph analytics\" itself or its known variants (\"Graphanalyse\", \"knowledge graph intelligence\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Graph Analytics Benefits and Limitations\",\n  \"description\": \"The paragraphs discuss the advantages and disadvantages of graph analytics, focusing on data organization, visual appeal, and data structure limitations.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"data organization benefits\",\n    \"visual data representation\",\n    \"graph data structure limitations\",\n    \"data merging efficiency\",\n    \"graph analytics visual appeal\",\n    \"graph data model optimization\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 105,
+    "prompt_tokens": 1032,
+    "total_tokens": 1137,
+    "prompt_tokens_details": {
+      "cached_tokens": 111
+    }
+  },
+  "parsed": {
+    "label": "Graph Analytics Benefits and Limitations",
+    "description": "The paragraphs discuss the advantages and disadvantages of graph analytics, focusing on data organization, visual appeal, and data structure limitations.",
+    "is_noise": false,
+    "search_terms": [
+      "data organization benefits",
+      "visual data representation",
+      "graph data structure limitations",
+      "data merging efficiency",
+      "graph data model optimization"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "graph analytics visual appeal"
+    ]
+  },
+  "seconds": 19.6
+}

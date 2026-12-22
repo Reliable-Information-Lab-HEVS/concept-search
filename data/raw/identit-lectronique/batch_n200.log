@@ -1,0 +1,13 @@
+2026-12-11 22:16:28,714 INFO query='identité électronique' mode=phrase languages=all excluded datasets=['stackv2-edu', 'starcoder', 'starcoder-extras']: 518 matching documents (exact count)
+2026-12-11 22:16:28,718 INFO reachable ranks 1..518; page size 20; 10 main sample positions
+2026-12-11 22:16:30,267 INFO page 0 (ranks 1-20): 20 hits, 20 new -> 20/200 docs
+2026-12-11 22:16:32,610 INFO page 2 (ranks 41-60): 20 hits, 20 new -> 40/200 docs
+2026-12-11 22:16:35,190 INFO page 5 (ranks 101-120): 20 hits, 20 new -> 60/200 docs
+2026-12-11 22:16:37,717 INFO page 7 (ranks 141-160): 20 hits, 20 new -> 80/200 docs
+2026-12-11 22:16:40,392 INFO page 10 (ranks 201-220): 20 hits, 20 new -> 100/200 docs
+2026-12-11 22:16:42,764 INFO page 13 (ranks 261-280): 20 hits, 20 new -> 120/200 docs
+2026-12-11 22:16:45,311 INFO page 15 (ranks 301-320): 20 hits, 20 new -> 140/200 docs
+2026-12-11 22:16:49,404 INFO page 18 (ranks 361-380): 20 hits, 20 new -> 160/200 docs
+2026-12-11 22:16:52,096 INFO page 20 (ranks 401-420): 20 hits, 20 new -> 180/200 docs
+2026-12-11 22:16:55,192 INFO page 23 (ranks 461-480): 20 hits, 20 new -> 200/200 docs
+2026-12-11 22:16:56,215 INFO run batch_n200 done: 200 docs saved to data/raw/identit-lectronique/batch_n200.jsonl.gz

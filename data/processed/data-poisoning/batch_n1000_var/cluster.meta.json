@@ -1,0 +1,51 @@
+{
+  "query": "data poisoning",
+  "n_paragraphs": 4762,
+  "n_topics": 21,
+  "outlier_share": 0.532,
+  "outlier_share_keyword": 0.545,
+  "outlier_share_neighbor": 0.519,
+  "params": {
+    "umap": {
+      "n_neighbors": 15,
+      "n_components": 5,
+      "min_dist": 0.0,
+      "metric": "cosine",
+      "random_state": 42
+    },
+    "hdbscan": {
+      "min_cluster_size": 23,
+      "min_samples": null
+    },
+    "attempts": [
+      {
+        "min_cluster_size": 47,
+        "n_topics": 2,
+        "largest_share": 0.904
+      },
+      {
+        "min_cluster_size": 23,
+        "n_topics": 21,
+        "largest_share": 0.098
+      }
+    ],
+    "vectorizer": {
+      "ngram_range": [
+        1,
+        2
+      ],
+      "min_df": 2
+    },
+    "removed_keyword_words": [
+      "data",
+      "dataes",
+      "datas",
+      "poisoning",
+      "poisoninges",
+      "poisonings",
+      "training",
+      "traininges",
+      "trainings"
+    ]
+  }
+}

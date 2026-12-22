@@ -1,0 +1,55 @@
+{
+  "query": "ADS-B spoofing",
+  "n_paragraphs": 1013,
+  "n_topics": 19,
+  "outlier_share": 0.338,
+  "outlier_share_keyword": 0.28,
+  "outlier_share_neighbor": 0.379,
+  "params": {
+    "umap": {
+      "n_neighbors": 15,
+      "n_components": 5,
+      "min_dist": 0.0,
+      "metric": "cosine",
+      "random_state": 42
+    },
+    "hdbscan": {
+      "min_cluster_size": 10,
+      "min_samples": null
+    },
+    "attempts": [
+      {
+        "min_cluster_size": 10,
+        "n_topics": 19,
+        "largest_share": 0.111
+      }
+    ],
+    "vectorizer": {
+      "ngram_range": [
+        1,
+        2
+      ],
+      "min_df": 2
+    },
+    "removed_keyword_words": [
+      "ads",
+      "adses",
+      "adss",
+      "aircraft",
+      "aircraftes",
+      "aircrafts",
+      "b",
+      "bes",
+      "bs",
+      "security",
+      "securityes",
+      "securitys",
+      "spoofing",
+      "spoofinges",
+      "spoofings",
+      "transponder",
+      "transponderes",
+      "transponders"
+    ]
+  }
+}

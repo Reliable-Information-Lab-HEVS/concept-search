@@ -1,0 +1,50 @@
+{
+  "input": [
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/quantum-computing-threat/batch_n1000.jsonl.gz",
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/quantencomputer/batch_n200.jsonl.gz",
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/q-day/batch_n200.jsonl.gz"
+  ],
+  "query": "quantum computing threat",
+  "variants": [
+    "Quantencomputer",
+    "Q-Day"
+  ],
+  "keyword_regex": "(?<!\\w)quantum\\W+computing\\W+threat(?:s|es)?(?!\\w)|(?<!\\w)quantencomputer(?:s|es)?(?!\\w)|(?<!\\w)q\\W+day(?:s|es)?(?!\\w)",
+  "docs": 1400,
+  "docs_per_query": {
+    "quantum computing threat": 1000,
+    "Quantencomputer": 200,
+    "Q-Day": 200
+  },
+  "docs_without_keyword_in_text": 22,
+  "paragraphs_split": 33775,
+  "paragraphs_junk": 288,
+  "paragraphs_selected": 5214,
+  "duplicates_dropped": 1677,
+  "paragraphs_saved": 3537,
+  "role_counts": {
+    "neighbor": 1806,
+    "keyword": 1731
+  },
+  "median_chars": 377,
+  "max_chars": 1499,
+  "languages": {
+    "en": 2313,
+    "deu": 1178,
+    "en,de": 12,
+    "vie": 12,
+    "": 5,
+    "kor": 3,
+    "eng": 3,
+    "tha": 3,
+    "ukr": 3,
+    "ita": 3
+  },
+  "params": {
+    "MIN_CHARS": 200,
+    "MAX_CHARS": 1500,
+    "MIN_KEEP": 40,
+    "MIN_ALPHA": 0.5,
+    "neighbors": 1
+  }
+}

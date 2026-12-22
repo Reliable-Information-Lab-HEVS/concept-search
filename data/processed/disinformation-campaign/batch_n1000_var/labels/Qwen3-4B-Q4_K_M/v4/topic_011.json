@@ -1,0 +1,35 @@
+{
+  "topic": 11,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"disinformation campaign\"\nKnown variants of the seed (already searched): \"Desinformation\", \"désinformation\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\naids, soviet, kgb, stasi, soviet union, infektion, east, biological, operation, fort\n\n8 example paragraphs from the cluster (134 paragraphs in total, from 33 documents):\n[1] (eng) In 1988, Sovetskaya Rossiya put out an article defending their right to report different views. The chief of Novosti stated that it drew upon foreign sources for much of the AIDS coverage, and that the press was free under glasnost.\n[2] (en) No documentary proof regarding the alleged role of the Stasi was provided and the allegations could be fully rejected. Nevertheless the claims of the former Stasi officers believed and spread by several authors, especially by Dr. Thomas Boghardt, at that time historian of the International Spy Museum in Washington Boghardt did not only repeat the claims of the former Stasi officers without confirming them, but did enrich them with additional unfounded allegations. His influential paper was published in a journal edited by the CIA and was honored with an \"Annual Studies in Intelligence Award''  …\n[3] (en) Capitalizing on the uncertainty that then prevailed about the origins of HIV/AIDS and the strong public fear and uncertainty provoked by the disease, the Soviet Union launched a campaign in the mids to convince the world that AIDS was invented at Fort Detrick, an Army installation that had been the principal base for the U.S.\n[4] (en) Later, the Soviets inflamed racial tensions in New York City when it sent forged publications to black activists, and sought to blame tensions on the Jewish Defense League. These provocations continued into the 1970s and 80s because the Soviets believed that they could capitalize on racial tensions in order to destabilize the American system.\n[5] (en) A KGB-spawned disinformation campaign about the source of AIDS became a pandemic in its own right. Will future conflicts be won or lost in the laboratory? Tiptoeing into the e-reader world. A prize often awarded to send a message sometimes has the unintended effect of mobilizing forces opposed to change and impeding liberalization.\n[6] (en) Better still, watch this documentary by the New York Times on “Operation Infektion”, which presents Russia’s playbook on how to mount a disinformation campaign – you’ll see how they created stories claiming AIDS was created in a US lab.\n[7] (en) But undoubtedly the Russians, or more precisely the former Soviet Union, have impacted the American psyche and are winning the disinformation campaign they launched over fifty years ago against both the United States and Israel.\n[8] (en) Special Investigation Reports from Agent D and Agent K: The beginning of Area 51 disinformation campaign: 1988 and 1989 may have been the beginning of some intentional disinformation campaign launched by part of the DOD/Aerospace industry.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"disinformation campaign\" itself or its known variants (\"Desinformation\", \"désinformation\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Soviet Disinformation Campaigns\",\n  \"description\": \"The cluster focuses on disinformation campaigns launched by the Soviet Union and its successor states, particularly involving the KGB, Stasi, and other agencies, to influence public opinion and create false narratives about events like the AIDS origin.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"KGB disinformation operations\",\n    \"Stasi propaganda campaigns\",\n    \"Soviet Union disinformation\",\n    \"Operation Infektion\",\n    \"Fort Detrick disinformation\",\n    \"Soviet AIDS disinformation\",\n    \"Area 51 disinformation campaign\",\n    \"New York Times disinformation documentary\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 155,
+    "prompt_tokens": 999,
+    "total_tokens": 1154,
+    "prompt_tokens_details": {
+      "cached_tokens": 111
+    }
+  },
+  "parsed": {
+    "label": "Soviet Disinformation Campaigns",
+    "description": "The cluster focuses on disinformation campaigns launched by the Soviet Union and its successor states, particularly involving the KGB, Stasi, and other agencies, to influence public opinion and create false narratives about events like the AIDS origin.",
+    "is_noise": false,
+    "search_terms": [
+      "KGB disinformation operations",
+      "Stasi propaganda campaigns",
+      "Soviet Union disinformation",
+      "Operation Infektion",
+      "Fort Detrick disinformation",
+      "Soviet AIDS disinformation",
+      "New York Times disinformation documentary"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "Area 51 disinformation campaign"
+    ]
+  },
+  "seconds": 22.5
+}

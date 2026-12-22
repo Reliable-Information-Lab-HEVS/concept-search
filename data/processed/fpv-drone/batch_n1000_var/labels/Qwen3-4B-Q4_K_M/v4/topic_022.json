@@ -1,0 +1,33 @@
+{
+  "topic": 22,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"FPV drone\"\nKnown variants of the seed (already searched): \"FPV-Drohne\", \"drone FPV\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nleaked, release, launch, new dji, ositalv, patent, drawings, photo, digital dji, rumors\n\n8 example paragraphs from the cluster (75 paragraphs in total, from 39 documents):\n[1] (en) - In the photo, you see a cigarette butt which gives us an indication of the size of the DJI FPV quad. Measuring between the front legs you’d get to 10 or 11 inches possible which seems to be about right. Comparing the drone to the DJI FPV Goggles in the box provides some idea as well.\n[2] (en) - It seems that the legs would be foldable. - The drone appears muddied in the photo, which could indicate that this a more high-performance FPV-style drone? Mysterious DJI drone raises more questions than answers\n[3] (en) Some companies are developing pretty decent cameras for FPV and micro drones, but it is mostly DIY and underground/secret technology. For most of us that are not 100% into drone building, these standard racing drones offer a reduced quality video transmission and standard definition video quality. In the end, racing pilots didn’t need a high-quality video; they just needed to see what was going on, until the DJI Digital FPV System.\n[4] (en) Any more photos of the DJI Avata? In addition to the aforementioned video, an additional photo was leaked by the Twitter account @DealsDrone. The photo shows the same individuals as in the previous video, with two of them wearing DJI FPV 2 Goggles.\n[5] (en) In a separate Tweet, @OsitaLV also claimed that the \"DJI FPV drone has silent props as well\", which means its propellers could also be designed to limit the annoying loud buzzing that's common with high-speed drones.\n[6] (en) Here's what filmmakers should note about DJI's FPV drone. When DJI first released their FPV drone, we were cautiously curious: while not directly targeted at the filmmaking community, some of the speed and agility it offered seemed like it might be useful. Filmmakers are notorious for finding ways to bend things to our needs.\n[7] (en) New leaked photos of DJI FPV Drone. Possible CES 2021 release? DJI FPV remote controller In the middle of the device, you can clearly see the DJI logo and the words ‘display model’, indicating that this may not be a functioning controller.\n[8] (en) Will DJI continue to create FPV drones? # After the first release of the DJI FPV, nobody expected Avata, although speculations about a new FPV drone due to the first one’s success were feeding the hopes of drone pilots.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"FPV drone\" itself or its known variants (\"FPV-Drohne\", \"drone FPV\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"DJI FPV Drone Rumors and Leaks\",\n  \"description\": \"The cluster contains information about rumors, leaks, and photos related to the DJI FPV drone, including its design, features, and potential release.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"DJI Avata\",\n    \"DJI FPV 2 Goggles\",\n    \"DJI FPV 2\",\n    \"leaked DJI FPV drone\",\n    \"ositalv DJI FPV\",\n    \"digital DJI FPV system\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 132,
+    "prompt_tokens": 990,
+    "total_tokens": 1122,
+    "prompt_tokens_details": {
+      "cached_tokens": 116
+    }
+  },
+  "parsed": {
+    "label": "DJI FPV Drone Rumors and Leaks",
+    "description": "The cluster contains information about rumors, leaks, and photos related to the DJI FPV drone, including its design, features, and potential release.",
+    "is_noise": false,
+    "search_terms": [
+      "DJI Avata",
+      "DJI FPV 2 Goggles",
+      "DJI FPV 2",
+      "ositalv DJI FPV",
+      "digital DJI FPV system"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "leaked DJI FPV drone"
+    ]
+  },
+  "seconds": 20.4
+}

@@ -1,0 +1,42 @@
+{
+  "input": [
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/ads-b-spoofing/batch_n1000.jsonl.gz",
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/ads-b-security/batch_n200.jsonl.gz",
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/aircraft-transponder/batch_n200.jsonl.gz"
+  ],
+  "query": "ADS-B spoofing",
+  "variants": [
+    "ADS-B security",
+    "aircraft transponder"
+  ],
+  "keyword_regex": "(?<!\\w)ads\\W+b\\W+spoofing(?:s|es)?(?!\\w)|(?<!\\w)ads\\W+b\\W+security(?:s|es)?(?!\\w)|(?<!\\w)aircraft\\W+transponder(?:s|es)?(?!\\w)",
+  "docs": 563,
+  "docs_per_query": {
+    "ADS-B spoofing": 167,
+    "ADS-B security": 199,
+    "aircraft transponder": 197
+  },
+  "docs_without_keyword_in_text": 80,
+  "paragraphs_split": 30385,
+  "paragraphs_junk": 8519,
+  "paragraphs_selected": 1780,
+  "duplicates_dropped": 767,
+  "paragraphs_saved": 1013,
+  "role_counts": {
+    "neighbor": 591,
+    "keyword": 422
+  },
+  "median_chars": 403,
+  "max_chars": 1496,
+  "languages": {
+    "en": 1010,
+    "eng": 3
+  },
+  "params": {
+    "MIN_CHARS": 200,
+    "MAX_CHARS": 1500,
+    "MIN_KEEP": 40,
+    "MIN_ALPHA": 0.5,
+    "neighbors": 1
+  }
+}

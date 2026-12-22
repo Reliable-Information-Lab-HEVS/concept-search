@@ -1,0 +1,13 @@
+2026-12-11 22:07:48,588 INFO query='Zero-Knowledge-Beweis' mode=phrase languages=all excluded datasets=['stackv2-edu', 'starcoder', 'starcoder-extras']: 204 matching documents (exact count)
+2026-12-11 22:07:48,601 INFO reachable ranks 1..204; page size 20; 10 main sample positions
+2026-12-11 22:07:50,468 INFO page 0 (ranks 1-20): 20 hits, 20 new -> 20/200 docs
+2026-12-11 22:07:53,376 INFO page 1 (ranks 21-40): 20 hits, 20 new -> 40/200 docs
+2026-12-11 22:07:56,017 INFO page 2 (ranks 41-60): 20 hits, 20 new -> 60/200 docs
+2026-12-11 22:07:58,485 INFO page 3 (ranks 61-80): 20 hits, 20 new -> 80/200 docs
+2026-12-11 22:08:01,141 INFO page 4 (ranks 81-100): 20 hits, 20 new -> 100/200 docs
+2026-12-11 22:08:03,717 INFO page 5 (ranks 101-120): 20 hits, 20 new -> 120/200 docs
+2026-12-11 22:08:06,472 INFO page 6 (ranks 121-140): 20 hits, 20 new -> 140/200 docs
+2026-12-11 22:08:09,832 INFO page 7 (ranks 141-160): 20 hits, 20 new -> 160/200 docs
+2026-12-11 22:08:12,931 INFO page 8 (ranks 161-180): 20 hits, 20 new -> 180/200 docs
+2026-12-11 22:08:16,998 INFO page 9 (ranks 181-200): 20 hits, 20 new -> 200/200 docs
+2026-12-11 22:08:18,021 INFO run batch_n200 done: 200 docs saved to data/raw/zero-knowledge-beweis/batch_n200.jsonl.gz

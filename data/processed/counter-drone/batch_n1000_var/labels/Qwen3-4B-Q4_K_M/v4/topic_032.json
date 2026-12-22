@@ -1,0 +1,33 @@
+{
+  "topic": 32,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"counter-drone\"\nKnown variants of the seed (already searched): \"Drohnenabwehr\", \"lutte anti-drones\", \"C-UAS\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\ntaiwan, chinese, beijing, islands, china, capabilities contact, actual capabilities, contact author, low end, tron future\n\n8 example paragraphs from the cluster (29 paragraphs in total, from 9 documents):\n[1] (en) He said his system was defensive in nature and would initially be used to protect key infrastructure, including power plants, telecommunications base stations, and dams. But he said the company, based in Taiwan’s microchip hub, Hsinchu, was shifting its focus to prepare for a worst-case scenario of a fully autonomous drone swarm that could flood the skies and wreak havoc on the ground.\n[2] (en) The War Zone has stated for years that the best defense, in many cases, against lower-end drones is drones, so it will be interesting to see what Taiwan's drone-versus-drone system ends up looking like and what its actual capabilities may be. Contact the author: <email-pii>\n[3] (en) The strength of DronesVision lies in accumulating the experience of cooperation with the Taiwanese military and government for more than 20 years. It used to be a contractor specializing in large-scale airport surveillance systems and urban surveillance systems. The company is also a pioneer in the use of wireless imaging technology as waste site management to establish CCTV systems.\n[4] (en) The war zone has said for years that the best defense, in many cases, against low-end drones is drones, so it will be interesting to see what Taiwan’s drone-vs-drone system will look like and what its actual capabilities might be . Contact the author: [email protected] Previous Isaac Instruments Obtains IT Security Certification Next American Symphony begins its first season\n[5] (en) Regardless of its concept of operations, China’s actions are obviously pushing Taiwan to prioritize defense against drones. That thinking is also echoed by the country’s proposed military budget of $19 billion for fiscal year 2023, which saw a double-digit jump from last year. The increase in spending specifically cites counter-drone systems, and the Department of National Defense has spoken out about how recent military exercises and numerous Chinese incursions have played a significant role in the increase in funding. requested.\n[6] (en) Last year, Wang told Defense News that at the height of tensions, the company’s radars detected as many as 100 Chinese surveillance drones above the island in the span of a week. According to the vendor, the Taiwanese military also recently began testing a variety of counter-drone active and passive radars, including Tron Future systems, as well as jammers.\n[7] (en) Taiwan’s government has just announced plans to develop its first comprehensive counter-drone system to defend itself against possible intrusions and spying by China. The decision, announced in late August, came just days after an unidentified drone suspected of being launched by China flew low over a Taiwanese military installation at Kinmen and began recording video, the Taiwanese government claims. A dozen Taiwanese soldiers at the base noticed the low-flying aircraft and began trying to pelt it with rocks. Taiwanese military surveillance recorded the intrusion and a 15-second video clip do …\n[8] (en) In a hypothetical air war against a conventional military, the US military will face similar threats. For that reason, Townsend said the Pentagon should install counter-drone defenses, such as Fortem’s DroneHunter, at its bases across the world, as well as within the US homeland.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"counter-drone\" itself or its known variants (\"Drohnenabwehr\", \"lutte anti-drones\", \"C-UAS\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Counter-Drone Systems and Defense\",\n  \"description\": \"The cluster discusses counter-drone systems, their development, and defense strategies against Chinese drones in Taiwan.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Taiwanese counter-drone system\",\n    \"Tron Future systems\",\n    \"Chinese surveillance drones\",\n    \"Taiwan military defense\",\n    \"DronesVision\",\n    \"Taiwanese military exercises\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 107,
+    "prompt_tokens": 1126,
+    "total_tokens": 1233,
+    "prompt_tokens_details": {
+      "cached_tokens": 122
+    }
+  },
+  "parsed": {
+    "label": "Counter-Drone Systems and Defense",
+    "description": "The cluster discusses counter-drone systems, their development, and defense strategies against Chinese drones in Taiwan.",
+    "is_noise": false,
+    "search_terms": [
+      "Tron Future systems",
+      "Chinese surveillance drones",
+      "Taiwan military defense",
+      "DronesVision",
+      "Taiwanese military exercises"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "Taiwanese counter-drone system"
+    ]
+  },
+  "seconds": 30.7
+}

@@ -1,0 +1,32 @@
+{
+  "topic": 16,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"prompt injection\"\nKnown variants of the seed (already searched): \"LLM jailbreak\", \"adversarial attack AI\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\ndata poisoning, poisoning, training data, training, recognition, image recognition, recognition models, poisoning training, model training, inference\n\n8 example paragraphs from the cluster (42 paragraphs in total, from 37 documents):\n[1] (en) The Tramrs team found that it was cheap and easy to poison the datasets with the content they planted. The compromised data was then scraped into an AI language model. The more times something appears in a dataset, the stronger the association becomes in the AI model. By seeding enough nefarious content into the training data, it would be possible to affect model behavior and outputs forever.\n[2] (en) This leads to security failures like: - Bypassing safety measures and content filters - Gaining unauthorized access to sensitive data - Manipulating AI outputs to generate false or harmful content These attacks generally fall into two categories:\n[3] (en) Data Poisoning: We have heard the old adage of garbage-in-garbage-out. If malicious actors manage to introduce malicious data into the corpus, the responses might not be what we expect. Imagine your company analyzes data and signals intelligence for your customers. If the data was poisoned by modification, deletion, or addition, then the results are going to be far from accurate. In fact, properly crafted training data can lead to wrong responses from the AI model.\n[4] (en) The potential applications of Training Data Poisoning attacks are practically limitless. For example, AI used to filter phishing attempts from chat or email platforms could theoretically modify its training data. If hackers teach AI moderators that certain types of phishing behavior are acceptable, they can send phishing messages without being detected.\n[5] (en) Privacy attacks, which occur during deployment, are attempts to learn sensitive information about the model or the data it was trained on to misuse it. Abuse attacks are specific to generative AI and broadly refers to when an attacker repurposes a system’s intended use to achieve their own objectives by way of indirect prompt injection.\n[6] (en) Reliance on AI creates new vulnerabilities from threats such as prompt injection attacks. These are attacks against large language models which use immense amounts of data to mimic human chatter. Hackers force AI systems to leak sensitive data or spread misinformation. Another threat is data poisoning. The information that AI uses to learn is manipulated to sabotage your system.\n[7] (en) - Data Poisoning of an AI Model - Input manipulation attacks – Prompt injection and adversarial examples - Generative AI hallucinations - Privacy and intellectual property concerns - Model stealing attack\n[8] (en) Training Data Poisoning Attacks Training data poisoning attacks can’t exactly be categorized as prompt injection attacks, but they bear remarkable similarities in terms of how they work and what risks they pose to users. Unlike prompt injection attacks, training data poisoning attacks are a type of machine learning adversarial attack that occurs when a hacker modifies the training data used by an AI model. The same result occurs: poisoned output and modified behavior.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"prompt injection\" itself or its known variants (\"LLM jailbreak\", \"adversarial attack AI\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"AI Data Poisoning and Model Manipulation\",\n  \"description\": \"The cluster discusses how malicious actors can manipulate AI models by altering training data to influence their behavior and outputs.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"data poisoning\",\n    \"training data manipulation\",\n    \"AI model poisoning\",\n    \"poisoning training\",\n    \"model training attack\",\n    \"data poisoning attack\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 101,
+    "prompt_tokens": 1008,
+    "total_tokens": 1109,
+    "prompt_tokens_details": {
+      "cached_tokens": 114
+    }
+  },
+  "parsed": {
+    "label": "AI Data Poisoning and Model Manipulation",
+    "description": "The cluster discusses how malicious actors can manipulate AI models by altering training data to influence their behavior and outputs.",
+    "is_noise": false,
+    "search_terms": [
+      "data poisoning",
+      "training data manipulation",
+      "AI model poisoning",
+      "poisoning training",
+      "model training attack",
+      "data poisoning attack"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": []
+  },
+  "seconds": 19.8
+}

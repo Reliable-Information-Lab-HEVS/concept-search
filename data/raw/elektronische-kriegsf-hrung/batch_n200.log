@@ -1,0 +1,13 @@
+2026-12-11 22:37:58,601 INFO query='elektronische Kriegsführung' mode=phrase languages=all excluded datasets=['stackv2-edu', 'starcoder', 'starcoder-extras']: 1588 matching documents (exact count)
+2026-12-11 22:37:58,604 INFO reachable ranks 1..1588; page size 20; 10 main sample positions
+2026-12-11 22:38:00,528 INFO page 0 (ranks 1-20): 20 hits, 20 new -> 20/200 docs
+2026-12-11 22:38:02,889 INFO page 8 (ranks 161-180): 20 hits, 20 new -> 40/200 docs
+2026-12-11 22:38:05,569 INFO page 16 (ranks 321-340): 20 hits, 20 new -> 60/200 docs
+2026-12-11 22:38:08,224 INFO page 24 (ranks 481-500): 20 hits, 20 new -> 80/200 docs
+2026-12-11 22:38:11,113 INFO page 32 (ranks 641-660): 20 hits, 20 new -> 100/200 docs
+2026-12-11 22:38:13,585 INFO page 40 (ranks 801-820): 20 hits, 20 new -> 120/200 docs
+2026-12-11 22:38:16,477 INFO page 48 (ranks 961-980): 20 hits, 20 new -> 140/200 docs
+2026-12-11 22:38:19,837 INFO page 56 (ranks 1121-1140): 20 hits, 20 new -> 160/200 docs
+2026-12-11 22:38:24,326 INFO page 64 (ranks 1281-1300): 20 hits, 20 new -> 180/200 docs
+2026-12-11 22:38:27,004 INFO page 72 (ranks 1441-1460): 20 hits, 20 new -> 200/200 docs
+2026-12-11 22:38:28,016 INFO run batch_n200 done: 200 docs saved to data/raw/elektronische-kriegsf-hrung/batch_n200.jsonl.gz

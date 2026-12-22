@@ -1,0 +1,33 @@
+{
+  "topic": 41,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"GPS spoofing\"\nKnown variants of the seed (already searched): \"GNSS jamming\", \"GPS-Störung\", \"brouillage GPS\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nfair play, fair, ethical, antarctica, gameplay experience, integrity game, spirit, gameplay, community, ethics\n\n8 example paragraphs from the cluster (23 paragraphs in total, from 12 documents):\n[1] (en) - There are no Pokemon Spawn in Antarctica yet. - There are a few PokeStops in Antarctica spread wide apart. - There are even a few gyms very far away, dominated by a GPS Spoofer nicked “DieuSieuNgo“.\n[2] (en) Considering the Ethical Impact on Gameplay Experience Ethical Impact on Gameplay Experience When considering the ethical impact of using spoofing tools in Pokemon GO, it’s important to acknowledge the effect on the overall gameplay experience. The use of such tools can disrupt the fairness and integrity of the game for both individual players and the community as a whole, leading to a less enjoyable and authentic gaming environment. This raises concerns about sportsmanship, fair play, and respect for the efforts invested by legitimate players.\n[3] (en) Furthermore, many of the spoofed Pokemon stationed in these gyms are significantly stronger than anything new players can get. Some Chinese hackers are even taking shots at Japan by claiming gyms at historic landmarks such as Yasukuni Shrine with Pokemon featuring nicknames than translate into phrases like “Long Live China.”\n[4] (en) In this comprehensive guide, we’ll explore effective, ethical ways to maximize your performance without violating the game’s terms of service. Using these tips can enhance your gameplay experience while keeping your account safe and fair.\n[5] (en) Exploring the ethics of GPS spoofing in Pokemon Go is a complex issue that goes beyond the virtual world. It challenges players to reflect on their values and behavior, shaping the future of competitive gaming. By fostering a culture of fair play and integrity, we can ensure that the spirit of Pokemon Go thrives for years to come.\n[6] (en) Embracing Ethical Spoofing Practices While GPS spoofing may have a negative connotation, there are ethical ways to incorporate spoofing into your Pokemon Go experience. PrivacyPortal encourages trainers to use GPS spoofing responsibly, respecting the spirit of the game and fellow players.\n[7] (en) On the other hand, some argue that GPS spoofing is a harmless way of playing the game without being limited by physical barriers. They argue that the game is meant to be fun and that players should have the freedom to play it in any way they choose. However, this argument overlooks the fact that GPS spoofing not only violates the rules of the game but also has real-world consequences. It also undermines the efforts of the developers, who have created a game that encourages players to get out and explore their surroundings.\n[8] (en) One of the main issues with GPS spoofing in Pokemon Go is that it allows players to catch Pokemon without leaving their homes. This goes against the game’s core concept, which is to encourage players to get out and explore their surroundings. It also gives an unfair advantage to players who use GPS spoofers, as they can catch rare and powerful Pokemon without putting in any effort. This has caused frustration and resentment among legitimate players, who feel that their hard work and dedication is being undermined by those who cheat.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"GPS spoofing\" itself or its known variants (\"GNSS jamming\", \"GPS-Störung\", \"brouillage GPS\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Ethical Implications of GPS Spoofing in Gaming\",\n  \"description\": \"The cluster discusses the ethical, gameplay, and community impacts of GPS spoofing in gaming, particularly in Pokémon GO.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"ethical impact of GPS spoofing in gaming\",\n    \"fair play and integrity in gaming\",\n    \"community effects of GPS spoofing\",\n    \"gameplay experience and spoofing\",\n    \"spirit of gaming and spoofing\",\n    \"Antarctica PokeStops and GPS spoofing\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 130,
+    "prompt_tokens": 1080,
+    "total_tokens": 1210,
+    "prompt_tokens_details": {
+      "cached_tokens": 120
+    }
+  },
+  "parsed": {
+    "label": "Ethical Implications of GPS Spoofing in Gaming",
+    "description": "The cluster discusses the ethical, gameplay, and community impacts of GPS spoofing in gaming, particularly in Pokémon GO.",
+    "is_noise": false,
+    "search_terms": [
+      "fair play and integrity in gaming",
+      "gameplay experience and spoofing",
+      "spirit of gaming and spoofing"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "ethical impact of GPS spoofing in gaming",
+      "community effects of GPS spoofing",
+      "Antarctica PokeStops and GPS spoofing"
+    ]
+  },
+  "seconds": 24.2
+}

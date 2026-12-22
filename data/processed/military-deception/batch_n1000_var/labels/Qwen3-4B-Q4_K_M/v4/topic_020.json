@@ -1,0 +1,33 @@
+{
+  "topic": 20,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"military deception\"\nKnown variants of the seed (already searched): \"Täuschung\", \"Tarnung\", \"decoy\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nsars, variants, virus, viral, vein, affinity, binding, particles, binding affinity, northwestern\n\n7 example paragraphs from the cluster (62 paragraphs in total, from 7 documents):\n[1] (en) About 20% to 30% of the vein grafts in bypass surgeries have significant blockage within one year, said Dr. Monica McDonald, cardiothoracic surgeon at St. Luke’s. Coronary bypass surgery patients who experience blockages in their vein grafts need to undergo another procedure to address the problem, which often is another bypass surgery.\n[2] (en) Examples include 3KL produced by vaccinia virus, which prevents the immune system from phosphorylating the substrate eIF-2 by having a similar structure to eIF-2. Thus, the vaccinia virus avoids the immune system.\n[3] (en) It is designed to function as an exact body double for VIPs. Their design is such that they mimic the subject's outer appearance (i.e., fingerprints, hair, all details of the skin), speech patterns, scent, iris and retina patterns, body language, thought patterns (to fool telepaths), and any other biological indicators. Aside from any invasive procedure or strong EMP, they are indistinguishable from the original.\n[4] (en) The severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2), which can persist in wastewater for several days, has a risk of waterborne-human transmission. The emergence of SARS-CoV-2 variants with increased infection capacity further highlights the need to remove the virus and restrict its spread in wastewater. Here, we report a decoy microrobot created by camouflaging algae with cell membranes displaying angiotensin-converting enzyme 2 (ACE2) for effective elimination of SARS-CoV-2 and its variants. The decoy microrobots show fast self-propulsion (>85 μm/s), allowing for successful \"on- …\n[5] (en) A team of scientists from the USA recently developed a recombinant “Angiotensin converting enzyme 2 (ACE2) Triple Decoy” that can trap severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2) and prevent its propagation inside the host cell. They have reported that the decoy has high affinity for different mutants of the spike receptor-binding domain (RBD) known to significantly increase viral transmission. The study is currently available on the bioRxiv* preprint server.\n[6] (en) “The decoy technique is among the most fast issues you possibly can strive,” Leonard stated. “As quickly as you understand the receptor that the virus makes use of, you can begin constructing decoy particles with these receptors. We may doubtlessly fast-track an strategy like this to scale back extreme sickness and demise within the essential early levels of future viral pandemics.”\n[7] (en) In fact, decoy nanoparticles were up to 50 times more effective at inhibiting naturally occurring viral mutants, compared to traditional, protein-based inhibitor drugs. When tested against a viral mutant designed to resist such treatments, decoy nanoparticles were up to 1,500 times more effective at inhibiting infection.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"military deception\" itself or its known variants (\"Täuschung\", \"Tarnung\", \"decoy\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Deception and Viral Countermeasures\",\n  \"description\": \"The cluster discusses military deception techniques and viral countermeasures, including decoy methods for virus inhibition and related scientific research.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"decoy microrobot\",\n    \"ACE2 Triple Decoy\",\n    \"SARS-CoV-2 variants\",\n    \"binding affinity\",\n    \"vein grafts blockage\",\n    \"Täuschung techniques\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 117,
+    "prompt_tokens": 1073,
+    "total_tokens": 1190,
+    "prompt_tokens_details": {
+      "cached_tokens": 118
+    }
+  },
+  "parsed": {
+    "label": "Deception and Viral Countermeasures",
+    "description": "The cluster discusses military deception techniques and viral countermeasures, including decoy methods for virus inhibition and related scientific research.",
+    "is_noise": false,
+    "search_terms": [
+      "SARS-CoV-2 variants",
+      "binding affinity",
+      "vein grafts blockage"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "decoy microrobot",
+      "ACE2 Triple Decoy",
+      "Täuschung techniques"
+    ]
+  },
+  "seconds": 20.5
+}

@@ -1,0 +1,13 @@
+2026-12-11 23:09:38,967 INFO query='Funkaufklärung' mode=all languages=all excluded datasets=['stackv2-edu', 'starcoder', 'starcoder-extras']: 898 matching documents (exact count)
+2026-12-11 23:09:38,984 INFO reachable ranks 1..898; page size 20; 10 main sample positions
+2026-12-11 23:09:39,968 INFO page 0 (ranks 1-20): 20 hits, 20 new -> 20/200 docs
+2026-12-11 23:09:41,908 INFO page 4 (ranks 81-100): 20 hits, 20 new -> 40/200 docs
+2026-12-11 23:09:43,950 INFO page 9 (ranks 181-200): 20 hits, 20 new -> 60/200 docs
+2026-12-11 23:09:45,811 INFO page 13 (ranks 261-280): 20 hits, 20 new -> 80/200 docs
+2026-12-11 23:09:47,763 INFO page 18 (ranks 361-380): 20 hits, 20 new -> 100/200 docs
+2026-12-11 23:09:49,880 INFO page 22 (ranks 441-460): 20 hits, 20 new -> 120/200 docs
+2026-12-11 23:09:51,959 INFO page 27 (ranks 541-560): 20 hits, 20 new -> 140/200 docs
+2026-12-11 23:09:54,337 INFO page 31 (ranks 621-640): 20 hits, 20 new -> 160/200 docs
+2026-12-11 23:09:58,198 INFO page 36 (ranks 721-740): 20 hits, 20 new -> 180/200 docs
+2026-12-11 23:10:01,410 INFO page 40 (ranks 801-820): 20 hits, 20 new -> 200/200 docs
+2026-12-11 23:10:02,434 INFO run batch_n200 done: 200 docs saved to data/raw/funkaufkl-rung/batch_n200.jsonl.gz

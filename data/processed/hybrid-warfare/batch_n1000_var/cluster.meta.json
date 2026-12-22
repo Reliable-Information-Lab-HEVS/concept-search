@@ -1,0 +1,61 @@
+{
+  "query": "hybrid warfare",
+  "n_paragraphs": 7273,
+  "n_topics": 42,
+  "outlier_share": 0.466,
+  "outlier_share_keyword": 0.494,
+  "outlier_share_neighbor": 0.429,
+  "params": {
+    "umap": {
+      "n_neighbors": 15,
+      "n_components": 5,
+      "min_dist": 0.0,
+      "metric": "cosine",
+      "random_state": 42
+    },
+    "hdbscan": {
+      "min_cluster_size": 18,
+      "min_samples": null
+    },
+    "attempts": [
+      {
+        "min_cluster_size": 72,
+        "n_topics": 4,
+        "largest_share": 0.833
+      },
+      {
+        "min_cluster_size": 36,
+        "n_topics": 4,
+        "largest_share": 0.833
+      },
+      {
+        "min_cluster_size": 18,
+        "n_topics": 42,
+        "largest_share": 0.094
+      }
+    ],
+    "vectorizer": {
+      "ngram_range": [
+        1,
+        2
+      ],
+      "min_df": 2
+    },
+    "removed_keyword_words": [
+      "guerre",
+      "guerrees",
+      "guerres",
+      "hybrid",
+      "hybride",
+      "hybridees",
+      "hybrides",
+      "hybrids",
+      "kriegsfuhrung",
+      "kriegsfuhrunges",
+      "kriegsfuhrungs",
+      "warfare",
+      "warfarees",
+      "warfares"
+    ]
+  }
+}

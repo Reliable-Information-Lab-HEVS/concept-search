@@ -1,0 +1,33 @@
+{
+  "topic": 25,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"secure messaging military\"\nKnown variants of the seed (already searched): \"tactical communication\", \"Threema\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nonprem, app distribution, consumer version, distribution preconfiguration, especially terms, benefits consumer, terms administration, tailored use, organizations offers, preconfiguration work\n\n7 example paragraphs from the cluster (12 paragraphs in total, from 7 documents):\n[1] (en) The prices indicated on the Threema Work website are online prices. The Terms of Service apply. Individual agreements such as changes to our standard data-processing agreement, individual contracts as well as technical or legal questionnaires or documents are examined solely against payment of the administrative and legal expenses. Please contact us if an individual service agreement is required.\n[2] (en) - Possibility to purchase Threema Work Basic licences: - Schools: 2.45 CHF per user (one-time payment) - Nonprofits: 4.90 CHF per user (one-time payment) Contact us for further information. * Threema reserves the right to review an organization’s eligibility at any time, and withdraw the discount if the eligibility criteria are no longer met.\n[3] (en) Ceci peut également être utile Threema Work is tailored to the use in organizations and offers numerous benefits over the consumer version of Threema, especially in terms of administration, user management, app distribution, and preconfiguration. Threema Work allows you to:\n[4] (en) Threema Work is tailored to the use in organizations and offers numerous benefits over the consumer version of Threema, especially in terms of administration, user management, app distribution, and preconfiguration. Threema Work allows you to:\n[5] (en) Ceci peut également être utile No. Although Threema OnPrem includes certain customization options (like integrating a logo into the app’s UI), white labeling as such is not supported. Like Threema Work, Threema OnPrem comes with the annual price for the total amount of end-user licenses; add to that the one-time setup fee plus a yearly flat fee to cover server license, software updates, and technical support. To get a quote, please contact us.\n[6] (en) What’s the difference between Threema and Threema work? The Threema and the Threema Work app are compatible and are generally identical as far as features are concerned. Both Threema and Threema Work are compliant with the EU General Data Protection Regulation (GDPR). Threema OnPrem is the self-hosted version of the SaaS solution Threema Work.\n[7] (en) Differences between Threema, Threema Work, and Threema OnPrem Threema Work is tailored to the use in organizations and offers numerous benefits over the consumer version of Threema, especially in terms of administration, user management, app distribution, and preconfiguration. Threema Work allows to:\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"secure messaging military\" itself or its known variants (\"tactical communication\", \"Threema\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Enterprise Secure Communication Tools\",\n  \"description\": \"The cluster discusses enterprise secure communication tools like Threema Work and Threema OnPrem, focusing on their features, pricing, and benefits for organizations.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Threema Work\",\n    \"Threema OnPrem\",\n    \"organization communication tools\",\n    \"enterprise secure messaging\",\n    \"preconfiguration work\",\n    \"app distribution enterprise\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 110,
+    "prompt_tokens": 983,
+    "total_tokens": 1093,
+    "prompt_tokens_details": {
+      "cached_tokens": 112
+    }
+  },
+  "parsed": {
+    "label": "Enterprise Secure Communication Tools",
+    "description": "The cluster discusses enterprise secure communication tools like Threema Work and Threema OnPrem, focusing on their features, pricing, and benefits for organizations.",
+    "is_noise": false,
+    "search_terms": [
+      "organization communication tools",
+      "enterprise secure messaging",
+      "preconfiguration work",
+      "app distribution enterprise"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "Threema Work",
+      "Threema OnPrem"
+    ]
+  },
+  "seconds": 20.0
+}

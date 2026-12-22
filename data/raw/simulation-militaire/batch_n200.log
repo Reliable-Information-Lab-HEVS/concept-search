@@ -1,0 +1,13 @@
+2026-12-11 23:08:00,371 INFO query='simulation militaire' mode=phrase languages=all excluded datasets=['stackv2-edu', 'starcoder', 'starcoder-extras']: 706 matching documents (exact count)
+2026-12-11 23:08:00,394 INFO reachable ranks 1..706; page size 20; 10 main sample positions
+2026-12-11 23:08:03,461 INFO page 0 (ranks 1-20): 20 hits, 20 new -> 20/200 docs
+2026-12-11 23:08:06,138 INFO page 3 (ranks 61-80): 20 hits, 20 new -> 40/200 docs
+2026-12-11 23:08:09,171 INFO page 7 (ranks 141-160): 20 hits, 20 new -> 60/200 docs
+2026-12-11 23:08:11,843 INFO page 10 (ranks 201-220): 20 hits, 20 new -> 80/200 docs
+2026-12-11 23:08:14,475 INFO page 14 (ranks 281-300): 20 hits, 20 new -> 100/200 docs
+2026-12-11 23:08:17,089 INFO page 18 (ranks 361-380): 20 hits, 20 new -> 120/200 docs
+2026-12-11 23:08:19,594 INFO page 21 (ranks 421-440): 20 hits, 20 new -> 140/200 docs
+2026-12-11 23:08:21,845 INFO page 25 (ranks 501-520): 20 hits, 20 new -> 160/200 docs
+2026-12-11 23:08:24,401 INFO page 28 (ranks 561-580): 20 hits, 20 new -> 180/200 docs
+2026-12-11 23:08:27,330 INFO page 32 (ranks 641-660): 20 hits, 20 new -> 200/200 docs
+2026-12-11 23:08:28,357 INFO run batch_n200 done: 200 docs saved to data/raw/simulation-militaire/batch_n200.jsonl.gz

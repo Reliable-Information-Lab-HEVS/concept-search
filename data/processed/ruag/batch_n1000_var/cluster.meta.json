@@ -1,0 +1,53 @@
+{
+  "query": "RUAG",
+  "n_paragraphs": 6585,
+  "n_topics": 31,
+  "outlier_share": 0.305,
+  "outlier_share_keyword": 0.274,
+  "outlier_share_neighbor": 0.383,
+  "params": {
+    "umap": {
+      "n_neighbors": 15,
+      "n_components": 5,
+      "min_dist": 0.0,
+      "metric": "cosine",
+      "random_state": 42
+    },
+    "hdbscan": {
+      "min_cluster_size": 32,
+      "min_samples": null
+    },
+    "attempts": [
+      {
+        "method": "eom",
+        "min_cluster_size": 65,
+        "n_topics": 2,
+        "largest_share": 0.986
+      },
+      {
+        "method": "eom",
+        "min_cluster_size": 32,
+        "n_topics": 31,
+        "largest_share": 0.145
+      }
+    ],
+    "vectorizer": {
+      "ngram_range": [
+        1,
+        2
+      ],
+      "min_df": 2
+    },
+    "removed_keyword_words": [
+      "international",
+      "internationales",
+      "internationals",
+      "mro",
+      "mroes",
+      "mros",
+      "ruag",
+      "ruages",
+      "ruags"
+    ]
+  }
+}

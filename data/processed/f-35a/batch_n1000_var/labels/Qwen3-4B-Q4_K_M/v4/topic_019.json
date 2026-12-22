@@ -1,0 +1,33 @@
+{
+  "topic": 19,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"F-35A\"\nKnown variants of the seed (already searched): \"F-35\", \"Kampfflugzeug\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\ntest, flight test, edwards, gbu, aim, completed, launch, testing, flight, california\n\n8 example paragraphs from the cluster (131 paragraphs in total, from 46 documents):\n[1] (en) F-35B Operations At Yuma 19 April 2014 three takeoffs and landings with hot pit refueling (ground refueling while the pilot remains in the cockpit with the engines running). The squadron began flying night missions in December 2013 and was flying them in March 2014 during the Code One visit.\n[2] (en) Block 3F will increase the weapons delivery capacity of the JSF as well, giving it the ability to drop a Small Diameter Bomb, 500-pound JDAM and AIM 9X short-range air-to-air missile, Air Force officials said.\n[3] (en) Among the munitions listed in the U.S. Defense Security Cooperation Agency notification were the GBU-54 Laser Joint Direct Attack Munition (JDAM) and GBU-53/B Small Diameter Bomb II (SDB II), also known as the StormBreaker.\n[4] (en) This included initially flying in the stealth clean wing configuration. It was followed by testing with external air-to-air pylons and missiles and then with open weapon bay doors. Special Mission Aircraft Market - Global Forecast to 2020\n[5] (en) 10 April 2013: 300 Flights For AF-1 Air Force Lt. Col. Peter Vitt flew F-35A AF-1 on its 300th flight. The mission involved a successful GBU-31 separation test over the Naval Air Warfare Center Weapons Center ranges.\n[6] (en) Global Military Aircraft Avionics Industry 2015 Market Research Report F-35A test aircraft AF-2, a loads-instrumented jet, underwent an extensive structural modification at Edwards Air Force Base, Calif. to a fully production representative internal gun configuration. The first phase of test execution consisted of 13 ground gunfire events over the course of three months to verify the integration of the gun into the F-35A. Once verified, the team was cleared to begin this second phase of testing, with the goal of evaluating the gun's performance and integration with the airframe during airborne …\n[7] (en) Aug. 29, 2016 F-35 surges forward with record-breaking weapons tests The F-35 Integrated Test Force at Edwards Air Force Base, California, recently completed 25 missions comprised of 12 weapons delivery accuracy and 13 weapon separation tests as part of a monthlong weapons firing test surge.\n[8] (en) Global Strategic Bomber Market 2016-2020 The testing demonstrated the F-35 is clear of flutter, at speeds up to 1.6 Mach and 700 knots with weapon bay doors open or closed, critical to performing its combat mission. Data collected proves the F-35A flight dynamics maintains a large margin between its designed airspeed and airspeeds where possible flutter could occur. Source : Lockheed Martin Corporation (NYSE: LMT)\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"F-35A\" itself or its known variants (\"F-35\", \"Kampfflugzeug\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"F-35A Weapons Testing and Development\",\n  \"description\": \"The cluster focuses on the testing, development, and operational aspects of the F-35A fighter jet, including weapons delivery, flight tests, and technical specifications.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"F-35A flight test\",\n    \"AIM 9X missile\",\n    \"Edwards Air Force Base\",\n    \"GBU-54 JDAM\",\n    \"Small Diameter Bomb II\",\n    \"F-35A weapon separation test\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 132,
+    "prompt_tokens": 1089,
+    "total_tokens": 1221,
+    "prompt_tokens_details": {
+      "cached_tokens": 117
+    }
+  },
+  "parsed": {
+    "label": "F-35A Weapons Testing and Development",
+    "description": "The cluster focuses on the testing, development, and operational aspects of the F-35A fighter jet, including weapons delivery, flight tests, and technical specifications.",
+    "is_noise": false,
+    "search_terms": [
+      "AIM 9X missile",
+      "Edwards Air Force Base",
+      "GBU-54 JDAM",
+      "Small Diameter Bomb II"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "F-35A flight test",
+      "F-35A weapon separation test"
+    ]
+  },
+  "seconds": 39.1
+}

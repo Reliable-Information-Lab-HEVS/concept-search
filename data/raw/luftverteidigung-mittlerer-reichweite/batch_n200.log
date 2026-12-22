@@ -1,0 +1,4 @@
+2026-12-11 22:10:18,119 INFO query='Luftverteidigung mittlerer Reichweite' mode=phrase languages=all excluded datasets=['stackv2-edu', 'starcoder', 'starcoder-extras']: 18 matching documents (exact count)
+2026-12-11 22:10:18,123 INFO reachable ranks 1..18; page size 18; 1 main sample positions
+2026-12-11 22:10:20,058 INFO page 0 (ranks 1-18): 18 hits, 18 new -> 18/200 docs
+2026-12-11 22:10:21,083 INFO run batch_n200 done: 18 docs saved to data/raw/luftverteidigung-mittlerer-reichweite/batch_n200.jsonl.gz

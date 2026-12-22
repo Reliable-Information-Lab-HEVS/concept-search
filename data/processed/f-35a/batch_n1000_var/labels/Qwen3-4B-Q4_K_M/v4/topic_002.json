@@ -1,0 +1,34 @@
+{
+  "topic": 2,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"F-35A\"\nKnown variants of the seed (already searched): \"F-35\", \"Kampfflugzeug\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nhill, fighter wing, force base, wing, airmen, training, fighter squadron, air force, base, force\n\n8 example paragraphs from the cluster (721 paragraphs in total, from 207 documents):\n[1] (en) “If you do not have an association now with legacy aircraft, and then you convert to a new aircraft, there would be a bill associated with standing up a brand-new association,” he said. “But I can tell you the Air Force desires to associate wherever practical.”\n[2] (en) According to Lyons, the Air Force has done a lot of fighter integration with their fourth-generation, but haven’t yet had an opportunity to do much fifth-generation fighter integration with the two platforms.\n[3] (en) “The 421st Fighter Squadron departed Hill AFB recently for Al Dhafra Air Base, United Arab Emirates, to support the United States Air Force Central Command mission in the region,” Air Force officials said.\n[4] (en) Sept. 6, 2023 388th, 419th FW Airmen head to renewed William Tell competition Airmen from the 388th and 419th Fighter Wings here will test their flying and tactics at William Tell 2023, an air-to-air dominance competition being resurrected after nearly 20 years.\n[5] (en) Feb. 3, 2017 Reservists take on ‘enemy’ at F-35A Red Flag debut Nine Air Force Reserve F-35A pilots and 16 maintainers from the 419th Fighter Wing joined about 200 personnel and 13 F-35A Lightning IIs from the active duty 388th FW to debut the Air Force’s newest fighter jet at the premier air-to-air Red Flag combat training exercise at Nellis Air Force Base,\n[6] (en) “Every training opportunity, exercise and deployment we’ve completed over the past four years has been a key stepping stone in reaching full warfighting capability,” said Col. Steven Behmer, 388th Fighter Wing commander. “This is just the beginning of sustained F-35A combat operations and we will remain focused on staying ready to deploy whenever, wherever we’re needed.”\n[7] (en) F-35 Lightning IIs from the developmental test and operational test squadrons on the end of runway ramp at Edwards Air Force Base, California. Pilots of five F-35A Lightning IIs from the Vermont ANG prepare to put their helmets on for another mission. The unit had a 'Wild Weasel' role\n[8] (en) The 100th US Air Force F-35A lands at Luke AFB Arizona, on August 26, 2016. 58th Fighter Squadron F-35A 11-5023/EG and 11-5024/EG taxi to runway 30. Top: Once the RNLAF detachment moves to Edwards Air Force Base, it will lose the support of Lockheed Martin technicians during day-to-day operations. Bottom: Assisted by an US Air Force crew chief, Col Bert de Smit on walk-around prior to a mission in a 58th Fighter Squadron F-35A.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"F-35A\" itself or its known variants (\"F-35\", \"Kampfflugzeug\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"F-35A Operations and Training\",\n  \"description\": \"The cluster focuses on the operations, training, and deployment of the F-35A fighter jet within the U.S. Air Force.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"fighter wing operations\",\n    \"air force training exercises\",\n    \"fighter squadron deployments\",\n    \"air base training activities\",\n    \"fighter integration programs\",\n    \"US Air Force Red Flag exercises\",\n    \"58th Fighter Squadron F-35A\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 126,
+    "prompt_tokens": 1113,
+    "total_tokens": 1239,
+    "prompt_tokens_details": {
+      "cached_tokens": 117
+    }
+  },
+  "parsed": {
+    "label": "F-35A Operations and Training",
+    "description": "The cluster focuses on the operations, training, and deployment of the F-35A fighter jet within the U.S. Air Force.",
+    "is_noise": false,
+    "search_terms": [
+      "fighter wing operations",
+      "air force training exercises",
+      "fighter squadron deployments",
+      "air base training activities",
+      "fighter integration programs",
+      "US Air Force Red Flag exercises"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "58th Fighter Squadron F-35A"
+    ]
+  },
+  "seconds": 21.9
+}

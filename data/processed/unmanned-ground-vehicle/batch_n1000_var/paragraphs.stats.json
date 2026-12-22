@@ -1,0 +1,50 @@
+{
+  "input": [
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/unmanned-ground-vehicle/batch_n1000.jsonl.gz",
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/ugv/batch_n200.jsonl.gz",
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/bodenroboter/batch_n200.jsonl.gz"
+  ],
+  "query": "unmanned ground vehicle",
+  "variants": [
+    "UGV",
+    "Bodenroboter"
+  ],
+  "keyword_regex": "(?<!\\w)unmanned\\W+ground\\W+vehicle(?:s|es)?(?!\\w)|(?<!\\w)ugv(?:s|es)?(?!\\w)|(?<!\\w)bodenroboter(?:s|es)?(?!\\w)",
+  "docs": 1393,
+  "docs_per_query": {
+    "unmanned ground vehicle": 1000,
+    "UGV": 193,
+    "Bodenroboter": 200
+  },
+  "docs_without_keyword_in_text": 5,
+  "paragraphs_split": 11003,
+  "paragraphs_junk": 70,
+  "paragraphs_selected": 6869,
+  "duplicates_dropped": 912,
+  "paragraphs_saved": 5957,
+  "role_counts": {
+    "keyword": 3713,
+    "neighbor": 2244
+  },
+  "median_chars": 360,
+  "max_chars": 1499,
+  "languages": {
+    "en": 5000,
+    "deu": 681,
+    "rus": 89,
+    "spa": 26,
+    "ces": 24,
+    "fra": 20,
+    "por": 15,
+    "ukr": 15,
+    "ind": 13,
+    "nld": 12
+  },
+  "params": {
+    "MIN_CHARS": 200,
+    "MAX_CHARS": 1500,
+    "MIN_KEEP": 40,
+    "MIN_ALPHA": 0.5,
+    "neighbors": 1
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "topic": 13,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"hypersonic missile\"\nKnown variants of the seed (already searched): \"Hyperschallwaffe\", \"missile hypersonique\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nbrahmos, brahmos ii, india, ii, india russia, indian, brahmos aerospace, brahmos cruise, jointly, retrieved\n\n8 example paragraphs from the cluster (71 paragraphs in total, from 31 documents):\n[1] (en) - Indian Army inducts second cruise missile unit close to Pakistan border - Mar 04, 2012 - BrahMos missile likely to be inducted in IAF by 2013 - Aug 25, 2010 - IAF could soon get supersonic BrahMos missile - Oct 24, 2010\n[2] (en) When asked about the export potential of the BrahMos, he said: “Various countries are interested in buying it, but we have not made up our mind whom to sell it to.” The unique feature of this missile is that it will collect air from the atmosphere during its flight stage, liquefy it, separate the oxygen and store it on board for subsequent flight.\n[3] (en) Is shaurya a cruise missile? The Shaurya missile was revealed to be designed specifically to be fired from submarines. A top DRDO scientist has confirmed this and further said that after taking off and reaching a height of about 50 km, the missile starts flying like a hypersonic cruise missile.\n[4] (en) Who Made Surya missile? Defence Research and Development Organisation Is shaurya faster than BrahMos? The test was carried out by the Defence Research and Development Organisation (DRDO) from a defence facility off Odisha coast, said reports. The 10-metre-long nuclear-capable Shaurya missile has a strike range of around 800 kilometres. BrahMos is regarded as the fastest supersonic cruise missile in the world.\n[5] (en) While the US, China, and Russia have joined the Elite Hypersonic club, entry of India into it has been denied or refused to maintain elitism of the Hypersonic club, since it clearly seems that Russia is reluctant to transfer Hypersonic weapons system or is simply asking for too much money to develop BrahMos 2K with India. Like seen in the ASAT program, India will need to develop its own Hypersonic missile system to enter into this Elite Hypersonic club or be ready to be left out behind. since the Hypersonic missile system are considered as Game changer in any war, for now, Russia is holding th …\n[6] (en) The ongoing Russia-Ukraine conflict has had a significant impact on the Hypersonic Missile Market. An illustrative example is Russia’s deployment of six hypersonic missiles, known as “Kinzhal,” in March 2023 as part of a broader strike involving 81 missiles on Ukraine. This conflict has not only heightened demand for hypersonic missiles in developed nations but has also spurred interest in these weapons among developing countries around the world. Notably, both the Indian and Russian governments have unveiled plans to jointly develop a hypersonic cruise missile called BrahMos 2K in recent time …\n[7] (en) 02 Aug 2022 The Chief Executive Officer of Brahmos Aerospace company, Atul Rane, told Russian TASS agency that the hypersonic version of the BrahMos cruise missile, the BrahMos-II, may include technology from Russia's Tsirkon hypersonic missile.\n[8] (en) Is India making hypersonic missile? What about hypersonic technology? India has been working on this for a few years, and is just behind the US, Russia and China. DRDO successfully tested a Hypersonic Technology Demonstrated Vehicle (HSTDV) in September 2020, and demonstrated its hypersonic air-breathing scramjet technology.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"hypersonic missile\" itself or its known variants (\"Hyperschallwaffe\", \"missile hypersonique\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Hypersonic Missile Development\",\n  \"description\": \"The cluster discusses the development, features, and international collaboration related to hypersonic missiles, particularly focusing on the BrahMos missile and its variants.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"BrahMos 2K\",\n    \"Tsirkon hypersonic missile\",\n    \"Shaurya missile\",\n    \"Hypersonic Technology Demonstrated Vehicle\",\n    \"India Russia joint hypersonic missile\",\n    \"hypersonic cruise missile\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 120,
+    "prompt_tokens": 1187,
+    "total_tokens": 1307,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "parsed": {
+    "label": "Hypersonic Missile Development",
+    "description": "The cluster discusses the development, features, and international collaboration related to hypersonic missiles, particularly focusing on the BrahMos missile and its variants.",
+    "is_noise": false,
+    "search_terms": [
+      "BrahMos 2K",
+      "Shaurya missile",
+      "Hypersonic Technology Demonstrated Vehicle",
+      "hypersonic cruise missile"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "Tsirkon hypersonic missile",
+      "India Russia joint hypersonic missile"
+    ]
+  },
+  "seconds": 25.4
+}

@@ -1,0 +1,50 @@
+{
+  "input": [
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/wargaming/batch_n1000.jsonl.gz",
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/kriegsspiel/batch_n200.jsonl.gz",
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/simulation-militaire/batch_n200.jsonl.gz"
+  ],
+  "query": "wargaming",
+  "variants": [
+    "Kriegsspiel",
+    "simulation militaire"
+  ],
+  "keyword_regex": "(?<!\\w)wargaming(?:s|es)?(?!\\w)|(?<!\\w)kriegsspiel(?:s|es)?(?!\\w)|(?<!\\w)simulation\\W+militaire(?:s|es)?(?!\\w)",
+  "docs": 1398,
+  "docs_per_query": {
+    "wargaming": 1000,
+    "Kriegsspiel": 198,
+    "simulation militaire": 200
+  },
+  "docs_without_keyword_in_text": 12,
+  "paragraphs_split": 15576,
+  "paragraphs_junk": 70,
+  "paragraphs_selected": 10093,
+  "duplicates_dropped": 1249,
+  "paragraphs_saved": 8844,
+  "role_counts": {
+    "keyword": 5957,
+    "neighbor": 2887
+  },
+  "median_chars": 346.0,
+  "max_chars": 1499,
+  "languages": {
+    "en": 6054,
+    "rus": 818,
+    "fra": 682,
+    "deu": 486,
+    "tur": 97,
+    "tha": 96,
+    "pol": 85,
+    "spa": 83,
+    "por": 73,
+    "ita": 49
+  },
+  "params": {
+    "MIN_CHARS": 200,
+    "MAX_CHARS": 1500,
+    "MIN_KEEP": 40,
+    "MIN_ALPHA": 0.5,
+    "neighbors": 1
+  }
+}

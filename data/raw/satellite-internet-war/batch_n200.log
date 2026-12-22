@@ -1,0 +1,4 @@
+2026-12-11 23:05:14,657 INFO query='satellite internet war' mode=phrase languages=all excluded datasets=['stackv2-edu', 'starcoder', 'starcoder-extras']: 2 matching documents (exact count)
+2026-12-11 23:05:14,661 INFO reachable ranks 1..2; page size 2; 1 main sample positions
+2026-12-11 23:05:16,320 INFO page 0 (ranks 1-2): 2 hits, 2 new -> 2/200 docs
+2026-12-11 23:05:17,352 INFO run batch_n200 done: 2 docs saved to data/raw/satellite-internet-war/batch_n200.jsonl.gz

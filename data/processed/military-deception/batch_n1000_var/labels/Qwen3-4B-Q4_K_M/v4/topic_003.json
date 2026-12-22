@@ -1,0 +1,33 @@
+{
+  "topic": 3,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"military deception\"\nKnown variants of the seed (already searched): \"Täuschung\", \"Tarnung\", \"decoy\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\neffect, option, pricing, product, consumers, options, price, choice, subscription, dominated\n\n8 example paragraphs from the cluster (220 paragraphs in total, from 23 documents):\n[1] (en) Why have different room names and categories? Applying different room type names and creating different categories or levels of accommodation allows the hotel to offer different pricing points in order to cater to different customer needs and budget levels.\n[2] (en) But as a smart shopper, you can definitely try. First, focus on shopping per unit. In other words, convert everything to how much it costs per unit. If you’re buying a bag of chocolates, convert everything to the cost per chocolate.\n[3] (en) Selective Perception The human mind decides what information it should perceive and it is bias. When the consumer is presented with more than two options to choose, they get easily confused and narrow it down to finally decide on one product just because it looks better or is priced better.\n[4] (en) In fact, consumers are often not too capable of comparing products that are very different from each other and that have very distinct usage. On the contrary, they are usually able to compare products that are close to each other and therefore know quite well the differences that may exist in the utilities of closely-aligned items. In other words, consumers prefer to make a rational choice vis-à-vis a limited scope of products rather than to get lost in a very wide product scope. In mathematical terms, consumers prefer to reach a local maximum instead of trying to find a global maximum.\n[5] (en) Table Of Contents - The decoy effect is a sales tactic whereby the seller brings in a third less favorable option to force the consumer to select the targeted product from the two previously available options.\n[6] (en) Why it is important To illustrate how the decoy effect can influence decision making, consider this experiment conducted by psychologist Dan Ariely. Ariely had become interested in the three options available for subscriptions to The Economist: $59 for an online subscription, $125 for a print-only subscription, and finally, $125 for both print and online access. He presented these options to his students and asked them all to pick one. 16% of the students chose the cheaper online subscription, 84% chose the print & web subscription, and nobody chose the $125 print-only subscription.\n[7] (en) Study 1 tested whether the principle of the decoy effect applies to a complex and unfamiliar decision that people face when invited for BSS. The second study aimed to test whether dominance strength (i.e. the degree to which the decoy is dominated by the target) would moderate the decoy effect observed in Study 1. To vary dominance strength we manipulated travel and waiting time simultaneously to create a weak decoy (one of two attributes is undesirable) and a strong decoy (both attributes are undesirable). The second aim was to test whether the decoys would influence information seeking and k …\n[8] (en) Are you hoping to employ the decoy effect on your pricing page? Here I will talk how you can do it: 1.Choose an item or plan which you would like sell more? You are completely in control and get to decide this item.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"military deception\" itself or its known variants (\"Täuschung\", \"Tarnung\", \"decoy\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Consumer Decision Making Strategies\",\n  \"description\": \"The cluster discusses consumer behavior, pricing strategies, and decision-making tactics such as the decoy effect and selective perception.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"decoy effect in consumer choices\",\n    \"pricing strategy for product selection\",\n    \"consumer decision making techniques\",\n    \"selective perception in shopping\",\n    \"product choice and budgeting\",\n    \"decision making in complex options\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 112,
+    "prompt_tokens": 1087,
+    "total_tokens": 1199,
+    "prompt_tokens_details": {
+      "cached_tokens": 118
+    }
+  },
+  "parsed": {
+    "label": "Consumer Decision Making Strategies",
+    "description": "The cluster discusses consumer behavior, pricing strategies, and decision-making tactics such as the decoy effect and selective perception.",
+    "is_noise": false,
+    "search_terms": [
+      "pricing strategy for product selection",
+      "consumer decision making techniques",
+      "selective perception in shopping",
+      "product choice and budgeting",
+      "decision making in complex options"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "decoy effect in consumer choices"
+    ]
+  },
+  "seconds": 20.8
+}

@@ -1,0 +1,33 @@
+{
+  "topic": 26,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"counter-drone\"\nKnown variants of the seed (already searched): \"Drohnenabwehr\", \"lutte anti-drones\", \"C-UAS\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nnato, sapient, exercise, nci agency, nci, agency, mod, interoperability, prototypes, netherlands\n\n8 example paragraphs from the cluster (40 paragraphs in total, from 12 documents):\n[1] (en) In 2024, NATO will begin a yearlong ratification process to adopt SAPIENT as a Standardization Agreement, Cristian Coman, chief scientist for the Joint Intelligence, Surveillance, and Reconnaissance (ISR) division of NATO’s Communications and Information (NCI) Agency, told Janes. It will require the approval of 14 member countries.\n[2] (en) Under the award, Seebye will support the USN’s MK18 UUV family of systems programme. PESCO said the project would take lessons learned from trials during REPMUS and look to build closer cooperation with industry for further testing of new technologies.\n[3] (en) The exercise included law enforcement personnel, academics and industry experts from Europe, the U.S. and Israel, with a goal of testing and evaluating 17 drone countermeasures in a live airspace environment.\n[4] (en) The trial was delivered with the support of QinetiQ and brought together a number of industry and Ministry of Defence partners, as well as international allies. More than one hundred UAS sorties flew in 6 flying days. Many of these were multiple launches (up to 6 at a time) flying increasingly complex tactical profiles. It allowed industry partners the opportunity to collect technical and operational data on the effectiveness of their own systems against small UAS.\n[5] (en) Previous initiatives included the establishment of a NATO C-UAS working group in 2019 and a number of studies carried out by the alliance’s Industrial Advisory Group on the shortcomings of some counter-drone systems as well as trials to test different technologies.\n[6] (en) The prototypes serve as assets to help the agency gain more knowledge about “the technology being used in the market and support NATO’s evolving requirements,” according to NATO. “DroIDs is the Agency’s prototype and it uses machine learning technologies to detect and identify drones without extracting features manually,” NATO Joint Intelligence, Surveillance, and Reconnaissance Counter-Drone Activities Lead Cristian Coman said.\n[7] (en) Group Captain Gary Darby announced as keynote speaker at Counter UAS Technology Europe 2024Uncategorized / By Defence Industry Europe Group Captain Gary Darby, Head of the UK MOD’s Joint C-UAS Office, has been unveiled as the keynote speaker for the upcoming Counter UAS Technology Europe Conference.\n[8] (en) “Through the new innovations tested at this exercise, the Agency sends the message of TIE22 – that C-UAS’s shall be integrated with existing air defence in order to guarantee Nato’s airspace remains safe.”\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"counter-drone\" itself or its known variants (\"Drohnenabwehr\", \"lutte anti-drones\", \"C-UAS\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"NATO C-UAS Integration\",\n  \"description\": \"The cluster focuses on NATO's efforts to integrate counter-drone systems with existing air defense and standardize counter-unmanned aerial systems (C-UAS) practices.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"NATO SAPIENT Standardization Agreement\",\n    \"TIE22 C-UAS Integration\",\n    \"NATO C-UAS Working Group\",\n    \"REPMUS drone trials\",\n    \"DroIDs machine learning drone detection\",\n    \"NATO NCI Agency C-UAS\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 136,
+    "prompt_tokens": 1004,
+    "total_tokens": 1140,
+    "prompt_tokens_details": {
+      "cached_tokens": 122
+    }
+  },
+  "parsed": {
+    "label": "NATO C-UAS Integration",
+    "description": "The cluster focuses on NATO's efforts to integrate counter-drone systems with existing air defense and standardize counter-unmanned aerial systems (C-UAS) practices.",
+    "is_noise": false,
+    "search_terms": [
+      "NATO SAPIENT Standardization Agreement",
+      "REPMUS drone trials",
+      "DroIDs machine learning drone detection"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "TIE22 C-UAS Integration",
+      "NATO C-UAS Working Group",
+      "NATO NCI Agency C-UAS"
+    ]
+  },
+  "seconds": 27.9
+}

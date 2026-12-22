@@ -1,0 +1,35 @@
+{
+  "topic": 38,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"GPS spoofing\"\nKnown variants of the seed (already searched): \"GNSS jamming\", \"GPS-Störung\", \"brouillage GPS\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nswri, role drones, related research, drones aircraft, explore role, iot, prior authorization, signals prior, mobile environment, federal law\n\n8 example paragraphs from the cluster (27 paragraphs in total, from 14 documents):\n[1] (en) “Most automated vehicles will not only rely on GPS because they use a combination of sensors like lidar, camera vision, GPS and other tools,” said Murray. “However, GPS is a foundation for positioning in many systems, so it is important for manufacturers to have the ability to develop technology to remediate vulnerabilities.”\n[2] (en) Victor Murray, head of SwRI’s Cyber Physical Systems Group in the Intelligent Systems Division said, “This is a legal way for us to improve the cyber resilience of autonomous vehicles by demonstrating a transmission of spoofed or manipulated GPS signals to allow for analysis of system responses.”\n[3] (en) SwRI developed the new tool to fulfill federal regulations of the United States. Earlier, it was challenging to investigating for GPS vulnerabilities in a mobile environment since federal law forbids over-the-air re-transmission of GPS signals without prior authorization.\n[4] (en) This could cause fatal accidents as vehicle-to-vehicle and vehicle-to-infrastructure communications become more widespread. “We have highly skilled faculty and researchers in communications and networking, we can take that knowledge 30 miles away to the largest independent automotive testing grounds in North America and we have the support of the university,” Koksal said. “All three of these components combined put us in a unique position at Ohio State.”\n[5] (en) The new system was developed through SwRI’s internal research program. Future related research will explore the role of GPS spoofing in drones and aircraft. Editor’s Note: This article was republished from SwRI’s website. Filed Under: Automotive, The Robot Report, Cybersecurity\n[6] (deu) Das Southwest Research Institute (SWRI) in Texas hat eine strenge Methode entwickelt, um zu testen, wie anfällig fahrerlose Fahrzeuge für GPS-Spoofing sind. GPS ist eine Schlüssel technologie in fahrerlosen Fahrzeugen, da es ihnen ermöglicht, ihre Position, Navigation und ihr Timing zu berechnen.\n[7] (en) SwRI develops system to legally test GPS spoofing vulnerabilities in automated vehicles Malicious GPS spoofing, manipulation could alter the course of a ground vehicle SAN ANTONIO – April 30, 2019 – Southwest Research Institute has developed a cyber security system to test for vulnerabilities in automated vehicles and other technologies that use GPS receivers for positioning, navigation and timing.\n[8] (en) The new system was developed through SwRI’s internal research program. Future related research will explore the role of GPS spoofing in drones and aircraft. Editor’s Note: This article was republished from SwRI’s website.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"GPS spoofing\" itself or its known variants (\"GNSS jamming\", \"GPS-Störung\", \"brouillage GPS\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"GPS Spoofing in Autonomous Systems\",\n  \"description\": \"The cluster discusses the testing and implications of GPS spoofing in autonomous vehicles, drones, and aircraft, focusing on cybersecurity and regulatory compliance.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"SwRI GPS spoofing testing\",\n    \"federal law GPS transmission\",\n    \"autonomous vehicle GPS vulnerabilities\",\n    \"drones GPS spoofing research\",\n    \"SwRI Cyber Physical Systems Group\",\n    \"GPS spoofing in aircraft\",\n    \"related research drones\",\n    \"mobile environment GPS testing\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 134,
+    "prompt_tokens": 1009,
+    "total_tokens": 1143,
+    "prompt_tokens_details": {
+      "cached_tokens": 120
+    }
+  },
+  "parsed": {
+    "label": "GPS Spoofing in Autonomous Systems",
+    "description": "The cluster discusses the testing and implications of GPS spoofing in autonomous vehicles, drones, and aircraft, focusing on cybersecurity and regulatory compliance.",
+    "is_noise": false,
+    "search_terms": [
+      "federal law GPS transmission",
+      "autonomous vehicle GPS vulnerabilities",
+      "SwRI Cyber Physical Systems Group",
+      "related research drones",
+      "mobile environment GPS testing"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "SwRI GPS spoofing testing",
+      "drones GPS spoofing research",
+      "GPS spoofing in aircraft"
+    ]
+  },
+  "seconds": 23.4
+}

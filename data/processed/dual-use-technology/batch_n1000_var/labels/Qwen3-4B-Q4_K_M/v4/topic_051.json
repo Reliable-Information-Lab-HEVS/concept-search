@@ -1,0 +1,33 @@
+{
+  "topic": 51,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"dual-use technology\"\nKnown variants of the seed (already searched): \"Dual-Use\", \"Exportkontrolle\", \"double usage\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nstreet journal, wall street, wall, street, cia, extra, dat, nl, estados, tot\n\n8 example paragraphs from the cluster (16 paragraphs in total, from 15 documents):\n[1] (de) pt: Gostaria de perguntar ao Conselho como funciona essa protecção acrescida por parte dos Estados Unidos no que diz respeito à dual use technology. de: Meine Frage an den Rat lautet: Wie funktioniert diese zusätzliche Absicherung der Vereinigten Staaten bezüglich der dual use technology?\n[2] (nl) sv: Jag skulle vilja fråga rådet: hur fungerar denna extra säkerhet som Förenta staterna svarar för i fråga om dual use technology? nl: Ik zou aan de Raad willen vragen: hoe functioneert deze extra-beveiliging die vanuit de Verenigde Staten plaatsvindt met betrekking tot dual use technology.\n[3] (it) sv: Woolsey, CIA:s förra direktör, skriver i Wall Street Journal från den 22 mars i år att det i fråga om dual use technology verkligen förekommer extra uppmärksamhet från Förenta staternas sida. it: Il signor Woolsey, ex direttore della CIA, scrive nel Wall Street Journal del 22 marzo scorso che è vero che gli Stati Uniti riservano un' attenzione particolare alla dual use technology.\n[4] (nl) sv: Woolsey, CIA:s förra direktör, skriver i Wall Street Journal från den 22 mars i år att det i fråga om dual use technology verkligen förekommer extra uppmärksamhet från Förenta staternas sida. nl: De heer Woolsey, de voormalige directeur van de CIA, schrijft in de Wall Street Journal van 22 maart jongstleden dat met betrekking tot de dual use technology dat er wel degelijk extra aandacht is vanuit de Verenigde Staten.\n[5] (de) pt: A minha terceira pergunta prende-se com o artigo 3º. O senhor Woolsey - ex-director da CIA - escreveu no Wall Street Jounal de 22 de Março último, que a dual use technology é efectivamente alvo de uma atenção acrescida por parte dos Estados Unidos da América.\n[6] (de) es: Mi tercera pregunta se relaciona con el artículo 3. El Sr. Woolsey, el antiguo director de la CIA, escribe en el Wall Street Journal del pasado 22 de marzo que sí se está prestando una atención extraordinaria por parte de los Estados Unidos ante la dual use technology.\n[7] (it) it: Il signor Woolsey, ex direttore della CIA, scrive nel Wall Street Journal del 22 marzo scorso che è vero che gli Stati Uniti riservano un' attenzione particolare alla dual use technology. nl: De heer Woolsey, de voormalige directeur van de CIA, schrijft in de Wall Street Journal van 22 maart jongstleden dat met betrekking tot de dual use technology dat er wel degelijk extra aandacht is vanuit de Verenigde Staten.\n[8] (it) it: Il signor Woolsey, ex direttore della CIA, scrive nel Wall Street Journal del 22 marzo scorso che è vero che gli Stati Uniti riservano un' attenzione particolare alla dual use technology. sv: Woolsey, CIA:s förra direktör, skriver i Wall Street Journal från den 22 mars i år att det i fråga om dual use technology verkligen förekommer extra uppmärksamhet från Förenta staternas sida.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"dual-use technology\" itself or its known variants (\"Dual-Use\", \"Exportkontrolle\", \"double usage\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Dual-Use Technology and US Security Focus\",\n  \"description\": \"The cluster discusses dual-use technology and the increased attention from the United States, particularly in the context of the CIA and media outlets like the Wall Street Journal.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Wall Street Journal dual use\",\n    \"CIA dual use technology\",\n    \"extra attention US\",\n    \"street journal dual use\",\n    \"extra uppmärksamhet USA\",\n    \"dual use technology cia\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 123,
+    "prompt_tokens": 1267,
+    "total_tokens": 1390,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "parsed": {
+    "label": "Dual-Use Technology and US Security Focus",
+    "description": "The cluster discusses dual-use technology and the increased attention from the United States, particularly in the context of the CIA and media outlets like the Wall Street Journal.",
+    "is_noise": false,
+    "search_terms": [
+      "extra attention US",
+      "extra uppmärksamhet USA"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "Wall Street Journal dual use",
+      "CIA dual use technology",
+      "street journal dual use",
+      "dual use technology cia"
+    ]
+  },
+  "seconds": 26.8
+}

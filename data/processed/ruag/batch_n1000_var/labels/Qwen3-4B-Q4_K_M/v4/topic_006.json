@@ -1,0 +1,33 @@
+{
+  "topic": 6,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"RUAG\"\nKnown variants of the seed (already searched): \"RUAG MRO\", \"RUAG International\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\ncompliance, corruption, risk, conduct, code conduct, business partners, contracts, code, parties, partners\n\n8 example paragraphs from the cluster (148 paragraphs in total, from 17 documents):\n[1] (en) Contracts with third parties that are supporting sales activities may only be concluded on the basis of precisely specified standard contract templates. The template for agency contracts contains, inter alia, provisions concerning the amount of commission, the paying agency for commissions, the duty of the agent to provide regular reporting and, of course, an effective ban on corruption clause.\n[2] (en) The armaments company has also assured the government that it applies a policy of zero tolerance against corruption. For projects developed in countries with high compliance risks, it must also use specialized local external consultants.\n[3] (en) Whether private companies such as banks and telecommunications companies or public service providers such as energy or water suppliers, operators of critical infrastructures are exposed to particular risks.\n[4] (deu) Das in uns gesetzte Vertrauen rechtfertigen wir jeden Tag: Wir setzen uns hohe Ziele, handeln verantwortungsbewusst, stehen zu unserem Wort und befolgen die Regeln. Der RUAG International Verhaltenskodex hilft uns, die klaren Werte und Prinzipien zu pflegen, denen wir uns damit verpflichten – im Unternehmen selber wie auch gegenüber Kunden, Geschäftspartnern, Lieferanten, Gesellschaft, Politik, Behörden und nicht zuletzt gegenüber unserem Aktionär, der Schweizerischen Eidgenossenschaft. Ein Verhalten ist für RUAG International also nur zulässig, wenn es nach den geltenden Gesetzen und Vorschri …\n[5] (en) Excerpt from the employee regulation It is RUAG's declared objective to adhere to the applicable laws and regulations in all areas of its business activities. This applies particularly to the prohibition of corruption.\n[6] (en) - RUAG International may request external service providers to conduct background checks on the third-party, its shareholders, and any other affiliated legal entities or natural persons. The request will depend on the specific risk exposure.\n[7] (en) RUAG is aware that certain areas of its business are sensitive, and thus continually takes steps to ensure full compliance with Swiss laws and international rules both within Switzerland and worldwide.\n[8] (en) RUAG’s systems apply state-of-the art fault tolerance mitigation principles in all aspects. Through a wealth of experiences with European and overseas customers, we master all sorts of interfaces and protocols.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"RUAG\" itself or its known variants (\"RUAG MRO\", \"RUAG International\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Corporate Compliance and Anti-Corruption Practices\",\n  \"description\": \"The cluster focuses on corporate compliance, anti-corruption measures, and ethical business practices in the context of international business operations.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"anti-corruption policies\",\n    \"compliance frameworks\",\n    \"ethical business conduct\",\n    \"code of conduct\",\n    \"risk management in business\",\n    \"third-party contracts\",\n    \"Verhaltenskodex\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 115,
+    "prompt_tokens": 940,
+    "total_tokens": 1055,
+    "prompt_tokens_details": {
+      "cached_tokens": 112
+    }
+  },
+  "parsed": {
+    "label": "Corporate Compliance and Anti-Corruption Practices",
+    "description": "The cluster focuses on corporate compliance, anti-corruption measures, and ethical business practices in the context of international business operations.",
+    "is_noise": false,
+    "search_terms": [
+      "anti-corruption policies",
+      "compliance frameworks",
+      "ethical business conduct",
+      "code of conduct",
+      "risk management in business",
+      "third-party contracts",
+      "Verhaltenskodex"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": []
+  },
+  "seconds": 18.5
+}

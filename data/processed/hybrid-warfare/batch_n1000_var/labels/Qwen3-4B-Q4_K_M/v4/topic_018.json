@@ -1,0 +1,33 @@
+{
+  "topic": 18,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"hybrid warfare\"\nKnown variants of the seed (already searched): \"hybride Kriegsführung\", \"guerre hybride\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nprotocols, safety, safety protocols, mental, scenarios, training, protocols scenarios, individuals, resilience, situational\n\n8 example paragraphs from the cluster (54 paragraphs in total, from 9 documents):\n[1] (en) A very important counter instrument that can be employed is represented by awareness campaigns developed by the local governments that highlight how propaganda works, how citizens can recognise it and what are the counter measures deployed by the state. These campaigns must be implemented in partnership with civil society actors (firstly, they need to be informed and trained) that can act as a bridge to citizens and echo the campaign to a greater outreach.\n[2] (en) The primary project is not defeating combatants—instead, the project is the community itself. What better way to ensure the community remains central to strategies of securing them than to find mechanisms to directly adopt precepts of community policing when countering hybrid threats—to constabularize America’s approach to security.\n[3] (en) • Building resilience and crisis management capacities requires a public-private cooperation. • The creation of a trustworthy network within which information may be transmitted in a safe environment is a cornerstone of this collaboration.\n[4] (en) The United States military's Comprehensive Soldier Fitness programme adapts techniques from positive psychology to build up the mental fortitude of individual soldiers. These, too, could be introduced to wider Singapore society. After all, resilient individuals make for a resilient society.\n[5] (en) Enhanced mental resilience helps individuals navigate the complexities of hybrid warfare while maintaining emotional stability. Soldiers, first responders, and civilians must develop coping mechanisms to deal with uncertainty, fear, and potential misinformation. Such resilience is crucial for decision-making under pressure, ensuring that safety protocols in hybrid warfare scenarios can be effectively implemented.\n[6] (en) Finland is well placed to withstand hybrid warfare. Nonetheless, preparations call for the strengthening of mental and physical crisis resilience, the creation of a unified picture of the situation, and the development of new means of defence and legislation.\n[7] (en) Training programs increasingly incorporate simulations and live exercises that replicate hybrid warfare scenarios. This provides soldiers with practical experience in navigating complex environments, where conventional forces may confront irregular tactics, cyber threats, and psychological operations.\n[8] (en) The Italians were able to experience unfamiliar desert areas, simulating potential contingencies. The area around IAF Base Ovda is instrumented to represent realistic targets typical of full scale conflist as well as asymmetric (hybrid) warfare, along with air defense threats, providing a high level of realistic training unavailable in Europe. Training in such conditions effectively introduces NATO pilots to potential missions.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"hybrid warfare\" itself or its known variants (\"hybride Kriegsführung\", \"guerre hybride\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Resilience and Training in Hybrid Threats\",\n  \"description\": \"The cluster discusses strategies for building resilience and training programs to counter hybrid warfare threats.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"mental resilience training\",\n    \"safety protocols scenarios\",\n    \"resilience building programs\",\n    \"cyber threat simulations\",\n    \"community policing strategies\",\n    \"hybrid warfare training scenarios\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 103,
+    "prompt_tokens": 945,
+    "total_tokens": 1048,
+    "prompt_tokens_details": {
+      "cached_tokens": 118
+    }
+  },
+  "parsed": {
+    "label": "Resilience and Training in Hybrid Threats",
+    "description": "The cluster discusses strategies for building resilience and training programs to counter hybrid warfare threats.",
+    "is_noise": false,
+    "search_terms": [
+      "mental resilience training",
+      "safety protocols scenarios",
+      "resilience building programs",
+      "cyber threat simulations",
+      "community policing strategies"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "hybrid warfare training scenarios"
+    ]
+  },
+  "seconds": 21.0
+}

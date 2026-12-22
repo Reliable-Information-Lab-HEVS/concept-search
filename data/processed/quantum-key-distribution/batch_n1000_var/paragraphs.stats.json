@@ -1,0 +1,50 @@
+{
+  "input": [
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/quantum-key-distribution/batch_n1000.jsonl.gz",
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/qkd/batch_n200.jsonl.gz",
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/quantenkommunikation/batch_n200.jsonl.gz"
+  ],
+  "query": "quantum key distribution",
+  "variants": [
+    "QKD",
+    "Quantenkommunikation"
+  ],
+  "keyword_regex": "(?<!\\w)quantum\\W+key\\W+distribution(?:s|es)?(?!\\w)|(?<!\\w)qkd(?:s|es)?(?!\\w)|(?<!\\w)quantenkommunikation(?:s|es)?(?!\\w)",
+  "docs": 1398,
+  "docs_per_query": {
+    "quantum key distribution": 1000,
+    "QKD": 198,
+    "Quantenkommunikation": 200
+  },
+  "docs_without_keyword_in_text": 6,
+  "paragraphs_split": 22679,
+  "paragraphs_junk": 706,
+  "paragraphs_selected": 15601,
+  "duplicates_dropped": 3849,
+  "paragraphs_saved": 11752,
+  "role_counts": {
+    "keyword": 7789,
+    "neighbor": 3963
+  },
+  "median_chars": 354.0,
+  "max_chars": 1500,
+  "languages": {
+    "en": 10971,
+    "deu": 642,
+    "eng": 36,
+    "tha": 24,
+    "rus": 23,
+    "fra": 14,
+    "nld": 10,
+    "": 9,
+    "spa": 9,
+    "en,de": 6
+  },
+  "params": {
+    "MIN_CHARS": 200,
+    "MAX_CHARS": 1500,
+    "MIN_KEEP": 40,
+    "MIN_ALPHA": 0.5,
+    "neighbors": 1
+  }
+}

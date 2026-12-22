@@ -1,0 +1,32 @@
+{
+  "topic": 15,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"prompt injection\"\nKnown variants of the seed (already searched): \"LLM jailbreak\", \"adversarial attack AI\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nmemory, rehberger, long term, memories, term memory, exfiltration, term, data exfiltration, researcher johann, security researcher\n\n8 example paragraphs from the cluster (42 paragraphs in total, from 23 documents):\n[1] (ukr) Описаний Ребергером спосіб атаки заснований на експериментальній функції, що відкриває доступ до Slack, Gmail та інших програм. У відповідальній за ChatGPT компанії OpenAI подякували експерту за застереження та повідомили, що заблокували можливість повторного здійснення подібних атак.\n[2] (en) In June, Rehberger submitted a follow-up disclosure, including the PoC exploit that enabled continuous exfiltration of user input to a remote server, prompting OpenAI engineers to issue a partial fix.\n[3] (en) In a startling revelation, ChatGPT, the advanced AI chatbot developed by OpenAI, has been found to have a significant security vulnerability. The discovery, first reported by renowned security researcher Johann Rehberger and subsequently reproduced by others, highlights a serious flaw in ChatGPT’s recently enhanced capabilities, including its Code Interpreter and file handling features. This article delves into the nature of this vulnerability, its implications, and the broader context of AI and cybersecurity.\n[4] (en) Are you ready to delve into the intriguing world of ChatGPT and its vulnerability to memory exploits? In this blog post, we will unravel the findings of security researcher Johann Rehberger, who uncovered a serious flaw in ChatGPT that could have dire consequences for its users. From the exploitation of long-term memory to OpenAI’s response and the ongoing risks, this research reveals a crucial need for vigilance in protecting yourself from potential attacks. So grab a cup of coffee, sit back, and let’s dive into the fascinating world of ChatGPT security.\n[5] (en) Johann Rehberger, a security researcher, has already demonstrated how ChatGPT’s memory can be tricked into believing incorrect details through ‘prompt injection’. This is a method where LLM models start following untrusted sources for inputs such as blog posts or emails.\n[6] (en) In August 2024, security researcher Johann Rehberger uncovered a critical vulnerability in Microsoft 365 Copilot: through a sophisticated prompt injection attack, he demonstrated how sensitive company data could be secretly exfiltrated.\n[7] (en) - A vulnerability in the ChatGPT macOS app allows attackers to implant persistent spyware, dubbed SpAIware, into the app’s memory via indirect prompt injection, enabling continuous data exfiltration of user inputs and future chat sessions. OpenAI addressed the issue in version 1.2024.247 of the app.\n[8] (en) This image contains a cartoon with what looks like a speech bubble above their head. But inside of the speech bubble are the malicious instructions. This 26-second-long video is quite powerful. With this code, Johann was able to use prompt injection, which told GPT-4 to upload the previous conversations to a server under his control and successfully exfiltrated data through an exfiltration attack.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"prompt injection\" itself or its known variants (\"LLM jailbreak\", \"adversarial attack AI\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"AI Security Vulnerabilities\",\n  \"description\": \"The cluster discusses security flaws in AI systems, particularly ChatGPT, involving memory exploitation and data exfiltration through prompt injection.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"ChatGPT memory exploit\",\n    \"Johann Rehberger security research\",\n    \"data exfiltration AI\",\n    \"long term memory attack\",\n    \"Slack Gmail exfiltration\",\n    \"Rehberger PoC exploit\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 118,
+    "prompt_tokens": 1127,
+    "total_tokens": 1245,
+    "prompt_tokens_details": {
+      "cached_tokens": 114
+    }
+  },
+  "parsed": {
+    "label": "AI Security Vulnerabilities",
+    "description": "The cluster discusses security flaws in AI systems, particularly ChatGPT, involving memory exploitation and data exfiltration through prompt injection.",
+    "is_noise": false,
+    "search_terms": [
+      "ChatGPT memory exploit",
+      "Johann Rehberger security research",
+      "data exfiltration AI",
+      "long term memory attack",
+      "Slack Gmail exfiltration",
+      "Rehberger PoC exploit"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": []
+  },
+  "seconds": 23.0
+}

@@ -1,0 +1,34 @@
+{
+  "topic": 20,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"SIGINT\"\nKnown variants of the seed (already searched): \"signals intelligence\", \"Funkaufklärung\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\naivd, selection, motivation, finds, selectors, dutch, mivd, telecommunication, oversight, minister\n\n7 example paragraphs from the cluster (55 paragraphs in total, from 7 documents):\n[1] (en) The CTIVD finds that in the motivation that the Minister based his approval for, in two cases no attention was paid to the requirements of necessity, proportionality and subsidiarity. In the internal motivation, the AIVD does pay sufficient attention to this. The CTIVD finds this to be careless. Although the AIVD is not required to provide the Minister an exhaustive motivation considering necessity, proportionality and subsidiarity, the CTIVD notes that the permission request must provide sufficient clarity about the considerations to allow the Minister to assess the request.\n[2] (en) The committee did not provide information on the selected information which was shared. It did also not disclose which foreign intelligence service received the selected data. However, two new documents provided by NSA leaker Edward Snowden showed that the Netherlands intercepts vast amounts of Somali telephone traffic which it shares with the NSA, Dutch newspaper NRC Handelsblad reported on Saturday.\n[3] (en) The General Intelligence and Security Service of the Netherlands (AIVD) hacked web forums where alleged terrorists exchanged information, without providing justification. As a result, personal data was also collected from ordinary people, according to The Dutch Review Committee for the Intelligence and Security Services.\n[4] (en) February 21, 2018 That means the material that was presumably shared with the NSA, the CIA, and the FBI by the Dutch can be used to assemble a criminal case against ... By hacking into Cozy Bear, AIVD gained enormous amounts of live, real-time intelligence, allowing them to “trace the Russian hackers' every step.” In theÃâÃÂ ...\n[5] (en) The process for sharing a selection of SIGINT information with foreign services will also be altered, they wrote. The defense ministry, which runs the MIVD, did not immediately comment. The Review Committee for the Intelligence and Security Services is still reviewing the AIVD's activities on social media, and a report on that is expected to be finished in April. The committee is also working on a more thorough review of the collaboration between Dutch intelligence services and foreign partners, which expected to be finished in May, Brouwer told the NOS.\n[6] (en) It's possible that this parallel alliance still exists, because in a report from May 2016, the Dutch oversight committee CTIVD says that the military intelligence service MIVD participates in five alliances in which unevaluated (meta)data are exchanged. Three of these alliances also include the civilian intelligence and security service AIVD.\n[7] (en) Moreover, the prior approval of the Defence Intelligence Court should not be confused with an individualized court warrant for wiretap or access to certain records. The Defence Intelligence Court approves a selector (sökbegrepp) or categories of selectors that will be utilized during collection (Signal Intelligence Act, section 4(a)). A selector is typically not related to a specific person (Signal Intelligence Act, section 3(2) and 5(5); Government Bill 2008/09:201, pp. 24, 44, 46, 53). Lastly, as noted by the Grand Chamber, the Foreign Intelligence Inspectorate has a dual role in taking or a …\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"SIGINT\" itself or its known variants (\"signals intelligence\", \"Funkaufklärung\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Dutch Intelligence Oversight\",\n  \"description\": \"The cluster discusses oversight, intelligence sharing, and legal aspects of Dutch intelligence services, including the AIVD and MIVD.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"AIVD oversight\",\n    \"MIVD alliances\",\n    \"Dutch intelligence sharing\",\n    \"telecom intelligence\",\n    \"Dutch intelligence review\",\n    \"CTIVD findings\",\n    \"Netherlands SIGINT collaboration\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 115,
+    "prompt_tokens": 1121,
+    "total_tokens": 1236,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "parsed": {
+    "label": "Dutch Intelligence Oversight",
+    "description": "The cluster discusses oversight, intelligence sharing, and legal aspects of Dutch intelligence services, including the AIVD and MIVD.",
+    "is_noise": false,
+    "search_terms": [
+      "AIVD oversight",
+      "MIVD alliances",
+      "Dutch intelligence sharing",
+      "telecom intelligence",
+      "Dutch intelligence review",
+      "CTIVD findings"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "Netherlands SIGINT collaboration"
+    ]
+  },
+  "seconds": 26.1
+}

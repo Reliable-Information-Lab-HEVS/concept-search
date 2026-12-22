@@ -1,0 +1,33 @@
+{
+  "topic": 13,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"zero-knowledge proof\"\nKnown variants of the seed (already searched): \"Zero-Knowledge-Beweis\", \"preuve à divulgation nulle\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\ninteractive, interactive interactive, interactive zkps, forth, prover verifier, interactive zkp, communication prover, izkp, types, multiple rounds\n\n8 example paragraphs from the cluster (84 paragraphs in total, from 52 documents):\n[1] (en) Unlike its counterpart, non-interactive proofs are only generated once for convenience. So once the prover proves the validity of a statement, there is no need for subsequent rounds of confirmation. The single-generated proof suffices every time. In addition, anyone with access to the shared private key and algorithms can also cross-check the proof independently. Most protocols use the non-interactive method.\n[2] (en) There are several different types of ZKP systems, including interactive and non-interactive proof systems. Interactive systems require the prover and verifier to engage in a back-and-forth exchange of information, whereas non-interactive systems allow the prover to generate a proof that the verifier can verify without any further interaction.\n[3] (en) ZKP adds a high-level security feature and has the potential to enhance data privacy. There are many real-life examples of this like ZCash, ING, ZCoin, etc. Rate this post Similar Posts Leave a Reply Your email address will not be published.\n[4] (en) Non-Interactive ZKP There is no voluntarily occurring interaction between the prover and the verifier in non-interactive ZKPs. In non-interactive ZKP, a prover provides a piece of evidence that anyone can check, and the verification process can even be deferred. They require specialized software to improve the non-interactive ZKPs’ mechanism.\n[5] (en) Interactive Zero Knowledge (IZK) - A type of zero knowledge proof where the prover and verifier interact multiple times. zk-PCP - A type of zero knowledge proof that uses probabilistically checkable proofs to verify the correctness of a computation.\n[6] (en) The sizes of the messages are tiny in contrast with the length of the real computation. Non-interactive implies that there is no need for the verifier to interact with the prover in order to approve a zero-knowledge proof. Rather, the prover can publish their proof ahead of time, and a verifier can guarantee its correctness.\n[7] (en) Types of Zero-Knowledge Proof Not all Zero-Knowledge Proofs are the same. There are two main types of Zero-Knowledge Proof, and they both have pros and cons depending on the use case they apply. This type of ZK-Proof involves a “prover” and a “verifier” continuously interacting with each other until the verifier finishes verifying the data (sometimes this data is also called “witness”).\n[8] (en) In order for the verifier to come to the conclusion that the concealed information is valid, he must present the prover with a number of challenges which are known collectively as the “interactive input”. That is why the zero-knowledge proof usually comes in the form of an interactive protocol.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"zero-knowledge proof\" itself or its known variants (\"Zero-Knowledge-Beweis\", \"preuve à divulgation nulle\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Zero-Knowledge Proof Types and Mechanisms\",\n  \"description\": \"The cluster discusses different types and mechanisms of zero-knowledge proofs, including interactive and non-interactive systems, their use in privacy-enhancing technologies, and their verification processes.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"interactive zkp\",\n    \"non-interactive zkp\",\n    \"zero knowledge proof types\",\n    \"prover verifier interaction\",\n    \"zk-PCP system\",\n    \"provable security protocols\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 121,
+    "prompt_tokens": 1031,
+    "total_tokens": 1152,
+    "prompt_tokens_details": {
+      "cached_tokens": 121
+    }
+  },
+  "parsed": {
+    "label": "Zero-Knowledge Proof Types and Mechanisms",
+    "description": "The cluster discusses different types and mechanisms of zero-knowledge proofs, including interactive and non-interactive systems, their use in privacy-enhancing technologies, and their verification processes.",
+    "is_noise": false,
+    "search_terms": [
+      "interactive zkp",
+      "non-interactive zkp",
+      "prover verifier interaction",
+      "zk-PCP system",
+      "provable security protocols"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "zero knowledge proof types"
+    ]
+  },
+  "seconds": 21.9
+}

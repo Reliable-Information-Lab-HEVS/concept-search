@@ -1,0 +1,2 @@
+2026-12-11 23:11:36,955 INFO query='Brennstoffzelle Soldat' mode=phrase languages=all excluded datasets=['stackv2-edu', 'starcoder', 'starcoder-extras']: 0 matching documents (exact count)
+2026-12-11 23:11:36,994 INFO nothing to extract

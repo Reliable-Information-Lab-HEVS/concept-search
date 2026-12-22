@@ -1,0 +1,13 @@
+2026-12-11 22:52:28,332 INFO query='Kampfflugzeug' mode=all languages=all excluded datasets=['stackv2-edu', 'starcoder', 'starcoder-extras']: 17048 matching documents (exact count)
+2026-12-11 22:52:28,337 INFO reachable ranks 1..10000; page size 20; 10 main sample positions
+2026-12-11 22:52:29,803 INFO page 0 (ranks 1-20): 20 hits, 20 new -> 20/200 docs
+2026-12-11 22:52:32,181 INFO page 50 (ranks 1001-1020): 20 hits, 20 new -> 40/200 docs
+2026-12-11 22:52:34,459 INFO page 100 (ranks 2001-2020): 20 hits, 20 new -> 60/200 docs
+2026-12-11 22:52:36,780 INFO page 150 (ranks 3001-3020): 20 hits, 20 new -> 80/200 docs
+2026-12-11 22:52:39,196 INFO page 200 (ranks 4001-4020): 20 hits, 20 new -> 100/200 docs
+2026-12-11 22:52:41,692 INFO page 250 (ranks 5001-5020): 20 hits, 20 new -> 120/200 docs
+2026-12-11 22:52:44,259 INFO page 300 (ranks 6001-6020): 20 hits, 20 new -> 140/200 docs
+2026-12-11 22:52:46,625 INFO page 350 (ranks 7001-7020): 20 hits, 20 new -> 160/200 docs
+2026-12-11 22:52:48,810 INFO page 400 (ranks 8001-8020): 20 hits, 20 new -> 180/200 docs
+2026-12-11 22:52:51,395 INFO page 450 (ranks 9001-9020): 20 hits, 20 new -> 200/200 docs
+2026-12-11 22:52:52,406 INFO run batch_n200 done: 200 docs saved to data/raw/kampfflugzeug/batch_n200.jsonl.gz

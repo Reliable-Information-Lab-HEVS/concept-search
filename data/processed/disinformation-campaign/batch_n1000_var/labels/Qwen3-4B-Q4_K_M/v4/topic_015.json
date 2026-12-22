@@ -1,0 +1,32 @@
+{
+  "topic": 15,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"disinformation campaign\"\nKnown variants of the seed (already searched): \"Desinformation\", \"désinformation\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nsyria, chemical, white, syrian, chemical weapons, regime, weapons, chemical attack, volunteers, syrian government\n\n8 example paragraphs from the cluster (64 paragraphs in total, from 22 documents):\n[1] (en) U.S., French and British forces launched 105 missiles from aircraft and ships at three chemical weapons facilities in Syria last weekend in response to a suspected chemical weapons attack launched by the regime of Syrian President Bashar Assad.\n[2] (en) The Russian propaganda machine is hard at work in the aftermath of the airstrikes on Syria, pushing disinformation about the chemical attacks and accusing the U.S. of wanting to start another world war.\n[3] (en) The Russian ambassador to the UN even submitted a dossier by Beeley entitled “The White Helmets: fact or fiction” to the UN Security Council as evidence against the group. Beeley has repeatedly tweeted that the White Helmets are legitimate targets for military attack.\n[4] (en) In September 2017, the Organisation for the Prohibition of Chemical Weapons (OPCW) confirmed the full destruction of the 39,967 tonnes of chemical weapons possessed by Russia, but Novichoks were never declared to the OPCW and were not included in the Chemical Weapons Convention until 2019.\n[5] (en) Since joining the CWC in 2013, Syria has cooperated with the United Nations to eliminate its stockpiles and production facilities, a process that was completed in record time, in mid-2014, he added. Sabbagh also rejected the disinformation campaign launched by some Western countries, which have adopted a hostile policy against Syria and created the OPCW Investigation and Identification Team, he said that reports by the body have become part and parcel of the hostile Western campaign.\n[6] (en) UN Supports Disinformation Campaign About White Helmets The United Nations Office (UNO) participated in the evacuation of the White Helmets, the UNO confirmed their involvement in these events. The UNHCR thereby supports the disinformation campaign [in Syria], arranged by these ‘fearless humanitarian workers.’\n[7] (en) An example of the ongoing disinformation campaign targeting the White Helmets humanitarian organisation. Pro-Kremlin media routinely seek to delegitimise the White Helmets as being the creation of Western intelligence services. No evidence is given to support this unfounded conspiracy theory.\n[8] (en) By the way, without going into too much detail, the Western Mass Media has supported the disinformation campaign of the opposition militants on Facebook and Twitter going by the name #AssadBesiegesGhota.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"disinformation campaign\" itself or its known variants (\"Desinformation\", \"désinformation\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Disinformation in Syria\",\n  \"description\": \"The cluster focuses on disinformation campaigns related to chemical attacks and the White Helmets in Syria.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"chemical weapons attack Syria\",\n    \"White Helmets disinformation\",\n    \"Syrian regime chemical attack\",\n    \"OPCW chemical weapons\",\n    \"Syrian government disinformation\",\n    \"Russian propaganda Syria\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 103,
+    "prompt_tokens": 946,
+    "total_tokens": 1049,
+    "prompt_tokens_details": {
+      "cached_tokens": 111
+    }
+  },
+  "parsed": {
+    "label": "Disinformation in Syria",
+    "description": "The cluster focuses on disinformation campaigns related to chemical attacks and the White Helmets in Syria.",
+    "is_noise": false,
+    "search_terms": [
+      "chemical weapons attack Syria",
+      "White Helmets disinformation",
+      "Syrian regime chemical attack",
+      "OPCW chemical weapons",
+      "Syrian government disinformation",
+      "Russian propaganda Syria"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": []
+  },
+  "seconds": 18.1
+}

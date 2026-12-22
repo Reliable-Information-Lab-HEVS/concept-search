@@ -1,0 +1,16 @@
+term,cluster,cluster_label,cluster_paragraphs,cluster_language,why
+konnte,14,AI Security Vulnerabilities,44,de,foreign-language cluster
+LLM security flaws,17,Security Vulnerabilities in LLMs,39,tr,foreign-language cluster
+OWASP Top 10 for LLM Apps,38,AI Security Vulnerabilities,19,es,foreign-language cluster
+natural language outlines for code,0,AI Prompt Engineering and Generative Writing,228,en,rank 1 in cluster
+adversarial prompting,1,Prompt Injection Attacks,192,en,rank 1 in cluster
+input validation AI,2,AI Input Security,163,en,rank 1 in cluster
+Bing Chatbot,3,Prompt Injection Attacks,79,en,rank 1 in cluster
+AI model security defenses,4,AI Security Threats and Mitigation,79,en,rank 1 in cluster
+jailbreaking techniques,5,AI Security Vulnerabilities,64,en,rank 1 in cluster
+Crescendo jailbreak,6,LLM Jailbreak Techniques,59,en,rank 1 in cluster
+malicious instruction,7,Prompt Injection Attacks,59,en,rank 1 in cluster
+AI system vulnerabilities,8,AI Security Risks,57,en,rank 1 in cluster
+remote code execution,9,LLM Security Vulnerabilities,55,en,rank 1 in cluster
+OWASP LLM Top 10,10,OWASP LLM Security Vulnerabilities,55,en,rank 1 in cluster
+generative ai security,11,AI Security Risks,52,en,rank 1 in cluster

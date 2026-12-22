@@ -1,0 +1,33 @@
+{
+  "topic": 8,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"quantum key distribution\"\nKnown variants of the seed (already searched): \"QKD\", \"Quantenkommunikation\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nmasters thesis, masters, doctoral dissertation, th edition, handle, th, hdl handle, handle net, apa, edition\n\n7 example paragraphs from the cluster (144 paragraphs in total, from 7 documents):\n[1] (en) #### Quantum dynamics in classical constant-temperature baths. (2012) In this dissertation the formulation of various integration algorithms is studied, with a view to simulate quantum-classical systems in contact with a thermal bath. In particular focus is given to the constant temperature ...\n[2] (en) No purification in all discrete theories and the power of the complete extension Marek Winczewski, Tamoghna Das, Karol Horodecki, Pawel Horodecki, Lukasz Pankowski, Marco Piani and Ravishankar Ramanathan.\n[3] (en) A1 - Adesso, Gerardo A1 - Sanpera, Anna KW - Gaussian processes KW - homodyne detection KW - quantum cryptography KW - quantum entanglement VL - 77 UR - http://scitation.aip.org/getpdf/servlet/GetPDFServlet?filetype=pdf&id=PLRAAN000077000006062307000001&idtype=cvips&prog=normal\n[4] (en) Ma, Chaoxuan. “Silicon Integrated Transmitter for Quantum Key Distribution.” 2016. Web. 13 Dec 2019. Vancouver: Ma C. Silicon Integrated Transmitter for Quantum Key Distribution. [Internet] [Masters thesis]. University of Toronto; 2016. [cited 2019 Dec 13]. Available from: http://hdl.handle.net/1807/75335.\n[5] (en) Title: Multipath Routing for Multiparty Quantum Key Distribution MS Candidate: Samuel Oslovich Major Advisors: Dr. Bing Wang Associate Advisor: Dr. Walter Krawec, Dr. Alexander Russell Date/Time: Wednesday, April 10th, 2024, 2:00pm\n[6] (en) Dissertation > Excellent graduate degree dissertation topics show Research on Key Technology in Continuous Variable Quantum Key Distribution Author: HeYunXian Tutor: ZengGuiHua School: Shanghai Jiaotong University\n[7] (en) Numerical approach for unstructured quantum key distribution, Nature Communications 7, Article number: 11712 DOI: 10.1038/ncomms11712 , http://www.nature.com/ncomms/2016/160520/ncomms11712/full/ncomms11712.html Provided by University of Waterloo \"Computing a secret, unbreakable key\" May 20, 2016 https://phys.org/news/2016-05-secret-unbreakable-key.html\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"quantum key distribution\" itself or its known variants (\"QKD\", \"Quantenkommunikation\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Quantum Cryptography Research\",\n  \"description\": \"The cluster contains academic papers and theses focused on quantum cryptography, particularly quantum key distribution, with mentions of research methods, technical terms, and specific institutions.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"quantum cryptography research\",\n    \"continuous variable quantum key distribution\",\n    \"gaussian processes quantum cryptography\",\n    \"unstructured quantum key distribution\",\n    \"silicon integrated transmitter quantum key distribution\",\n    \"multiparty quantum key distribution routing\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 122,
+    "prompt_tokens": 1030,
+    "total_tokens": 1152,
+    "prompt_tokens_details": {
+      "cached_tokens": 114
+    }
+  },
+  "parsed": {
+    "label": "Quantum Cryptography Research",
+    "description": "The cluster contains academic papers and theses focused on quantum cryptography, particularly quantum key distribution, with mentions of research methods, technical terms, and specific institutions.",
+    "is_noise": false,
+    "search_terms": [
+      "quantum cryptography research",
+      "gaussian processes quantum cryptography"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "continuous variable quantum key distribution",
+      "unstructured quantum key distribution",
+      "silicon integrated transmitter quantum key distribution",
+      "multiparty quantum key distribution routing"
+    ]
+  },
+  "seconds": 20.4
+}

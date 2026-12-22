@@ -1,0 +1,33 @@
+{
+  "topic": 7,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"FPV drone\"\nKnown variants of the seed (already searched): \"FPV-Drohne\", \"drone FPV\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nyaw, wall, roll, throttle, yaw roll, left, pitch, spin, trick, diving\n\n8 example paragraphs from the cluster (157 paragraphs in total, from 26 documents):\n[1] (en) Then, they need to initiate a flip by tilting the drone forward or backward while simultaneously applying throttle. As the drone completes the first flip, the pilot needs to quickly adjust its trajectory to line up for the next flip. This process continues until the desired number of flips has been achieved.\n[2] (en) If you wish to carry out a primary yaw spin to the left, pull the yaw to the left and, on the similar time, roll to the left. The other approach you must carry out is if you wish to do a primary yaw spin to the correct.\n[3] (en) The wall taps are easy but are getting more advanced as you combine them with other FPV tricks. To do a wall tap, all you have to do is approach a wall at a slower speed, give an impulse to the throttle before cutting it, and pull down the pitch to a 90-degree or equivalent where the drone is facing the sky.\n[4] (en) When everything is ready, all you need to take off is to give a little power to the throttle. After you get used to the sensitivity of the throttle, slowly push the throttle until it lifts off the ground. And try to keep your height steady. Yes yes you are flying…\n[5] (en) The next image would be important to remember as each of the stick’s inputs will have a different response to the drone. And to fly an FPV drone in acro/manual mode, you will need a combination of joystick movements; ultimately, this will be muscle memory, but yet until then, you have to learn the moves.\n[6] (en) Diving together with your FPV drone is just not troublesome. After studying this trick, you’ll have a incredible time and study to mix diving with different strikes, akin to spinning the drone round its axis, backward diving, and so forth.\n[7] (en) Picture yourself performing a stunning barrel roll, a twisty Rubik’s Cube, or an impressive inverted yaw spin; it’s all possible with FPV drones! Now, let’s dive into some of the most popular stunt techniques.\n[8] (en) How to carry out a standard roll (Aileron Roll) The fundamental roll, likewise called aileron roll in air travel, is an easy acrobatic relocation you can rapidly find out and practice when flying your FPV drone.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"FPV drone\" itself or its known variants (\"FPV-Drohne\", \"drone FPV\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"FPV Drone Stunt Techniques\",\n  \"description\": \"The cluster focuses on various acrobatic maneuvers and tricks performed with FPV drones, including flips, spins, and wall taps.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"FPV drone acrobatics\",\n    \"drone flying tricks\",\n    \"FPV drone maneuvers\",\n    \"drone spin techniques\",\n    \"FPV drone wall tap\",\n    \"drone roll techniques\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 113,
+    "prompt_tokens": 940,
+    "total_tokens": 1053,
+    "prompt_tokens_details": {
+      "cached_tokens": 116
+    }
+  },
+  "parsed": {
+    "label": "FPV Drone Stunt Techniques",
+    "description": "The cluster focuses on various acrobatic maneuvers and tricks performed with FPV drones, including flips, spins, and wall taps.",
+    "is_noise": false,
+    "search_terms": [
+      "drone flying tricks",
+      "drone spin techniques",
+      "drone roll techniques"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "FPV drone acrobatics",
+      "FPV drone maneuvers",
+      "FPV drone wall tap"
+    ]
+  },
+  "seconds": 18.5
+}

@@ -1,0 +1,33 @@
+{
+  "topic": 2,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"wargaming\"\nKnown variants of the seed (already searched): \"Kriegsspiel\", \"simulation militaire\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nriot, mmo, te, een, het, jest, yeni, premium, ze, dla\n\n8 example paragraphs from the cluster (250 paragraphs in total, from 68 documents):\n[1] (nld) De keuze voor de naam en het specifieke type dier zal menig mens wellicht doen twijfelen over de legitimiteit van het hele spektakel, maar vrees niet: er zit een duidelijke reden achter. In de Russische game-kringen staat het woord ‘kreeft’ namelijk voor een nieuweling of onervaren persoon, terwijl ‘tomato’ diezelfde rol vervuld voor de Engelsen. Enorm logisch uiteraard, en daarom leggen we het lot van dit toernooi dan ook in de betrouwbare scharen van dit onderzeese wezen.\n[2] (spa) Esta es la segunda campaña de este tipo organizada por la empresa en los últimos cuatro meses. El 1 de junio, el Día de Puertas Abiertas se celebró en los cinco museos históricos militares más grandes de Moscú y la Región de Belgorod, incluido el Museo de Historia Militar Estatal Prokhorovskoye Pole y el complejo del Museo de Historia tanque T-34 \".\n[3] (tur) Motor ralli rotası: Vladivostok - Habarovsk - Komsomolsk-on-Amur - Çita - İrkutsk - Krasnoyarsk - Kemerovo - Tomsk - Novosibirsk - Omsk - Tümen - Yekaterinburg - Çelyabinsk - Ufa - Kazan - Nijniy Novgorod - Moskova - Minsk - Brest - Varşova - Berlin - Moskova Paris - Brest (Fransa).\n[4] (en) In World of Warplanes, a single premium account will appear at the open beta test stage. Every day, all its participants will receive free special tokens, similar to the game currency World of Tanks. Up until release, players will be able to acquire a single premium account for tokens. Later, they will be replaced by gaming gold. In World of Warships, the service will also be introduced at the start of the open beta test.\n[5] (rus) С 2012 года Wargaming Sydney занималась разработкой основных проектов белорусской компании — World of Tanks и World of Warships. Riot Games — компания по разработке и издательству игр, известная, прежде всего, игрой League of Legends.\n[6] (tur) World of Tanks için 1.04 güncellemesi yapıldı 31 Mart 2014 - Wargaming, World of Tanks tank MMO eylemi için 1.04 sürümünü duyurmaktan memnuniyet duyar. 2014 için planlanan bir dizi büyük ölçekli güncellemenin ilki Dünya'ya eklenecek tanklar\"Yeni oyun modu\" Labirent \". İçindeki savaşlar 7 x 7 formatında ve “Standart Savaş” kurallarına göre yapılacaktır. Labirent'teki ekipmanlardan sadece Alman kundağı motorlu harç Karl-Gerät mevcut olacak, bu da taktik ve teknik özellikler açısından eşit takımlar oluşturmayı mümkün kılacak. Tüm dövüşler, bu mod için özel olarak oluşturulan yeni bir haritada ger …\n[7] (pol) Dostęp do testów zapewnicie sobie jedynie po uprzednim ściągnięciu dwóch programów. Po przetestowaniu tych aplikacji musicie wypełnić kwestionariusz, który następnie należy wysłać potem do wydawcy. W ten sposób firma Wargaming chce się dowiedzieć, która z tych dwóch aplikacji ułatwi komunikację społecznościową.\n[8] (spa) \"Siendo uno de los mercados de más rápido crecimiento para la industria del juego, Japón nos parece una región bastante prometedora para la siguiente etapa de la expansión mundial de Wargaming y sus productos\", dice el jefe de Wargaming, Viktor Kisly. \"Japón es conocido por su amor por un MMO gratuito, y esperamos que los jugadores locales aprecien la calidad y la emoción de nuestros proyectos\".\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"wargaming\" itself or its known variants (\"Kriegsspiel\", \"simulation militaire\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Wargaming game development and community\",\n  \"description\": \"The cluster discusses Wargaming's game development, community engagement, and related topics such as MMOs, tank simulations, and player accounts.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"World of Tanks\",\n    \"World of Warships\",\n    \"premium account\",\n    \"tank MMO\",\n    \"Kreeft\",\n    \"Tomato\",\n    \"Labirent\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 111,
+    "prompt_tokens": 1396,
+    "total_tokens": 1507,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "parsed": {
+    "label": "Wargaming game development and community",
+    "description": "The cluster discusses Wargaming's game development, community engagement, and related topics such as MMOs, tank simulations, and player accounts.",
+    "is_noise": false,
+    "search_terms": [
+      "World of Tanks",
+      "World of Warships",
+      "premium account",
+      "tank MMO",
+      "Kreeft",
+      "Tomato",
+      "Labirent"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": []
+  },
+  "seconds": 28.1
+}

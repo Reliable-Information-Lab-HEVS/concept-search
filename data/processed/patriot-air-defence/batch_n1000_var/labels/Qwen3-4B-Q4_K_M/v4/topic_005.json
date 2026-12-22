@@ -1,0 +1,32 @@
+{
+  "topic": 5,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"Patriot air defence\"\nKnown variants of the seed (already searched): \"Patriot\", \"Luftverteidigung grösserer Reichweite\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nturkey, ankara, erdogan, turkish, sanctions, purchase, russian systems, systems turkey, buy, mr\n\n8 example paragraphs from the cluster (207 paragraphs in total, from 78 documents):\n[1] (en) The Congress asks U.S. secretaries to deliver the report by November 1, 2019. The same spending bill also blocks the sale of weapons to Erdoğan’s security guards unless Secretary of State Mike Pompeo informs Congress that the guards charged with the assault on protestors in Washington, DC in May of 2017 have been brought to the justice.\n[2] (en) Turkey is facing possible U.S. economic sanctions in addition to measures in December against its defence procurement agency after testing the Russian missiles last year. It is negotiating to buy a second battery from Moscow in a deal that may include technology transfers and local production.\n[3] (en) \"What some people in lower ranks are saying absolutely do not align with Mr Trump's approach. I believe these will not harm our bilateral ties, and that is the commitment we are going on with.\" Turkey had put its hopes on the relationship between Mr Erdogan and Mr Trump to protect it from repercussions from the S-400 deal. Their meeting in Osaka was seen as a last push to avoid US sanctions that could significantly damage Turkey's already ailing economy. However, Mr Erdogan's account of their exchanges appeared to go beyond statements made by the Turkish presidency and the White House after th …\n[4] (en) Ankara signed the S-400 deal with Russia in 2017 with the first deliveries of four missile batteries worth $2.5bn arriving in July 2019. Condemnation from the US of Turkey’s decision to buy the Russian air defence system has been loud and unwavering.\n[5] (en) “The F-35 cannot coexist with a Russian intelligence collection platform that will be used to learn about its advanced capabilities. The United States has been actively working with Turkey to provide air defence solutions to meet its legitimate air defence needs, and this administration has made multiple offers to move Turkey to the front of the line to receive the US PATRIOT air defence system,” a release from the White House said in July.\n[6] (en) In January, Turkey restructured its US$4 billion surface-to-air missile programme, dubbed T-Loramids, which had originally been constructed as an off-the-shelf purchase consisting of radar, launchers and intercept missiles. As a Nato member equipped with the US' Patriot air defence systems, Turkey has been urged by its Western allies to remove China and Russia from its bidding list for air defence projects because of differences in their systems.\n[7] (en) But Ankara said it was the United States that refused to sell Patriots to Turkey, and that led it to seek other vendors. Russia offered a better deal, including technology transfers, it added. The US has said Turkey will not be allowed to participate in the programme to produce hi-tech F-35 stealth fighter jets or buy them. Washington has repeatedly said the Russian missiles are incompatible with NATO systems and a threat to the F-35s.\n[8] (en) Later on, Kemal Kilicdaroglu, the head of the main opposition CHP, said: “If Turkey’s past desire to purchase Patriots [US-made missile defence systems] was not met, of course, it would pursue other options to ensure its security.”\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"Patriot air defence\" itself or its known variants (\"Patriot\", \"Luftverteidigung grösserer Reichweite\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Turkey's defense procurement issues\",\n  \"description\": \"The cluster focuses on Turkey's defense procurement challenges, particularly its purchase of Russian air defense systems and U.S. sanctions concerns.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"S-400 deal\",\n    \"T-Loramids program\",\n    \"Ankara defense procurement\",\n    \"U.S. sanctions Turkey\",\n    \"Russian missile systems\",\n    \"Turkey and NATO\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 111,
+    "prompt_tokens": 1137,
+    "total_tokens": 1248,
+    "prompt_tokens_details": {
+      "cached_tokens": 122
+    }
+  },
+  "parsed": {
+    "label": "Turkey's defense procurement issues",
+    "description": "The cluster focuses on Turkey's defense procurement challenges, particularly its purchase of Russian air defense systems and U.S. sanctions concerns.",
+    "is_noise": false,
+    "search_terms": [
+      "S-400 deal",
+      "T-Loramids program",
+      "Ankara defense procurement",
+      "U.S. sanctions Turkey",
+      "Russian missile systems",
+      "Turkey and NATO"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": []
+  },
+  "seconds": 26.8
+}

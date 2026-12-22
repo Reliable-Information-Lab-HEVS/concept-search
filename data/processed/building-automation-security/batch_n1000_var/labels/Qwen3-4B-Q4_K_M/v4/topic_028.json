@@ -1,0 +1,33 @@
+{
+  "topic": 28,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"building automation security\"\nKnown variants of the seed (already searched): \"Gebäudeautomation Sicherheit\", \"KNX\", \"BACnet\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nmodbus, modbus tcp, tcp, rtu, modbus rtu, slave, rtu modbus, bridge, onyxx, modbus protocol\n\n8 example paragraphs from the cluster (30 paragraphs in total, from 15 documents):\n[1] (en) Modbus TCP Driver The CAS Modbus TCP driver allows the CAS Gateway to transfer data to and from devices over Ethernet TCP/IP using the Modbus protocol. The CAS Gateway can either be a Client, reading and controlling values from a slave, or a Server, serving data to a Modbus Master.\n[2] (en) Although the JACE can communicate Modbus Serial over one of its serial ports, the Modbus protocol does not allow points to be discovered like BACnet points, which requires manual configuration of each Modbus register. This can be difficult and very time consuming. By using the BASgatewayLX – Modbus to BACnet/IP gateway, with pre-defined Modbus device profiles, configuration of Modbus device registers is just as quick as configuring BACnet points. This allows for greatly reducing the time to configure Modbus devices in the field. Modbus Serial or Modbus TCP/IP points appear to the JACE's Ethern …\n[3] (en) Configure our gateway as a Modbus RTU or Modbus TCP slave and as master/client on the other protocol interface (like BACnet). In this mode your Modbus based SCADA/Control system will be able to monitor and control devices on the other protocol.\n[4] (en) The MGate 5217I Series comprise 2-port BACnet gateways that can convert Modbus RTU/ACSII/TCP to BACnet/IP protocol. Depending on the size and the scale of the network, the gateways provide 600-point and 1200-point models. All models are rugged, DIN-rail mountable, operate in wide temperatures, and offer built-in 2kV isolation for serial signals.\n[5] (en) The ICP DAS GW-2439M contains a large number of BACnet objects (AI, AO, AV, BI, BO, BV, MSI, MSO, MSV) gives user the flexibility in mapping Modbus TCP registers to any combination of BACnet objects. BACnet interoperability building blocks (DS-RP-A, DS-RPM-A, DS-WP-A, DS-WPM-A, DM-DDB-A, DM-DOB-A, DM-DCC-A, DM-RD-A) are supported. All the data transfer is configurable via the ICP DAS Utility.\n[6] (en) Connect Modbus TCP devices into your BACnet/IP enabled building automation systems Connect a Modbus RTU controller to a BACnet/IP building automation system Connects a PROFINET IO Controller with a BACnet/IP Client\n[7] (en) The plan features up to 1 GB per month with incremental, affordable data usage rates available. You only pay for the data you use. The Onyxx® MB311 Modbus to BACnet® Bridge is designed to bridge the integration between Modbus TCP/RTU communicating devices/systems to BACnet IP/Ethernet communicating devices/systems allowing for both monitoring and control of the integrated devices/systems.\n[8] (en) Modbus Serial (RTU) to BACnet IP, Modbus TCP to BACnet IP, or both Modbus Serial (RTU) and Modbus TCP to BACnet IP. Bridge models available in capacities of 1000 or 2500 Modbus points to BACnet points.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"building automation security\" itself or its known variants (\"Gebäudeautomation Sicherheit\", \"KNX\", \"BACnet\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Modbus to BACnet Integration\",\n  \"description\": \"The paragraphs discuss the integration of Modbus devices with BACnet/IP building automation systems using gateways and bridges.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Modbus to BACnet Bridge\",\n    \"Modbus RTU to BACnet IP\",\n    \"Modbus TCP to BACnet IP\",\n    \"BACnet interoperability bridge\",\n    \"Modbus device gateway\",\n    \"Onyxx MB311 Modbus to BACnet Bridge\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 132,
+    "prompt_tokens": 1178,
+    "total_tokens": 1310,
+    "prompt_tokens_details": {
+      "cached_tokens": 120
+    }
+  },
+  "parsed": {
+    "label": "Modbus to BACnet Integration",
+    "description": "The paragraphs discuss the integration of Modbus devices with BACnet/IP building automation systems using gateways and bridges.",
+    "is_noise": false,
+    "search_terms": [
+      "Modbus device gateway"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "Modbus to BACnet Bridge",
+      "Modbus RTU to BACnet IP",
+      "Modbus TCP to BACnet IP",
+      "BACnet interoperability bridge",
+      "Onyxx MB311 Modbus to BACnet Bridge"
+    ]
+  },
+  "seconds": 42.2
+}

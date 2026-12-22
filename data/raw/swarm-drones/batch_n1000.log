@@ -1,0 +1,13 @@
+2026-12-11 22:44:09,292 INFO query='swarm drones' mode=phrase languages=all excluded datasets=['stackv2-edu', 'starcoder', 'starcoder-extras']: 4844 matching documents (exact count)
+2026-12-11 22:44:09,297 INFO reachable ranks 1..4844; page size 100; 10 main sample positions
+2026-12-11 22:44:12,448 INFO page 0 (ranks 1-100): 100 hits, 100 new -> 100/1000 docs
+2026-12-11 22:44:15,781 INFO page 4 (ranks 401-500): 100 hits, 100 new -> 200/1000 docs
+2026-12-11 22:44:18,568 INFO page 9 (ranks 901-1000): 100 hits, 100 new -> 300/1000 docs
+2026-12-11 22:44:21,691 INFO page 14 (ranks 1401-1500): 100 hits, 100 new -> 400/1000 docs
+2026-12-11 22:44:24,593 INFO page 19 (ranks 1901-2000): 100 hits, 100 new -> 500/1000 docs
+2026-12-11 22:44:27,367 INFO page 24 (ranks 2401-2500): 100 hits, 100 new -> 600/1000 docs
+2026-12-11 22:44:30,452 INFO page 29 (ranks 2901-3000): 100 hits, 100 new -> 700/1000 docs
+2026-12-11 22:44:33,791 INFO page 34 (ranks 3401-3500): 100 hits, 100 new -> 800/1000 docs
+2026-12-11 22:44:37,105 INFO page 39 (ranks 3901-4000): 100 hits, 100 new -> 900/1000 docs
+2026-12-11 22:44:41,171 INFO page 44 (ranks 4401-4500): 100 hits, 100 new -> 1000/1000 docs
+2026-12-11 22:44:42,191 INFO run batch_n1000 done: 1000 docs saved to data/raw/swarm-drones/batch_n1000.jsonl.gz

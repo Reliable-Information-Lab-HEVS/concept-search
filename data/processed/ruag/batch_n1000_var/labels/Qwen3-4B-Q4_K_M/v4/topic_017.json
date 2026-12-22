@@ -1,0 +1,33 @@
+{
+  "topic": 17,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"RUAG\"\nKnown variants of the seed (already searched): \"RUAG MRO\", \"RUAG International\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nretrieved, february, flight, ain, dornier, december, ain online, archived, indian, october\n\n8 example paragraphs from the cluster (73 paragraphs in total, from 8 documents):\n[1] (en) - Taylor, John W.R. (editor). Jane's All The World's Aircraft 1988–89. Coulsdon, UK: Jane's Defence Data, 1988. ISBN 0-7106-0867-5, p.87. - Whitaker, Richard. \"Dornier 228: advanced technology commuter.\", 1982, p. 288-290.\n[2] (en) - Air International October 1987, p.166. - Taylor 1988, p.87. - \"EASA certifies modernised Dornier 228NG\". Retrieved 2010-08-18. - First Dornier 228NG Shipset Supplied - \"Building Three-dimensional Navy - PM hopes to buy submarine\". The Daily Star. Retrieved 26 December 2014.\n[3] (en) Check out the latest news and views from this year's Paris air show, including: - Latest news and blog headlines - Images from the aerial displays - Video highlights from the show - Latest #PAS13 chat on our Twitter page Finally, our new-look iFDN editions will contain exclusive footage from Paris 2013. Find out more Source: Flight Daily News\n[4] (en) HAL has rolled out 120 Dorniers for the Indian Air Force, Indian Navy and Coast Guard over the last three decades. The company also exported an unspecified number of the aircraft to Indian Ocean island nations of Mauritius and Seychelles.\n[5] (en) - \"Economical and flexible. The Dornier 228 Advanced Commuter.\" RUAG Aviation, Retrieved: 27 February 2016. - Whitaker 1982, p. 290. - \"More Power for Dornier.\" Flying Magazine, November 1990. Vol. 117, No. 11. ISSN 0015-4806. p. 47.\n[6] (en) - Arthur, Gordon. \"Singapore Airshow: Do 228 production ramps up.\" Shephard Media, 22 February 2016. - Batey, Angus. \"RUAG, Dornier OEM, Sets Up 228 Production.\" Aviation Week, 15 June 2015. |Wikimedia Commons has media related to RUAG.| |This Swiss corporation or company article is a stub. You can help Wikipedia by expanding it.|\n[7] (en) - Whitaker 1982, p. 290. - \"More Power for Dornier.\" Flying Magazine, November 1990. Vol. 117, No. 11. ISSN 0015-4806. p. 47. - \"Ensuring mission success. The Dornier 228 Multirole.\" RUAG Aviation, Retrieved: 27 February 2016.\n[8] (en) - Steenhuis 2015, p. 62. - Doyle, Andrew. \"Surprise rebirth.\" Flight International, 19 May 2008. - \"EASA certifies modernised Dornier 228NG\". Flight International. Retrieved 18 August 2010. - \"Dornier 228 NG – Benefit from a New Generation.\" Archived 2016-03-01 at the Wayback Machine. RUAG Aviation, Retrieved: 27 February 2016.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"RUAG\" itself or its known variants (\"RUAG MRO\", \"RUAG International\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Dornier 228 Aircraft Developments\",\n  \"description\": \"The cluster focuses on the development, certification, and usage of the Dornier 228 aircraft, including its modernized versions and related aviation news and reports.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Dornier 228NG\",\n    \"Dornier 228 Advanced Commuter\",\n    \"Indian Air Force Dornier\",\n    \"RUAG Aviation Dornier\",\n    \"EASA Dornier certification\",\n    \"Dornier 228 production\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 142,
+    "prompt_tokens": 1244,
+    "total_tokens": 1386,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "parsed": {
+    "label": "Dornier 228 Aircraft Developments",
+    "description": "The cluster focuses on the development, certification, and usage of the Dornier 228 aircraft, including its modernized versions and related aviation news and reports.",
+    "is_noise": false,
+    "search_terms": [
+      "Dornier 228NG",
+      "Dornier 228 Advanced Commuter",
+      "Indian Air Force Dornier",
+      "EASA Dornier certification",
+      "Dornier 228 production"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "RUAG Aviation Dornier"
+    ]
+  },
+  "seconds": 26.6
+}

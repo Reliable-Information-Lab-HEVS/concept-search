@@ -1,0 +1,33 @@
+{
+  "topic": 52,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"GPS spoofing\"\nKnown variants of the seed (already searched): \"GNSS jamming\", \"GPS-Störung\", \"brouillage GPS\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nhackrf, hackrf windows, hd, windows, bladerf, using hackrf, hd cameras, sdr, youtube, uploaded\n\n8 example paragraphs from the cluster (19 paragraphs in total, from 11 documents):\n[1] (en) In the video he uses an RTL-SDR and SDR# to demonstrate the interference that shows up when a cheap HD camera is turned on. He shows how the interference is present at almost all frequencies from the ISM band frequencies commonly used for control and telemetry to the 1.5 GHz GPS frequencies.\n[2] (en) Since the game is GPS based, Stefan Kiese decided to see if he could cheat at the game by spoofing his GPS location using a HackRF software defined radio. The HackRF is a relatively low cost multipurpose TX and RX capable software defined radio. When playing the game, players often walk from Pokéstop to Pokéstop, collecting Pokémon along the way, and replenishing their items. By spoofing the GPS signal he is able to simulate walking around in the physical world, potentially automating the collection of Pokémon and replenishment of items at Pokéstops.\n[3] (en) It generates and saves to a file the IQ data with its associated GPS baseband signal. The file can be played (converted to RF) using software-defined radio (SDR), such as ADALM-Pluto, bladeRF, HackRF One, and USRP. So it’s not a real-time application. First, you have to generate the file and then play it.\n[4] (en) How to Spoof GPS Location with HackRF Have you ever wondered how the GPS works and if it is possible to manipulate it? GPS is a chain of satellites that uses signals in the form of different frequencies to determine your location. Radio Frequency is an example of a data stream that is widely used. HackRF is a tool that allows you to experiment with radio frequencies to spoof GPS, transmit messages, listen to radio channels, etc.\n[5] (en) Using a HackRF for GPS Spoofing on Windows Over on the TechMinds YouTube channel a new video titled \"GPS Spoofing With The HackRF On Windows\" has been uploaded. In the video TechMinds uses the GPS-SDR-SIM software with his HackRF to create a fake GPS signal in order to trick his Android phone into believing that it is in Kansas city.\n[6] (en) To do this he used the off the shelf \"GPS-SDR-Sim\" software by Takuji Ebinuma which is a GPS Spoofing tool for transmit capable SDR's like the HackRF, bladeRF and USRP radios. At first, when using the software Stefan noticed that the HackRF was simply jamming his GPS signals, and not simulating the satellites. He discovered the problem was with the HackRF's clock not being accurate enough. To solve this he used a function generator to input a stable 10 MHz square wave into the HackRF's clock input port. He also found that he needed to disable \"Assisted GPS (a-gps)\" on his phone which uses loca …\n[7] (en) These aren’t readily available on the market. So, you’ll have to build one yourself or order it for your specific device. Fortunately, I found a video on using HackRF, a specialized GPS spoofing tool, on PC:\n[8] (en) GPS Spoofing With The HackRF On Windows GPS vs HD cameras - it's all about RF noise Investigating the Galileo Satellite Navigation System Outage with a LimeSDR Galileo is a European Union owned satellite navigation system. Galileo was created so that the EU does not need to rely on the US GPS or the Russian GLONASS satellites, as there is no guarantee that these systems won't be purposely turned off or degraded by their governments at any time.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"GPS spoofing\" itself or its known variants (\"GNSS jamming\", \"GPS-Störung\", \"brouillage GPS\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"GPS Spoofing with SDR Tools\",\n  \"description\": \"The cluster discusses methods and tools for spoofing GPS signals using software-defined radio (SDR) devices like HackRF and bladeRF.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"HackRF GPS spoofing\",\n    \"bladeRF GPS simulation\",\n    \"SDR GPS signal generation\",\n    \"GPS-SDR-Sim software\",\n    \"HackRF Windows GPS spoofing\",\n    \"GNSS spoofing with SDR\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 123,
+    "prompt_tokens": 1221,
+    "total_tokens": 1344,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "parsed": {
+    "label": "GPS Spoofing with SDR Tools",
+    "description": "The cluster discusses methods and tools for spoofing GPS signals using software-defined radio (SDR) devices like HackRF and bladeRF.",
+    "is_noise": false,
+    "search_terms": [
+      "bladeRF GPS simulation",
+      "SDR GPS signal generation",
+      "GPS-SDR-Sim software",
+      "GNSS spoofing with SDR"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "HackRF GPS spoofing",
+      "HackRF Windows GPS spoofing"
+    ]
+  },
+  "seconds": 27.0
+}

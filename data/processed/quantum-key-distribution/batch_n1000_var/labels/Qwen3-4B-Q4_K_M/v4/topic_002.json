@@ -1,0 +1,32 @@
+{
+  "topic": 2,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"quantum key distribution\"\nKnown variants of the seed (already searched): \"QKD\", \"Quantenkommunikation\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nprinciples, principles mechanics, mechanics, parties, attempt, intercept, encryption, eavesdropping, enables, encrypt decrypt\n\n8 example paragraphs from the cluster (530 paragraphs in total, from 262 documents):\n[1] (en) Kelly Richdale, VP Quantum Safe Security at ID Quantique said: \"Where conventional cryptography is based on mathematical principles, quantum cryptography is based on quantum mechanical principles. This gives the ability to protect information across the network between data centers with a provably high level of assurance into the future, even after the advent of a quantum computer.\"\n[2] (en) Secure Communication Channels Establishing secure communication channels in quantum cryptography relies on leveraging the unique properties of quantum mechanics to guarantee data confidentiality and integrity. Quantum tunneling, a phenomenon where particles penetrate potential energy barriers, is utilized to create secure data transmission pathways. This process ensures that information is transmitted without being intercepted or tampered with, providing a high level of security.\n[3] (en) Any attempt to intercept or eavesdrop on these entangled particles would disrupt their delicate quantum state, alerting the communicating parties to the presence of a third-party trying to intercept the key.\n[4] (en) “Conversely, if they find that the two keys perfectly match (or the percentage of errors is so small that the knowledge of the eavesdropper can be removed), they conclude that the key is secure, and would use it safely for encryption,” he added.\n[5] (en) What makes QKD unbreakable? The security of QKD stems from the ability to detect any intrusion on the QKD transmission. Because of the unique and fragile properties of photons, any third party (or eavesdropper) who tries to read or copy the photons in any way will change the photons’ state.\n[6] (en) What is quantum key distribution in cryptography? Is quantum key distribution network-adverse? Why do quantum keys differ from one another? What is The bibcode for quantum key distribution with high loss?\n[7] (en) QKD is widely described as unbreakable, as any potential eavesdropper would actually destroy the photons while trying to measure them. While QKD is not a new phenomenon, it hasn't before been tested over a long period in a real-world situation.\n[8] (en) Quantum Key Distribution (QKD) Quantum key distribution is another promising approach for securing communications in the quantum era. QKD leverages the principles of quantum mechanics to generate and distribute cryptographic keys securely between parties. Unlike classical key exchange protocols, QKD offers unconditional security based on the laws of physics, such as the impossibility of measuring a quantum system without disturbing it. By using QKD to establish cryptographic keys, organizations can protect their communications from eavesdropping and interception, even in the presence of quantu …\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"quantum key distribution\" itself or its known variants (\"QKD\", \"Quantenkommunikation\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Quantum Cryptography Security\",\n  \"description\": \"The cluster discusses the principles and security mechanisms of quantum key distribution, focusing on how quantum mechanics ensures secure communication channels and detects eavesdropping.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"quantum mechanical principles of secure communication\",\n    \"quantum cryptography security protocols\",\n    \"entangled particles in secure data transmission\",\n    \"unconditional security in quantum key exchange\",\n    \"photon-based encryption methods\",\n    \"quantum tunneling in data security\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 126,
+    "prompt_tokens": 985,
+    "total_tokens": 1111,
+    "prompt_tokens_details": {
+      "cached_tokens": 114
+    }
+  },
+  "parsed": {
+    "label": "Quantum Cryptography Security",
+    "description": "The cluster discusses the principles and security mechanisms of quantum key distribution, focusing on how quantum mechanics ensures secure communication channels and detects eavesdropping.",
+    "is_noise": false,
+    "search_terms": [
+      "quantum mechanical principles of secure communication",
+      "quantum cryptography security protocols",
+      "entangled particles in secure data transmission",
+      "unconditional security in quantum key exchange",
+      "photon-based encryption methods",
+      "quantum tunneling in data security"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": []
+  },
+  "seconds": 19.8
+}

@@ -1,0 +1,13 @@
+2026-12-11 22:17:35,948 INFO query='Erpressungstrojaner' mode=all languages=all excluded datasets=['stackv2-edu', 'starcoder', 'starcoder-extras']: 1185 matching documents (exact count)
+2026-12-11 22:17:35,953 INFO reachable ranks 1..1185; page size 20; 10 main sample positions
+2026-12-11 22:17:36,593 INFO page 0 (ranks 1-20): 20 hits, 20 new -> 20/200 docs
+2026-12-11 22:17:38,309 INFO page 6 (ranks 121-140): 20 hits, 20 new -> 40/200 docs
+2026-12-11 22:17:39,993 INFO page 12 (ranks 241-260): 20 hits, 20 new -> 60/200 docs
+2026-12-11 22:17:41,644 INFO page 18 (ranks 361-380): 20 hits, 20 new -> 80/200 docs
+2026-12-11 22:17:43,300 INFO page 24 (ranks 481-500): 20 hits, 20 new -> 100/200 docs
+2026-12-11 22:17:44,966 INFO page 30 (ranks 601-620): 20 hits, 20 new -> 120/200 docs
+2026-12-11 22:17:46,692 INFO page 36 (ranks 721-740): 20 hits, 20 new -> 140/200 docs
+2026-12-11 22:17:48,605 INFO page 42 (ranks 841-860): 20 hits, 20 new -> 160/200 docs
+2026-12-11 22:17:50,455 INFO page 48 (ranks 961-980): 20 hits, 20 new -> 180/200 docs
+2026-12-11 22:17:52,173 INFO page 54 (ranks 1081-1100): 20 hits, 20 new -> 200/200 docs
+2026-12-11 22:17:53,200 INFO run batch_n200 done: 200 docs saved to data/raw/erpressungstrojaner/batch_n200.jsonl.gz

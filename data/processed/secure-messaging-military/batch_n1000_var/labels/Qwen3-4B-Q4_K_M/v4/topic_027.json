@@ -1,0 +1,32 @@
+{
+  "topic": 27,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"secure messaging military\"\nKnown variants of the seed (already searched): \"tactical communication\", \"Threema\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\npython, install, environment, sdk, command line, run, setup, invalid, usage, error\n\n2 example paragraphs from the cluster (10 paragraphs in total, from 2 documents):\n[1] (en) Before creating a pull request, it is recommended to run the following commands to check for code style violations ( isort) and run the project's tests: $ flake8 . $ isort -rc . $ py.test You should also run the type checker that might catch some additional bugs: $ mypy . Reporting Security Issues Please report security issues directly to one or both of the following contacts:\n[2] (en) How to generate a new key pair and send a message 1. Install the Python API Module Download on 2. Generate a key pair by running the tool Open a shell (on Windows open the command line) and go to the directory where you have extracted the ZIP.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"secure messaging military\" itself or its known variants (\"tactical communication\", \"Threema\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Python Development Setup\",\n  \"description\": \"The paragraphs describe steps for setting up and running Python projects, including commands for code style checks, testing, and security issue reporting.\",\n  \"is_noise\": false,\n  \"search_terms\": [\"Python API Module\", \"key pair generation\", \"command line tools\", \"type checker\", \"code style violations\", \"security issue reporting\"],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 91,
+    "prompt_tokens": 581,
+    "total_tokens": 672,
+    "prompt_tokens_details": {
+      "cached_tokens": 112
+    }
+  },
+  "parsed": {
+    "label": "Python Development Setup",
+    "description": "The paragraphs describe steps for setting up and running Python projects, including commands for code style checks, testing, and security issue reporting.",
+    "is_noise": false,
+    "search_terms": [
+      "Python API Module",
+      "key pair generation",
+      "command line tools",
+      "type checker",
+      "code style violations",
+      "security issue reporting"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": []
+  },
+  "seconds": 12.1
+}

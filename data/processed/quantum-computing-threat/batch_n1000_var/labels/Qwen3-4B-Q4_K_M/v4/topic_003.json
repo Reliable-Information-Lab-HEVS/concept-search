@@ -1,0 +1,33 @@
+{
+  "topic": 3,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"quantum computing threat\"\nKnown variants of the seed (already searched): \"Quantencomputer\", \"Q-Day\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nbitcoin, cryptocurrency, bitcoin wallet, wallet, mining, bitcoin mining, coin, btc, currency, bitcoins\n\n8 example paragraphs from the cluster (93 paragraphs in total, from 57 documents):\n[1] (en) Will Quantum Computers Be A Threat To Cryptocurrency - Why Quantum Computing's Threat To Bitcoin And Blockchain ... IBM, a New York-based IT firm with business offices in over countries, recently announced that it has created a quantum computer, called Q System One, that can “operate outside the research lab for the first time.” According to IBM’s research division, the tech firm’s newly introduced quantum computer will help greatly in the “commercialization of quantum computing.”. The advent of quantum computing machines is often brought to the fore as it poses a threat to cryptocurrencies su …\n[2] (en) With The Advent of World’s First Cryptocurrency In the year 2009, Bitcoin, the world’s first Blockchain-powered cryptocurrency, was unveiled. Regardless of the negative myth in the air, this concept of electronic currency became an instant. The cryptocurrency was selling like hot-cake, and the prices of Bitcoin were globally soaring.\n[3] (en) Is Quantum Computing Threatening Blockchain? Is Quantum Computing Threatening Blockchain? Naveen Joshi 12/08/2020 6 Is Quantum Computing Threatening Blockchain? Blockchain has proved itself to be a very secure technology incorporating advanced security techniques for data protection.\n[4] (en) - NTT offers researchers $1 million salaries in bid to lure top talent in cryptography, quantum computing - The Japan Times - November 20th, 2019 - Information overload: The promise and risk of quantum computing - Bulletin of the Atomic Scientists - November 17th, 2019\n[5] (en) Unlike traditional currencies such as dollars, bitcoins are issued and managed without any central authority whatsoever: there is no government, company, or bank in charge of Bitcoin. Quantum Computing Threat To Cryptocurrency\n[6] (en) And while I believe the quantum computing threat is real, it is also nowhere in the near future and progress towards it will be slow and in measured steps that give us plenty of time to react.Yes, bitcoin is safe, if you use it appropriately as a medium of exchange.This is one reason why Bitcoin addresses should only be used once.Although these two ideas are not correlated, they do fit together in the subject of.But for now, Bitcoin is not safe by any means, but then again, neither was the U.S. Dollar when it was first introduced.Tax authorities around the world continue to wrestle with the ta …\n[7] (en) Are you considering quantum computers as a risk to your cryptocurrency portfolio? Do you think building a big enough quantum computer to launch attacks on bitcoin will be possible? Should cryptocurrencies start worrying about quantum computing threats? Leave a Reply\n[8] (en) SLP84 Stepan Snigirev – Quantum Computing Threat to Bitcoin and Next Generation Bitcoin Hardware Wallets SLP84 Stepan Snigirev – Quantum Computing Threat to Bitcoin and Next Generation Bitcoin Hardware Wallets submitted by stephanlivera to Bitcoin [link] [comments]\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"quantum computing threat\" itself or its known variants (\"Quantencomputer\", \"Q-Day\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Quantum Computing and Cryptocurrency Security\",\n  \"description\": \"The cluster discusses the potential threat of quantum computing to cryptocurrency security and blockchain technology.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"quantum computing threat to bitcoin\",\n    \"blockchain security quantum computing\",\n    \"cryptocurrency quantum decryption\",\n    \"quantum computer bitcoin attack\",\n    \"quantum computing blockchain threat\",\n    \"bitcoin wallet quantum security\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 106,
+    "prompt_tokens": 1057,
+    "total_tokens": 1163,
+    "prompt_tokens_details": {
+      "cached_tokens": 112
+    }
+  },
+  "parsed": {
+    "label": "Quantum Computing and Cryptocurrency Security",
+    "description": "The cluster discusses the potential threat of quantum computing to cryptocurrency security and blockchain technology.",
+    "is_noise": false,
+    "search_terms": [
+      "blockchain security quantum computing",
+      "cryptocurrency quantum decryption",
+      "quantum computer bitcoin attack",
+      "quantum computing blockchain threat",
+      "bitcoin wallet quantum security"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "quantum computing threat to bitcoin"
+    ]
+  },
+  "seconds": 20.2
+}

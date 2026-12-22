@@ -1,0 +1,47 @@
+{
+  "input": [
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/data-poisoning/batch_n1000.jsonl.gz",
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/training-data-poisoning/batch_n200.jsonl.gz"
+  ],
+  "query": "data poisoning",
+  "variants": [
+    "training data poisoning"
+  ],
+  "keyword_regex": "(?<!\\w)data\\W+poisoning(?:s|es)?(?!\\w)|(?<!\\w)training\\W+data\\W+poisoning(?:s|es)?(?!\\w)",
+  "docs": 1187,
+  "docs_per_query": {
+    "data poisoning": 1000,
+    "training data poisoning": 187
+  },
+  "docs_without_keyword_in_text": 1,
+  "paragraphs_split": 18352,
+  "paragraphs_junk": 64,
+  "paragraphs_selected": 5684,
+  "duplicates_dropped": 922,
+  "paragraphs_saved": 4762,
+  "role_counts": {
+    "keyword": 2399,
+    "neighbor": 2363
+  },
+  "median_chars": 360.0,
+  "max_chars": 1500,
+  "languages": {
+    "en": 4693,
+    "deu": 28,
+    "cmn": 9,
+    "": 9,
+    "bul": 6,
+    "eng": 4,
+    "ukr": 3,
+    "ita": 3,
+    "rus": 2,
+    "spa": 2
+  },
+  "params": {
+    "MIN_CHARS": 200,
+    "MAX_CHARS": 1500,
+    "MIN_KEEP": 40,
+    "MIN_ALPHA": 0.5,
+    "neighbors": 1
+  }
+}

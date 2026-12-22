@@ -1,0 +1,33 @@
+{
+  "topic": 26,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"Patriot air defence\"\nKnown variants of the seed (already searched): \"Patriot\", \"Luftverteidigung grösserer Reichweite\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\njapan, japanese, tokyo, export, mhi, exports, production, seekers, kelly, industries\n\n8 example paragraphs from the cluster (45 paragraphs in total, from 19 documents):\n[1] (en) Japan's Mitsubishi Heavy Industries (MHI) already produces about 30 PAC-3 missiles a year under license from defense contractor Lockheed Martin, and can increase that number to about 60, two Japanese government officials and two industry sources told Reuters.\n[2] (en) 36. Japan, France and the United States held joint exercises to improve their tactics and skills in the Pacific and to protect remote islands. 37. The Foreign Ministers of Turkey and the United Arab Emirates held a telephone conversation for the first time in years.\n[3] (en) Japan still cannot ship weapons to countries at war, but such shipments to the U.S. could indirectly benefit Ukraine by boosting Washington's capacity to provide military aid to Kyiv. ($1 = 149.3000 yen) (Reporting by Anton Bridge; Editing by Tom Hogue)\n[4] (en) Japan still cannot ship weapons to countries at war, but such shipments to the U.S. could indirectly benefit Ukraine by boosting Washington’s capacity to provide military aid to Kyiv. ($1 = 149.3000 yen) (Reporting by Anton Bridge; Editing by Tom Hogue)\n[5] (en) Japan's Ministry of Defense declined to comment. MHI declined to comment. A U.S. defence official said a $4.5 billion contract signed in June with the U.S. Army - the Patriot system's primary customer - marked the beginning of a ramp-up in production of both missiles and seekers.\n[6] (en) It also imposed an arms export ban, which was eased for the first time in 2014 under then-Prime Minister Shinzo Abe. In December 2023, Japan eased the rules further to allow the sale of lethal weapons it makes under foreign licenses to be exported to the country where the licenser is based. This paved the way for Tokyo to send Patriot air defence missiles to the US. Patriot missiles are among the most advanced weapons supplied by the US to Ukraine.\n[7] (en) - In July, the media reported that the US plan to increase the production of missiles for Patriot air defence systems supplied to Ukraine at Japanese factories was facing problems due to a shortage of a critical component produced by Boeing. - US President Joe Biden announced the supply of five air defence systems, including Patriot, to Ukraine during the opening of the NATO Summit in July.\n[8] (en) In December, Tokyo also revised its weapons exports guidelines to allow several dozen domestically produced Patriot air defence missiles to be shipped to the US, a move that will help Washington increase critical supplies to Ukraine.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"Patriot air defence\" itself or its known variants (\"Patriot\", \"Luftverteidigung grösserer Reichweite\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Patriot air defence exports\",\n  \"description\": \"The cluster discusses Japan's involvement in the production and export of Patriot air defence missiles, including production capacity, export regulations, and international military cooperation.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Japan Patriot missile production\",\n    \"MHI Patriot missile exports\",\n    \"Japan-US military cooperation\",\n    \"Patriot system exports\",\n    \"Japan arms export regulations\",\n    \"Tokyo to US missile shipments\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 117,
+    "prompt_tokens": 1005,
+    "total_tokens": 1122,
+    "prompt_tokens_details": {
+      "cached_tokens": 122
+    }
+  },
+  "parsed": {
+    "label": "Patriot air defence exports",
+    "description": "The cluster discusses Japan's involvement in the production and export of Patriot air defence missiles, including production capacity, export regulations, and international military cooperation.",
+    "is_noise": false,
+    "search_terms": [
+      "Japan-US military cooperation",
+      "Japan arms export regulations",
+      "Tokyo to US missile shipments"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "Japan Patriot missile production",
+      "MHI Patriot missile exports",
+      "Patriot system exports"
+    ]
+  },
+  "seconds": 24.1
+}

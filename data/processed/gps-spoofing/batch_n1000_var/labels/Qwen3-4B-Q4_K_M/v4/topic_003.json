@@ -1,0 +1,33 @@
+{
+  "topic": 3,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"GPS spoofing\"\nKnown variants of the seed (already searched): \"GNSS jamming\", \"GPS-Störung\", \"brouillage GPS\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nreceiver, radio transmitter, transmitter, target receiver, incorrect, fake signals, signals, receivers, broadcasting, transmits\n\n8 example paragraphs from the cluster (164 paragraphs in total, from 101 documents):\n[1] (en) Both are used to tell receivers about the orbits and other parameters of the constellation. Each satellite for the whole constellation of satellites broadcasts the almanac. This information is very long-lived and is updated every day. The ephemeris data is much more frequently updated, usually every hour or so. When a receiver first powers on, the first thing it must do is download an entire almanac and ephemeris from what is termed a “cold start.” Once this almanac is downloaded, a receiver will then obtain ephemeris data from every satellite it can hear. When this is complete, a position fix …\n[2] (en) Spoofing a GPS location is very simple for a single device, as you only need to send false information to the receiver to negate or change your location. For wider coverage, a spoofer would need a broad antenna that would overwhelm a larger receiver entirely and prevent it from getting information from any other device.\n[3] (en) A spoofing signal contains information consistent with the real signal from one of the GPS satellites, but alters the apparent distance between that satellite and the receiver. As a result, the 3D quadrangulation process used to determine the location of the receiver will give the wrong answer and that answer will be wrong in a predictable manner. In other words, the apparent location and course of a GPS-guided vehicle can be changed nearly at will with rather simple equipment.\n[4] (en) - For tracking the deliverables, drivers, ships, and planes from your building, you will have to obscure the antenna of your building. Generally, the false signals arrive from a nearer location than the signs of the satellite.\n[5] (en) GPS spoofing is an attack which attempts to take control of a target GPS receiver by forcing it to lose its lock on genuine GPS satellite signals and instead interpret the attacker's spoofed GPS signal as legitimate. This usually involves overpowering ambient satellite signals.\n[6] (en) This will help you conceal your real whereabouts.. How does location spoofing work? GPS spoofing is an attack whose main goal is to override a GPS-enabled device’s original location. To do so, the attacker uses a radio transmitter that broadcasts a fake GPS signal and interferes with GPS receivers nearby. As a result, those devices display fake GPS locations.\n[7] (en) To take action, the hacker transmits incorrect locational coordinates or just hides all of your knowledge. Such actions are taken solely to hurt you by taking on your knowledge. The worst a part of the story is that GPS spoofing is fairly easy because it requires no verification for transmission and the indicators concerned aren’t end-to-end encrypted. The hacker often makes use of such issues to his profit and sends out pretend indicators within the place of the unique ones.\n[8] (en) What is GPS spoofing and how does this relate to the blockchain technology? GPS spoofing is an attack on GPS receivers with the aim to broadcast incorrect GPS signals to make them look like normal signals by rebroadcasting signals captured at different locations.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"GPS spoofing\" itself or its known variants (\"GNSS jamming\", \"GPS-Störung\", \"brouillage GPS\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"GPS Spoofing Attacks and Techniques\",\n  \"description\": \"The cluster discusses GPS spoofing, its methods, effects on receivers, and related technologies.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"fake GPS signals\",\n    \"incorrect locational coordinates\",\n    \"target receiver spoofing\",\n    \"GPS signal interference\",\n    \"GPS-Störung\",\n    \"brouillage GPS\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 101,
+    "prompt_tokens": 1094,
+    "total_tokens": 1195,
+    "prompt_tokens_details": {
+      "cached_tokens": 120
+    }
+  },
+  "parsed": {
+    "label": "GPS Spoofing Attacks and Techniques",
+    "description": "The cluster discusses GPS spoofing, its methods, effects on receivers, and related technologies.",
+    "is_noise": false,
+    "search_terms": [
+      "fake GPS signals",
+      "incorrect locational coordinates",
+      "target receiver spoofing",
+      "GPS signal interference"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "GPS-Störung",
+      "brouillage GPS"
+    ]
+  },
+  "seconds": 26.8
+}

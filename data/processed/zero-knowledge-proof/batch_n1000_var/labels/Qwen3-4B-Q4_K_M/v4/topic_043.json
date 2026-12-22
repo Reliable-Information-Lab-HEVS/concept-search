@@ -1,0 +1,32 @@
+{
+  "topic": 43,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"zero-knowledge proof\"\nKnown variants of the seed (already searched): \"Zero-Knowledge-Beweis\", \"preuve à divulgation nulle\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nimmudb, gnark, circuit, immutable, package, developers build, verify certain, implements, provides efficient, retrieval\n\n5 example paragraphs from the cluster (28 paragraphs in total, from 5 documents):\n[1] (en) 1. Key Generation 2. Prover 3. Verifier 1. Key Generation 2. Prover 3. Verifier We implement the most widely used scheme Groth16 due to its small proof size and fast verification. And we also implement PLONK, which does not requires a new trusted setup for each circuit. The full code is here:\n[2] (en) There are various implementation schemes for ZKP technology, which we discussed in our earlier article “Technical Features of ZKP Mainstream Implementation Schemes”. In this experiment, the Circom platform is employed, which utilizes Groth16 and PlonK as its proof system. During development, developers can select either system. The development framework generates proof parameters and verification contracts automatically without circuit modification.\n[3] (en) * Thirdly*, immudb’s support for cryptographic authentication and authorization mechanisms ensures that only authorized parties can access the circuit’s data. This provides an additional layer of security and trust in the zero-knowledge proof system.\n[4] (en) groth16 Package groth16 implements Groth16 Zero Knowledge Proof system (aka zkSNARK). Package groth16 implements Groth16 Zero Knowledge Proof system (aka zkSNARK). groth16/bn254/icicle Package icicle_bn254 implements ICICLE acceleration for BN254 Groth16 backend.\n[5] (en) Hence integration of gnark with immudb provides an efficient and secure solution for building and verifying zero-knowledge proof circuits. Immudb's immutable storage, efficient key-value store, cryptographic authentication and authorization mechanisms, and easy-to-use API make it an excellent choice for developers looking to build robust zero-knowledge proof systems.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"zero-knowledge proof\" itself or its known variants (\"Zero-Knowledge-Beweis\", \"preuve à divulgation nulle\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Zero-Knowledge Proof Systems and Implementations\",\n  \"description\": \"The cluster discusses various implementations and components of zero-knowledge proof systems, including cryptographic libraries, proof systems, and security mechanisms.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Groth16\",\n    \"PLONK\",\n    \"immudb\",\n    \"gnark\",\n    \"Circom\",\n    \"zkSNARK\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 105,
+    "prompt_tokens": 828,
+    "total_tokens": 933,
+    "prompt_tokens_details": {
+      "cached_tokens": 121
+    }
+  },
+  "parsed": {
+    "label": "Zero-Knowledge Proof Systems and Implementations",
+    "description": "The cluster discusses various implementations and components of zero-knowledge proof systems, including cryptographic libraries, proof systems, and security mechanisms.",
+    "is_noise": false,
+    "search_terms": [
+      "Groth16",
+      "PLONK",
+      "immudb",
+      "gnark",
+      "Circom",
+      "zkSNARK"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": []
+  },
+  "seconds": 18.2
+}

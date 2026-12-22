@@ -1,0 +1,33 @@
+{
+  "topic": 36,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"satellite security\"\nKnown variants of the seed (already searched): \"Satellitensicherheit\", \"sécurité des satellites\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\ncommitted, talent, invite, team, accessible, solutions designed, cutting edge, engineer, pushing, solutions\n\n6 example paragraphs from the cluster (13 paragraphs in total, from 6 documents):\n[1] (en) Airbus defence and space is a global pioneer providing innovative, effective space and defence solutions Space News From Spacedaily.com Space news from spacedaily.com brings the space industry professional daily news from the frontier\n[2] (en) Satellite cybersecurity is an important consideration now and will continue to grow in importance in the future. X2nSat has been a leader in the satellite telecom industry for over 22 years. It offers a wide variety of services across industries including health care, utilities, enterprise, maritime and more. X2nSat is serious about satellite cybersecurity and employs cutting-edge techniques to keep its solutions secure. If you’d like more information, contact the company’s experts for a free consultation.\n[3] (en) The Cyber and SIGINT Solutions Operation under the Intelligence Group of Leidos is seeking a Junior-Level Software Engineer/Developer in San Diego, CA. This role will assit to design and develop a next generation Satellite Security Mobile application, with heavy emphasis on using C++. This application will be running on next generation handheld devices with utilization designed for US Government Departments and Agencies.\n[4] (en) To revolutionize the satellite security industry and make a real difference in the world. Enabling More Accessible Space Revolutionizing Satellite Security with Advanced Automation Technology We are software company delivering a flight-ready product with top-notch security procedures.Welcome to eStellar Space, a state-of-the-art technology company that specializes in creating advanced security software for satellites in Low Earth Orbit (LOA). At eStellar Space, we believe that satellite security is of utmost importance and are committed to providing our clients with the highest level of protec …\n[5] (en) Funded by the Canadian Department of National Defense through the IDEaS program, eClypse was developed to address satellite security gaps on the ground and in orbit. For governments and industries prioritizing satellite data security, we invite you to join our testing group to deploy the next generation of eClypse.\n[6] (en) Do you have satellite design experience, and are you seeking a new job in Germany? Nebula Space is helping a company in the aerospace industry find a full-time Satellite Security Systems Engineer, and the role comes with a competitive salary and a great benefits package.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"satellite security\" itself or its known variants (\"Satellitensicherheit\", \"sécurité des satellites\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Satellite Security Solutions\",\n  \"description\": \"The cluster focuses on satellite security, including cybersecurity, software solutions, and job opportunities in the field.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"X2nSat satellite cybersecurity\",\n    \"eStellar Space satellite security software\",\n    \"Leidos Cyber and SIGINT Solutions\",\n    \"eClypse satellite security testing\",\n    \"Nebula Space Satellite Security Systems Engineer\",\n    \"cutting edge satellite security solutions\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 120,
+    "prompt_tokens": 915,
+    "total_tokens": 1035,
+    "prompt_tokens_details": {
+      "cached_tokens": 118
+    }
+  },
+  "parsed": {
+    "label": "Satellite Security Solutions",
+    "description": "The cluster focuses on satellite security, including cybersecurity, software solutions, and job opportunities in the field.",
+    "is_noise": false,
+    "search_terms": [
+      "X2nSat satellite cybersecurity",
+      "Leidos Cyber and SIGINT Solutions"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "eStellar Space satellite security software",
+      "eClypse satellite security testing",
+      "Nebula Space Satellite Security Systems Engineer",
+      "cutting edge satellite security solutions"
+    ]
+  },
+  "seconds": 18.7
+}

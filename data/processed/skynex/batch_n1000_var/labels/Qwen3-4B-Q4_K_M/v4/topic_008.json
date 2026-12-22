@@ -1,0 +1,33 @@
+{
+  "topic": 8,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"Skynex\"\nKnown variants of the seed (already searched): \"Oerlikon Skynex\", \"Rheinmetall Air Defence\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nucrania, sistemas, sistema, aerea, armas, misseis, cliente, combate, pode, distancia\n\n8 example paragraphs from the cluster (74 paragraphs in total, from 15 documents):\n[1] (spa) PDF original: ES-2735421_T3.pdf (12/07/2018) 1. Dispositivo de accionamiento del mecanismo de recarga de un arma automática de repetición situada en una estación de armas remota, caracterizado porque está constituido a partir de un actuador electromecánico, cerrado y hermético, en el que participa un motor eléctrico de giro en los dos sentidos, asociado a una transmisión que se vincula a un bloque reductor de accionamiento de un piñón de ataque sobre la cremallera asociada al mecanismo de recarga del arma de que se trate, con la particularidad de que el bloque reductor incluye medios de embrag …\n[2] (por) A munição programável AHEAD detona a uma distância estritamente definida. Usando um telêmetro, a distância ao alvo é determinada, após o que a munição é configurada para se autodestruir a uma determinada distância. O sistema antiaéreo com reserva de 252 munições e radar está localizado em um módulo controlado remotamente que pode ser instalado no chassi de um porta-aviões blindado ou de um caminhão. Uma versão marítima do sistema pode ser instalada em navios.\n[3] (en) Over the past few years, potential buyers have had the opportunity to familiarize themselves with the German-Swiss air defense system and draw conclusions. Probably, they were interested in the declared characteristics and combat qualities, but the actual cost of the new complex was recognized as excessive. As a result, an interesting and promising model has not yet been put into production.\n[4] (por) NZZ Em um podcast, no entanto, você disse que dois sistemas de defesa aérea Rheinmetall foram retirados de Berlim e estavam em uso na Ucrânia. O que é correto agora? Nenhum desses sistemas está na Ucrânia ainda.\n[5] (por) A versão básica do Skynex é capaz de engajar aeronaves, mísseis de cruzeiro, drones táticos pequenos a grandes, mísseis ar-terra, bem como morteiros e foguetes de artilharia até distâncias de 4 km. Isso torna a Skynex a solução ideal para proteger ativos estacionários de alto valor, como infraestruturas militares e civis vitais, como aeródromos, bases militares, portos, pontes ou usinas nucleares contra ataques aéreos em todas as condições climáticas, de dia e de noite.\n[6] (por) Perspectivas reais Segundo informações não oficiais, o primeiro serial ZAK Rheinmetall Skynex irá para a Ucrânia. Ainda não há confirmações ou desmentidos, mas já é possível avaliar as perspectivas dessa oferta e sua capacidade teórica de influenciar a situação geral.\n[7] (spa) El complejo Skynex incluye hasta cuatro módulos de artillería. En el futuro, se propone complementarlos con un láser de combate. También cuenta con su propio radar situacional de iluminación y detección Oerlikon X-TAR3D con un alcance de hasta 50 km. La batería está controlada por un puesto de mando con un sistema de información y control Oerlikon Skymaster. ZAK puede operar tanto de forma independiente como en conjunto con otros sistemas de defensa aérea. En primer lugar, está previsto recibir la designación de objetivos desde el exterior.\n[8] (por) Além das munições, o pacote incluirá 36 veículos blindados, dois sistemas de defesa aérea Skynex e mísseis para os sistemas antiaéreos Iris-T, que a Alemanha já forneceu à Ucrânia, segundo explicou o chanceler.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"Skynex\" itself or its known variants (\"Oerlikon Skynex\", \"Rheinmetall Air Defence\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Air Defense Systems\",\n  \"description\": \"The cluster discusses the Skynex air defense system, its components, capabilities, and deployment in conflict zones.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Rheinmetall Skynex\",\n    \"Oerlikon X-TAR3D\",\n    \"Skynex radar\",\n    \"ZAK Rheinmetall Skynex\",\n    \"Skynex combat systems\",\n    \"Ukrainian air defense systems\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 121,
+    "prompt_tokens": 1370,
+    "total_tokens": 1491,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "parsed": {
+    "label": "Air Defense Systems",
+    "description": "The cluster discusses the Skynex air defense system, its components, capabilities, and deployment in conflict zones.",
+    "is_noise": false,
+    "search_terms": [
+      "Oerlikon X-TAR3D",
+      "Ukrainian air defense systems"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "Rheinmetall Skynex",
+      "Skynex radar",
+      "ZAK Rheinmetall Skynex",
+      "Skynex combat systems"
+    ]
+  },
+  "seconds": 44.6
+}

@@ -1,0 +1,32 @@
+{
+  "topic": 25,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"prompt injection\"\nKnown variants of the seed (already searched): \"LLM jailbreak\", \"adversarial attack AI\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\ndatasette, december, new plugin, augmenting, articles weeknotes, weeknotes datasette, recent articles, comments, sqlite, articles\n\n8 example paragraphs from the cluster (27 paragraphs in total, from 27 documents):\n[1] (en) I know a designer who uses PowerPoint to create interactive wireframes. More recent articles - Weeknotes: datasette-enrichments, datasette-comments, sqlite-chronicle - 8th December 2023 - Datasette Enrichments: a new plugin framework for augmenting your data - 1st December 2023\n[2] (en) Rick’s conclusion is a cautious thumbs up. Thomas N. Burg has posted some thoughts on Rick’s experiment. More recent articles - Weeknotes: datasette-enrichments, datasette-comments, sqlite-chronicle - 8th December 2023\n[3] (en) The FAQ covers all the bases I could think of, and explains how Domain Keys can help fight phishing attacks as well. More recent articles - Weeknotes: datasette-enrichments, datasette-comments, sqlite-chronicle - 8th December 2023\n[4] (en) A shorter version of the above: share your prompts! We’re all in this together. We have so much that we still need to figure out. More recent articles - Weeknotes: datasette-enrichments, datasette-comments, sqlite-chronicle - 8th December 2023\n[5] (en) - Datasette Enrichments: a new plugin framework for augmenting your data - 1st December 2023 - llamafile is the new best way to run a LLM on your own computer - 29th November 2023 - Prompt injection explained, November 2023 edition - 27th November 2023\n[6] (en) I’ll definitely follow their progress, and go into bigger detail into their offerings in the future. Too busy to read tech books? Join my Telegram channel for bite-sized summaries and curated posts that save you time while keeping you up to date with essential insights! DISCLAIMER: NO LLM SUMMARIES\n[7] (en) The winning program Iocaine Powder is described by the author here. More recent articles - Datasette Enrichments: a new plugin framework for augmenting your data - 1st December 2023 - llamafile is the new best way to run a LLM on your own computer - 29th November 2023\n[8] (en) Have a speakers dinner at a good restaurant. Don’t be surprised if high profile speakers expect a speakers fee. More recent articles - Datasette Enrichments: a new plugin framework for augmenting your data - 1st December 2023\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"prompt injection\" itself or its known variants (\"LLM jailbreak\", \"adversarial attack AI\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Datasette Enrichments and Related Articles\",\n  \"description\": \"The cluster focuses on Datasette, a tool for data augmentation, and related articles, discussions, and plugins from December 2023.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Datasette Enrichments\",\n    \"sqlite-chronicle\",\n    \"datasette-comments\",\n    \"Weeknotes: datasette-enrichments\",\n    \"llamafile\",\n    \"December 2023 articles\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 121,
+    "prompt_tokens": 1000,
+    "total_tokens": 1121,
+    "prompt_tokens_details": {
+      "cached_tokens": 114
+    }
+  },
+  "parsed": {
+    "label": "Datasette Enrichments and Related Articles",
+    "description": "The cluster focuses on Datasette, a tool for data augmentation, and related articles, discussions, and plugins from December 2023.",
+    "is_noise": false,
+    "search_terms": [
+      "Datasette Enrichments",
+      "sqlite-chronicle",
+      "datasette-comments",
+      "Weeknotes: datasette-enrichments",
+      "llamafile",
+      "December 2023 articles"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": []
+  },
+  "seconds": 20.6
+}

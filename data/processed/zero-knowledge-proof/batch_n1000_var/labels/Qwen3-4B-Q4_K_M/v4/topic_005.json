@@ -1,0 +1,33 @@
+{
+  "topic": 5,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"zero-knowledge proof\"\nKnown variants of the seed (already searched): \"Zero-Knowledge-Beweis\", \"preuve à divulgation nulle\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nsoundness, cheating, completeness, honest, false, statement false, true, honest prover, statement, soundness statement\n\n8 example paragraphs from the cluster (141 paragraphs in total, from 91 documents):\n[1] (en) ZKP PROOF HAS TO SATISFY THREE PROPERTIES: When we think about big IoT Platforms, there are a few names, which will come to our mind. - Completeness– if the statement is true, the honest verifier will be convinced by an honest prover.\n[2] (en) If both users adhere to the rules, the verifier will be persuaded without any further assistance from the user. If the assertion is untrue, the verifier would be unconvinced under any circumstances. As a result, (the likelihood of untruth is tested to verify that it’s zero)\n[3] (en) A ZK proof must fulfill two basic requirements known as completeness and soundness. Completeness refers to the ability of the prover to demonstrate knowledge of the relevant information to a high degree of probable accuracy. For the proof to be sound, the verifier must be able to reliably determine whether or not the prover is actually in possession of the information. Finally, in order to be truly zero-knowledge, the proof must achieve both completeness and soundness without the information in question ever being communicated between the prover and the verifier.\n[4] (en) - Completeness: if the statement is true, the honest verifier (that is, one following the protocol properly) will be convinced of this fact by an honest prover. - Soundness: if the statement is false, no cheating prover can convince the honest verifier that it is true, except with some small probability.\n[5] (en) An*honest-verifier*zero-knowledge proof is one where this is only required to hold for the honest verifier.\n[6] (en) A zero-knowledge proof must satisfy three properties: - Completeness: if the statement is true, the honest verifier (that is, one following the protocol properly) will be convinced of this fact by an honest prover.\n[7] (en) Zero-Knowledge Proof’s Characteristics If the assertion is true, the verifier will have no idea. In this case, the statement might be an absolute value or an algorithm. If the assertion is true, an honest verifier will finally be persuaded.\n[8] (en) In order for a proof, problem or protocol to be a zero-knowledge proof it must satisfy three properties. If the statement is true, the verifier must follow the protocol properly and accept the fact as true.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"zero-knowledge proof\" itself or its known variants (\"Zero-Knowledge-Beweis\", \"preuve à divulgation nulle\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Zero-Knowledge Proof Properties\",\n  \"description\": \"The cluster discusses the properties and requirements of zero-knowledge proofs, focusing on completeness, soundness, and the behavior of provers and verifiers.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"soundness\",\n    \"completeness\",\n    \"honest verifier\",\n    \"cheating prover\",\n    \"zero-knowledge proof properties\",\n    \"soundness statement\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 109,
+    "prompt_tokens": 950,
+    "total_tokens": 1059,
+    "prompt_tokens_details": {
+      "cached_tokens": 121
+    }
+  },
+  "parsed": {
+    "label": "Zero-Knowledge Proof Properties",
+    "description": "The cluster discusses the properties and requirements of zero-knowledge proofs, focusing on completeness, soundness, and the behavior of provers and verifiers.",
+    "is_noise": false,
+    "search_terms": [
+      "soundness",
+      "completeness",
+      "honest verifier",
+      "cheating prover",
+      "soundness statement"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "zero-knowledge proof properties"
+    ]
+  },
+  "seconds": 19.5
+}

@@ -1,0 +1,33 @@
+{
+  "topic": 2,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"FPV drone\"\nKnown variants of the seed (already searched): \"FPV-Drohne\", \"drone FPV\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nbattery, batteries, lipo, capacity, discharge, dji battery, charging, flight time, voltage, lipo batteries\n\n8 example paragraphs from the cluster (364 paragraphs in total, from 100 documents):\n[1] (en) With SKY03 you can take 2S to 6S LiPo battery as input. The good thing is that it has a barrel to XT60 adapter where you can use an existing 4S or 6S pack to recharge your headset. This model have a power button, whereby holding down the button for a few seconds you can turn it on, and the same thing goes if you want to turn it off. One of the biggest advantages of the SKY03 is built-in diversity video receiver (VRX). For people who have ‘smaller faces’ it is possible to use plastic inserts.\n[2] (en) Higher-capacity batteries will provide longer flight times, but they’ll also be heavier, potentially affecting the drone’s performance. It’s also essential to pay attention to the battery’s voltage and discharge rate. These factors can impact the drone’s speed, stability, and responsiveness.\n[3] (en) The average flight time per battery charge is 3-4 minutes. Having extra batteries on hand for long flights is a good idea. Q3. Can you update or modify this drone? As you acquire experience, you may update various components like the camera, propellers, and even the flying controller to suit your needs better.\n[4] (en) Best battery: Tattu R-Line Many elite FPV racers prefer the Tattu R-Line, which speaks to the battery’s caliber and effectiveness. Although the R-Line may be the most expensive choice, some customers claim that it degrades its performance more quickly than other batteries. However, the Tattu R-Line is a viable option if you’re looking for exceptional performance and are prepared to pay a premium.\n[5] (en) Acquiring an in-depth understanding of FPV drone batteries and adopting the recommended safety measures is a rewarding investment that goes a long way in optimizing your drone’s performance and longevity. Knowledge in these areas not only equips you to make more informed decisions when choosing drone batteries, but also emphasizes responsible usage. By adopting these insights into your drone handling routine, you can uncover the true potential of your FPV drone, giving you a most fulfilling flight experience. After all, in the world of drones, power is not just about the thrill of soaring heig …\n[6] (en) Before connecting the batteries, ensure that your Predator FPV drone charger is set to the correct battery chemistry (LiPo, LiHV, LiFe, NiMH, NiCd, or Pb), cell count, and charging current. 3) Connect the main and balance connectors:\n[7] (en) Higher voltage batteries tend to feed higher power motors of an FPV drone. But this adds up to the drone’s power, and also how much it can fly. For that, we have to look into amps hour (Ah) or mAh, which is the total battery capacity.\n[8] (en) Safety and Maintenance Though battery-related selections such as weight, capacity, voltage, and discharge rate are critical elements for successful FPV drone operation, the essence of safety measures and maintaining practices of these energy powerhouses cannot be overlooked. Handling these sensitive components with care not only enhances the drone’s performance but also ensures the prolongation of the power pack’s life.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"FPV drone\" itself or its known variants (\"FPV-Drohne\", \"drone FPV\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"FPV Drone Battery Management\",\n  \"description\": \"The cluster focuses on battery-related aspects of FPV drones, including battery types, capacity, voltage, and safety measures.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"LiPo battery\",\n    \"battery capacity\",\n    \"FPV drone voltage\",\n    \"battery discharge rate\",\n    \"drone battery safety\",\n    \"Tattu R-Line battery\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 105,
+    "prompt_tokens": 1126,
+    "total_tokens": 1231,
+    "prompt_tokens_details": {
+      "cached_tokens": 116
+    }
+  },
+  "parsed": {
+    "label": "FPV Drone Battery Management",
+    "description": "The cluster focuses on battery-related aspects of FPV drones, including battery types, capacity, voltage, and safety measures.",
+    "is_noise": false,
+    "search_terms": [
+      "LiPo battery",
+      "battery capacity",
+      "battery discharge rate",
+      "drone battery safety",
+      "Tattu R-Line battery"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "FPV drone voltage"
+    ]
+  },
+  "seconds": 20.9
+}

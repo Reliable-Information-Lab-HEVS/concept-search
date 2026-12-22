@@ -1,0 +1,33 @@
+{
+  "topic": 14,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"satellite constellation\"\nKnown variants of the seed (already searched): \"Satellitenkonstellation\", \"LEO constellation\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nrscc, russia, russian, yamal, broadcasting, moscow, tv, marathon, express, state\n\n8 example paragraphs from the cluster (79 paragraphs in total, from 30 documents):\n[1] (en) In 1976 the world’s first GEO satellite for direct TV called Ekran was launched. Ekran operated in the below-1GHz band and had powerful onboard repeater (up to 300 W), providing TV services to sparsely populated territories in Siberia, Far North and parts of Far East. Ekran was assigned 714 and 754 MHz, and these frequencies supported rather simple and inexpensive receivers. Ekran was, in fact, the first DTV system in the world.\n[2] (en) Since 2017, Russia launched 26 military satellites, and the number of the constellation has increased to 105; so removal of spacecraft was limited during this time, likely because of the life span of military satellites. (The life span of American satellites is twice as long.)\n[3] (en) Bill LaPlante, MITRE: The NC3 system “has been studied a lot, its life has been extended as long as we could, and that’s where we are.\" Maxar's exit has a silver lining: DARPA can and should repurpose the RSGS program to defined U.S. military satellites against attacks from supposedly peaceful Chinese and Russian robotic spacecraft.\n[4] (en) In the early 90’s, the new economic situation prompted the defense industry to begin offering their world-class products to civilian users. This new phase in the communication and broadcasting development in Russia in the 90s was not all about using international hardware but also included the best domestic equipment.\n[5] (en) - Russia, China to Build Satellite Constellation for High-Speed Internet Services: Maxim Akimov Russia, China To Build Satellite Constellation For High-Speed Internet Services: Maxim Akimov Daniyal Sohail 1 month ago Tue 17th September 2019 | 06:56 PM\n[6] (en) BLiTZ wrote: Mikhail Sheremet took the initiative to designate the United States satellite constellation, which transmits information to the Ukrainian army for further strikes on the territory of the Russian Federation, as a legitimate target. The Crimean State Duma deputy added that the American satellite system is currently working to destroy civilians and destroy infrastructure in the regions near the border. This poses a threat to our country and population.\n[7] (en) Communications satellite Current Affairs Category Wise PDF Compilations available at This Link Marathon: Roscosmos to venture into Internet of things (IoT) with the launch of new satellite system Russia’s state space corporation (Roscosmos) has planned to venture into Internet of things (IoT) with launch of new satellite system named ‘Marathon’. The new satellite system will be part of Russia’s Sphere satellite constellation, which will be fully established by 2026. The number of satellites in Marathon system are not revealed yet. The federation’s GLONASS navigation, a satellite communication  …\n[8] (en) Russia decides to venture into Internet of things (IoT) with new satellite system ‘Marathon’ Russia’s state space corporation ‘Roscosmos’ has decided to venture into the Internet of things (IoT) with the launch of a new satellite system named ‘Marathon’. As per reports, the new satellite system will be a part of Russia’s Sphere satellite constellation, alongside GLONASS navigation system, an Earth remote sensing system, a satellite communication system, and a data relay satellite system. The Sphere is expected to be fully established by 2026. Latest E-Books\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"satellite constellation\" itself or its known variants (\"Satellitenkonstellation\", \"LEO constellation\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Russian Satellite Systems\",\n  \"description\": \"The cluster focuses on satellite systems developed or used by Russia, including broadcasting, military, and internet applications.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Yamal satellite system\",\n    \"Sphere satellite constellation\",\n    \"Marathon satellite system\",\n    \"GLONASS navigation system\",\n    \"Russia military satellites\",\n    \"Roscosmos satellite projects\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 103,
+    "prompt_tokens": 1186,
+    "total_tokens": 1289,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "parsed": {
+    "label": "Russian Satellite Systems",
+    "description": "The cluster focuses on satellite systems developed or used by Russia, including broadcasting, military, and internet applications.",
+    "is_noise": false,
+    "search_terms": [
+      "Yamal satellite system",
+      "Marathon satellite system",
+      "GLONASS navigation system",
+      "Russia military satellites",
+      "Roscosmos satellite projects"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "Sphere satellite constellation"
+    ]
+  },
+  "seconds": 27.8
+}

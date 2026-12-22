@@ -1,0 +1,32 @@
+{
+  "topic": 5,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"Starlink military\"\nKnown variants of the seed (already searched): \"Starlink Ukraine\", \"satellite internet war\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nspy, film, purposes, including, including used, like spacex, globally active, constellations like, fifth, active including\n\n8 example paragraphs from the cluster (20 paragraphs in total, from 12 documents):\n[1] (en) You might be interested: Often asked: What Municipality Is Shadyside Pa? Are spy satellites legal? If outer space remains free for all purposes, as under existing law, there can be no legal objection to surveillance satellites.\n[2] (en) Russia is known to have 71 military satellites, and China 63. Other countries, such as France, Germany, Italy, India, the UK, Turkey, Mexico, Columbia, Spain, Denmark, and Japan have less than 10 each. France and Germany have the most, with 9 and 7, respectively. That's not including joint operations, where the satellites are run by more than one country.\n[3] (en) A short history of satellite data transfer In the early days of space surveillance, satellites used wet film. The film had to be returned to Earth in a capsule, caught by a parachute system — an aircraft carrying a \"catching bucket\" — and taken to a laboratory to be developed.\n[4] (en) You might be interested: How To Keep Waste Outside Of The House For Municipality Collection? Are spy satellites legal? If outer space remains free for all purposes, as under existing law, there can be no legal objection to surveillance satellites.\n[5] (en) A film return capsule from the CORONA era of US spy satellites A film \"return capsule\" from the CORONA era of US spy satellites Globally, there are between 2,500 and 2,800 active satellites, including those used for non-military purposes, such as Earth observation, or massive satellite internet constellations, like SpaceX's Starlink. Military satellites account for about a fifth of all satellites.\n[6] (en) A film return capsule from the CORONA era of US spy satellites (NRO) A film \"return capsule\" from the CORONA era of US spy satellites Globally, there are between 2,500 and 2,800 active satellites, including those used for non-military purposes, such as Earth observation, or massive satellite internet constellations, like SpaceX's Starlink. Military satellites account for about a fifth of all satellites.\n[7] (en) CIA espionage missions rely on spy satellites How many prying eyes are up in outer space peering down on us? Globally, there are between 2,500 and 2,800 active satellites, including those used for non-surveillance purposes, such as the large satellite internet constellations, like SpaceX’s Starlink. Military and intelligence agency spy satellites account for about a fifth of them, so there are roughly 500–560 spy satellites overhead.\n[8] (en) Russia is known to have 71 military satellites, and China 63. Globally, there are between 2,500 and 2,800 active satellites, including those used for non-military purposes, such as Earth observation, or massive satellite internet constellations, like SpaceX’s Starlink. Military satellites account for about a fifth of all satellites.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"Starlink military\" itself or its known variants (\"Starlink Ukraine\", \"satellite internet war\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Military Satellites and Space Surveillance\",\n  \"description\": \"The cluster discusses military satellites, space surveillance, and the use of satellites for intelligence and security purposes.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"spy satellites\",\n    \"military space surveillance\",\n    \"satellite internet constellations\",\n    \"space security systems\",\n    \"CIA espionage missions\",\n    \"NRO satellite operations\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 103,
+    "prompt_tokens": 1090,
+    "total_tokens": 1193,
+    "prompt_tokens_details": {
+      "cached_tokens": 113
+    }
+  },
+  "parsed": {
+    "label": "Military Satellites and Space Surveillance",
+    "description": "The cluster discusses military satellites, space surveillance, and the use of satellites for intelligence and security purposes.",
+    "is_noise": false,
+    "search_terms": [
+      "spy satellites",
+      "military space surveillance",
+      "satellite internet constellations",
+      "space security systems",
+      "CIA espionage missions",
+      "NRO satellite operations"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": []
+  },
+  "seconds": 21.7
+}

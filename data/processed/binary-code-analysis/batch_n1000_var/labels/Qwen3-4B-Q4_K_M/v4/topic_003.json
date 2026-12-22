@@ -1,0 +1,33 @@
+{
+  "topic": 3,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"binary code analysis\"\nKnown variants of the seed (already searched): \"reverse engineering\", \"Binärcode-Analyse\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\ntraining, course, malware, infosec institute, infosec, virus, training course, hands, institute, certification\n\n8 example paragraphs from the cluster (113 paragraphs in total, from 49 documents):\n[1] (en) The training will cover the malware basics and frequently used malicious techniques, and will teach you how to use tools to analyze them. As a bonus, a gentle introduction to exploits and shellcode will be provided.\n[2] (en) Devam Ediyor 482233 CrimeCraft hack A basic hack for the online game CrimeCraft ([url removed, login to view]) This game is based on Unreal Engine 3. What is most important in this project is documentation, I need you to document your reversal of the game, enough to provide a good base for reversing other Unreal Engine 3 games.\n[3] (en) BinDiff-style tools are now part of the standard toolbox of many reverse engineers, from vulnerability researchers to malware analysts and there is hardly another technology that rose as spectacularly as this one since 2000.\n[4] (en) - Online Sandboxes (Sunbelt Sandbox, Anubis, Comodo) - Submit Windows executables and receive an analysis report telling you what they do. Manual file analysis While online or installed anti-virus programs make a strong case, an effective infiltration will take these defenses into account, knowing that a majority of anti-virus protection will only target known viruses. For this reason, manually reversing a file's execution is the best way to identify intent. The following programs will allow users to dig into unknown .exe and .dll files to show their true colors:\n[5] (en) Small class size provides intimate learning setting not offered at any of our competitors. 4 Days of Expert Reverse Engineering Malware Instruction from a senior instructor with real-world experience and deep knowledge of course content.\n[6] (en) - Candidate who showed a strong research capability (research article, tool, public code, plugin, etc) in this domain will have a big plus. - Candidates should have knowledge in one of the following reverse engineering frameworks: IDA Pro. OllyDbg, Ghidra, etc.\n[7] (en) Reverse Engineering is a critical skill. Many incident response situations and computer forensics investigations cannot be completed accurately or thoroughly without understanding the runtime nature of a binary. Hackers increasingly use customized trojans that are not detected by antivirus which can only be analyzed and traced back to the original attacker via reverse engineering.\n[8] (en) Reversing with Stack-Overflow and Exploitation By Bikash Dash, RHCSA, RHCE, CSSA The prevalence of security holes in program and protocols, the increasing size and complexity of the internet, and the sensitivity of the information stored throughout have created a target-rich environment for our next generation advisory. The criminal element is applying advance technique to evade the software/tool security. So the Knowledge of Analysis is necessary. And that pin point is called “The Art Of Reverse Engineering”\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"binary code analysis\" itself or its known variants (\"reverse engineering\", \"Binärcode-Analyse\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Reverse Engineering and Malware Analysis\",\n  \"description\": \"The cluster focuses on reverse engineering techniques and malware analysis, including training, tools, and methodologies used by security professionals.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"reverse engineering malware analysis\",\n    \"IDA Pro reverse engineering\",\n    \"Ghidra reverse engineering tools\",\n    \"malware analysis training course\",\n    \"binary analysis techniques\",\n    \"Unreal Engine 3 reverse engineering\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 112,
+    "prompt_tokens": 1025,
+    "total_tokens": 1137,
+    "prompt_tokens_details": {
+      "cached_tokens": 114
+    }
+  },
+  "parsed": {
+    "label": "Reverse Engineering and Malware Analysis",
+    "description": "The cluster focuses on reverse engineering techniques and malware analysis, including training, tools, and methodologies used by security professionals.",
+    "is_noise": false,
+    "search_terms": [
+      "malware analysis training course",
+      "binary analysis techniques"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "reverse engineering malware analysis",
+      "IDA Pro reverse engineering",
+      "Ghidra reverse engineering tools",
+      "Unreal Engine 3 reverse engineering"
+    ]
+  },
+  "seconds": 20.2
+}

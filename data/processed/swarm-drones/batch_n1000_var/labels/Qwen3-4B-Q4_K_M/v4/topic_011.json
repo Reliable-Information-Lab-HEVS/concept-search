@@ -1,0 +1,33 @@
+{
+  "topic": 11,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"swarm drones\"\nKnown variants of the seed (already searched): \"Drohnenschwarm\", \"essaim de drones\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nelite, auto, cruiser, rifle, inferno, lv, battleship, bullet, bullets, dps\n\n8 example paragraphs from the cluster (39 paragraphs in total, from 10 documents):\n[1] (en) To counter drones, I suggest a new type of autoturret that is always on, the AD gun. (A play on AA guns). The new turrets would autotarget the main ship computer of drones and fire constant shots. (I have a design below)\n[2] (en) - The M868 is required for one official campaign map, however it is often considered to be required for any map with a high risk of parasite attacks. - As to be expected, the safest position to be in when a M868 Flamer Unit is deployed is to be behind the person wielding it. This is true in both the avoidance of friendly fire, and in the cleansing effect the weapon has against parasite attacks.\n[3] (en) The Ballista upgrades from the Pelleter at level 30. The Ballista branches to the following: - Auto-Ballista (Lv. 45) - Ribbon (Lv. 45) - File:Grenadier.png Grenadier (Lv. 60) - File:Frontliner.png Frontliner (Lv. 60)\n[4] (en) Against the Battleship - Swarm drones are relatively weak but can deal a lot of damage if you are overrun by them. - If you get too close to the Battleship, its AI swarm drones will start targeting you. This gives the Battleship even more firepower.\n[5] (en) The Ballista's front guns fire small bullets similarly to the Pelleter, although they are a bit larger. They fire at a fast rate and their bullets are below-average in strength. Its rear swarm drone spawner fires AI swarm drones that move quickly and attack whatever is nearby. Being swarm drones, their damage and health is not that high, and they have a limited lifetime, but they come in very high numbers.\n[6] (en) Elite Inferno used to be extremely OP, but now it is far less strong. Its Inferno has high damage, but penetration and bullet health is relatively low. Its Machine Gun turrets play an important role, as they have medium damage and penetration, but high bullet health and speed. These turrets help the boss in defense a lot, while its swarm drones help it in the offense. Swarm drones have decent damage and health, they are spawned at a pretty fast rate and have high speed.\n[7] (en) The Elite Rifle has a large size, medium speed, and medium health. Its rifles do not have much firepower, but they do have high speed and penetration. Combined, all bullets can penetrate the fire of focused bullet spammer. Swarm drones are also decent, although their damage is low, they can kill player still relatively fast.\n[8] (en) The Apidae shoots swarmers, similar to the Colonist, which spawn swarm drones. Swarm drones deal low damage and have a time limit but have high speed and are numerous. The swarmers themselves also deal moderate damage. However, the swarmers have more barrels on them, allowing them to spawn more swarm drones.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"swarm drones\" itself or its known variants (\"Drohnenschwarm\", \"essaim de drones\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Swarm Drone Mechanics in Game\",\n  \"description\": \"The cluster discusses the mechanics, behavior, and impact of swarm drones in a game context, including their role in combat, damage output, and interaction with other game elements.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"swarm drone mechanics\",\n    \"AI swarm drones\",\n    \"swarm drone behavior\",\n    \"swarm drone combat\",\n    \"swarm drone spawning\",\n    \"swarm drone damage\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 117,
+    "prompt_tokens": 1077,
+    "total_tokens": 1194,
+    "prompt_tokens_details": {
+      "cached_tokens": 115
+    }
+  },
+  "parsed": {
+    "label": "Swarm Drone Mechanics in Game",
+    "description": "The cluster discusses the mechanics, behavior, and impact of swarm drones in a game context, including their role in combat, damage output, and interaction with other game elements.",
+    "is_noise": false,
+    "search_terms": [
+      "swarm drone mechanics",
+      "swarm drone behavior",
+      "swarm drone combat",
+      "swarm drone spawning",
+      "swarm drone damage"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "AI swarm drones"
+    ]
+  },
+  "seconds": 21.1
+}

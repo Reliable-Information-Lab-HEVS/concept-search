@@ -1,0 +1,33 @@
+{
+  "topic": 25,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"hybrid warfare\"\nKnown variants of the seed (already searched): \"hybride Kriegsführung\", \"guerre hybride\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\ncables, undersea, gas, fiber, baltic sea, underwater, pipelines, pipeline, sea, ships\n\n8 example paragraphs from the cluster (39 paragraphs in total, from 13 documents):\n[1] (en) Hostile plans to disrupt undersea communications date back to the start of the First World War. Only hours after war had been declared, England severed German underwater communications cables in the English Channel, arguably affecting the eventual outcome of the war. Without direct communications outside Europe, Germany was forced to use alternative methods which were interceptable. When codebreakers translated a telegram ordering the German Ambassador to Mexico to propose an alliance (with the promise that Mexico would receive Texas, New Mexico and Arizona), this information helped bring the  …\n[2] (en) While challenges exist, advancements in sensor technologies such as fiber optic cables capable of sensing objects near infrastructure, are seen as potential game-changers. The surge in naval deployments by the JEF is part of a broader effort to increase deterrence and protect critical undersea infrastructure.\n[3] (en) In the 1960s, America's advancing deep-sea capabilities alarmed the Soviets for good reason. If the Americans could locate sunken subs and retrieve satellites from the supposedly inviolable deeps, their underwater black ops directly threatened Soviet security.\n[4] (en) Britain is urged to be more vigilant in safeguarding its offshore oil and gas installations and to increase patrols by submarines, surface ships and surveillance aircraft. The GUGI Command is based in Olenya Bay near Murmansk in the Arctic. There, they are in charge of the test program for the Russian ballistic nuclear torpedo Poseidon, carried by their new submarine, the Belogrod. The submarine was last tracked in the Barents Sea and has since been lost to Western trackers.\n[5] (en) Baltic Sea Gas Leak. Hybrid warfare / False flag ? Gematria. Baltic Sea Gas Leak Hybrid warfare / false flag ? Today to read in online news, after 3 gas leaks on the Nord Stream pipeline, sweedish costguards report a 4th gas leak in\n[6] (en) Speaking to The Guardian newspaper, Admiral Didier Malatere warns The network of underwater cables vital to ensuring Europe's communications was not built to withstand “hybrid warfare.” Unleashed by Russia and other enemies of the Atlantic alliance.\n[7] (en) Leading naval thinker, retired Admiral James Stravridis, a former NATO Supreme Commander and now Dean of the Fletcher School of Law and Diplomacy of Tufts University in Boston, warns that, in the marine domain, hybrid warfare will undoubtedly embrace coastal waters.\n[8] (en) International Security – Apr 21 The securitisation of water access has been a major policy concern for decades. Increasingly explicit guidance on water securitisation has featured in international policy making from the 1970s onwards; coercion around water is now a ‘taboo’. Charlotte Grech-Madin traces this taboo history and finds that the growth in this taboo has influenced States at various levels, internally and externally.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"hybrid warfare\" itself or its known variants (\"hybride Kriegsführung\", \"guerre hybride\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Undersea Infrastructure and Hybrid Warfare\",\n  \"description\": \"The cluster discusses hybrid warfare involving undersea infrastructure, communications, and security threats.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"undersea communications cables\",\n    \"Baltic Sea gas leak\",\n    \"Nord Stream pipeline\",\n    \"underwater infrastructure security\",\n    \"hybrid warfare tactics\",\n    \"undersea fiber optic cables\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 103,
+    "prompt_tokens": 1053,
+    "total_tokens": 1156,
+    "prompt_tokens_details": {
+      "cached_tokens": 118
+    }
+  },
+  "parsed": {
+    "label": "Undersea Infrastructure and Hybrid Warfare",
+    "description": "The cluster discusses hybrid warfare involving undersea infrastructure, communications, and security threats.",
+    "is_noise": false,
+    "search_terms": [
+      "undersea communications cables",
+      "Baltic Sea gas leak",
+      "Nord Stream pipeline",
+      "underwater infrastructure security",
+      "undersea fiber optic cables"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "hybrid warfare tactics"
+    ]
+  },
+  "seconds": 21.5
+}

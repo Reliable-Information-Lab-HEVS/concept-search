@@ -1,0 +1,33 @@
+{
+  "topic": 26,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"building automation security\"\nKnown variants of the seed (already searched): \"Gebäudeautomation Sicherheit\", \"KNX\", \"BACnet\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nubacstac, stack, layer, routines, existing products, application program, platforms, mac, handled, products don\n\n7 example paragraphs from the cluster (34 paragraphs in total, from 7 documents):\n[1] (en) 3. The uBACstac design is very flexible. Being just a couple of libraries, it can be easily adapted to an existing framework or integrated with an existing application. The uBACstac can be run on a wide range of architectures, ranging from bare-metal micro-controllers to real-time OSs to general purpose OSs. It does not impose any restrictions on the platform: no threads are required, no synchronization primitives (mutexes, semaphores, etc.), no memory allocation (malloc/new). These facilities can be used with uBACstac, but the portable uBACstac code does not use these.\n[2] (en) PolarSoft FreeRange is a set of modular software component modules that provide BACnet client and server application layer, network layer and media access (MAC) layer communications services to embedded systems programs. FreeRange is written entirely in the C language for ease of portability to various platforms.\n[3] (en) FreeRange VSB high-performance (VSBHP) includes even more functionality as well as a high-performance MAC layer API that is fully queued and allows for asynchronous multi-threaded handling. Generally VSBHP is more suitable for use with high-performance networks such as BACnet/IP.\n[4] (en) Our example runs on these platforms: 1. ATmega2560 (Arduino Mega 2560 with DFRobot RS485 Shield) - 8 bit 2. ATmel ARM7 (AT91SAM7SE256-EK evaluation board), with and without FreeRTOS - 32 bit3. ARM Cortex-M4 (STM32F429ZI evaluation board DFRobot RS485 Shield) running FreeRTOS+lwIP, supports MS/TP and BACnet/IP in one image - 32 bit.\n[5] (en) The BACnet Stack is a transport layer independent library, making it easy to use with any transport layer such as MSTP, IP, Ethernet and even PTP and ARCnet. By giving you control of the transport layer you can optimize bandwidth and performance by exploiting the resources at your disposal such as multi-threading and multiple simultaneous connections. See the diagram below of the BACnet Stack Layers which shows what portions are provided by the stack and what by the client:\n[6] (en) Table of Contents Open Source BACnet Projects BACnet Protocol Stack This BACnet library provides a BACnet application layer, network layer and media access (MAC) layer communications services for an embedded system.\n[7] (en) This demo uses BACnet Stack 0.8.3, a userspace API for BACnet in linux. Starting from our stock image, set up the software on the SBC to compile the API on the device itself: apt-get update && apt-get install -y unzip build-essential\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"building automation security\" itself or its known variants (\"Gebäudeautomation Sicherheit\", \"KNX\", \"BACnet\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"BACnet Stack and uBACstac\",\n  \"description\": \"The paragraphs discuss BACnet stack and uBACstac, focusing on their architecture, portability, and integration with various platforms and systems.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"uBACstac\",\n    \"BACnet Stack\",\n    \"FreeRange\",\n    \"BACnet/IP\",\n    \"MAC layer\",\n    \"BACnet protocol stack\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 116,
+    "prompt_tokens": 1064,
+    "total_tokens": 1180,
+    "prompt_tokens_details": {
+      "cached_tokens": 120
+    }
+  },
+  "parsed": {
+    "label": "BACnet Stack and uBACstac",
+    "description": "The paragraphs discuss BACnet stack and uBACstac, focusing on their architecture, portability, and integration with various platforms and systems.",
+    "is_noise": false,
+    "search_terms": [
+      "uBACstac",
+      "FreeRange",
+      "MAC layer"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "BACnet Stack",
+      "BACnet/IP",
+      "BACnet protocol stack"
+    ]
+  },
+  "seconds": 36.3
+}

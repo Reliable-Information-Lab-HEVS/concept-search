@@ -1,0 +1,34 @@
+{
+  "topic": 21,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"quantum computing threat\"\nKnown variants of the seed (already searched): \"Quantencomputer\", \"Q-Day\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nremix, phrases, cook, runs, thursday, draw, edit, guys, talked, got\n\n8 example paragraphs from the cluster (32 paragraphs in total, from 16 documents):\n[1] (en) I’m dreaming about Cinderella at the ball. Maybe a handsome prince will come and carry me off. What did Grumpy Cat say? Meow for now. ={^.^}= Q is for Quirky Dreams, Susie Q, and Prepositional Phrases\n[2] (en) 3.Which is the right combination? A. Monday – Electrician B. Thursday – Cook C. Tuesday – Carpenter D. Friday – Doctor B. Thursday – Cook Day Person Profession Monday Q Plumber Tuesday S Doctor Wednesday T Carpenter Thursday R Cook Friday P Electrician\n[3] (en) Q: How would you characterize your relationship with Coach Belichick? I know last year there was maybe some frustration, disagreement on both sides on the best way to get things done? MJ: No, I think we're good. I think the biggest thing that we've all talked about is just having a fresh start. I think there's a lot of learning experiences from last year that we've talked about and this year, it's all about just working together, right? You've got to come up with a plan, obviously talk about it, and then execute it. So, I'm excited for that part of it. For me, I'm just trying to be really cons …\n[4] (en) Watch & download the quiett prime time remix with odee changmo hash swan dok2 MP4 and MP3 now. You can download free mp3 or MP4 as a separate song, or as video and download a music collection from any artist, which of course will save you a lot of time.\n[5] (en) “The match was okay today but I have got some more left in the tank,” Linzer is looking forward to his encounter against Marterer for a spot in the main draw. Photo Gallery Q-Day 1 (by Brigitte Urban)\n[6] (en) FOOD FOR THOUGHT My daily #AtoZ posts combine two concepts in under-300-words per day. Each post contains an appealing food choice combined with thoughts each brings to mind. ** *** *** Granted, it was probably predictable that my Food For Thought post on \"Q\" day would be about quiche. It's fun to look at photos of fancy quiches and check out the offerings at restaurants. They all look so colorful, like a fancy pizza.\n[7] (en) Marketa Vondrousova from the Czech Republic, Brazilian Beatriz Haddad Maia, Richel Hogenkamp from the Netherlands, Romanian Ana Bogdan, Quirine Lemoine of France, Petra Martic from Croatia, Francoise Abanda from Canada, Belgian Alison van Uytvanck, Kateryna Kozlova from the Ukraine and US-American Bethanie Mattek-Sands also advanced to the main draw. Photo Gallery Q Day 5 & Media Day (by Brigitte Urban):\n[8] (en) Continue reading Shhhhhhhh A quantum of quirky quail, queued to question the queen. Just a little something for Q day… I slunk across the dark street, flitting from shadow to shadow. Reaching the house in the middle of the block, I quickly made my way to the back door. Continue reading Nothing\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"quantum computing threat\" itself or its known variants (\"Quantencomputer\", \"Q-Day\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Quantum Computing and Cultural References\",\n  \"description\": \"The cluster contains paragraphs that mix quantum computing concepts with cultural references, quirky phrases, and everyday scenarios.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Quirky Dreams\",\n    \"Prepositional Phrases\",\n    \"Q-Day\",\n    \"Cinderella at the ball\",\n    \"Grumpy Cat\",\n    \"Q is for Quirky Dreams\",\n    \"Q-Day photo gallery\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 114,
+    "prompt_tokens": 1121,
+    "total_tokens": 1235,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "parsed": {
+    "label": "Quantum Computing and Cultural References",
+    "description": "The cluster contains paragraphs that mix quantum computing concepts with cultural references, quirky phrases, and everyday scenarios.",
+    "is_noise": false,
+    "search_terms": [
+      "Quirky Dreams",
+      "Prepositional Phrases",
+      "Cinderella at the ball",
+      "Grumpy Cat",
+      "Q is for Quirky Dreams"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "Q-Day",
+      "Q-Day photo gallery"
+    ]
+  },
+  "seconds": 23.2
+}

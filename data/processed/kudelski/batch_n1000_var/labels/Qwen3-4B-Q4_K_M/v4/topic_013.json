@@ -1,0 +1,32 @@
+{
+  "topic": 13,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"Kudelski\"\nKnown variants of the seed (already searched): \"Kudelski Security\", \"Nagra\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\ncloud, cyber, cyber fusion, organizations, response, environments, fusion center, clients, cybersecurity, fusion\n\n8 example paragraphs from the cluster (77 paragraphs in total, from 37 documents):\n[1] (en) sector clients around the world, with a relentless commitment to developing & delivering innovative solutions to our clients. Join us and be part of a rapidly growing company with locations in the United States and Switzerland. When you join us, you'll be part of a cutting edge industry leader that has over 5,000 patents. You’ll join a business which encourages innovation and unconventional problem solving approaches which have a tremendous impact on how our clients approach Cybersecurity strategy.\n[2] (en) - Predictive Resource Allocation: By analyzing historical security data and current trends, Amazon Security Lake can predict periods of high risk and suggest optimal resource allocation to prevent potential security incidents before they occur. This proactive resource management significantly reduces the likelihood of breaches and system downtimes.\n[3] (en) Our security engineers, developers, and leaders include the world’s foremost experts on everything from end-user training to secure OT/ICS development. Our cutting-edge Cyber Fusion Center provides always-on security to protect critical infrastructure against the most advanced cyber threats.\n[4] (en) We help promising scale-up businesses to develop and commercialise their products and to successfully take them to market in order to help industry better protect itself from the ever-broadening array of global cyber challenges.\n[5] (en) Kudelski Security's integrated solution portfolio includes advisory services, managed security services, IoT security and custom research and development. Kudelski Security plans to launch a new Cyber Fusion Center in the United States in the coming months.\n[6] (en) Kudelski Security continued to expand its cloud-first cybersecurity portfolio, supporting digital transformation initiatives of global enterprises using private and public cloud services. In June 2020, it launched its dedicated Microsoft Security services, enabling clients to effectively consume and configure Microsoft security capabilities and add additional monitoring to their Microsoft 365 and Azure environments.\n[7] (en) In addition to advanced detection capabilities, Kudelski Security emphasizes proactive response mechanisms aimed at minimizing the impact of security incidents and ensuring business continuity. Through automated response orchestration, threat hunting, and incident response services, Kudelski Security enables organizations to contain threats rapidly, mitigate vulnerabilities, and restore normal operations with minimal disruption. By fostering a proactive security posture, Kudelski Security empowers organizations to stay ahead of adversaries, adapt to evolving threat landscapes, and maintain a r …\n[8] (en) Kudelski Security Reviews How does Kudelski Security rank? - Outstanding email security and anti-phishing scores. - Low shadow IT - Kudelski Security's public security posture indicates robust internal security controls and visibility.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"Kudelski\" itself or its known variants (\"Kudelski Security\", \"Nagra\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Cybersecurity Solutions and Innovation\",\n  \"description\": \"The cluster focuses on cybersecurity solutions, innovation in security technologies, and the role of organizations in protecting against cyber threats.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Cyber Fusion Center\",\n    \"cloud-first cybersecurity\",\n    \"cybersecurity strategy\",\n    \"secure OT/ICS development\",\n    \"predictive resource allocation\",\n    \"Microsoft Security services\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 106,
+    "prompt_tokens": 983,
+    "total_tokens": 1089,
+    "prompt_tokens_details": {
+      "cached_tokens": 114
+    }
+  },
+  "parsed": {
+    "label": "Cybersecurity Solutions and Innovation",
+    "description": "The cluster focuses on cybersecurity solutions, innovation in security technologies, and the role of organizations in protecting against cyber threats.",
+    "is_noise": false,
+    "search_terms": [
+      "Cyber Fusion Center",
+      "cloud-first cybersecurity",
+      "cybersecurity strategy",
+      "secure OT/ICS development",
+      "predictive resource allocation",
+      "Microsoft Security services"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": []
+  },
+  "seconds": 18.9
+}

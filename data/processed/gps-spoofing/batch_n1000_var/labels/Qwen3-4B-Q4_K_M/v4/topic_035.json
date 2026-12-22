@@ -1,0 +1,33 @@
+{
+  "topic": 35,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"GPS spoofing\"\nKnown variants of the seed (already searched): \"GNSS jamming\", \"GPS-Störung\", \"brouillage GPS\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nharden, hopes, reader, letters, dhs, paper, pos, comments, numbers, retailers\n\n8 example paragraphs from the cluster (27 paragraphs in total, from 26 documents):\n[1] (en) What is spoofing and how to ensure GPS security?: Page 2 of 5 October 01, 2019 // By Maria Simsky As technological advances make GPS/GNSS devices more affordable, our lives are becoming increasingly dependent on precise positioning and timing. Industries such as survey, construction and logistics rely on precise positioning for automation, efficiency and safety.\n[2] (en) Time as a Service for the digital edge Get more information and technical specifications for Equinix Precision Time, a secure PTP and NTP Time as a Service for distributed enterprise applications on Platform Equinix®.Read More\n[3] (en) NOTE: This blog is a summary of a webinar presented with DLR. You can access the on-demand webinar here. The GNSS threat landscape is evolving, and sophisticated new techniques are needed to protect GNSS-reliant equipment against RF threat sources such as jamming and spoofing.\n[4] (en) • Standardization of positioning technology Associate Editor: Kegen Yu, China University of Mining and Technology, Mainland of China Guest Editors: 1. Andrew Dempster, University of New South Wales, Australia\n[5] (en) Gps research paper Design, production and printing of custom paper and plastic shopping bags for industrial, food and cosmetics find out more. On the requirements for successful gps spooﬁng attacks we investigate the requirements for successful gps spooﬁng use both notations in this paper 1. Index terms- gprs, public free example of research paper about rh bill sample how to take research paper notes research proposal paper about gps online. Compare and contrast essay tips research paper gps custom essay plagiarism research papers to buy com. Research paper on global positioning system type of …\n[6] (en) About the Author Rutrell Yasin is is a freelance technology writer for GCN. inside gcn How DHS hopes to harden tech against GPS spoofing Reader Comments Please type the letters/numbers you see above More from 1105 Public Sector Media Group\n[7] (en) For ongoing updates on this issue, visit https://ops.group/blog/400-increase-in-gps-spoofing-workgroup-established/. This site also has broader discussions about airspace safety related to GPS innovation. GPS, or Global Positioning System, helps with accurate navigation. Staying informed and proactive is essential as we face these new challenges together. Check out ENTECH magazine at entechonline.com for articles by experienced professionals, innovators, and researchers.\n[8] (en) 00:00 Introduction and Background 02:01 GPS Jamming and Spoofing Experience 08:55 The Impact of GPS Spoofing on Aircraft Navigation 11:39 The Future of GPS Technology in Conflict Zones 23:32 Mindset and Preparation for Operating in Conflict Zones 25:58 Craziest Experience in a Conflict Zone 31:06 Conclusion and Lessons Learned\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"GPS spoofing\" itself or its known variants (\"GNSS jamming\", \"GPS-Störung\", \"brouillage GPS\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"GNSS Security Threats\",\n  \"description\": \"The cluster discusses GPS spoofing, GNSS threats, and security measures against RF threats like jamming and spoofing.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"GNSS threat landscape\",\n    \"GNSS-reliant equipment\",\n    \"GPS jamming and spoofing\",\n    \"GNSS security measures\",\n    \"RF threat sources\",\n    \"DHS GPS spoofing hardening\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 113,
+    "prompt_tokens": 1076,
+    "total_tokens": 1189,
+    "prompt_tokens_details": {
+      "cached_tokens": 120
+    }
+  },
+  "parsed": {
+    "label": "GNSS Security Threats",
+    "description": "The cluster discusses GPS spoofing, GNSS threats, and security measures against RF threats like jamming and spoofing.",
+    "is_noise": false,
+    "search_terms": [
+      "GNSS threat landscape",
+      "GNSS-reliant equipment",
+      "GPS jamming and spoofing",
+      "GNSS security measures",
+      "RF threat sources"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "DHS GPS spoofing hardening"
+    ]
+  },
+  "seconds": 23.6
+}

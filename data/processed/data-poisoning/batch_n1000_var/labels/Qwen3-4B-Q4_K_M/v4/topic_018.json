@@ -1,0 +1,33 @@
+{
+  "topic": 18,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"data poisoning\"\nKnown variants of the seed (already searched): \"training data poisoning\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\ndeepfake, deepfakes, audio, convincing, social engineering, phishing, social, ai powered, powered malware, engineering\n\n8 example paragraphs from the cluster (28 paragraphs in total, from 22 documents):\n[1] (en) AI Wrote Better Phishing Emails Than Humans in a Recent Test. AI that can learn the patterns of human language | Cornell Computing and Information Science https://cis.cornell.edu/ai-can-learn-patterns-human-language\n[2] (en) One example of AI-powered cybercrime is deepfakes. A deepfake, which is a portmanteau of “deep learning” and “fake,” can be used to manipulate faces and voices by combining multiple angles of people’s faces, mimicking their mannerisms and speech patterns, to impersonate individuals. There is so much open source software available online to create deepfakes that it has become almost impossible to identify what is real and what is fake.\n[3] (en) But, lately, it’s AI-powered­ malware that has come into the spotlight — and had its existence questioned. AI-enabled attacks vs. AI-powered malware AI-enabled attacks occur when a threat actor uses AI to assist in an attack. Deepfake technology, a type of AI used to create false but convincing images, audio and videos, may be used, for example, during social engineering attacks. In these situations, AI is a tool to conduct an attack, not create it.\n[4] (en) Password Hacking: AI-powered algorithms enable cybercriminals to crack passwords more efficiently, enhancing their ability to access accounts and steal sensitive information. Deepfakes: AI allows hackers to create deepfakes—realistic fake audio and video used to impersonate individuals. These deepfakes can fuel extortion schemes or be disseminated widely to sow confusion or fear.\n[5] (en) Experts believe we will see increased use of AI-powered deepfake audio of CEOs to carry out BEC-style attacks in 2020. Here are all 6 risks and threats in the report: AI/ML Data Poisoning and Sabotage\n[6] (en) The threat comes from the bad guys also employing AI to create more sophisticated attacks, enhancing traditional hacking techniques like phishing scams or malware attacks. For example, cybercriminals could use AI and ML to make fake e-mails look authentic and deploy them faster than ever before. Criminals could apply AI to develop mutating malware that changes its structure to avoid detection. AI could scrub social media for personal data to use in phishing cons. Data poisoning is another danger, in which attackers find out how an algorithm is set up, then introduce false data that misleads on …\n[7] (en) AI-focused security products will safeguard organizations from data theft, manipulation, \"data poisoning\" (the planting of false data), and other privacy issues and malicious uses of corporate data. Furthermore, traditional attack methods such as phishing or social engineering will become significantly more complex and menacing with the integration of AI.\n[8] (en) The use of artificial intelligence in cybersecurity is a double-edged sword. On the one hand, threat actors have mastered the use of AI and machine learning to undertake very complex attacks such as data poisoning, Deepfakes, and deep phishing.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"data poisoning\" itself or its known variants (\"training data poisoning\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"AI-Driven Cyber Threats\",\n  \"description\": \"The cluster discusses how AI is used to create and execute various cyber threats, including deepfakes, phishing, and data poisoning.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"deepfake audio\",\n    \"AI-powered phishing\",\n    \"AI-generated deepfakes\",\n    \"data poisoning attacks\",\n    \"AI malware\",\n    \"AI social engineering\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 105,
+    "prompt_tokens": 1054,
+    "total_tokens": 1159,
+    "prompt_tokens_details": {
+      "cached_tokens": 106
+    }
+  },
+  "parsed": {
+    "label": "AI-Driven Cyber Threats",
+    "description": "The cluster discusses how AI is used to create and execute various cyber threats, including deepfakes, phishing, and data poisoning.",
+    "is_noise": false,
+    "search_terms": [
+      "deepfake audio",
+      "AI-powered phishing",
+      "AI-generated deepfakes",
+      "AI malware",
+      "AI social engineering"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "data poisoning attacks"
+    ]
+  },
+  "seconds": 20.2
+}

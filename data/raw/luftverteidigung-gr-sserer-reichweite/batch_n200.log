@@ -1,0 +1,9 @@
+2026-12-11 22:54:12,877 INFO query='Luftverteidigung grösserer Reichweite' mode=phrase languages=all excluded datasets=['stackv2-edu', 'starcoder', 'starcoder-extras']: 111 matching documents (exact count)
+2026-12-11 22:54:12,881 INFO reachable ranks 1..111; page size 20; 6 main sample positions
+2026-12-11 22:54:14,555 INFO page 0 (ranks 1-20): 20 hits, 20 new -> 20/200 docs
+2026-12-11 22:54:17,098 INFO page 1 (ranks 21-40): 20 hits, 20 new -> 40/200 docs
+2026-12-11 22:54:19,621 INFO page 2 (ranks 41-60): 20 hits, 20 new -> 60/200 docs
+2026-12-11 22:54:22,241 INFO page 3 (ranks 61-80): 20 hits, 20 new -> 80/200 docs
+2026-12-11 22:54:24,876 INFO page 4 (ranks 81-100): 20 hits, 20 new -> 100/200 docs
+2026-12-11 22:54:27,770 INFO page 5 (ranks 101-120): 11 hits, 11 new -> 111/200 docs
+2026-12-11 22:54:28,787 INFO run batch_n200 done: 111 docs saved to data/raw/luftverteidigung-gr-sserer-reichweite/batch_n200.jsonl.gz

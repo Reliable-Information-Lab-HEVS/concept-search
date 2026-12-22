@@ -1,0 +1,33 @@
+{
+  "topic": 9,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"dual-use technology\"\nKnown variants of the seed (already searched): \"Dual-Use\", \"Exportkontrolle\", \"double usage\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nhong, hong kong, kong, trump, deficit, exports china, china, mainland, beijing, chinese\n\n8 example paragraphs from the cluster (94 paragraphs in total, from 44 documents):\n[1] (en) U.S. officials have said such sales would make up only a few percent of the deficit while possibly threatening American national security. The Trump administration earlier approved higher tariffs on Chinese-made washing machines, solar modules and some other goods, prompting Beijing to accuse Washington of disrupting global trade regulation by taking action under U.S. law instead of through the World Trade Organization. Liu He, Chinese President Xi Jinping’s top economic adviser, visited Washington earlier this month in an attempt to smooth strained ties.\n[2] (en) This special trade treatment granted by the United States, which allows the territory to benefit from particularly advantageous tariffs, has enabled Hong Kong to become a world financial pole. He expressed his desire to better secure “university research that is crucial for the country” and finally announced the president’s access to “certain citizens of China whom we have identified as potential security risks”. However, he remained elusive about the exact scope of this decision and the number of students who may be affected. With AFP and Reuters\n[3] (en) Pence followed that up, saying intelligence assessments found that China is targeting US state and local governments as well as officials to exploit any divisions between federal and local levels on policy.\n[4] (en) One of the changes proposed by the industry and its supporters would be to allow the sale of older technologies to China, for example, last-generation UAVs, since Beijing could just as easily acquire them from other countries.\n[5] (en) Is the United States soon going to lump Hong Kong with the rest of mainland China? Traders in Hong Kong fear this prospect: If President Donald Trump acts on the recommendation, it would only impact dual-use technology with consumer and military applications -- like carbon fiber used to make both golf clubs and missile components -- that represent about 2 percent of U.S. exports to Hong Kong. But the blow to the city’s image may be irreparable.\n[6] (en) BEIJING - BEIJING (AP) - China pressed the United States at a high-level dialogue Monday to end export curbs on \"dual use\" technology with possible military applications. Beijing has pressed for years to ease such controls, saying high-tech exports could help to narrow the U.S. trade deficit with China. American officials say the controls affect few products and are needed to ensure national security.\n[7] (en) (AP) -- China pressed the United States at a high-level dialogue Monday to end export curbs on \"dual use\" technology with possible military applications. Beijing has pressed for years to ease such controls, saying high-tech exports could help to narrow the U.S. trade deficit with China. American officials say the controls affect few products and are needed to ensure national security.\n[8] (en) “We are ending defense and dual-use technology exports to the territory. Per president Donald Trump’s instruction, we will eliminate policy exemptions that give Hong Kong different and special treatment, with few exceptions.”\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"dual-use technology\" itself or its known variants (\"Dual-Use\", \"Exportkontrolle\", \"double usage\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Dual-Use Technology and Trade Policy\",\n  \"description\": \"The cluster focuses on dual-use technology, trade policies, and their implications on U.S.-China relations, including Hong Kong and trade deficits.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"trade deficit with China\",\n    \"U.S. export controls on technology\",\n    \"Hong Kong trade policies\",\n    \"Beijing trade negotiations\",\n    \"U.S.-China trade tensions\",\n    \"dual-use technology exports\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 119,
+    "prompt_tokens": 1059,
+    "total_tokens": 1178,
+    "prompt_tokens_details": {
+      "cached_tokens": 118
+    }
+  },
+  "parsed": {
+    "label": "Dual-Use Technology and Trade Policy",
+    "description": "The cluster focuses on dual-use technology, trade policies, and their implications on U.S.-China relations, including Hong Kong and trade deficits.",
+    "is_noise": false,
+    "search_terms": [
+      "trade deficit with China",
+      "U.S. export controls on technology",
+      "Hong Kong trade policies",
+      "Beijing trade negotiations",
+      "U.S.-China trade tensions"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "dual-use technology exports"
+    ]
+  },
+  "seconds": 25.8
+}

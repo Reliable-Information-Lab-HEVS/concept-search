@@ -1,0 +1,32 @@
+{
+  "topic": 17,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"zero-knowledge proof\"\nKnown variants of the seed (already searched): \"Zero-Knowledge-Beweis\", \"preuve à divulgation nulle\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nfile, trait, struct, src, rs, defines, represents, traits, parts, deals\n\n5 example paragraphs from the cluster (67 paragraphs in total, from 5 documents):\n[1] (en) File name: `src/spartan/pp.rs`. This file is a Rust language file in the Nova project. It mainly implements the functionality of the preprocessor in Nova. The preprocessor is a phase in the compilation process that performs some processing on the code before actual compilation. The main structures and functions in this file include:\n[2] (en) The polynomial \\(P(x)\\) above loosely represents such a genuine proof. During the process of the computation, the result of each step of the computation is translated into data points. The points are then interpolated into a polynomial, such that it satisfies, for example \\(P(x) = 0\\) for all \\(x\\) at the data points.\n[3] (en) method, which checks whether the expression `(x - 42) == 0` is true. We then compile the circuit into a rank-1 constraint system (R1CS) using the `ToR1CS` method. We generate the proving and verification keys using the `Groth16Setup`\n[4] (en) R1CS (Rank-1 Constraint Systems) - R1CS is a mathematical framework used in Zero Knowledge Proof systems to represent computational problems as sets of constraints. Redshift - Redshift is a Zero Knowledge Proof system designed for blockchain applications, offering scalability, efficiency, and post-quantum security.\n[5] (en) ## R **R1CS (Rank-1 Constraint Systems)** - R1CS is a mathematical framework used in Zero Knowledge Proof systems to represent computational problems as sets of constraints. **Redshift** - Redshift is a Zero Knowledge Proof system designed for blockchain applications, offering scalability, efficiency, and post-quantum security.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"zero-knowledge proof\" itself or its known variants (\"Zero-Knowledge-Beweis\", \"preuve à divulgation nulle\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Zero Knowledge Proof Systems\",\n  \"description\": \"The cluster discusses technical aspects of zero-knowledge proof systems, including their implementation in programming languages, mathematical frameworks, and blockchain applications.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"R1CS\",\n    \"Redshift\",\n    \"Nova project\",\n    \"Groth16Setup\",\n    \"preprocessor\",\n    \"post-quantum security\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 103,
+    "prompt_tokens": 808,
+    "total_tokens": 911,
+    "prompt_tokens_details": {
+      "cached_tokens": 121
+    }
+  },
+  "parsed": {
+    "label": "Zero Knowledge Proof Systems",
+    "description": "The cluster discusses technical aspects of zero-knowledge proof systems, including their implementation in programming languages, mathematical frameworks, and blockchain applications.",
+    "is_noise": false,
+    "search_terms": [
+      "R1CS",
+      "Redshift",
+      "Nova project",
+      "Groth16Setup",
+      "preprocessor",
+      "post-quantum security"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": []
+  },
+  "seconds": 18.9
+}

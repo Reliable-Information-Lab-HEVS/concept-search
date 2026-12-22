@@ -1,0 +1,13 @@
+2026-12-11 22:17:55,508 INFO query='rançongiciel' mode=all languages=all excluded datasets=['stackv2-edu', 'starcoder', 'starcoder-extras']: 5458 matching documents (exact count)
+2026-12-11 22:17:55,511 INFO reachable ranks 1..5458; page size 20; 10 main sample positions
+2026-12-11 22:17:56,926 INFO page 0 (ranks 1-20): 20 hits, 20 new -> 20/200 docs
+2026-12-11 22:17:58,858 INFO page 27 (ranks 541-560): 20 hits, 20 new -> 40/200 docs
+2026-12-11 22:18:01,113 INFO page 54 (ranks 1081-1100): 20 hits, 20 new -> 60/200 docs
+2026-12-11 22:18:03,326 INFO page 81 (ranks 1621-1640): 20 hits, 20 new -> 80/200 docs
+2026-12-11 22:18:05,678 INFO page 109 (ranks 2181-2200): 20 hits, 20 new -> 100/200 docs
+2026-12-11 22:18:08,298 INFO page 136 (ranks 2721-2740): 20 hits, 20 new -> 120/200 docs
+2026-12-11 22:18:10,540 INFO page 163 (ranks 3261-3280): 20 hits, 20 new -> 140/200 docs
+2026-12-11 22:18:12,730 INFO page 191 (ranks 3821-3840): 20 hits, 20 new -> 160/200 docs
+2026-12-11 22:18:14,834 INFO page 218 (ranks 4361-4380): 20 hits, 20 new -> 180/200 docs
+2026-12-11 22:18:17,204 INFO page 245 (ranks 4901-4920): 20 hits, 20 new -> 200/200 docs
+2026-12-11 22:18:18,226 INFO run batch_n200 done: 200 docs saved to data/raw/ran-ongiciel/batch_n200.jsonl.gz

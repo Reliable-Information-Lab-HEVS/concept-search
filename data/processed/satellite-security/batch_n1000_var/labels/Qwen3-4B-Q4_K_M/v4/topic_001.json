@@ -1,0 +1,33 @@
+{
+  "topic": 1,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"satellite security\"\nKnown variants of the seed (already searched): \"Satellitensicherheit\", \"sécurité des satellites\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\ncybersecurity, measures, cyber, cyber threats, threats, urban, framework, comprehensive, mitigate, robust\n\n8 example paragraphs from the cluster (97 paragraphs in total, from 51 documents):\n[1] (en) The cyber security of commercial and government satellites is a growing concern. As satellites become more critical to society, they become more attractive cyberattack targets. Treadstone 71 is a woman and veteran-owned small business exclusively focused on cyber and threat intelligence consulting, services, and training. We are a pure-play intelligence shop.\n[2] (en) Quoting panelist Jeb Linton, chief technology officer for IBM Cloud’s Partner Ecosystem and Cognitive Security division, the report notes “the focus needs to be on ‘resiliency’ rather than having an impenetrable network. It is more important to limit cyber intrusions and respond quickly than to try and have a flawless record.”\n[3] (en) “Infus[ing] systems security engineering methods, practices and techniques into those systems and software engineering activities,” NIST SP 800-160 allows you to better understand cybersecurity needs and plan for them well.\n[4] (en) A satellite is the end product of a lengthy design and manufacturing process and militaries and governments must ensure the products they are purchasing are as secure as possible. If industry guidance is followed universally, the entire ecosystem will benefit from a new layer of protection against cyber threats.\n[5] (en) Space Situational Awareness: Maintaining a comprehensive understanding of the space environment is crucial for identifying potential threats to satellites. Monitoring space activities and maintaining situational awareness enable proactive measures to mitigate risks and enhance satellite security.\n[6] (en) In conclusion, the increasing reliance on satellite technology makes satellite security a top priority. Cyber threats to satellites are real and can have severe consequences. To ensure the security of satellites, robust cybersecurity measures must be implemented, international norms and standards must be established and followed, and the private sector must prioritize security in their operations. By working together, we can ensure that satellite technology continues to be a valuable asset to society while minimizing the risks associated with cyber threats.\n[7] (en) Additionally, advancements in artificial intelligence and machine learning should be approached as both a benefit to bolster satellite security and a potential tool that will escalate the threat. AI-powered systems can continuously monitor satellite networks, detect anomalies and respond in real-time to potential threats, mitigating risks and minimizing the impact of attacks or embedded malware at launch. But conversely, AI powered cyber-threats will certainly exacerbate any IoT vulnerabilities that exist in space assets.\n[8] (en) - Impact of emerging technologies on satellite communications security - Preparing for future challenges and opportunities in satellite security Module 8: Case Studies and Best Practices - Analysis of real-world incidents involving satellite communications security\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"satellite security\" itself or its known variants (\"Satellitensicherheit\", \"sécurité des satellites\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Satellite Cybersecurity Challenges\",\n  \"description\": \"The cluster discusses the growing concerns and measures related to securing satellites from cyber threats and ensuring their resilience against cyber intrusions.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"cybersecurity in satellite communications\",\n    \"satellite threat intelligence consulting\",\n    \"NIST SP 800-160 framework\",\n    \"AI and machine learning in satellite security\",\n    \"space situational awareness\",\n    \"satellite security best practices\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 122,
+    "prompt_tokens": 990,
+    "total_tokens": 1112,
+    "prompt_tokens_details": {
+      "cached_tokens": 118
+    }
+  },
+  "parsed": {
+    "label": "Satellite Cybersecurity Challenges",
+    "description": "The cluster discusses the growing concerns and measures related to securing satellites from cyber threats and ensuring their resilience against cyber intrusions.",
+    "is_noise": false,
+    "search_terms": [
+      "cybersecurity in satellite communications",
+      "satellite threat intelligence consulting",
+      "NIST SP 800-160 framework",
+      "space situational awareness"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "AI and machine learning in satellite security",
+      "satellite security best practices"
+    ]
+  },
+  "seconds": 20.8
+}

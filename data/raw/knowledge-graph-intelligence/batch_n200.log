@@ -1,0 +1,5 @@
+2026-12-11 22:37:08,061 INFO query='knowledge graph intelligence' mode=phrase languages=all excluded datasets=['stackv2-edu', 'starcoder', 'starcoder-extras']: 21 matching documents (exact count)
+2026-12-11 22:37:08,065 INFO reachable ranks 1..21; page size 20; 2 main sample positions
+2026-12-11 22:37:10,497 INFO page 0 (ranks 1-20): 20 hits, 20 new -> 20/200 docs
+2026-12-11 22:37:13,175 INFO page 1 (ranks 21-40): 1 hits, 1 new -> 21/200 docs
+2026-12-11 22:37:14,195 INFO run batch_n200 done: 21 docs saved to data/raw/knowledge-graph-intelligence/batch_n200.jsonl.gz

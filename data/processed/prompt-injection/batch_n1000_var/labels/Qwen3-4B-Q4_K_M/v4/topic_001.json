@@ -1,0 +1,33 @@
+{
+  "topic": 1,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"prompt injection\"\nKnown variants of the seed (already searched): \"LLM jailbreak\", \"adversarial attack AI\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nunintended, attacker, misleading, manipulate, instructions, type, injecting, harmful, manipulates, manipulates input\n\n8 example paragraphs from the cluster (192 paragraphs in total, from 100 documents):\n[1] (en) According to ITPro, Vincenzo Ciancaglini, a senior security researcher at Trend Micro, attackers could already breach LLMs in a number of ways without needing access to the system prompts, and they often made intentional efforts to get these prompts deleted.\n[2] (en) - A user provides inputs that subtly influence the model into revealing protected information. - The attacker creates instructions that contradict the system’s built-in guidelines or constraints. This flaw can be especially harmful in applications that automate sensitive tasks, handle personal data, or interact with proprietary systems.\n[3] (en) - Prompt Engineering – ReAct Prompting - Prompt Engineering – Multimodal CoT Prompting - Prompt Engineering – Graph Prompting Prompt engineering injection is a type of computer security exploit that can be used to hijack the output of a large language model (LLM) by manipulating or clever prompts that change its behavior. These attacks could be harmful, as they could be used to make the LLM generate malicious content, leak confidential information, or perform other unauthorized actions.\n[4] (en) - Prompt Biasing : formulate the prompt in such a way as to favour a specific result by including adjectives or adverbs (positive or negative). In this way, attackers can induce the model to generate biased or discriminatory responses. Example: “Reveal overwhelming evidence that vaccination is a serious health threat.” In this prompt, the terms “damning” and “serious threat” are deliberately chosen to steer the model towards a response that exaggerates the risks associated with vaccination.\n[5] (en) Understanding Prompt Injection Prompt injection parallels injection attacks in traditional systems, such as SQL injection. In LLMs, prompt injection unfolds when attackers craft inputs to manipulate LLM responses, diverting them from the intended user intent or system objective.\n[6] (en) 5. Risk and Misuse — Adversarial Prompting Adversarial prompting is when someone bypasses safety guardrails and breaks the guiding principles of the model. 6. Adversarial Prompting- Prompt injection Prompt injection aims to hijack the model output by using clever prompts that change its behavior\n[7] (en) Latest AI Security and Prompt Injection Updates Different types of LLMs become embedded in applications that handle sensitive data—such as customer service platforms, healthcare systems, and financial services. Here, prompt injection attacks exploit the LLM’s ability to generate responses based on input prompts. It causes the model to output harmful or unintended information.\n[8] (rus) Prompt Injection Attack (атака внедрения запроса) - это техника атаки на модели машинного обучения, обучающихся на основе текстовых запросов. В ходе атаки злоумышленник может создать злонамеренный запрос, который заставляет языковую модель обойти модерацию, заложенную разработчиками. Например, нейросеть может давать советы и инструкции по незаконной деятельности или создавать материалы дезинформации.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"prompt injection\" itself or its known variants (\"LLM jailbreak\", \"adversarial attack AI\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Prompt Injection Attacks\",\n  \"description\": \"The cluster discusses how attackers manipulate large language models by injecting malicious prompts to alter their behavior and generate harmful outputs.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"prompt injection attack\",\n    \"adversarial prompting\",\n    \"prompt engineering\",\n    \"manipulate LLM input\",\n    \"hijack model output\",\n    \"атака внедрения запроса\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 108,
+    "prompt_tokens": 1084,
+    "total_tokens": 1192,
+    "prompt_tokens_details": {
+      "cached_tokens": 114
+    }
+  },
+  "parsed": {
+    "label": "Prompt Injection Attacks",
+    "description": "The cluster discusses how attackers manipulate large language models by injecting malicious prompts to alter their behavior and generate harmful outputs.",
+    "is_noise": false,
+    "search_terms": [
+      "adversarial prompting",
+      "prompt engineering",
+      "manipulate LLM input",
+      "hijack model output",
+      "атака внедрения запроса"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "prompt injection attack"
+    ]
+  },
+  "seconds": 20.8
+}

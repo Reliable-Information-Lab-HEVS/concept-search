@@ -1,0 +1,33 @@
+{
+  "topic": 6,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"European Sky Shield Initiative\"\nKnown variants of the seed (already searched): \"ESSI\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nswitzerland, neutrality, swiss, austria, accession, declaration, neutral, mou, federal, join\n\n8 example paragraphs from the cluster (172 paragraphs in total, from 81 documents):\n[1] (en) Austrian Prime Minister Karl Nehammer said precautions needed to be taken to protect the country against the risk of drone and missile attacks, a threat that has increased considerably. Although Austria has been a member of the European Union since 1995, the government emphasizes that this decision does not compromise its neutrality. The Austrian Minister of Defence, Klaudia Tanner, considered this movement an important step in the country’s history.\n[2] (en) In the supplementary declaration, Switzerland and Austria set out their reservations under neutrality law, for example to exclude any participation or involvement in international military conflicts. In the next step, the Foreign Affairs and Security Policy Committees of the Federal Assembly will be consulted on accession to the MoU. If the Committees do not express any major reservations, the Federal Council will adopt the declaration of accession to the MoU. If the Committees express any major reservations, the DDPS will submit a proposal to the Federal Council on how to proceed. Address for …\n[3] (en) - Field hockey - Snow Polo World Cup St. Moritz - Arosa in Swiss - Theme Week Swiss – Davos, the highest located town in Europe - The World Trade Organization (WTO) - Swiss Federal Institute of Technology in Zurich\n[4] (en) April 10, 2024 The Austrian Federal Chancellor Karl Nehammer and the Czech Prime Minister Petr Fiala met in Vienna for a working meeting. This meeting, which was characterized by mutual respect and a long shared history, covered a variety of topics of great importance to both countries, including security, the economy, and migration.\n[5] (en) The conflict in Ukraine has led to increased calls for Switzerland to modernize and spend more on its armed forces, as well as for frank condemnation of Russia’s actions. ESSI member states, which also include Belgium, Czechia, Denmark, Estonia, Hungary, Latvia and Lithuania, can now express their views on Switzerland’s application.\n[6] (en) In addition to closer cooperation with NATO, the report also recommends Switzerland’s participation in the EU’s Permanent Structured Cooperation (PESCO) defense framework and the European Sky Shield Initiative. These initiatives aim to enhance defense capabilities and promote joint defense efforts among EU member states.\n[7] (en) Switzerland claims that the MoU does not force it into any binding obligation as the government may choose its level of involvement. The Swiss government also claims that it may withdraw from the ESSI if any member becomes involved in a war. “With its participation in the ESSI, Switzerland is increasing international opportunities for cooperation: ESSI enables better coordination of procurement projects, training and logistical aspects in the area of ground-based air defense,” the government noted in a statement. The initial project will protect Europe against medium-range missiles, but natura …\n[8] (en) (European Sky Shield Initiative, ESSI) This, in turn, has triggered fierce resentment in Brussels, where it is pointed out that Ukraine has, after all, been granted the formal status of an E.U. accession candidate.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"European Sky Shield Initiative\" itself or its known variants (\"ESSI\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"European Defense Cooperation\",\n  \"description\": \"The cluster discusses Switzerland and Austria's participation in defense initiatives and their commitment to neutrality within European defense frameworks.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Swiss neutrality in EU defense\",\n    \"Austria's accession to MoU\",\n    \"European Sky Shield Initiative participation\",\n    \"Swiss federal defense policy\",\n    \"neutral country in EU defense\",\n    \"Swiss participation in PESCO\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 112,
+    "prompt_tokens": 1061,
+    "total_tokens": 1173,
+    "prompt_tokens_details": {
+      "cached_tokens": 107
+    }
+  },
+  "parsed": {
+    "label": "European Defense Cooperation",
+    "description": "The cluster discusses Switzerland and Austria's participation in defense initiatives and their commitment to neutrality within European defense frameworks.",
+    "is_noise": false,
+    "search_terms": [
+      "Swiss neutrality in EU defense",
+      "Austria's accession to MoU",
+      "Swiss federal defense policy",
+      "neutral country in EU defense",
+      "Swiss participation in PESCO"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "European Sky Shield Initiative participation"
+    ]
+  },
+  "seconds": 20.6
+}

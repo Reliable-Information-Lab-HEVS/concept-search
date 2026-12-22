@@ -1,0 +1,13 @@
+2026-12-11 22:28:52,655 INFO query='synthetic media' mode=phrase languages=all excluded datasets=['stackv2-edu', 'starcoder', 'starcoder-extras']: 46636 matching documents (exact count)
+2026-12-11 22:28:52,661 INFO reachable ranks 1..10000; page size 20; 10 main sample positions
+2026-12-11 22:28:55,033 INFO page 0 (ranks 1-20): 20 hits, 20 new -> 20/200 docs
+2026-12-11 22:28:57,935 INFO page 50 (ranks 1001-1020): 20 hits, 20 new -> 40/200 docs
+2026-12-11 22:29:00,856 INFO page 100 (ranks 2001-2020): 20 hits, 20 new -> 60/200 docs
+2026-12-11 22:29:03,633 INFO page 150 (ranks 3001-3020): 20 hits, 20 new -> 80/200 docs
+2026-12-11 22:29:06,431 INFO page 200 (ranks 4001-4020): 20 hits, 20 new -> 100/200 docs
+2026-12-11 22:29:09,395 INFO page 250 (ranks 5001-5020): 20 hits, 20 new -> 120/200 docs
+2026-12-11 22:29:12,533 INFO page 300 (ranks 6001-6020): 20 hits, 20 new -> 140/200 docs
+2026-12-11 22:29:15,511 INFO page 350 (ranks 7001-7020): 20 hits, 20 new -> 160/200 docs
+2026-12-11 22:29:18,367 INFO page 400 (ranks 8001-8020): 20 hits, 20 new -> 180/200 docs
+2026-12-11 22:29:21,254 INFO page 450 (ranks 9001-9020): 20 hits, 20 new -> 200/200 docs
+2026-12-11 22:29:22,277 INFO run batch_n200 done: 200 docs saved to data/raw/synthetic-media/batch_n200.jsonl.gz

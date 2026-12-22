@@ -1,0 +1,33 @@
+{
+  "topic": 10,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"deepfake\"\nKnown variants of the seed (already searched): \"synthetic media\", \"Desinformation\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\ninformationen, gegen, medien, thema, eu, plattformen, menschen, sozialen, verbreiten, inhalte\n\n8 example paragraphs from the cluster (245 paragraphs in total, from 50 documents):\n[1] (deu) Kurz: Die gesamte Tiroler Landesregierung und die leitenden Beamten der Agrarbehörde, allen voran Dr. Albert Mair, werden als „berufsmäßige Täter“ im Sinn einer Entreicherung der politischen Ortsgemeinde hingestellt.\n[2] (deu) Werbung 29,99 € Versandkostenfrei in Europa, inkl. MwSt. »Dieses Buch ist Anthony Faucis schlimmster Albtraum!« Mikki Willis, Filmregisseur Als Direktor des National Institute of Allergy and Infectious Diseases (NIAID) gibt Dr. Anthony Fauci jährlich 6,1 Milliarden Dollar an Steuergeldern für die wissenschaftliche Forschung aus. Das erlaubt ihm, die Themen, deren Inhalte und die Ergebnisse der wissenschaftlichen Gesundheitsforschung auf der ganzen Welt zu diktieren. Fauci nutzt die ihm zur Verfügung stehende finanzielle Macht, um außergewöhnlichen Einfluss auf Krankenhäuser, Universitäten, Fac …\n[3] (deu) Kritiker werfen Technologiekonzernen vor, nicht genug gegen die Verbreitung von Falschmeldungen zu tun. Als Beispiele werden immer wieder Vorfälle bei den US-Präsidentschaftswahlen vor zwei Jahren und rund um den Brexit angeführt. In Deutschland ist im vergangenen Jahr ein Gesetz in Kraft getreten, das die Betreiber von sozialen Netzwerken verpflichtet, offensichtlich strafbare Inhalte binnen 24 Stunden nach Eingang einer Beschwerde zu löschen oder zu sperren. hk/se (rtr, afp, epd)\n[4] (deu) Online-Plattformen sind eine starke Kraft zur Verbesserung der Demokratie, indem sie die Vernetzung und Diskurse fördern. Allerdings müssen sie das Unkraut entfernen, um diese Tugenden zu schützen. Die grösste Verteidigung gegen den Informationskrieg ist die Bewaffnung der Bevölkerung mit Fakten. Internetnutzer, die verschiedene Informationsquellen suchen und kritisch denken, bevor sie Informationen online weitergeben, werden den Einfluss böswilliger Akteure deutlich verringern.\n[5] (deu) Was sind die Ergebnisse der Studie? Wir haben verschiedene Faktoren identifiziert, die zur Resilienz gegenüber Desinformation beitragen. Diese Resilienzfaktoren kann man drei verschiedenen Kategorien zuordnen: Politik, Medien und Information sowie Wirtschaft.\n[6] (deu) Was ist Desinformation? Zunächst grenzte Güllner das Thema mit einer klaren Definition ein. Desinformation bedeute die bewusste Manipulation der öffentlichen Meinung durch interne oder externe Akteure. Drei Elemente sind dabei wesentlich:\n[7] (deu) Angriff der Falschinformationen: Wo kommen sie überhaupt her? Desinformation ist ein breit gefächertes, komplexes Phänomen, bei dem Persönlichkeiten des öffentlichen Lebens, politische Instanzen (Regierungen und Parteien) und die Medien involviert sind. Dennoch ist es unbestreitbar, dass Online-Plattformen und insbesondere soziale Netzwerke, die auf Kuratierung und Micro-Targeting von Inhalten setzen, ebenfalls eine wesentliche Rolle in Hinblick auf Desinformation spielen. Das wahre Problem rund um Falschinformationen entsteht im Zuge des Schaffens, Verteilens und Verbreitens von Desinformatio …\n[8] (deu) Aktiv gegen die Desinformation: Unser Flyer Wir Genossenschafter*innen wenden uns gegen diese Desinformation und haben einen Flyer erstellt, der die geplante Vergesellschaftung aus genossenschaftlicher Sicht bewertet. Der Flyer steht für die elektronische Verbreitung als pdf zur Verfügung (Download HIER). Für gedruckte Exemplare für Nachbar:innen und Briefkästen bitte Anfragen an <email-pii>\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"deepfake\" itself or its known variants (\"synthetic media\", \"Desinformation\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Combatting Misinformation and Disinformation\",\n  \"description\": \"The cluster focuses on strategies and challenges related to combating false information and disinformation in the digital space.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"soziale Netzwerke\",\n    \"Desinformation\",\n    \"Falschmeldungen\",\n    \"Kuratierung\",\n    \"Micro-Targeting\",\n    \"Informationskrieg\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 106,
+    "prompt_tokens": 1393,
+    "total_tokens": 1499,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "parsed": {
+    "label": "Combatting Misinformation and Disinformation",
+    "description": "The cluster focuses on strategies and challenges related to combating false information and disinformation in the digital space.",
+    "is_noise": false,
+    "search_terms": [
+      "soziale Netzwerke",
+      "Falschmeldungen",
+      "Kuratierung",
+      "Micro-Targeting",
+      "Informationskrieg"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "Desinformation"
+    ]
+  },
+  "seconds": 27.3
+}

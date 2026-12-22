@@ -1,0 +1,35 @@
+{
+  "run_id": "batch_n200",
+  "params": {
+    "query": "satellite internet war",
+    "n_docs": 200,
+    "languages": [],
+    "mode": "phrase",
+    "exclude_datasets": [
+      "stackv2-edu",
+      "starcoder",
+      "starcoder-extras"
+    ]
+  },
+  "started_utc": "2026-12-11T22:05:05.721237+00:00",
+  "status": "done",
+  "pages_done": [
+    0
+  ],
+  "failures": [],
+  "count": 2,
+  "count_languages": [],
+  "reachable_ranks": 2,
+  "page_size": 2,
+  "planned_pages": [
+    0
+  ],
+  "dropped_excluded_dataset": 0,
+  "finished_utc": "2026-12-11T22:05:17.327291+00:00",
+  "docs_saved": 2,
+  "sampled_ranks": [
+    1,
+    2
+  ],
+  "output": "batch_n200.jsonl.gz"
+}

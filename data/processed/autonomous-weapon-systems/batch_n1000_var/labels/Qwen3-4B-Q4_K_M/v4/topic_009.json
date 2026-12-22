@@ -1,0 +1,33 @@
+{
+  "topic": 9,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"autonomous weapon systems\"\nKnown variants of the seed (already searched): \"autonome Waffensysteme\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nlimits, icrc, rules, agreed limits, international limits, new legally, internationally agreed, practice guidance, states adopt, icrc recommends\n\n8 example paragraphs from the cluster (50 paragraphs in total, from 29 documents):\n[1] (en) Ten years after the establishment of the UN Human Rights Council, our new publication highlights the current challenges related to the Coubncil’s approach to armed non-state actors and proposes recommendations to better address this phenomenon.\n[2] (en) This research aims at building a common understanding and vision as to how states and the relevant parts of the UN system can provide a concrete and practical framework to address human rights responsibilities of armed non-state actors.\n[3] (en) To this end, and within the scope of its mandate and expertise, the ICRC stands ready to work in collaboration with relevant stakeholders at international and national levels, including representatives of governments, armed forces, the scientific and technical community, and industry. Geneva, 12 May 2021 Video - What are the dangers of autonomous weapons?\n[4] (en) The focus on what in these discussions is called ‘meaningful human control’ could be a good way of moving forward with the discussions. A next step then should be to operationalise this concept, in order to determine what the adequate form and level of human control should be to ensure compliance with ethical and legal norms. The report notes that a number of European states support a political declaration, which would not be as strong as a legal instrument. This reflects the balance that European states try to seek: on the one hand having technologically highly advanced militaries and thus wa …\n[5] (en) There are different views on the adequacy of IHL to regulate the development and use of autonomous weapon systems. Some take the view that existing law is sufficient. Others argue that an explicit ban on autonomous weapon systems is necessary, or the development of a legal norm requiring, and defining, ‘meaningful human control’.\n[6] (en) What is needed now is political leadership for international action to negotiate and adopt a legally binding instrument regulating autonomous weapon systems. Thank you again, Minister Bausch, for making this a priority for Luxembourg. I urge other European states to similarly make this a priority. To use a phrase adopted by Luxembourg: Let’s make it happen.\n[7] (en) ‘The type and degree of human control needed has always been the difficult question,’ says Netta Goussac, Associate Senior Researcher, Armament and Disarmament, SIPRI and former Legal Adviser, ICRC. ‘The control measures identified in this report provide practical guidance for determining limits on autonomous weapon systems.’\n[8] (en) Against this background, the High Contracting Parties to the CCW have a responsibility and an opportunity to make progress in clarifying, considering and developing the normative and operational framework for autonomous weapon systems.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"autonomous weapon systems\" itself or its known variants (\"autonome Waffensysteme\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Autonomous Weapon Systems Regulation\",\n  \"description\": \"The cluster discusses the international regulation and ethical considerations around autonomous weapon systems, focusing on legal frameworks, human control, and international cooperation.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"meaningful human control\",\n    \"ICRC recommendations\",\n    \"international legal framework for autonomous weapons\",\n    \"autonomous weapon systems regulation\",\n    \"CCW High Contracting Parties\",\n    \"practice guidance for autonomous weapons\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 114,
+    "prompt_tokens": 997,
+    "total_tokens": 1111,
+    "prompt_tokens_details": {
+      "cached_tokens": 113
+    }
+  },
+  "parsed": {
+    "label": "Autonomous Weapon Systems Regulation",
+    "description": "The cluster discusses the international regulation and ethical considerations around autonomous weapon systems, focusing on legal frameworks, human control, and international cooperation.",
+    "is_noise": false,
+    "search_terms": [
+      "meaningful human control",
+      "ICRC recommendations",
+      "international legal framework for autonomous weapons",
+      "CCW High Contracting Parties",
+      "practice guidance for autonomous weapons"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "autonomous weapon systems regulation"
+    ]
+  },
+  "seconds": 25.2
+}

@@ -1,0 +1,33 @@
+{
+  "topic": 9,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"secure messaging military\"\nKnown variants of the seed (already searched): \"tactical communication\", \"Threema\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nid, id used, work, consumer app, standard app, switching, existing, ids, revoke, simultaneously\n\n8 example paragraphs from the cluster (40 paragraphs in total, from 10 documents):\n[1] (en) - Only one ID can be used per app. - An email address or phone number can be linked only to one Threema ID. Linking the same information with different Threema IDs is not possible. Rollout & Deployment\n[2] (en) Using personal Threema IDs in Threema Work Transfering the personal Threema ID to Threema Work is not possible. Using Threema Work IDs in the consumer app If a user wants to use their existing Threema Work ID in Threema after leaving the company, the administrator must first detach the ID from the subscription. Only then can the user move their ID from Threema Work to the private Threema using Threema Safe or an ID export. - The same ID cannot be used in two apps simultaneously. - Chat contents will not be transferred when switching from one app to the other.\n[3] (en) Can I use Threema on multiple devices? It’s not possible to set up a Threema ID on multiple devices at the same time. You can, however, use the desktop app or the web client to connect to the device on which your Threema ID is set up.\n[4] (en) IMPORTANT: Create a backup (or preferrably multiple backups) of your private key! If you lose it, your custom Threema ID will be unusable. We have no way to recover lost private keys for you, and it is also not possible to assign a new key to an existing ID.\n[5] (en) Delete your Threema Account Ways to delete this Account: Delete this account by writing a mail In the app, go to your ID and select 'Delete ID' at the bottom. Alternatively go to https://myid.threema.ch/unlink and remove your ID with your revocation password. If you do not have one, you can only unlink your phone number and mail under https://myid.threema.ch/unlink.\n[6] (en) - Differences between Threema, Threema Work, and Threema OnPrem - Parallel use - Switching to or from Threema Work Switching to or from Threema Work One of the advantages of Threema Work is the possibility to strictly separate personal and professional communication. We recommend that existing Threema users create a new ID for Threema Work, just like activating a new business phone number. Good to know: Both apps can be used simultaneously and the consumer app remains active.\n[7] (en) First of all, if you have recently used your Threema ID on another device (i.e., if you have switched devices or if you have turned on a device that has been lying in storage), you can ignore this warning. To prevent it from (re)occurring when changing devices, it’s recommended to uninstall Threema on the previous device and then restart the current one.\n[8] (en) Threema Work can be used without providing personally identifiable information (such as a phone number or email address) and without granting access to the address book. We don’t require a data-processing agreement, but we provide a standard agreement. Individual agreements are not possible.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"secure messaging military\" itself or its known variants (\"tactical communication\", \"Threema\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Threema ID Management\",\n  \"description\": \"The cluster discusses the management and security of Threema IDs across different apps and devices.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Threema Work ID\",\n    \"Threema ID transfer\",\n    \"ID revocation process\",\n    \"Threema ID synchronization\",\n    \"Threema ID backup\",\n    \"Threema ID detachment\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 106,
+    "prompt_tokens": 1106,
+    "total_tokens": 1212,
+    "prompt_tokens_details": {
+      "cached_tokens": 112
+    }
+  },
+  "parsed": {
+    "label": "Threema ID Management",
+    "description": "The cluster discusses the management and security of Threema IDs across different apps and devices.",
+    "is_noise": false,
+    "search_terms": [
+      "ID revocation process"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "Threema Work ID",
+      "Threema ID transfer",
+      "Threema ID synchronization",
+      "Threema ID backup",
+      "Threema ID detachment"
+    ]
+  },
+  "seconds": 22.2
+}

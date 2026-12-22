@@ -1,0 +1,33 @@
+{
+  "topic": 8,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"hypersonic missile\"\nKnown variants of the seed (already searched): \"Hyperschallwaffe\", \"missile hypersonique\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nmig, kinzhal, mig fighter, mig aircraft, victory day, victory, fighter, parade, jet, foxhound\n\n8 example paragraphs from the cluster (114 paragraphs in total, from 55 documents):\n[1] (en) New Photos Reveal Two MiG-31K “Foxhound” Flying Over Moscow Ahead of Parade. Exciting photos emerged Friday on social media of the unique Russian Aerospace Forces long range interceptor, the MiG-31K (NATO codename “Foxhound”) carrying the new long range, hypersonic Kh-47M2 “Kinzhal” missile.\n[2] (en) On December 21, 2021, Russian Defense Minister Sergei Shoigu said at the expanded Ministry's board meeting that Russia has created a separate air regiment of MiG-31K fighters armed with hypersonic Kinzhal missiles.\n[3] (en) Russia’s MiG-29SMT fighters also took part in the military parade rehearsal for the first time. Overall, the rehearsal involved 75 aircraft and helicopters, including Tu-160 and Tu-95MS missile-carrying bombers, Tu-22M3 long-range bombers, Il-78 aerial refueling tankers, Il-76MD military transport aircraft, Su-35S, Su-30SM fighter jets, Su-34 and Su-24M bombers, Su-25 ground attack aircraft, Mi-26, Mi-8, Mi-28N, Ka-52 and Mi-35 helicopters.\n[4] (en) Russia’s MiG-31 supersonic interceptor jets carrying hypersonic Kinzhal missiles fly over Red Square during the Victory Day military parade in Moscow on May 9, 2018. Yuri Kadobnov | AFP | Getty Images\n[5] (en) The air-launched hypersonic missile is one of the most advanced weapons in the world, even sophisticated air defense systems have difficulty defending against its Mach 10 to Mach 12 speed. The range of the missile is about 1,200 miles and could extend Russia's air defense capabilities not just throughout the Arctic region, but also could challenge the US in the Pacific.Russian ASF MiG-31 aircraft crew conducted combat training launch of a hypersonic missile of #Kinzhalhigh-precision aviation missile system in the assigned area. Launch was conducted normally. The missile hit the target at a tra …\n[6] (en) \"The launch went according to plan, the hypersonic missile hit its target,\" the ministry added. The country's defence ministry released video footage showing the missile detaching from a fighter jet and leaving a fiery trail behind it.\n[7] (en) In a story on the Russian news agency TASS website it was reported that, \"Upgraded MiG-31K fighter jets armed with the Kinzhal hypersonic missile system will take part in the Victory Day parade in Moscow on May 9.\" Defense Minister Army General Sergei Shoigu was reported as making the announcement on Thursday, May 3.\n[8] (en) With Moscow–Washington tensions approaching a boiling point, Russia has increasingly debuted a wide array of next-generational weapons to defend itself against Western aggressors. According to Russian News Agency TASS, Russia will showcase its newest Kinzhal hypersonic missile and other high-tech military weapons during the upcoming May 09 Victory day parade based in Moscow.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"hypersonic missile\" itself or its known variants (\"Hyperschallwaffe\", \"missile hypersonique\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Hypersonic Missile Display in Military Parades\",\n  \"description\": \"The cluster focuses on the use of hypersonic Kinzhal missiles in military parades involving Russian aircraft such as MiG-31K and MiG-29SMT.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"MiG-31K Kinzhal parade\",\n    \"MiG-29SMT military parade\",\n    \"Kinzhal missile display\",\n    \"Victory Day parade Russian aircraft\",\n    \"MiG-31 hypersonic missile\",\n    \"Kinzhal missile military parade\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 144,
+    "prompt_tokens": 1137,
+    "total_tokens": 1281,
+    "prompt_tokens_details": {
+      "cached_tokens": 118
+    }
+  },
+  "parsed": {
+    "label": "Hypersonic Missile Display in Military Parades",
+    "description": "The cluster focuses on the use of hypersonic Kinzhal missiles in military parades involving Russian aircraft such as MiG-31K and MiG-29SMT.",
+    "is_noise": false,
+    "search_terms": [
+      "MiG-31K Kinzhal parade",
+      "MiG-29SMT military parade",
+      "Kinzhal missile display",
+      "Victory Day parade Russian aircraft",
+      "Kinzhal missile military parade"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "MiG-31 hypersonic missile"
+    ]
+  },
+  "seconds": 23.6
+}

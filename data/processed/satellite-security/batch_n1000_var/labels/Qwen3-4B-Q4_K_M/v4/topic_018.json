@@ -1,0 +1,32 @@
+{
+  "topic": 18,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"satellite security\"\nKnown variants of the seed (already searched): \"Satellitensicherheit\", \"sécurité des satellites\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nera, space odyssey, software analysis, schloegel, odyssey, odyssey experimental, thorsten, experimental software, moritz, ali\n\n8 example paragraphs from the cluster (26 paragraphs in total, from 20 documents):\n[1] (en) Swiss space systems - s3 is shaping the future of commercial space and academic space research Live Real Time Satellite Tracking And Predictions Select any satellite orbiting the earth and check where is located now.check satellite passes overyour\n[2] (en) security models make the assumption that the owners have physical access to the asset – an assumption which is hopelessly violated in space systems. While the advent of satellite servicing technologies presents\n[3] (en) Rosen, H. A. 1984. Syncom and its successors. Proceedings of the IEEE 72, (11): 1429-1434 McClendon, Emma. 2014. 'First Paris fashions out of the sky ': The 1962 Telstar satellite 's impact on the transatlantic fashion system. Fashion Theory: The Journal of Dress, Body & Culture 18, (3): 297-316\n[4] (en) of security breaches were caused by insiders,and 33% of CSOs considered such attacks as more costly. Oftentimes, insider threats are actually accidental like malware infection while browsing. Amid grave threats of satellite communications hacking, the conference on 'Securing Space Assets for\n[5] (en) Pelton, Joseph N. \"Satellite Security and Performance in an Era of Dual Use,\" Online Journal of Space Communication: Vol. 3: 6, Article 7. Available at: https://ohioopen.library.ohio.edu/spacejournal/vol3/iss6/7\n[6] (en) Ohio University, Athens, Ohio 45701 Tel: +1 740 593 4866 Fax: +1 740 593 9184 Overview: The Increasing Threat to Satellite Communications Sean Patrick Bain International Guidelines for the Preservation of Space as a Unique Resource Phillip D. Anz-Meador Satellite Security and Performance in an Era of Dual Use Joseph N. Pelton\n[7] (en) an orbiting satellite. He compares the laws of Australia, Hong Kong and Singapore to highlight the legal challenges that reduce the attractiveness of satellite security interests and, as a corollary, the prospects for asset-based\n[8] (en) about 65% of the original article volumes. In cooperation with Orion Network Systems [14], mcntp has proven its use for distribution of NetNews over a unidirectional satellite Security Considerations With the classical NNTP based distribution, every host on the path of\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"satellite security\" itself or its known variants (\"Satellitensicherheit\", \"sécurité des satellites\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Satellite Security and Legal Challenges\",\n  \"description\": \"The cluster discusses satellite security, legal frameworks, and related challenges in space systems.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"space asset security\",\n    \"satellite legal frameworks\",\n    \"odyssey experimental\",\n    \"schloegel\",\n    \"security considerations in space\",\n    \"satellite servicing technologies\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 98,
+    "prompt_tokens": 1003,
+    "total_tokens": 1101,
+    "prompt_tokens_details": {
+      "cached_tokens": 118
+    }
+  },
+  "parsed": {
+    "label": "Satellite Security and Legal Challenges",
+    "description": "The cluster discusses satellite security, legal frameworks, and related challenges in space systems.",
+    "is_noise": false,
+    "search_terms": [
+      "space asset security",
+      "satellite legal frameworks",
+      "odyssey experimental",
+      "schloegel",
+      "security considerations in space",
+      "satellite servicing technologies"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": []
+  },
+  "seconds": 19.1
+}

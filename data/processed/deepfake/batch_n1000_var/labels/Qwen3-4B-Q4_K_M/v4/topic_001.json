@@ -1,0 +1,32 @@
+{
+  "topic": 1,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"deepfake\"\nKnown variants of the seed (already searched): \"synthetic media\", \"Desinformation\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\napp, swap, zao, face swap, apps, reface, apk, free, face swapping, videotok\n\n8 example paragraphs from the cluster (579 paragraphs in total, from 131 documents):\n[1] (spa) Sube cualquier imagen de tu galería, elige uno de los estilos disponibles y deja que la IA la transforme en una obra de arte única. Deep Art Effects tiene una versión móvil para Androide y iOS, y una version de escritorio para Windows, Mac y Linux disponible de forma gratuita.REFACE\n[2] (en) Apple is slowly introducing virtual avatars after they acquired Zurich based startup Faceshift in 2015. We are tracking Apple's progress with great interest, not only because Vgency is also based in the Zurich area, but because Apple owns complementary solutions that can be used for verification: Face ID and iCloud.\n[3] (en) Key features of Faceplay: 1. Incorporating Deep Swap Technology: FacePlay employs advanced AI techniques to authentically swap faces in both videos and photos. 2. Diverse Filters and Effects: The application provides an extensive array of filters and effects, such as ID photos, princess appearances, schoolgirl uniforms, Hong Kong fashion, ancient Chinese themes, forest aesthetics, and more.\n[4] (en) Understanding AI-Powered Face Recognition Videotok’s face mapping relies on robust facial recognition. The app analyzes unique facial characteristics through machine learning. This includes bone structure, skin texture, and expressions.\n[5] (en) An easy-to-use cloud-based tool called Deepfakes Web makes deepfake technology accessible to public users, enabling seamless face swapping in videos. The fakeswap video maker guarantees strong privacy levels and prevents other parties from accessing user data, prioritizing ethical use. This deepfake video maker emphasizes transparency via the visible watermark and traceable changes included in every deepfake created. By reusing trained models, users may improve the quality of their videos or produce new content without starting from zero. Deepfakes Web is accessible and offers a range of price …\n[6] (en) FakeMe is a well-known participant in the Telegram bot market, offering users the best experience possible while making deepfake videos directly from Telegram. The tool’s deep learning technology and potent AI algorithms allow users to precisely swap faces, animate still photographs, and even alter movie emotions. With the help of FakeMe, creating deepfake material is now easier than ever before, all without the need for complicated tools or specialized knowledge. It can be utilized for leisure, educational purposes, or artistic activities.\n[7] (en) Is there a community aspect on Deepfake? Yes, Deepfake.com has a community for deepfake artists and enthusiasts. In this community, you can share your own deepfakes, view, discuss, and vote on deepfake images created by others. It offers a platform to connect with like-minded individuals and explore the world of deepfake creations.\n[8] (en) - Hoodem: It lets you create high-quality deepfake videos with just a few clicks. You can also upload your photos and videos to create custom deepfakes. - Reface: It has a huge library of videos and GIFs that you can choose from. You can also upload your videos and photos to create personalized deepfakes.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"deepfake\" itself or its known variants (\"synthetic media\", \"Desinformation\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Deepfake Tools and Applications\",\n  \"description\": \"The cluster focuses on various tools and applications related to deepfake technology, including face swapping, AI-powered video editing, and community platforms for deepfake creators.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"face swap\",\n    \"videotok\",\n    \"reface\",\n    \"deepfakes web\",\n    \"zao\",\n    \"deep swap technology\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 106,
+    "prompt_tokens": 1080,
+    "total_tokens": 1186,
+    "prompt_tokens_details": {
+      "cached_tokens": 110
+    }
+  },
+  "parsed": {
+    "label": "Deepfake Tools and Applications",
+    "description": "The cluster focuses on various tools and applications related to deepfake technology, including face swapping, AI-powered video editing, and community platforms for deepfake creators.",
+    "is_noise": false,
+    "search_terms": [
+      "face swap",
+      "videotok",
+      "reface",
+      "deepfakes web",
+      "zao",
+      "deep swap technology"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": []
+  },
+  "seconds": 20.7
+}

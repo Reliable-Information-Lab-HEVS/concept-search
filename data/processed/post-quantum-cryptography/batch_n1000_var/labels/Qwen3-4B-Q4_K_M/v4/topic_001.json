@@ -1,0 +1,33 @@
+{
+  "topic": 1,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"post-quantum cryptography\"\nKnown variants of the seed (already searched): \"Post-Quanten-Kryptografie\", \"cryptographie post-quantique\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nsecurite, algorithmes, ordinateurs, informatique, donnees, comme, systemes, ont, cle, chiffrement\n\n8 example paragraphs from the cluster (802 paragraphs in total, from 210 documents):\n[1] (fra) En 2016, l'Institut national américain pour les normes et la technologie (NIST) a lancé un processus de normalisation de ces algorithmes résistants aux ordinateurs quantiques. Le processus est actuellement dans sa deuxième phase et, selon le calendrier du NIST, des projets de normes seront disponibles vers 2022-2024.\n[2] (fra) Dans l'Union Européenne, la stratégie est de développer une base industrielle solide pour exploiter la puissance transformative de la technologie quantique, en s'appuyant sur la tradition d'excellence de l'UE en matière de recherche quantique.\n[3] (fra) Ce communiqué de presse contient des éléments multimédias. Voir le communiqué complet ici : https://www.businesswire.com/news/home/20210106005434/fr/ Dr. Najwa Aaraj, Chief Researcher at Cryptography Research Centre (Photo: AETOSWire)\n[4] (fra) L’élaboration de ce plan devrait accorder la priorité à l’information sensible ayant une durée de conservation longue (p. ex. la propriété intellectuelle, les données fiscales, les dossiers médicaux).\n[5] (fra) C’est dans cette optique que le NIST (National Institute of Standards and Technology) a lancé un appel à standardisation sur la cryptographie post-quantique en novembre 2017 pour une durée de 4 ou 5 ans.\n[6] (fra) Introduction Le Centre canadien pour la cybersécurité (Centre pour la cybersécurité), qui relève du Centre de la sécurité des télécommunications, est l’autorité de cybersécurité du Canada. Le Centre pour la cybersécurité est un partenaire du National Institute of Standards and Technology (NIST) pour ce qui est du Programme de validation des modules cryptographiques (PVMC). Il recommande l’utilisation des normes cryptographiques NIST mentionnées dans ses documents d’orientation, comme l’ITSP.40.111. Les scientifiques en cryptographie du Centre pour la cybersécurité procèdent à l’évaluation des  …\n[7] (fra) Google a d’abord révélé Quic en tant qu’ajout d’essai à son navigateur Chrome en 2013. Cela dit, étant donné la quantité complexe de données, d’appareils, de programmes et de services impliqués dans les protocoles et l’infrastructure de transmission Internet hérités, Quic a mis beaucoup de temps à développer. . Pourtant, à mesure que le monde avance et que notre Internet doit s’adapter pour gérer de plus en plus de données, des mises à niveau comme Quic, HTTPS pour les communications sécurisées et la cryptographie post-quantique pour protéger les données des futurs ordinateurs quantiques poten …\n[8] (fra) SIC n'acceptera pas (hors du champ d'application) : - Les solutions de cryptographie post-quantique ou de communication quantique sécurisée - Solutions de distribution quantique de clés (DQC) Admissibilité et évaluation\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"post-quantum cryptography\" itself or its known variants (\"Post-Quanten-Kryptografie\", \"cryptographie post-quantique\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Post-Quantum Cryptography and Quantum Computing\",\n  \"description\": \"The cluster discusses the development and standardization of cryptographic methods resistant to quantum computers, as well as related strategies and initiatives in different regions.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"quantum-resistant cryptography\",\n    \"NIST post-quantum standardization\",\n    \"quantum computing security\",\n    \"securite des donnees quantiques\",\n    \"cryptographie post-quantique\",\n    \"systemes de chiffrement quantique\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 128,
+    "prompt_tokens": 1206,
+    "total_tokens": 1334,
+    "prompt_tokens_details": {
+      "cached_tokens": 123
+    }
+  },
+  "parsed": {
+    "label": "Post-Quantum Cryptography and Quantum Computing",
+    "description": "The cluster discusses the development and standardization of cryptographic methods resistant to quantum computers, as well as related strategies and initiatives in different regions.",
+    "is_noise": false,
+    "search_terms": [
+      "quantum-resistant cryptography",
+      "NIST post-quantum standardization",
+      "quantum computing security",
+      "securite des donnees quantiques",
+      "systemes de chiffrement quantique"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "cryptographie post-quantique"
+    ]
+  },
+  "seconds": 25.6
+}

@@ -1,0 +1,33 @@
+{
+  "topic": 27,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"GPS spoofing\"\nKnown variants of the seed (already searched): \"GNSS jamming\", \"GPS-Störung\", \"brouillage GPS\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nmaritime industry, maritime, cyber, risk management, cyber risk, management, international maritime, cyber security, cyber attacks, industry\n\n8 example paragraphs from the cluster (35 paragraphs in total, from 18 documents):\n[1] (en) • Recent breaches In recent years, the number of cyber attacks on ships is ever rising all over the world: the security breaches and ransomware attacks paralyzed operations globally in logistic industry. Huge impact is made by Social Engineering with various vectors in crew, offshore and inshore. Additionally, commercial cruise liners suffer from DDoS attacks on ticket booking services and credit cards credential theft. Moreover, the cyber criminals may get access to steering of the ships in autopilot mode, tamper with cruise plans and radar signals or simply lock the computers or rooms demand …\n[2] (en) Cybersecurity Risk Management Guidelines for the Maritime IndustryPratt’s Privacy & Cybersecurity Law Report Article In dealing with several public cyber attacks and significant financial losses, the summer of 2017 was a transformative one for the maritime industry. Cyber attacks are real, and the maritime industry is vulnerable. The authors of this article discuss the International Maritime Organization’s Maritime Cyber Risk Management in Safety Management Systems resolution, the second edition of The Guidelines on Cyber Security Onboard Ships, and the importance of cyber insurance in managin …\n[3] (en) Baldauf M, Procee S. 2014. Augmented REality in Ships Bridge Operation. London, Human Factors. BIMCO, 2016. The Guidelines on Cyber Security onboard Ships Version 2.0. London. UNITED KINGDOM International Chamber of Shipping, INTERTANKO, BIMCO,CLIA, and INTERCARGO.\n[4] (en) Ship Inspect UK recognizes the critical importance of cybersecurity in the maritime domain. Our cyber audit services provide a robust shield against digital threats, ensuring your vessels and operations remain resilient in the face of evolving cyber risks.\n[5] (en) In December’s Be Cyber Aware at Sea, Phish and Ships explains the dangers of GPS spoofing and how can the shipping industry protect its GPS technologies, in light of automation development within the industry.\n[6] (en) This section collects articles that deal with ransomware and cyber security attacks against vessels and ports and shipping companies GPS spoofing is a particular problem in the maritime sector, on many different levels. Here are some articles that explain the problem.\n[7] (en) With a wide experience in analysis of complex systems and software across many sectors ranging from embedded systems to IT, safety and security critical systems, automotive, aerospace, robotics and many others, D-RisQ has developed huge experience from which to build automated formal analysis tools. Will we ever be able to trust driverless cars? Ships fooled in GPS spoofing attack suggest Russian cyberweapon How hackers are targeting the shipping industry\n[8] (en) Prof Kevin Jones at Plymouth University comments on the issue of Maritime Cyber Security, the very real threats this poses to maritime economies, and the vectors, methods and motives of the attacks. To raise awareness, researchers at Plymouth University have filmed this scenario on one of the university’s ship simulator, while researching technological and policy-based solutions.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"GPS spoofing\" itself or its known variants (\"GNSS jamming\", \"GPS-Störung\", \"brouillage GPS\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Maritime Cybersecurity Threats\",\n  \"description\": \"The cluster focuses on cybersecurity risks and threats specific to the maritime industry, including GPS spoofing, cyber attacks, and risk management strategies.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"maritime cybersecurity threats\",\n    \"ship GPS spoofing attacks\",\n    \"cyber risk management maritime\",\n    \"ship cyber security breaches\",\n    \"international maritime cyber security\",\n    \"cyber attacks on shipping\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 114,
+    "prompt_tokens": 1078,
+    "total_tokens": 1192,
+    "prompt_tokens_details": {
+      "cached_tokens": 120
+    }
+  },
+  "parsed": {
+    "label": "Maritime Cybersecurity Threats",
+    "description": "The cluster focuses on cybersecurity risks and threats specific to the maritime industry, including GPS spoofing, cyber attacks, and risk management strategies.",
+    "is_noise": false,
+    "search_terms": [
+      "maritime cybersecurity threats",
+      "cyber risk management maritime",
+      "ship cyber security breaches",
+      "international maritime cyber security",
+      "cyber attacks on shipping"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "ship GPS spoofing attacks"
+    ]
+  },
+  "seconds": 22.4
+}

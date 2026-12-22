@@ -1,0 +1,33 @@
+{
+  "topic": 4,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"graph analytics\"\nKnown variants of the seed (already searched): \"Graphanalyse\", \"knowledge graph intelligence\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\ncomments, big data, capstone, big, elise, elise devaux, added elise, devaux, added, experience\n\n8 example paragraphs from the cluster (223 paragraphs in total, from 149 documents):\n[1] (en) This release was published on openPR. Permanent link to this press release: Please set a link in the press area of your homepage to this press release on openPR. openPR disclaims liability for any content contained in this release.\n[2] (en) The Neocortex System Slack Organization is now available. Please feel free to join if you want to communicate with other project team members through Slack. The list below presents the different stages we hope every project will go through:\n[3] (en) associated with various conditions, including Post-Traumatic Stress Disorder (PTSD), depression, childhood maltreatment, adolescent drinking, and moral injury. In addition to his research, Dr. Sun has made significant contributions to the field by developing cutting-edge neuroimaging analysis tools. These tools have been specifically crafted to facilitate meta- and mega-analyses in large neuroimaging datasets, thereby enhancing the efficiency and effectiveness of research in this domain. Join link: https://duke.zoom.us/j/98891508905?pwd=OFdDbnM5MGxMZlBNem45dEtiYWRPUT09\n[4] (en) What you’ll do - Spearhead the development, maintenance, and optimization of graph database solutions to support front office initiatives, improving data analysis and intelligence. - Work closely with investing teams, data scientists, and analysts to transform complex business needs into scalable, graph-based models and applications that enhance decision-making processes.\n[5] (en) – Knowledge Graph [2019 – ongoing] – Transprecision Graph Processing for Precision Medicine [2021 – ongoing] – Graph Isomorphism [2021 – ongoing] – Graptor [2019 – ongoing] enhances GraphGrind and VEBO by providing Single Instruction Multiple Data (SIMD) vectorization for graph analytics using the SSE, AVX2 and AVX-512 instruction sets families.\n[6] (en) Continue Added by Vincent Granville on November 21, 2018 at 10:00am — No Comments ### Finding insights with graph analytics From detecting anomalies to understanding what are the key elements in a network, or highlighting communities, graph analytics reveal information that would otherwise remain hidden in your data. We will see how to integrate your graph analytics with Linkurious Enterprise to detect and investigate insights in your connected data.\n[7] (en) ⇩ What we cover in 4 weeks. Week 1 – 3 Introduction to Big Data Big Data Modeling and Management Systems Big Data Integration and Processing Machine Learning With Big Data Graph Analytics for Big Data\n[8] (en) - Dec 1: Graph Analytics - Dec 6: Project Presentations - Dec 8: Project Presentations - Tentative Reading List: Large Scale (Graph) Analytics Tentative reading list This is a list of some the relevant papers for each of the broad topics. We will choose a subset of these for the class.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"graph analytics\" itself or its known variants (\"Graphanalyse\", \"knowledge graph intelligence\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Graph Analytics in Big Data\",\n  \"description\": \"The cluster focuses on the application of graph analytics within the context of big data, including related technologies, research, and educational programs.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"graph database solutions\",\n    \"graph analytics for big data\",\n    \"transprecision graph processing\",\n    \"Graptor\",\n    \"knowledge graph intelligence\",\n    \"big data integration and processing\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 107,
+    "prompt_tokens": 1067,
+    "total_tokens": 1174,
+    "prompt_tokens_details": {
+      "cached_tokens": 111
+    }
+  },
+  "parsed": {
+    "label": "Graph Analytics in Big Data",
+    "description": "The cluster focuses on the application of graph analytics within the context of big data, including related technologies, research, and educational programs.",
+    "is_noise": false,
+    "search_terms": [
+      "graph database solutions",
+      "transprecision graph processing",
+      "Graptor",
+      "big data integration and processing"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "graph analytics for big data",
+      "knowledge graph intelligence"
+    ]
+  },
+  "seconds": 20.2
+}

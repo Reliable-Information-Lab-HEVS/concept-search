@@ -1,0 +1,33 @@
+{
+  "topic": 7,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"military deception\"\nKnown variants of the seed (already searched): \"Täuschung\", \"Tarnung\", \"decoy\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nbuck, doe, bucks, deer, yards, shot, scent, buck doe, tail, rut\n\n8 example paragraphs from the cluster (99 paragraphs in total, from 14 documents):\n[1] (en) When the decoy was placed in other areas bucks would come up and kick the decoy to initiate breeding. On one video the buck actually rolled a decoy with small antlers twenty yards. But, even if these \"close encounters\" hadn't happen it wouldn't have mattered. The decoy brought deer in close enough to shoot, positioned them for a clear shot, and stopped them long enough to get a shot. At the same time it distracted their attention from my position so that I could easily raise my gun or bow and shoot.\n[2] (en) If you have a long hike in or are hunting “run and gun” style, this doesn’t mean that decoys are out of the picture. Companies like Montana Decoy make some really nice silhouette decoys. These are color images of a deer printed on both sides of a plastic cutout of the deer. They fold down and are very packable. I have had success using them in a pinch in the past as well.\n[3] (en) In 2020, I killed a dandy South Dakota buck at 20 yards that came to my bow-mounted decoy. I grunted him out of a cattail slough. A killer situation in which presenting the decoy as a buck — you can add or remove the antlers on the whitetail decoy — can be highly effective is when a buck is courting a doe in the open.\n[4] (en) About To Mount This ruse involves the use of a doe decoy and a buck decoy right behind her. I put him as close as I can to the doe, and I like a buck decoy that’s large enough to put his head on top of her rump, which creates the illusion that he is about to mount her. Any mature buck that sees this cannot resist coming in hard and fast. In fact, most times I have had a buck actually attack the buck decoy.\n[5] (en) If you’re interested in hunting trophy bucks, a doe decoy is an absolute must, especially in the peak of the rutting season. Putting this beautiful doe decoy up in the corner of the field or at the top of a wooded area is going to bring in bucks from miles around who spot her as they wander around looking for a mate.\n[6] (en) Always handle your decoy with rubber gloves and liberally apply scent-eliminating spray to the deke. Bucks usually approach other bucks head-on and does from behind. With that in mind, place your buck decoy angling or facing directly toward your stand, upwind, 15 to 20 yards away. A doe decoy should face away from your stand 20 to 25 yards away and upwind. For added realism, get a set of plastic deer eyes from your taxidermist and add them to your decoy.\n[7] (en) 2. Bruin persistently neared, rising on his haunches frequently so as the better to see E- tuk- i- shook, who had arranged himself like a seal as a decoy – My Attainment of the Pole by Frederick A. Cook\n[8] (en) It is very important to note that using a deer or similar game decoy is fraught with serious danger and requires exercising extreme caution for ensuring hunter safety and preventing damage to the decoy as well. Another hunter unaware of the decoy's presence may take it for a live deer and fire at it that can injure or even kill a hunter hiding behind the decoy.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"military deception\" itself or its known variants (\"Täuschung\", \"Tarnung\", \"decoy\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Deer Hunting Decoys\",\n  \"description\": \"The cluster discusses the use of decoys in deer hunting, focusing on their placement, effectiveness, and safety considerations.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"deer hunting decoy placement\",\n    \"deer hunting decoy effectiveness\",\n    \"deer hunting safety precautions\",\n    \"doe decoy in hunting\",\n    \"buck decoy for hunting\",\n    \"deer hunting decoy setup\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 114,
+    "prompt_tokens": 1192,
+    "total_tokens": 1306,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "parsed": {
+    "label": "Deer Hunting Decoys",
+    "description": "The cluster discusses the use of decoys in deer hunting, focusing on their placement, effectiveness, and safety considerations.",
+    "is_noise": false,
+    "search_terms": [
+      "deer hunting safety precautions"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "deer hunting decoy placement",
+      "deer hunting decoy effectiveness",
+      "doe decoy in hunting",
+      "buck decoy for hunting",
+      "deer hunting decoy setup"
+    ]
+  },
+  "seconds": 24.1
+}

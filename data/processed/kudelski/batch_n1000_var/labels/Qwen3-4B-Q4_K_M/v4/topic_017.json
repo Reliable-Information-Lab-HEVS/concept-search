@@ -1,0 +1,32 @@
+{
+  "topic": 17,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"Kudelski\"\nKnown variants of the seed (already searched): \"Kudelski Security\", \"Nagra\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nmillion, half, operating, income, revenues, operating income, chf million, usd million, usd, cent\n\n8 example paragraphs from the cluster (72 paragraphs in total, from 33 documents):\n[1] (en) The structural change of the markets in which the Group is active has accelerated during the first half 2017. While demand for cybersecurity, Internet TV and Internet of Things solutions is strongly increasing, especially in the US market, demand for traditional Digital-TV solutions is weaker due in particular to subscriber losses at several traditional European pay-TV operators. This market evolution has shifted the geographical revenue mix, with an increasing importance of the American region primarily driven by cyber security and public access, compensating for the weaker demand for legacy  …\n[2] (en) In the first half 2020, total revenues and other operating income decreased from USD 400.6 million to USD 320.1 million. Net revenues for the Group decreased by 19.9% to USD 316.0 million, a 18.6% evolution in constant currency, reflecting a decline across segments.\n[3] (en) This, the company notes in its latest set of results, was driven by a strong reduction of discretionary short-term spending by operators. Recurring revenues, particularly in advanced pay-TV markets, were nevertheless resilient. The digital TV segment as a whole generated OIBDA of $36.9 million, or 3% less than in the same period last year.\n[4] (en) Subdued Public Access Growth And Profitability In a difficult environment, Public Access delivered a 2.1% revenue growth in constant currency and an operating income of CHF 8.8 million. Contract Wins And Increasing Footprint\n[5] (en) The group has already set aside funds for its future development, some SFr300 million in liquidities. Its capital could also be restructured, either by an increase of the shareholder base or a convertible loan, according to Kudelski. Turnover for Kudelski was nearly SFr360 million last year, and profits reached SFr66 million. swissinfo with agencies In compliance with the JTI standards\n[6] (en) The Digital TV segment generated sales of CHF 268.6 million, a 4.2% decrease on the first half of 2007. Kudelski now has 92.3 million active devices for conditional access. Although Kudelski gained new business from customers such as Portugal Telecom and existing clients UPC and Virgin Media grew their business, East European operators that had more than doubled in 2007 went into a consolidation phase.\n[7] (en) Kudelski Security has 5.41k Twitter Followers. The number of followers has increased 1.8% month over month and increased 2.7% quarter over quarter Tweets last 30 days Avg. likes per Tweet Tweets with engagement\n[8] (en) The sales level in 2015 was fairly close to the level five years ago: in 2010, Kudelski SA had sales of 1.04 billion Swiss Francs. Sales of Public Access (Physical Access and Data saw an increase that was more than double the company's growth rate: sales were up 20.4% in 2015, from 231.38 million Swiss Francs to 278.51 million Swiss Francs.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"Kudelski\" itself or its known variants (\"Kudelski Security\", \"Nagra\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Kudelski Financial Performance\",\n  \"description\": \"The cluster contains financial reports and analysis of Kudelski's revenue, operating income, and market performance across different regions and time periods.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"operating income\",\n    \"revenues evolution\",\n    \"digital TV segment\",\n    \"public access revenue\",\n    \"chf million\",\n    \"usd million\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 106,
+    "prompt_tokens": 1146,
+    "total_tokens": 1252,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "parsed": {
+    "label": "Kudelski Financial Performance",
+    "description": "The cluster contains financial reports and analysis of Kudelski's revenue, operating income, and market performance across different regions and time periods.",
+    "is_noise": false,
+    "search_terms": [
+      "operating income",
+      "revenues evolution",
+      "digital TV segment",
+      "public access revenue",
+      "chf million",
+      "usd million"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": []
+  },
+  "seconds": 23.0
+}

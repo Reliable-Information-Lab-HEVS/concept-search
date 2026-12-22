@@ -1,0 +1,33 @@
+{
+  "topic": 10,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"data poisoning\"\nKnown variants of the seed (already searched): \"training data poisoning\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nllm, vulnerabilities backdoors, llms, fine tuning, biases, security effectiveness, fine, tuning, effectiveness ethical, backdoors\n\n8 example paragraphs from the cluster (64 paragraphs in total, from 37 documents):\n[1] (en) - Exploiting Fine-Tuning Processes: Fine-tuning, a common practice to adapt pre-trained LLMs to specific tasks, can be exploited to compromise the LM's security or effectiveness. Malicious insiders or attackers may manipulate the fine-tuning process to introduce vulnerabilities or backdoors into the model.\n[2] (en) A user could have posted sensitive information in the forum (intentionally or not), and that data would have been scraped and entered into the LLM. And in our example, it was a cooking website. But what if this site were to make health recommendations? Models trained on poisoned data can exhibit biased or unethical behavior. They can make unreliable or dangerous decisions, especially in critical applications like healthcare, finance, or autonomous systems.\n[3] (en) It occurs when pre-training data or data used in fine-tuning or embedding processes is manipulated to introduce vulnerabilities or biases. This affects the model’s security, effectiveness, or ethical behavior. Even if users are skeptical of the compromised AI output, the risks remain, affecting the model’s capabilities and potentially harming the brand.\n[4] (en) For example, scraping websites with conspiracy theories or offensive content could teach the models to generate similarly harmful text. Thorough data curation is essential but challenging at the massive scale of LLMs.\n[5] (en) 4. Training data poisoning This is when an attacker manipulates the training data or fine-tuning procedures of an LLM to introduce vulnerabilities, backdoors, or biases that could compromise the model’s security, effectiveness, or ethical behaviour.\n[6] (en) LLM10:2023 – Training Data Poisoning This vulnerability begins at the initial stage of LLM training, where a threat actor poisons the training data to undermine the LLM’s effectiveness, security, or in the worst case, ethicality. More advanced attackers could also manipulate the training data to introduce backdoors and vulnerabilities to be exploited at a later stage.\n[7] (en) LLM Data Poisoning can have detrimental effects on machine learning models. By introducing manipulated data, the model may learn incorrect patterns, making it produce inaccurate predictions or even behave maliciously. It\n[8] (en) Training data poisoning poses a significant threat to Language Model (LM) applications, potentially leading to compromised model performance, biased outputs, or malicious behaviour. Training data poisoning refers to the deliberate manipulation or injection of malicious or biased data into the training process of an LM.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"data poisoning\" itself or its known variants (\"training data poisoning\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"LLM Data Poisoning and Security\",\n  \"description\": \"The cluster discusses how malicious manipulation of training data or fine-tuning processes can compromise the security, effectiveness, and ethical behavior of large language models.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"LLM training data poisoning\",\n    \"fine-tuning backdoors\",\n    \"pre-training data manipulation\",\n    \"model security vulnerabilities\",\n    \"ethical AI biases\",\n    \"data poisoning in LLMs\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 116,
+    "prompt_tokens": 943,
+    "total_tokens": 1059,
+    "prompt_tokens_details": {
+      "cached_tokens": 106
+    }
+  },
+  "parsed": {
+    "label": "LLM Data Poisoning and Security",
+    "description": "The cluster discusses how malicious manipulation of training data or fine-tuning processes can compromise the security, effectiveness, and ethical behavior of large language models.",
+    "is_noise": false,
+    "search_terms": [
+      "fine-tuning backdoors",
+      "pre-training data manipulation",
+      "model security vulnerabilities",
+      "ethical AI biases"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "LLM training data poisoning",
+      "data poisoning in LLMs"
+    ]
+  },
+  "seconds": 19.3
+}

@@ -1,0 +1,33 @@
+{
+  "topic": 0,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"satellite constellation\"\nKnown variants of the seed (already searched): \"Satellitenkonstellation\", \"LEO constellation\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nsatelliten, konstellation, unternehmen, bis, umlaufbahn, soll, ersten, alle, erste, sowie\n\n8 example paragraphs from the cluster (618 paragraphs in total, from 193 documents):\n[1] (deu) EU will eigene Megakonstellation für Satelliteninternet Die EU-Kommission will 6,4 Mrd. € in Weltraumprojekte investieren. Herzstück ist eine Satellitenflotte, mit der Europa eine unabhängige Kommunikationsinfrastruktur erhalten würde.\n[2] (deu) Die Geräte sollen in Massenproduktion hergestellt werden, mit einer Produktionsfrequenz von einem Satelliten alle zwei Tage. Insgesamt wird die Marathon-IoT-Orbitalkonstellation aus 264 Satelliten bestehen und den gesamten Globus abdecken.\n[3] (deu) In Chile hat SpaceX die Regulierungsbehörden aufgefordert, 7 Starlink Gateway Bodenstationen zu bauen.Einer von ihnen in der Hauptstadt Santiago und die anderen sechs Stationen südlich von Chile, laut einer Anmeldung in spanischer Sprache bei der Republik Chile Ministerium für Verkehr und Telekommunikation eingereicht.In dem Dokument werden die Namen und Standorte der 7-Starlink-Gateway-Stationen angegeben, die bei Erteilung einer Servicelizenz durch chilenische Behörden zu betreiben sind und den Antrag, der unten aufgeführt ist, genehmigen.Das nachstehende Diagramm wird wie folgt unterteilt:  …\n[4] (deu) werden die empfangenen Signale, welche bereits einmal von einem anderen Satelliten der Konstellation empfangen und wiedergesendet wurden, an alle anderen Satelliten der Konstellation nach einer vorgegebenen Wartezeit gesendet.\n[5] (deu) Die GLL Message enthält z.B. lediglich Koordinaten und Uhrzeit, die RMC Message dagegen Koordinaten, Höhe über NN, Uhrzeit, Kurs, Geschwindigkeit. Andere Messages enthalten Informationen über die aktuellen Satellitenkonstellation, etc. Jeder GPS Empfänger sendet eine unterschiedliche Kombination von NMEA Messages, bei manchen Geräten i\n[6] (deu) Vermietung: www.SATFON.de F) Globalstar hatte sich schon fast verabschiedet, wird aber gerade neu geboren. Das Globalstar System ist im Prinzip funktionstüchtig und soll im Laufe 2013 weite Teile der Erde abdecken. Am 6. Februar 2013 wurden die letzten 6 Satelliten zur Vervollständigung der neuen Satellitenkonstellation ins All geschossen.\n[7] (deu) Um dieses Ziel zu erreichen, werde die CASIC eine Satellitenkonstellation in einer sehr niedrigen Erdumlaufbahn aufbauen, um ein Leistungsniveau zu erreichen, das mit den Standards herkömmlicher orbitaler Satellitensysteme konkurrieren kann und gleichzeitig niedrigere Kosten und schnellere Reaktionen ermöglicht. Das Unternehmen werde den Aufbau der Konstellation durch schnelle Serienfertigung und Startkapazitäten unterstützen.\n[8] (deu) Für den Start der Satelliten möchte Amazon die Dienste verschiedener Raumfahrtunternehmen nutzen. Die ersten neun Starts wurden im Jahr 2021 bei der United Launch Alliance gebucht; zum Einsatz kommen die Restbestände von deren bewährter, aber abgekündigter Rakete Atlas V. 2022 buchte Amazon bis zu 83 weitere Starts durch die Unternehmen Arianespace, Blue Origin, und United Launch Alliance mit deren in Entwicklung befindlichen neuen Trägerraketen. 18 dieser Starts sollen mit der Ariane 6 erfolgen, 12 mit der New Glenn mit einer Option für 15 weitere Starts und 38 mit der Vulcan. Nach der Auftra …\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"satellite constellation\" itself or its known variants (\"Satellitenkonstellation\", \"LEO constellation\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Satellite Constellation Technologies\",\n  \"description\": \"The cluster focuses on satellite constellation development, deployment, and applications in communication and navigation.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Satellitenkonstellation\",\n    \"Marathon-IoT-Orbitalkonstellation\",\n    \"Globalstar Konstellation\",\n    \"LEO constellation\",\n    \"CASIC Satellitenkonstellation\",\n    \"Starlink Gateway Station\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 114,
+    "prompt_tokens": 1304,
+    "total_tokens": 1418,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "parsed": {
+    "label": "Satellite Constellation Technologies",
+    "description": "The cluster focuses on satellite constellation development, deployment, and applications in communication and navigation.",
+    "is_noise": false,
+    "search_terms": [
+      "Marathon-IoT-Orbitalkonstellation",
+      "Globalstar Konstellation",
+      "Starlink Gateway Station"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "Satellitenkonstellation",
+      "LEO constellation",
+      "CASIC Satellitenkonstellation"
+    ]
+  },
+  "seconds": 27.1
+}

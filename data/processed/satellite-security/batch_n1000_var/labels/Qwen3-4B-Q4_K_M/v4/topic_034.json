@@ -1,0 +1,33 @@
+{
+  "topic": 34,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"satellite security\"\nKnown variants of the seed (already searched): \"Satellitensicherheit\", \"sécurité des satellites\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\npavur, coded, television equipment, worth, terabytes, white hackers, counter, black, hacking, breach\n\n8 example paragraphs from the cluster (14 paragraphs in total, from 13 documents):\n[1] (en) Then, use the remote to navigate to home, and then select source. The tap is at the 37.5 ω impedance point. I demonstrated this when installing a mohu sky 60 and again when i posted how to ground a tv antenna.\n[2] (en) jm + command-and-control 2 How Turla hackers (ab)used satellites to stay under the radar | Ars Technica A very nifty hack. DVB-S broadcasts a subset of unencrypted IP traffic across a 600-mile radius:\n[3] (en) There's an invisible war being waged online, but a new generation of hackers is rising up to fight back. Presented by Tomorrow Unlocked, this new season of Coded takes us from farms to space to meet the people using technology to change the world. Watch more stories of technology creating a better future on the Tomorrow Unlocked YouTube channel.\n[4] (en) Figure 1: Unintentional Threats to Satellites Figure 2: Intentional Threats to Satellites This analysis is incomplete. It omits an entire class of problems: software design defects and code bugs. The decision to use a 10-bit counter to track the passing weeks is a design defect. The useful life of a satellite can be 40 years or more. A 10-bit counter runs from 0 to 1,023, then rolls over to zero. Since the are 52 weeks in a year, the counter does not quite make it to 20 years. This design specification was dramatically under-sized. More recent designs use a 13-bit counter, which will not roll  …\n[5] (en) A security researcher claimed that with only $300 he intercepted terabytes of global satellite traffic including sensitive and valuable information. How this was done will be explained in this article along with the techniques used by Hackers in various Satellite Hacking. Satellite hacking is not something new. Satellites Internet is used mostly in remote areas where cable internet does not reach but that does not mean interception can not be done in urban areas. Another good reason for its use is that it cannot be disturbed by the local government so, even after robust internet facilities the …\n[6] (en) Hacking Satellites with $300 Worth of TV Gear Published on Feb 26, 2021 This student discovered that satellite security isn’t as stable as one may expect. So he decided to hack one. Subscribe here: http://freeth.ink/coded-satellites\n[7] (en) DEF CON 29: Satellite hacking 101 How peering into the innards of a future satellite can make cybersecurity in space more palatable Here at DEF CON 29, the Aerospace Village is alive and well, and aside from the repeated wailing of the neighboring car hacking village setting the car alarm off every 30 seconds, the hardware sitting here, called a Flat Sat, hopes to help make the future of satellite security somewhat more palatable.\n[8] (en) Series | Coded Hacking satellites with $300 worth of TV gear Satellite security isn’t as stable as you might expect. Watch on YouTube There are approximately 2,666 artificial satellites orbiting the earth — each of which is subject to a potential breach in satellite security.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"satellite security\" itself or its known variants (\"Satellitensicherheit\", \"sécurité des satellites\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Satellite Hacking and Security Vulnerabilities\",\n  \"description\": \"The cluster discusses satellite security, hacking methods, and vulnerabilities in satellite systems.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"hacking satellites with tv gear\",\n    \"satellite security breach\",\n    \"terabytes of satellite traffic\",\n    \"white hackers satellite security\",\n    \"coded satellite hacking\",\n    \"satellite security vulnerabilities\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 103,
+    "prompt_tokens": 1156,
+    "total_tokens": 1259,
+    "prompt_tokens_details": {
+      "cached_tokens": 118
+    }
+  },
+  "parsed": {
+    "label": "Satellite Hacking and Security Vulnerabilities",
+    "description": "The cluster discusses satellite security, hacking methods, and vulnerabilities in satellite systems.",
+    "is_noise": false,
+    "search_terms": [
+      "hacking satellites with tv gear",
+      "terabytes of satellite traffic",
+      "coded satellite hacking"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "satellite security breach",
+      "white hackers satellite security",
+      "satellite security vulnerabilities"
+    ]
+  },
+  "seconds": 21.6
+}

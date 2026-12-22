@@ -1,0 +1,33 @@
+{
+  "topic": 3,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"Kudelski\"\nKnown variants of the seed (already searched): \"Kudelski Security\", \"Nagra\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nprozent, franken, bis, millionen, jahr, markt, schweizer, bereich, schweiz, gruppe\n\n8 example paragraphs from the cluster (249 paragraphs in total, from 68 documents):\n[1] (deu) 19. Dezember 2017 - Der Schweizer Cloud-Services-Anbieter Procloud erweitert sein Angebot um eine zusätzliche Budget-Server-Serie. Damit will es der Anbieter mit der internationalen Konkurrenz wie Amazon AWS oder Microsoft Azure aufnehmen.\n[2] (deu) georg fischer kommt vielleicht auch wieder hoch meyer burger bis 350 ja, logitech ist eine gute idee und swatch ? seid schlang wie die klugen und schlug wie die klangen. (kasimir 487) Der Kommentar von cidix wurde ignoriert. Um die Kommentare von cidix wieder zu sehen, klicken Sie folgenden Link:\n[3] (deu) Das beste Einfallstor für Zuschauer aus anderen Ländern ist die ORF TVthek. Sie ist zwar mit einem Geoblocker ausgestattet, dieser kann jedoch.\n[4] (deu) Beispiel Ein Premiere zertifizierter Receiver Humax5900BTCI (mit reinem Betacrypt Kartenleser und Betachip) könnte mit einer reinen Nagra2 Karte nichts anfangen. Daher braucht dieser Receiver (und viele andere auch) eine Karte, die sich dem Receiver erstmal als \"normale\" originale Betacrypt Karte ausgibt\n[5] (deu) Haben Sie einen Lieblingsfußballer? Lionel Messi ist sicher der attraktivste Fußballer. Das Endspiel der Champions League war übrigens ein Skidata-Spiel. Verteidugung Skidata ist ein Traditionsteam, gegründet vor gut 30 Jahren in Grödig bei Salzburg. Die Viererkette stärkte Coach Charles Egli in der Saison 2001 mit der Schweizer Kudelski Gruppe. 650 Mannschaftsmitglieder lassen dem gegnerischen Sturm keine Chance. Mittelfeld Aus dem Mittelfeld heraus sitzt jeder Pass: Mehr als 7000 Skidata-Systeme sorgen in Skigebieten, Einkaufszentren, Sportstadien, Messen und an Flughäfen für den schnellen u …\n[6] (deu) Kudelski: Erste positive Resultate werden wir im 2. Halbjahr 2005 sehen. Für das 1. Halbjahr 2005 wird die Sparte somit erneut einen Verlust ausweisen? Kudelski: Ja, allerdings war in den letzten fünf Jahren das erste Halbjahr immer negativ. Das hat saisonale Gründe. Das 2. Halbjahr dürfte sich besser entwickeln.\n[7] (deu) Die ZKB stuft den Titel gar auf \"Untergewichten\" von zuvor \"Marktgewichten\" ab. Kudelski habe wegen weit höherer Kosten als erwartet, die für den Aufbau der Neugeschäfte bezahlt wurden, und einem starken Rückgang im Kerngeschäft die Erwartungen nicht erfüllt, heisst es. Und auch die Guidance weiss Analyst Andreas Müller nicht zu überzeugen. mk/rw (AWP)\n[8] (deu) Auf Multifunktions-Chipkarten spezialisiert Polyright war 1997 unter dem Namen SportAccess gegründet worden und ursprünglich auf das Ticketing und Zutrittsberechtigungen für Skigebiete ausgerichtet. 2002, zwei Jahre nach der Übernahme durch Kudelski, gab die Gesellschaft das Sportgeschäft auf und spezialisierte sich auf Multifunktions-Chipkarten für Spitäler, Universitäten und Unternehmen.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"Kudelski\" itself or its known variants (\"Kudelski Security\", \"Nagra\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Kudelski and related companies\",\n  \"description\": \"The cluster contains information about Kudelski and related companies, including their products, services, and business activities.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Procloud\",\n    \"Nagra\",\n    \"Swatch\",\n    \"Skidata\",\n    \"Betacrypt\",\n    \"Grödig\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 98,
+    "prompt_tokens": 1275,
+    "total_tokens": 1373,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "parsed": {
+    "label": "Kudelski and related companies",
+    "description": "The cluster contains information about Kudelski and related companies, including their products, services, and business activities.",
+    "is_noise": false,
+    "search_terms": [
+      "Procloud",
+      "Swatch",
+      "Skidata",
+      "Betacrypt",
+      "Grödig"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "Nagra"
+    ]
+  },
+  "seconds": 24.3
+}

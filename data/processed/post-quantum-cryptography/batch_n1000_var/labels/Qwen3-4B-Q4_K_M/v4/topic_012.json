@@ -1,0 +1,33 @@
+{
+  "topic": 12,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"post-quantum cryptography\"\nKnown variants of the seed (already searched): \"Post-Quanten-Kryptografie\", \"cryptographie post-quantique\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\ntopics, course, basics, lectures, basic, undergraduate, students, exercises, participants, basic concepts\n\n8 example paragraphs from the cluster (64 paragraphs in total, from 39 documents):\n[1] (en) This is a course on the design, implementation, and analysis of contemporary cryptographic algorithms. Among other things, we will give a detailed introduction to - elliptic curve cryptography - lattice-based cryptosystems\n[2] (en) The main topics for the workshop are • Exact security of ECC and RSA under quantum attacks • Quantum algorithms for generic post-quantum systems • Quantum algorithms for post-quantum systems with extra structure For more information email Plain text announcement or brief announcement.\n[3] (en) The course is comprised of a lecture accompanied by exercises and a project part.. The topics presented in the class are: 1) Introductory lecture; 2) Quantum computing and technologies; 3) Quantum algorithms; 4) Post-quantum algorithms general description; 5) Post-quantum implementation and evaluation; 6) Secure implementation. Knowledge of programming, basics on security like it is taught in the lecture Embedded Systems and Security.\n[4] (en) High Level Overview of the class topics; General knowledge of cryptography. Attacks Against DLOG and Factoring Join our public courses in our Norway facilities. Private class trainings will be organized at the location of your preference, according to your schedule.\n[5] (en) This course in cryptology consists of two main topics: The first part focuses on post-quantum cryptography dealing with cryptographic systems that are secure even given the existence of quantum computers and the second part focuses on cryptanalysis, the analysis of the security of cryptographic systems.\n[6] (en) This course offers a comprehensive exploration of the fascinating field of quantum communication, along with the challenges and solutions presented by the emergence of quantum computing through Post-Quantum Cryptography (PQC).\n[7] (en) The school will combine tutorial-style lectures with more advanced research talks by leading researchers in the area. The tutorials will be aimed at establishing a common language between all participants, including the formalism of quantum computation (qubits, quantum circuits, information measures, etc.) and basics of cryptography (security definitions, public- and private-key primitives, etc.). Research talks will cover topics of current interest in post-quantum cryptography, such as quantum attacks on classical cryptosystems, cryptography based on lattices and other post-quantum assumption …\n[8] (en) - Sparse sampling - Convergence of machine learning algorithms - Generation of cryptographic keys - Classical and post-quantum cryptography - Quantum computing - Measurement and estimation of quantum states - Fundamentals of secure quantum communication\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"post-quantum cryptography\" itself or its known variants (\"Post-Quanten-Kryptografie\", \"cryptographie post-quantique\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Post-Quantum Cryptography Education\",\n  \"description\": \"The cluster focuses on educational resources and courses related to post-quantum cryptography, including topics, lectures, exercises, and implementation details.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"post-quantum cryptography course\",\n    \"quantum-resistant cryptography\",\n    \"lattice-based cryptosystems\",\n    \"post-quantum algorithms\",\n    \"quantum computing and cryptography\",\n    \"post-quantum implementation\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 119,
+    "prompt_tokens": 975,
+    "total_tokens": 1094,
+    "prompt_tokens_details": {
+      "cached_tokens": 123
+    }
+  },
+  "parsed": {
+    "label": "Post-Quantum Cryptography Education",
+    "description": "The cluster focuses on educational resources and courses related to post-quantum cryptography, including topics, lectures, exercises, and implementation details.",
+    "is_noise": false,
+    "search_terms": [
+      "quantum-resistant cryptography",
+      "lattice-based cryptosystems",
+      "post-quantum algorithms",
+      "quantum computing and cryptography",
+      "post-quantum implementation"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "post-quantum cryptography course"
+    ]
+  },
+  "seconds": 20.2
+}

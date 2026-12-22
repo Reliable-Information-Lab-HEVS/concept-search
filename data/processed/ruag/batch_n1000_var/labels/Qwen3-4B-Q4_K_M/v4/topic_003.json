@@ -1,0 +1,32 @@
+{
+  "topic": 3,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"RUAG\"\nKnown variants of the seed (already searched): \"RUAG MRO\", \"RUAG International\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\npayload, launch, fairings, separation, dispenser, fairing, ula, rocket, payload fairings, payload fairing\n\n8 example paragraphs from the cluster (233 paragraphs in total, from 86 documents):\n[1] (en) About GK Launch Services GK Launch Services is an operator of commercial launches. The company was established by the decision of Roscosmos and is authorized to conclude and implement commercial contracts for the launch of spacecraft using Soyuz-2 family launch vehicles from the Russian launch sites.\n[2] (en) Generally SALW will be shredded. However, not all SALW seized by the police forces are necessarily destroyed because there are also other procedures of disposal. [SALW = Small Arms and Light Weapons] ID: Q1619\n[3] (en) The carbon-fibre based payload fairing consists of two half-shells, which separate in space. These shells are newly cured in an industrial oven instead of an autoclave. This requires less energy, and – thanks to its size – the industrial oven can cure an entire half-shell in one piece.\n[4] (en) The event features the launch of the 35-foot-tall Future Heavy Super Sport, which will carry nearly 30 payloads built by interns at Ball Aerospace and teams of K-12 students from across the country. This year’s event will take place July 20, selected in honor of the 50th anniversary of the Apollo 11 moon landing, at Fort Carson Army Post south of Colorado Springs.\n[5] (en) During liftoff and its journey through the atmosphere Webb was protected by RUAG Space’s payload fairing, the top of the Ariane 5 rocket. The 17-meter-high structure was produced at the company’s site in Emmen, Switzerland. The Webb’s sunshield – as big as a tennis court – was specially engineered to fold up and fit within the 5.4-meter diameter fairing. “Our fairing was custom-made for this precious payload,” says Holger Wentscher, who heads RUAG Space’s Launchers business unit. The launch vehicle was controlled by a RUAG Space on-board computer (“brain”). Once Webb reached a certain height,  …\n[6] (en) BERN, Switzerland (RUAG Space PR) — On Tuesday, September 14, another 34 OneWeb internet satellites have been separated from the Soyuz launch vehicle and placed in orbit with a dispenser from RUAG Space. With this, the Swiss-based space supplier has successfully placed 1,031 satellites in orbit, exceeding the landmark of 1,000 satellite separations.\n[7] (en) The Webb’s sunshield — as big as a tennis court — was specially engineered to fold up and fit within the 5.4-meter diameter fairing. “Our fairing was custom-made for this precious payload,” said Holger Wentscher, who heads RUAG Space’s Launchers business unit. “New hardware ensures that venting ports around the base of the fairing remain fully open. This minimized the shock of depressurization when the fairing was jettisoned away from the launch vehicle.”\n[8] (en) CHANDLER, Ariz.--(BUSINESS WIRE)--PacSci EMC and Pyroalliance, a subsidiary of Airbus Safran Launchers have been selected by RUAG Space AB to provide the Payload Release and Sequencing System (PRSS), a critical component to release satellites into space for a satellite constellation project.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"RUAG\" itself or its known variants (\"RUAG MRO\", \"RUAG International\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Space Launch Equipment and Services\",\n  \"description\": \"The cluster focuses on space launch equipment, services, and related technologies such as payload fairings, launch vehicles, and satellite deployment.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"payload fairings\",\n    \"launch vehicle\",\n    \"satellite deployment\",\n    \"space launch services\",\n    \"rocket launcher\",\n    \"space satellite dispenser\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 101,
+    "prompt_tokens": 1132,
+    "total_tokens": 1233,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "parsed": {
+    "label": "Space Launch Equipment and Services",
+    "description": "The cluster focuses on space launch equipment, services, and related technologies such as payload fairings, launch vehicles, and satellite deployment.",
+    "is_noise": false,
+    "search_terms": [
+      "payload fairings",
+      "launch vehicle",
+      "satellite deployment",
+      "space launch services",
+      "rocket launcher",
+      "space satellite dispenser"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": []
+  },
+  "seconds": 22.5
+}

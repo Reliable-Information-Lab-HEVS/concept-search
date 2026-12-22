@@ -1,0 +1,32 @@
+{
+  "topic": 26,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"wargaming\"\nKnown variants of the seed (already searched): \"Kriegsspiel\", \"simulation militaire\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nskills, strong, experience, experience working, ui, blueprints, additional skills, development experience, programming, client\n\n8 example paragraphs from the cluster (64 paragraphs in total, from 39 documents):\n[1] (en) Experience with Erlang and Elixir is very appreciated, though not required Knowledge of Russian What additional skills will help you stand out? Experience tech-leading a team Experience building highly-scalable, distributed systems\n[2] (en) - Experience with shaders, the ability to configure shaders / materials in UE - Ability to customize and work with Physics Assets - Experience with animation blueprints, work with locomotion and state machine\n[3] (en) - Provide Top Secret clearances for staff in order to support events at this higher level of classification. - Add commercial tools for knowledge management, data capture, analysis, video creation, and graphic design.\n[4] (en) - Basic knowledge of Linux; - Pre-Intermediate or higher level of English (sufficient for reading technical documentation); - Advanced Russian. What additional skills will help you stand out? - Experience working on high-load projects and/or with a tool for running performance tests (Jmeter);\n[5] (en) We are looking for a Senior UE4 Developer to assist in the creation of the next big free-to-play title from Wargaming. What will you do? • Prototype creation using C++ and UE Blueprints What are we looking for?\n[6] (rus) - сопровождение и помощь художественным подразделениям. - техническое образование; - навыки работы в пакетах для создания 3D-графики (Maya, 3ds Max, ZBrush) и 2D-графики (Photoshop); - уверенное понимание устройства графических подсистем современных игровых движков, понимание работы графического конвейера;\n[7] (en) - Bachelor of Computer Science or Computer Engineering or equivalent - Excellent English and communication skills - Experience in shipping AAA titles is a plus - Experience from multiple game engines - Knowledge of content creation pipelines\n[8] (en) • Develop core game features using Unreal engine, including feature-specific tools (PC platform, C++/Blueprints) • Prototype creation using C++ and UE Blueprints • 3+ years of programming experience in the gaming industry\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"wargaming\" itself or its known variants (\"Kriegsspiel\", \"simulation militaire\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Game Development Job Requirements\",\n  \"description\": \"The cluster contains job advertisements for game developers, focusing on technical skills, experience, and tools required for game development.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Unreal engine developer\",\n    \"UE Blueprints\",\n    \"game engine programming\",\n    \"3D graphics software\",\n    \"Russian language skills\",\n    \"game development experience\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 101,
+    "prompt_tokens": 893,
+    "total_tokens": 994,
+    "prompt_tokens_details": {
+      "cached_tokens": 113
+    }
+  },
+  "parsed": {
+    "label": "Game Development Job Requirements",
+    "description": "The cluster contains job advertisements for game developers, focusing on technical skills, experience, and tools required for game development.",
+    "is_noise": false,
+    "search_terms": [
+      "Unreal engine developer",
+      "UE Blueprints",
+      "game engine programming",
+      "3D graphics software",
+      "Russian language skills",
+      "game development experience"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": []
+  },
+  "seconds": 19.9
+}

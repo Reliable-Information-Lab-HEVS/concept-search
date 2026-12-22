@@ -1,0 +1,32 @@
+{
+  "topic": 7,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"building automation security\"\nKnown variants of the seed (already searched): \"Gebäudeautomation Sicherheit\", \"KNX\", \"BACnet\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\ncourse, training, national group, national, usa, india, tutor, group india, exam, group usa\n\n8 example paragraphs from the cluster (94 paragraphs in total, from 24 documents):\n[1] (en) LonLonWorld 2001 (www.lonworld99.com/) was held for the first time, in October in Frankfurt, and had 87 international exhibitors from 21 countries registered. The level of internationalism among fair and conference visitors was 50% and the top five visitor nations were Germany, the United States, the Netherlands, Great Britain, and Japan. The LON platform is a solution for networking everyday devices to each other and to the Internet and becomes the heart of enabling solutions for a connecting world.\n[2] (en) Why should you take the KNX certified basic training course with iHomeFuture? - The training is totally approved and organized by KNX Association. - We use the approved KNX training material from KNX Association.\n[3] (en) The aim of KNX Userclub Lebanon is, on the one hand, to perform the functions that a national group would normally do, including, among other things, marketing KNX technology in Lebanon. On the other hand, our role is, of course, to fulfil the aims of a KNX Userclub, which includes providing a space for KNX users in Lebanon to meet and exchange experiences and ideas.\n[4] (en) The ADVANCE course will consist of 2 parts – THEORETICAL and PRACTICAL. On successful completion of these tests, the student tab in www.knx.org distinctively displays that the student has passed the course Advance KNX.\n[5] (en) To educate is our passion. The KNX technology is the result of the pooling of knowledge and experience gained over the last 25 years with the predecessor technologies to KNX, i. Glotech Academy – KNX Basic Course\n[6] (en) A KNX qualified training provider is required to be certified by the KNX Association to enable the delivery of standardised KNX courses. KNX Training Providers There are currently two recognised training providers in Australia:\n[7] (en) What is KNX National Group India – Mission and Objectives? KNX National Group India is a neutral and local association, with the mission to promote KNX on a local basis in India. This includes the organising of activities, workshops, trainings and events. Members of the association are amongst others major KNX manufacturers, KNX integrators and certified KNX Training Centers. With all powers united, KNX National Group India represents a strong group, which offers many business opportunities and advantages to any company, which is involved in building automation.\n[8] (en) Manufacturer (M) Membership: Companies manufacturing or distributing KNX compatible solutions in the USA. The headquarters of such members shall also be a member or a licensee of KNX International. The manufacturers shall be committed to promote the design and commissioning of KNX installations by KNX accredited companies.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"building automation security\" itself or its known variants (\"Gebäudeautomation Sicherheit\", \"KNX\", \"BACnet\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"KNX Training and National Groups\",\n  \"description\": \"The cluster focuses on KNX training programs, certification, and national group activities related to building automation.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"KNX certified training\",\n    \"KNX national group India\",\n    \"KNX Userclub Lebanon\",\n    \"KNX training provider\",\n    \"KNX Advance course\",\n    \"KNX USA manufacturer\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 106,
+    "prompt_tokens": 1040,
+    "total_tokens": 1146,
+    "prompt_tokens_details": {
+      "cached_tokens": 120
+    }
+  },
+  "parsed": {
+    "label": "KNX Training and National Groups",
+    "description": "The cluster focuses on KNX training programs, certification, and national group activities related to building automation.",
+    "is_noise": false,
+    "search_terms": [],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "KNX certified training",
+      "KNX national group India",
+      "KNX Userclub Lebanon",
+      "KNX training provider",
+      "KNX Advance course",
+      "KNX USA manufacturer"
+    ]
+  },
+  "seconds": 33.6
+}

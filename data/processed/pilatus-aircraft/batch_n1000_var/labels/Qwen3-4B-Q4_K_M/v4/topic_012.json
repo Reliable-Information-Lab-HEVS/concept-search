@@ -1,0 +1,33 @@
+{
+  "topic": 12,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"Pilatus Aircraft\"\nKnown variants of the seed (already searched): \"Pilatus PC-21\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\naffairs, attorney general, attorney, breach, directorate, federal, political, evidence, arabia united, foreign\n\n8 example paragraphs from the cluster (38 paragraphs in total, from 19 documents):\n[1] (en) He added that Switzerland is “a very small supplier... in comparison to several other countries which surround us.” In 2019 and 2020, Switzerland accounted for less than 1% of the global volume of arms exports.\n[2] (en) Weapons manufacturers sold goods worth CHF194.9 million ($208.2 million) in the first six months of this year, according to figures published by the Federal Customs Administration on Thursday. This compares with trading worth CHF418.3 million for the same period last year.\n[3] (en) Originally posted on the Associated Press website on 12 July 2019 GENEVA (AP) — Switzerland’s federal prosecutor says it has opened a criminal investigation in connection with a Swiss airplane maker’s sale of training aircraft to Saudi Arabia and the United Arab Emirates, whose militaries are involved in the war in Yemen.\n[4] (en) Given that Switzerland is neutral, this has become an issue as Swiss law forbids arms exports to countries involved in conflicts. Pilatus boss Oscar Schwenk recently admitted that an Israeli company, Elbit Systems, was proposing to retrofit older models such as the PC-7 and PC-9 with weapons packages.\n[5] (en) I. Felkamp is listed in Oregon corporate records as Eagle Cap's president. Attempts to reach him by phone were unsuccessful. In Switzerland, Markus Kaelin, executive assistant to the chairman of Pilatus Aircraft, said the company had no comment. The Associated Press contributed to this report.\n[6] (en) Evidence of non-compliance with the declaration requirement The Directorate of Political Affairs also assessed whether Pilatus Aircraft was in breach of the obligation to declare its activities. It believes there is sufficient evidence that Pilatus Aircraft failed to comply with its statutory obligations in this case and has therefore reported the incident to the Office of the Attorney General of Switzerland. It is now for the Office of the Attorney General of Switzerland and the courts to determine whether Pilatus Aircraft is, in fact, in breach of applicable law.\n[7] (en) Pilatus Aircraft now has 90 days to pull out of Saudi Arabia and the United Arab Emirates. However, the FDFA saw no grounds for prohibiting the company's activities in the service of the armed forces in Qatar and Jordan.\n[8] (en) “Where is the integrity in government?” PHILIPSBURG:— Interim Minister of Finance Micheal Ferrier, former Minister of Finance and consultant for the Ministry of Finance Martin Hassink, Arno Peels the Secretary-General of Finance, and Rodney Richardson boarded a Pilatus aircraft with registration number M-YFLY on Tuesday as they head out to Curacao where they will board KLM to continue their journey to Brussels to seek financing for a Waste to Energy Plant (WTE) for St. Maarten.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"Pilatus Aircraft\" itself or its known variants (\"Pilatus PC-21\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Swiss Arms Export Investigations\",\n  \"description\": \"The cluster focuses on Swiss arms exports, legal investigations, and political affairs related to military sales and compliance.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Swiss arms export investigations\",\n    \"Switzerland federal prosecutor\",\n    \"Pilatus aircraft sales to Saudi Arabia\",\n    \"Swiss arms export compliance\",\n    \"United Arab Emirates military sales\",\n    \"Swiss arms export laws\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 112,
+    "prompt_tokens": 1039,
+    "total_tokens": 1151,
+    "prompt_tokens_details": {
+      "cached_tokens": 112
+    }
+  },
+  "parsed": {
+    "label": "Swiss Arms Export Investigations",
+    "description": "The cluster focuses on Swiss arms exports, legal investigations, and political affairs related to military sales and compliance.",
+    "is_noise": false,
+    "search_terms": [
+      "Swiss arms export investigations",
+      "Switzerland federal prosecutor",
+      "Swiss arms export compliance",
+      "United Arab Emirates military sales",
+      "Swiss arms export laws"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "Pilatus aircraft sales to Saudi Arabia"
+    ]
+  },
+  "seconds": 20.7
+}

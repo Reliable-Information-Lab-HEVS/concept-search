@@ -1,0 +1,32 @@
+{
+  "topic": 0,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"electronic identity\"\nKnown variants of the seed (already searched): \"E-ID\", \"identité électronique\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\ndonnees, suisse, carte, loi, etat, conseil, numerique, peut, entreprises, votre\n\n8 example paragraphs from the cluster (676 paragraphs in total, from 212 documents):\n[1] (fra) Foire aux questions Les réductions d emplois à Radio-Canada/CBC La Société Radio-Canada/CBC et la Guilde feront tout en leur pouvoir pour éviter des mises à pied involontaires. Ce principe est le fondement\n[2] (fra) Grâce aux signatures numériques, les clients peuvent facilement signer des documents de n’importe où dans le monde et sur n’importe quel appareil. En éliminant les tracas liés à l’impression, au scan et à l’envoi de documents, les entreprises peuvent améliorer le parcours du client et consacrer plus de temps à des tâches créatrices de valeur.\n[3] (fra) La centrale d alarme fera alors la déclaration pour les utilisateurs d un système d alarme pour les personnes.\n[4] (fra) On ne confie pas tel ouvrage au premier boutiquaire venu. Luca se rend donc Piazza della Signoria, dans le plus prestigieux établissement d’orfèvrerie de Florence. C’est un tiers de confiance (l’autorité de certification) auquel même les de Medicis font appel.\n[5] (fra) Les partisan-e-s de l'E-ID privatisée avancent les arguments de la concurrence et de sa prétendue capacité d'innovation. Elles/ils se trompent donc sur deux points. D'une part, la recherche étatique précède toujours le progrès technologique. Sans recherche fondamentale financée par l'État, ces groupes technologiques ne disposeraient d’aucune assise pour leurs activités commerciales. De plus, il n'y aura guère de concurrence entre différents fournisseurs. Le Swiss Sign Group, un puissant consortium regroupant des banques, des assurances, la Poste et les CFF s'est déjà consolidé pour prendre en  …\n[6] (fra) La solution technique pour l'identité numérique ne vient pas de l'État mais de fournisseurs privés, les soi-disant fournisseurs d'identité (FI) comme le SwissSign Group. Ceux-ci sont chargés du développement et de la diffusion de l'identité électronique. La Confédération ne sera impliquée qu'en tant que fournisseur de données officielles.\n[7] (fra) AOF - EN SAVOIR PLUS Les points forts de la valeur - Marché en croissance structurelle (mutation des moyens de paiement, dématérialisation des documents d'identité, paiement via le téléphone mobile) aux relais nombreux dans tous le secteurs : LTE, NFC/TSM dans les télécoms, identité électronique, EMV/personnalisation aux Etats-Unis et en Asie, machine to machine ou M2M…) ;\n[8] (ita) La \"Nuvola\" di libri da cui il lettore non fuggirebbe mai, opera realizzata dalle classi VA della Scuola Don Milani e ID della Scuola Martiri della Resistenza con la supervisione del Prof. Giuseppe Figliuzzi Questo slideshow richiede JavaScript.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"electronic identity\" itself or its known variants (\"E-ID\", \"identité électronique\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Digital Identity Solutions\",\n  \"description\": \"The cluster focuses on digital identity systems, their implementation, and related technologies in Switzerland.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Swiss Sign Group\",\n    \"digital identity providers\",\n    \"numerique etat suisse\",\n    \"carte d'identite electronique\",\n    \"conseil suisse identite numerique\",\n    \"loi suisse identite electronique\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 113,
+    "prompt_tokens": 1141,
+    "total_tokens": 1254,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "parsed": {
+    "label": "Digital Identity Solutions",
+    "description": "The cluster focuses on digital identity systems, their implementation, and related technologies in Switzerland.",
+    "is_noise": false,
+    "search_terms": [
+      "Swiss Sign Group",
+      "digital identity providers",
+      "numerique etat suisse",
+      "carte d'identite electronique",
+      "conseil suisse identite numerique",
+      "loi suisse identite electronique"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": []
+  },
+  "seconds": 22.2
+}

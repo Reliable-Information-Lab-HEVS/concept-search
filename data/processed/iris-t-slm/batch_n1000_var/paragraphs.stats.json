@@ -1,0 +1,50 @@
+{
+  "input": [
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/iris-t-slm/batch_n1000.jsonl.gz",
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/iris-t/batch_n200.jsonl.gz",
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/luftverteidigung-mittlerer-reichweite/batch_n200.jsonl.gz"
+  ],
+  "query": "IRIS-T SLM",
+  "variants": [
+    "IRIS-T",
+    "Luftverteidigung mittlerer Reichweite"
+  ],
+  "keyword_regex": "(?<!\\w)iris\\W+t\\W+slm(?:s|es)?(?!\\w)|(?<!\\w)iris\\W+t(?:s|es)?(?!\\w)|(?<!\\w)luftverteidigung\\W+mittlerer\\W+reichweite(?:s|es)?(?!\\w)",
+  "docs": 1203,
+  "docs_per_query": {
+    "IRIS-T SLM": 1000,
+    "IRIS-T": 186,
+    "Luftverteidigung mittlerer Reichweite": 17
+  },
+  "docs_without_keyword_in_text": 28,
+  "paragraphs_split": 13695,
+  "paragraphs_junk": 40,
+  "paragraphs_selected": 5406,
+  "duplicates_dropped": 442,
+  "paragraphs_saved": 4964,
+  "role_counts": {
+    "keyword": 2860,
+    "neighbor": 2104
+  },
+  "median_chars": 345.0,
+  "max_chars": 1500,
+  "languages": {
+    "en": 2422,
+    "deu": 540,
+    "rus": 438,
+    "ukr": 277,
+    "spa": 162,
+    "ell": 89,
+    "tur": 83,
+    "pol": 80,
+    "fra": 72,
+    "ces": 68
+  },
+  "params": {
+    "MIN_CHARS": 200,
+    "MAX_CHARS": 1500,
+    "MIN_KEEP": 40,
+    "MIN_ALPHA": 0.5,
+    "neighbors": 1
+  }
+}

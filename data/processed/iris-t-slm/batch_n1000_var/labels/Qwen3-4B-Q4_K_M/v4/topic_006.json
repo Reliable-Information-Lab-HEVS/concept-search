@@ -1,0 +1,33 @@
+{
+  "topic": 6,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"IRIS-T SLM\"\nKnown variants of the seed (already searched): \"IRIS-T\", \"Luftverteidigung mittlerer Reichweite\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nobrany, ukrajine, ze, pro, nemecka, kilometru, strely, systemy, nebo, att\n\n8 example paragraphs from the cluster (96 paragraphs in total, from 34 documents):\n[1] (ces) Čína vyvíjí kromě J-20 také lehčí J-31/FC-31 Nový letoun 5té generace vyvíjí také Turecko. Tam to vypadá docela slibně, i když na výsledek si asi budeme muset počkat dlouho. Letoun páté generace vyvíjí údajně také Írán, v jeho případě mám ale silné pochyby. Občas problesknou zprávy o vývoji Brazílie, ale tam tomu také moc nevěřím\n[2] (ekk) - USA NATO standardile vastavate 155 mm kestade tarned Ukrainasse on alates Iisraeli ja Hamasi konflikti algusest 7. oktoobril vähenenud “rohkem kui 30%”, ütles Ukraina ametnik 21. novembril ABC Newsile.\n[3] (ces) Informace o cíli je střele vštípena těsně před odpalem. Mohou to být jeho souřadnice, radarový podpis, rychlost, infračervený obraz cíle. Po odpalu se střela řídí soustavou gyroskopů a akcelerometrů (inerciálně), nebo pomocí GPS, či aktivním (vlastním) radarem a vlastní infračervenou elektrooptikou. Cíl v moderní době může rušit navádění soft-kill protiopatřeními (snižování podpisu, rušení, oslňovače, klamné cíle) nebo střelu zneškodnit těsně před zásahem, pokud k tomu má aktivní hard-kill protiopatření.\n[4] (ces) Nepochybně bude potřebovat další radary, takže Hensoldt mezitím vyrábí další TRML-4D. Se započtením této nové zakázky Ukrajina očekává celkem 12 radarů TRML-4D, přičemž všechny se zavázala dodat do konce letošního roku. Zdroj: en.defence-ua.com, redakce\n[5] (ces) Věříme našim obráncům. Vetřelci nemají kam uniknout před odplatou. Smrt nepřátelům! Sláva ozbrojeným silám! Sláva Ukrajině! Přečtěte si také: - Zbraň ukrajinského vítězství: systém protivzdušné obrany NASAMS, který chrání Washington - Zbraň ukrajinského vítězství: Iris-T SLM - moderní systém protivzdušné obrany z Německa - Tichí zabijáci moderní války: Nejnebezpečnější vojenské UAV\n[6] (hye) Կիևը արևմտյան ՀՕՊ համակարգերի շնորհիվ դարձել է ուկրաինական անվտանգության «օազիս» 18:20 | 2023-11-20 Պատերազմի սկզբնական շրջանում Կիևը ապավինում էր միջին հեռահարության C-300 հակահրթիռային և խորհրդային շրջանի Бук M1 համակարգերին: Այս պաշտպանությունն այժմ ամրապնդվում է գերմանական «Hepard» և «IRIS-T SLM», ամերիկյան «Avanger», «MIM-23 Hawks» և «Patriot», նորվեգական «Kongsberg», իտալա-ֆրանսիական «Eurosum SAMP/T» ՀՕՊ համակարգերով, որոնք հարվածում են անօդաչու թռչող սարքերին և թևավոր հրթիռներին: Այս մասին հաղորդում է POLITICO-ն։ Ուկրաինայի հակաօդային պաշտպանության զորքերը ցույց են տվել, որ ունակ են ժամ …\n[7] (ces) Ukrajina není jediným uživatelem systémů protivzdušné obrany středního dosahu IRIS-T SLM. Německo dodává systémy protivzdušné obrany také Egyptu. Nedávno se objevilo video z testování systému IRIS-T SLM v této africké zemi.\n[8] (ces) Existují i další verze systému IRIS Kromě verze SLM vyrobila německá zbrojovka Diehl Defence také verze SLS pro krátký dolet 12 kilometrů a přirozeně také verzi SLX s dlouhým doletem kolem 80 kilometrů. O nich se zatím v souvislosti s dodávkou na Ukrajinu nemluví a aktuální tak zůstává pouze verze pro střední dolet. Kromě Ukrajiny disponuje systémem IRIS-T SL také Rakousko, Norsko, Itálie, Saúdská Arábie nebo Egypt. Zdroj: Eurasian Times, Army Recognition Nejmodernější ruský tank: Co všechno umí Putinova chlouba?19. listopadu 2022\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"IRIS-T SLM\" itself or its known variants (\"IRIS-T\", \"Luftverteidigung mittlerer Reichweite\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Air Defense Systems\",\n  \"description\": \"The cluster discusses various air defense systems, including the IRIS-T SLM, their development, deployment, and technical aspects.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"IRIS-T SLM\",\n    \"TRML-4D radar\",\n    \"C-300\",\n    \"Hepard\",\n    \"Eurosum SAMP/T\",\n    \"Buk M1\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 110,
+    "prompt_tokens": 2106,
+    "total_tokens": 2216,
+    "prompt_tokens_details": {
+      "cached_tokens": 2048
+    }
+  },
+  "parsed": {
+    "label": "Air Defense Systems",
+    "description": "The cluster discusses various air defense systems, including the IRIS-T SLM, their development, deployment, and technical aspects.",
+    "is_noise": false,
+    "search_terms": [
+      "TRML-4D radar",
+      "C-300",
+      "Hepard",
+      "Eurosum SAMP/T",
+      "Buk M1"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "IRIS-T SLM"
+    ]
+  },
+  "seconds": 27.1
+}

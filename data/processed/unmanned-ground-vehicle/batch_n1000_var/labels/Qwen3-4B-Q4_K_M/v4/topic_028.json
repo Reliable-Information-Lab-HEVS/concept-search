@@ -1,0 +1,34 @@
+{
+  "topic": 28,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"unmanned ground vehicle\"\nKnown variants of the seed (already searched): \"UGV\", \"Bodenroboter\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\ngas, uah, trading, criminal, agreement, ukrainian, exchange, ukraine, investigator, activity\n\n7 example paragraphs from the cluster (46 paragraphs in total, from 7 documents):\n[1] (en) According to the company, the field has significant prospects and, at the same time, a complex geological structure, which is greatly complicated by deep faults and has a block character. The discovered gas deposits are in the conditions of a high-temperature section with abnormally high reservoir pressures.\n[2] (en) The detention was based on the ruling of the court, to which an investigator of Kharkov city police of the Main Department of the National Police in Kharkiv Region provided some falsified information that Mr Mokhov had allegedly hided from the pre-trial investigation authorities.\n[3] (en) Prices for gasoline a-92 Euro were formed at 22 562.00 UAH/t when shipping by vehicle and 22 400,00 UAH/t on railway shipments. The price of diesel fuel was formed as follows: 17 147.31 UAH/t when shipping by vehicle and 16 947.67 UAH/t on railway shipments.\n[4] (en) If we consider brands that are favorite in sales of electric vehicles, then as of the beginning of the 4th quarter of 2020, Tesla and Renault broke out into the leaders, having overtaken the long-term leader Nissan, which lost about 3% of its sales in the Ukrainian market.\n[5] (en) The starting price of the three lots amounted to UAH 2.533 billion, while during the auction the seller reduced the price to UAH 2. 293 billion Thus, the UGV’s savings in this tender amounted to UAH 240 million. or $ 9 million.\n[6] (en) Ukrgazvydobuvannya (UGV), a gas producing subsidiary of state gas holding company Naftogaz, tells bne that a controversial tie-up with a Swedish-listed company called Misen Energy will go ahead, despite widespread concerns over corruption linked to it.\n[7] (en) - Public Joint Stock Company UkrGasVydobuvannya ( UGV ) is the Ukrainian state-owned gas company. - UGV operates as a subsidiary of a state-owned National Joint Stock Company 玁aftogaz of Ukraine? - The vehicle mounted with TerraMax UGV technology is autonomously controlled by an operator control unit ( OCU ).\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"unmanned ground vehicle\" itself or its known variants (\"UGV\", \"Bodenroboter\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Ukrainian Gas Industry and Related Activities\",\n  \"description\": \"The cluster contains information about the Ukrainian gas industry, including gas production, pricing, legal issues, and related activities in Ukraine.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Ukrainian gas industry\",\n    \"Ukrainian gas production\",\n    \"Ukrainian gas pricing\",\n    \"Ukrainian gas company\",\n    \"Ukrainian gas exchange\",\n    \"Ukrainian gas agreement\",\n    \"Ukrainian gas deposits\",\n    \"Ukrainian gas trading\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 142,
+    "prompt_tokens": 944,
+    "total_tokens": 1086,
+    "prompt_tokens_details": {
+      "cached_tokens": 114
+    }
+  },
+  "parsed": {
+    "label": "Ukrainian Gas Industry and Related Activities",
+    "description": "The cluster contains information about the Ukrainian gas industry, including gas production, pricing, legal issues, and related activities in Ukraine.",
+    "is_noise": false,
+    "search_terms": [
+      "Ukrainian gas industry",
+      "Ukrainian gas production",
+      "Ukrainian gas pricing",
+      "Ukrainian gas company",
+      "Ukrainian gas exchange",
+      "Ukrainian gas agreement",
+      "Ukrainian gas deposits",
+      "Ukrainian gas trading"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": []
+  },
+  "seconds": 20.7
+}

@@ -1,0 +1,13 @@
+2026-12-11 22:33:47,416 INFO query='Quantenkommunikation' mode=all languages=all excluded datasets=['stackv2-edu', 'starcoder', 'starcoder-extras']: 3082 matching documents (exact count)
+2026-12-11 22:33:47,425 INFO reachable ranks 1..3082; page size 20; 10 main sample positions
+2026-12-11 22:33:48,731 INFO page 0 (ranks 1-20): 20 hits, 20 new -> 20/200 docs
+2026-12-11 22:33:50,744 INFO page 15 (ranks 301-320): 20 hits, 20 new -> 40/200 docs
+2026-12-11 22:33:52,897 INFO page 31 (ranks 621-640): 20 hits, 20 new -> 60/200 docs
+2026-12-11 22:33:55,236 INFO page 46 (ranks 921-940): 20 hits, 20 new -> 80/200 docs
+2026-12-11 22:33:59,090 INFO page 62 (ranks 1241-1260): 20 hits, 20 new -> 100/200 docs
+2026-12-11 22:34:03,739 INFO page 77 (ranks 1541-1560): 20 hits, 20 new -> 120/200 docs
+2026-12-11 22:34:06,208 INFO page 93 (ranks 1861-1880): 20 hits, 20 new -> 140/200 docs
+2026-12-11 22:34:08,731 INFO page 108 (ranks 2161-2180): 20 hits, 20 new -> 160/200 docs
+2026-12-11 22:34:11,061 INFO page 124 (ranks 2481-2500): 20 hits, 20 new -> 180/200 docs
+2026-12-11 22:34:13,312 INFO page 139 (ranks 2781-2800): 20 hits, 20 new -> 200/200 docs
+2026-12-11 22:34:14,322 INFO run batch_n200 done: 200 docs saved to data/raw/quantenkommunikation/batch_n200.jsonl.gz

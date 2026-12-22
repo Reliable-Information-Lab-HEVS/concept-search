@@ -1,0 +1,13 @@
+2026-12-11 22:51:13,996 INFO query='F-35A' mode=phrase languages=all excluded datasets=['stackv2-edu', 'starcoder', 'starcoder-extras']: 200590 matching documents (exact count)
+2026-12-11 22:51:14,006 INFO reachable ranks 1..10000; page size 100; 10 main sample positions
+2026-12-11 22:51:15,883 INFO page 0 (ranks 1-100): 100 hits, 100 new -> 100/1000 docs
+2026-12-11 22:51:18,927 INFO page 10 (ranks 1001-1100): 100 hits, 100 new -> 200/1000 docs
+2026-12-11 22:51:22,037 INFO page 20 (ranks 2001-2100): 100 hits, 100 new -> 300/1000 docs
+2026-12-11 22:51:24,842 INFO page 30 (ranks 3001-3100): 100 hits, 100 new -> 400/1000 docs
+2026-12-11 22:51:28,429 INFO page 40 (ranks 4001-4100): 100 hits, 100 new -> 500/1000 docs
+2026-12-11 22:51:31,454 INFO page 50 (ranks 5001-5100): 100 hits, 100 new -> 600/1000 docs
+2026-12-11 22:51:34,278 INFO page 60 (ranks 6001-6100): 100 hits, 100 new -> 700/1000 docs
+2026-12-11 22:51:37,389 INFO page 70 (ranks 7001-7100): 100 hits, 100 new -> 800/1000 docs
+2026-12-11 22:51:40,629 INFO page 80 (ranks 8001-8100): 100 hits, 100 new -> 900/1000 docs
+2026-12-11 22:51:43,711 INFO page 90 (ranks 9001-9100): 100 hits, 100 new -> 1000/1000 docs
+2026-12-11 22:51:44,755 INFO run batch_n1000 done: 1000 docs saved to data/raw/f-35a/batch_n1000.jsonl.gz

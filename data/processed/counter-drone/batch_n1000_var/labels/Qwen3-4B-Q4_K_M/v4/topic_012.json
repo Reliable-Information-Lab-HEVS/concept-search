@@ -1,0 +1,33 @@
+{
+  "topic": 12,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"counter-drone\"\nKnown variants of the seed (already searched): \"Drohnenabwehr\", \"lutte anti-drones\", \"C-UAS\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nsystems market, belgium, singapore, australia systems, malaysia, china systems, growth, collaborations, china, australia\n\n8 example paragraphs from the cluster (72 paragraphs in total, from 30 documents):\n[1] (en) 6. Public-Private Collaboration The fight against rogue drones often involves close collaboration between public and private sectors. Companies specializing in drone defense systems often work with government agencies to develop customized solutions for national security. This trend not only fosters innovation but also enhances the effectiveness of defense strategies.\n[2] (en) - Increase In the Number of Security Breach Incidents at Public Places and Critical Government Infrastructure - Growing Need to Protect Intellectual Property Rights - Increasing Expenditure on R&D by Prime Defense Contractors\n[3] (en) Low-altitude airspace security products will also see rapid growth. The market capacity in China's low-altitude airspace management is estimated at the hundreds of billions of yuan, and the industry is currently undergoing a boom with an annual growth rate of 35 percent.\n[4] (en) These steps by the subsidiary of defense conglomerate Edge could help the United Arab Emirates develop indigenous capabilities to design, create and operate locally made technology for countering unmanned aerial systems.\n[5] (en) China recognizes the growing threat posed by drones and the need to protect against their misuse. As a result, the country has actively invested in the research, development, and production of advanced counter-drone systems to enhance its defense capabilities and ensure public safety.\n[6] (en) Some Key Considerations for the Way Forward The use and utility of commercial drones are on the rise and expectedly will continue to grow. As there are some significant developments for new regulatory frameworks for drones in India, there is an opportunity for New Delhi to increase partnership with the United States on commercial drones. India will need to fine-tune its regulatory policies on commercial drone laws according to international standards. The increasing number of drones in the sky and the growing number of violations – accidental or criminal – also incentivizes Indian and American …\n[7] (en) Singapore has recognized the importance of countering the drone threat and actively invests in state-of-the-art counter-drone technologies. The country’s commitment to technological innovation and indigenous defense production extends to the development of counter-drone systems that cater to Singapore’s specific security needs.\n[8] (en) The counter drone system markets in Latin America and MEA are also expected to witness gradual growth in the coming years due to an increase in the demand for security and tracking of drones in public areas.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"counter-drone\" itself or its known variants (\"Drohnenabwehr\", \"lutte anti-drones\", \"C-UAS\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Counter-Drone Systems Market\",\n  \"description\": \"The cluster focuses on the market growth, collaborations, and security developments related to counter-drone systems in various countries.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"low-altitude airspace security products\",\n    \"public-private collaboration defense\",\n    \"state-of-the-art counter-drone technologies\",\n    \"indigenous defense production\",\n    \"drone defense systems market\",\n    \"drone threat mitigation\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 114,
+    "prompt_tokens": 938,
+    "total_tokens": 1052,
+    "prompt_tokens_details": {
+      "cached_tokens": 122
+    }
+  },
+  "parsed": {
+    "label": "Counter-Drone Systems Market",
+    "description": "The cluster focuses on the market growth, collaborations, and security developments related to counter-drone systems in various countries.",
+    "is_noise": false,
+    "search_terms": [
+      "low-altitude airspace security products",
+      "public-private collaboration defense",
+      "indigenous defense production",
+      "drone defense systems market",
+      "drone threat mitigation"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "state-of-the-art counter-drone technologies"
+    ]
+  },
+  "seconds": 24.6
+}

@@ -1,0 +1,32 @@
+{
+  "topic": 1,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"RUAG\"\nKnown variants of the seed (already searched): \"RUAG MRO\", \"RUAG International\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\naerostructures, group, europe, market, switzerland, business, employees, chf million, company, aerospace\n\n8 example paragraphs from the cluster (780 paragraphs in total, from 293 documents):\n[1] (en) - Tool design and fabrication Supply Chain Management (SCM) – the dynamic connection of information flow and component flow including their central planning, management and control. The “Chain” starts with the customer and its various production sites and includes all suppliers and their subcontractors.\n[2] (en) selected start-ups and evaluate their development potential and investment opportunities. The program offers young companies exclusive contacts in the international space industry, access to highly specialized engineers, exclusive technologies and a wide variety of means of production.\n[3] (en) How many employees does Magellan Aerospace have? Magellan Aerospace has 3,400 employees. What is Magellan Aerospace revenue? Latest Magellan Aerospace annual revenue is C$744.4 m. What is Magellan Aerospace revenue per employee?\n[4] (en) The MRO of the future The competitive nature of the commercial aviation industry means that any inefficiencies are quickly weeded out by the competition. As a backlog of engine maintenance work is keeping aircraft on the ground, new engine maintenance facilities are popping up in countries all around the world with competitive turnaround times and international certifications. As engine values soar, driving up the cost of engine maintenance, new maintenance models are changing the way the industry thinks about engine maintenance and in the process stabilizing costs and streamlining the supply  …\n[5] (en) The sale is in line with the concept for the unbundling and realignment of RUAG International approved by the Swiss Federal Council on 15 March 2019. The parties have agreed not to disclose the contractual terms.\n[6] (en) General Atomics is most well-known for its Honeywell TPE331-powered unmanned aerial vehicles, such as the MQ-1 Predator, that are primarily used by militaries. RUAG International is retaining ownership of the RUAG aerostructures business at Oberpfaffenhofen that makes parts for other aircraft-makers such as Airbus.\n[7] (en) RUAG develops and markets internationally sought-after technology applications in the fields of aerospace and defence for use on land, in the air and in space. Fifty-six per cent of RUAG’s products and services are destined for the civil market and 44 per cent for the military market. The group is headquartered in Bern (Switzerland). It has production sites in Switzerland and in 15 other countries in Europe, the USA and Asia Pacific.\n[8] (en) More than 12,000 sections delivered RUAG Aerostructures Germany & Hungary has delivered sections for more than 12,000 A320 family aircraft to date, underlining RUAG Aerostructures' manufacturing expertise. By developing new products and manufacturing technologies and consistently implementing its best-cost strategy, the company is positioning itself as a specialist in the development, manufacture, and final assembly of complete aircraft structures.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"RUAG\" itself or its known variants (\"RUAG MRO\", \"RUAG International\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Aerostructures and Aerospace Business\",\n  \"description\": \"The cluster focuses on aerospace manufacturing, business operations, and international market activities related to aerostructures and aerospace companies.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"aerostructures manufacturing\",\n    \"aircraft component production\",\n    \"Swiss aerospace company\",\n    \"European aerospace market\",\n    \"aircraft parts supplier\",\n    \"aerospace business operations\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 107,
+    "prompt_tokens": 1034,
+    "total_tokens": 1141,
+    "prompt_tokens_details": {
+      "cached_tokens": 112
+    }
+  },
+  "parsed": {
+    "label": "Aerostructures and Aerospace Business",
+    "description": "The cluster focuses on aerospace manufacturing, business operations, and international market activities related to aerostructures and aerospace companies.",
+    "is_noise": false,
+    "search_terms": [
+      "aerostructures manufacturing",
+      "aircraft component production",
+      "Swiss aerospace company",
+      "European aerospace market",
+      "aircraft parts supplier",
+      "aerospace business operations"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": []
+  },
+  "seconds": 19.7
+}

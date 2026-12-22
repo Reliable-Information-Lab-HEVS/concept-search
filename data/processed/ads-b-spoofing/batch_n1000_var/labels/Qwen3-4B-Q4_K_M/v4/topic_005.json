@@ -1,0 +1,33 @@
+{
+  "topic": 5,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"ADS-B spoofing\"\nKnown variants of the seed (already searched): \"ADS-B security\", \"aircraft transponder\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nschemes, secure, verification, propose, signature, scheme, authentication, broadcast, dependent surveillance, automatic dependent\n\n8 example paragraphs from the cluster (42 paragraphs in total, from 23 documents):\n[1] (en) • [10] M. J. Viggiano et al., “Secure ADS-B authentication system and method,” Jun. 1 2010, uS Patent 7,730,307. • [11] L. Schuchman, “Automatic dependent surveillance system secure ads-s,” Jan. 25 2011, uS Patent 7,876,259.\n[2] (en) The document entitled “Air Traffic Management Blockchain Infrastructure for Security, Authentication, and Privacy” explains that NASA plans to adopt Automatic Dependent Surveillance-Broadcast (ADS-B) in 2020m however; currently, there are particular vulnerabilities that if exploited could allow current systems to be subject to spoofing, DDoS and other similar attacks.\n[3] (en) Secure Automatic Dependent Surveillance-Broadcast Systems PDF Author(s): Haomiao Yang, Hongwei Li, Xuemin Sherman Shen Series: Wireless Networks Publisher: Springer, Year: 2022\n[4] (en) Keywords: customer focus, customer loyalty index, key success factors. Annotation. Highly reliable aviation equipment, spacecraft equipment, weapons and military equipment, nuclear power plant control systems, medical systems require a field programmable gate matrix (PPMV). However, in this direction today, practically only once-programmable radiation-resistant PMVS of Actel are being developed, which have triggers with a triple bath with a majority failure suppression scheme and are used in special-purpose equipment.\n[5] (en) ADS-B Authentication and Integrity Product: George Mason University and TecEng Solutions are working on the development of an ADS-B security solution prototype that is designed to integrate with new NextGen ADS-B equipment. ADS-B is expected to replace existing standards for communication between aircrafts and Air Traffic Control. The developed prototype is designed as a security solution to guard against attackers.\n[6] (en) Advancements in ADS-B Security: A Comprehensive Survey of Vulnerabilities, Mitigation Strategies, System Requirements, and Emerging Research Trends The Automatic Dependent Surveillance-Broadcast (ADS-B) protocol stands as a cornerstone in modern aviation surveillance and Aircraft Traffic Control systems, integral to the NextGen project initiated by the US Department of Federal Aviation Administration (FAA) in 2005. ADS-B utilizes data links to autonomously broadcast Aircraft navigational and identification information to augment air transportation system capacity and safety. However, concerns  …\n[7] (en) GPS, ADS-B, Spoofing-Detection, Spoofer-Localization, Localization-Security K. Jansen, M. Schäfer, D. Moser, V. Lenders, C. Pöpper and J. Schmitt, \"Crowd-GPS-Sec: Leveraging Crowdsourcing to Detect and Localize GPS Spoofing Attacks,\" 2018 IEEE Symposium on Security and Privacy (SP), San Fransisco, CA, US, , pp. 189-202.\n[8] (en) - Sampigethaya, K. Visualization & assessment of ADS-B security for green ATM. In Proceedings of the 2010 IEEE/AIAA 29th Digital Avionics Systems Conference, Salt Lake City, UT, USA, 3–7 October 2010; IEEE: Piscataway, NJ, USA, 2010; pp. 3.A.3-1–3.A.3-16. [Google Scholar]\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"ADS-B spoofing\" itself or its known variants (\"ADS-B security\", \"aircraft transponder\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"ADS-B Security and Authentication\",\n  \"description\": \"The cluster focuses on security and authentication methods for ADS-B systems, including vulnerabilities, spoofing, and mitigation strategies.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"secure ads-b authentication\",\n    \"ads-b spoofing detection\",\n    \"automatic dependent surveillance secure\",\n    \"ads-b security vulnerabilities\",\n    \"ads-b integrity product\",\n    \"crowd-gps-sec\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 109,
+    "prompt_tokens": 1175,
+    "total_tokens": 1284,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "parsed": {
+    "label": "ADS-B Security and Authentication",
+    "description": "The cluster focuses on security and authentication methods for ADS-B systems, including vulnerabilities, spoofing, and mitigation strategies.",
+    "is_noise": false,
+    "search_terms": [
+      "secure ads-b authentication",
+      "automatic dependent surveillance secure",
+      "ads-b integrity product",
+      "crowd-gps-sec"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "ads-b spoofing detection",
+      "ads-b security vulnerabilities"
+    ]
+  },
+  "seconds": 24.0
+}

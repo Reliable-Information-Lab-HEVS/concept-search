@@ -1,0 +1,33 @@
+{
+  "topic": 63,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"GPS spoofing\"\nKnown variants of the seed (already searched): \"GNSS jamming\", \"GPS-Störung\", \"brouillage GPS\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\ntelegram, people nearby, enabled default, triangulation attack, location sharing, triangulation, exact location, feature, company said, sharing\n\n6 example paragraphs from the cluster (13 paragraphs in total, from 6 documents):\n[1] (en) Hassan asked that the video not be published. The screenshot below, however, gives the general idea. Fixing the problem In a blog post, Hassan included an email from Telegram in response to the report he had sent them. It noted that People Nearby isn’t enabled by default and that “it's expected that determining the exact location is possible under certain conditions.”\n[2] (en) It leaked user’s real-time location A 3Fun leak has led to users revealing their location and personal details to third parties. It appears that 3Fun did not take security measures to protect user data. This has led to sensitive information leaking to the public, including a user’s latitude and longitude.\n[3] (en) See also: The best privacy apps for Android You’re effectively “publishing your home address online,” Ahmed said. Telegram reportedly isn’t worried about the privacy implications. People Nearby users are “intentionally” sharing their locations, the company said, and the feature isn’t enabled by default. It’s “expected” that you could gauge the exact location under the right circumstances, the company’s security team said.\n[4] (en) Whisper came under fire in 2014 after The Guardian revealed how users' locations were being tracked, even if options to disable location monitoring were selected. At the time, over 2.6 million messages were being posted on a daily basis.\n[5] (en) The location-sharing feature shows the distance between users, but it’s not hard to extract the precise location data from it. Someone could use a GPS spoofing device or just walk around to reach the nearest location and get the coordinates to find any user’s specific location. In his statement, Ahmed said that you are “publishing your home address online,”\n[6] (en) Thanks for your attention. :) GPS spoofing is the basis of a triangulation attack. Normally no app, which has access to your GPS location, allows you to spoof your GPS coordinates. This app allows. GPS spoofing can't be a feature. It is a vulnerability.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"GPS spoofing\" itself or its known variants (\"GNSS jamming\", \"GPS-Störung\", \"brouillage GPS\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Location Privacy and Spoofing\",\n  \"description\": \"The cluster discusses issues related to location privacy, GPS spoofing, and the vulnerabilities in location-sharing features.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"triangulation attack\",\n    \"exact location\",\n    \"location sharing\",\n    \"People Nearby\",\n    \"3Fun leak\",\n    \"GPS spoofing device\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 98,
+    "prompt_tokens": 887,
+    "total_tokens": 985,
+    "prompt_tokens_details": {
+      "cached_tokens": 120
+    }
+  },
+  "parsed": {
+    "label": "Location Privacy and Spoofing",
+    "description": "The cluster discusses issues related to location privacy, GPS spoofing, and the vulnerabilities in location-sharing features.",
+    "is_noise": false,
+    "search_terms": [
+      "triangulation attack",
+      "exact location",
+      "location sharing",
+      "People Nearby",
+      "3Fun leak"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "GPS spoofing device"
+    ]
+  },
+  "seconds": 17.8
+}

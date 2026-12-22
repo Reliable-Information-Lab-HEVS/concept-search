@@ -1,0 +1,47 @@
+{
+  "input": [
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/european-sky-shield-initiative/batch_n1000.jsonl.gz",
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/essi/batch_n200.jsonl.gz"
+  ],
+  "query": "European Sky Shield Initiative",
+  "variants": [
+    "ESSI"
+  ],
+  "keyword_regex": "(?<!\\w)european\\W+sky\\W+shield\\W+initiative(?:s|es)?(?!\\w)|(?<!\\w)essi(?:s|es)?(?!\\w)",
+  "docs": 1200,
+  "docs_per_query": {
+    "European Sky Shield Initiative": 1000,
+    "ESSI": 200
+  },
+  "docs_without_keyword_in_text": 2,
+  "paragraphs_split": 13641,
+  "paragraphs_junk": 45,
+  "paragraphs_selected": 5005,
+  "duplicates_dropped": 544,
+  "paragraphs_saved": 4461,
+  "role_counts": {
+    "keyword": 2251,
+    "neighbor": 2210
+  },
+  "median_chars": 370,
+  "max_chars": 1498,
+  "languages": {
+    "en": 2608,
+    "ita": 693,
+    "deu": 485,
+    "fin": 102,
+    "rus": 90,
+    "ces": 47,
+    "dan": 41,
+    "pol": 39,
+    "swe": 36,
+    "vie": 30
+  },
+  "params": {
+    "MIN_CHARS": 200,
+    "MAX_CHARS": 1500,
+    "MIN_KEEP": 40,
+    "MIN_ALPHA": 0.5,
+    "neighbors": 1
+  }
+}

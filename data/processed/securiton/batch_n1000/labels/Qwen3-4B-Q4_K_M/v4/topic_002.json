@@ -1,0 +1,32 @@
+{
+  "topic": 2,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"Securiton\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nsecurity, securitas, access, technical, service, customers, cameras, swiss, company, mobile\n\n8 example paragraphs from the cluster (234 paragraphs in total, from 107 documents):\n[1] (en) Some 70 guards started work at that time; their pay was four francs and they were entitled to two nights off per month.\n[2] (en) Protection and security of the family home The most widespread service for family houses and apartments in terms of security is the alarm receiving center. If necessary, it can also be extended with technological monitoring and maintenance services. The most common customer needs covered by these services:\n[3] (en) The efficient system solutions feature intelligent, automatic configuration. All system components starts plug an play during operations. Various versions of the mobile monitoring systems ensure that an individual solution is provided to protect military infrastructures. Areas within a perimeter of up to 14 kilometres can be monitored in a modular manner that is highly flexible from a technical perspective.\n[4] (en) DNA-Tracker, dedicated to design individual security and public safety solutions up large-scale monitoring and tracking solutions in the field of lawful interception. With the release of TERRA 4D v2.7, DNA-Tracker devices are fully supported to offer visualisation and correlation of meta data in lawful interception projects.\n[5] (en) MeetingBooster Improves the Discussion Culture at Securiton Corporate Development Project ManagerIndustry Securiton GmbH is a medium-sized company of 340 employees operating in the field of alarm and security systems. Whether for industry, public facilities or private properties, Securiton plans, installs and maintains comprehensive security systems. Securiton GmbH belongs to the Swiss Securitas Group, which brings together more than 20 companies across Europe and numbers around 8,800 employees.\n[6] (en) en: Securiton helps its distributors to achieve their performance objectives by providing training and technical assistance and regularly measures their level of satisfaction. The close relationship with partners all over the world is an increasingly important factor to maintain high standards of product availability for customers and anticipate future customer needs.\n[7] (en) System integrator for electronic surveillance systems As a manufacturer and system integrator, Securiton Germany is the partner for authorities and military units. The know-how ensures the effective use of technology and guarantees maximum reliability of the security and surveillance systems. Securiton specialists carefully weigh up the technical, organizational and structural measures and develop comprehensive concepts for the protection of people and property.\n[8] (en) Securiton maintenance - Benefits: - control reviews, maintenance and repair task - they are taken care of by one source - minimum downtime risks - full compliance with standards and specifications prescribed by manufacturers, insurance companies and competent authorities\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"Securiton\" itself\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Security Systems and Services\",\n  \"description\": \"The cluster focuses on security systems, services, and related technical solutions for protection and surveillance.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"security systems integration\",\n    \"mobile monitoring systems\",\n    \"Swiss Securitas Group\",\n    \"alarm receiving center\",\n    \"technical monitoring services\",\n    \"comprehensive security solutions\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 98,
+    "prompt_tokens": 938,
+    "total_tokens": 1036,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "parsed": {
+    "label": "Security Systems and Services",
+    "description": "The cluster focuses on security systems, services, and related technical solutions for protection and surveillance.",
+    "is_noise": false,
+    "search_terms": [
+      "security systems integration",
+      "mobile monitoring systems",
+      "Swiss Securitas Group",
+      "alarm receiving center",
+      "technical monitoring services",
+      "comprehensive security solutions"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": []
+  },
+  "seconds": 18.8
+}

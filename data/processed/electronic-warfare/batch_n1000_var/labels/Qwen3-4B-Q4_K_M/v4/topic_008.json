@@ -1,0 +1,32 @@
+{
+  "topic": 8,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"electronic warfare\"\nKnown variants of the seed (already searched): \"elektronische Kriegsführung\", \"guerre électronique\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\ncorporation, plc, systems plc, martin corporation, thales group, thales, elbit systems, saab ab, elbit, bae systems\n\n8 example paragraphs from the cluster (114 paragraphs in total, from 92 documents):\n[1] (en) List of Key Companies - Northrop Grumman Corporation - BAE Systems PLC - Lockheed Martin Corporation - Thales Group - Elbit Systems Ltd - L3Harris Technologies Inc. - CACI International Inc. - The Boeing Company\n[2] (en) This report includes a study on the marketing and development strategies, along with the product portfolios of leading companies. It consists of profiles of leading companies, such as market Lockheed Martin Corporation (US), Northrop Grumman Corporation (US), Thales Group (France), L3Harris Technologies, Inc. (US), BAE Systems (UK), and Saab Ab (Sweden).\n[3] (deu) Dieser Bericht enthält eine Studie zu den Marketing- und Entwicklungsstrategien sowie zu den Produktportfolios führender Unternehmen. Es besteht aus Profilen führender Unternehmen wie Lockheed Martin Corporation (USA), Northrop Grumman Corporation (USA), Israel Aerospace Industries Ltd.(Israel),Raytheon Technologies Corporation (USA), Thales Group(Frankreich),L3Harris Technologies, Inc. (USA), BAE Systems (Großbritannien) und Elbit System(Israel).\n[4] (en) - BAE Systems Plc. (U.K.), General Dynamics (U.S.), Lockheed Martin (U.S.), Northrop Grumman (U.S.), Raytheon (U.S.), FishEye (U.S.), Mercury Systems (U.S.), Saab (Sweden), Thales (France), Ultra Electronics (U.K.)\n[5] (en) Major private companies in the electronic warfare market include Alaire Technologies, API Technologies, Ball, Cobham, Concern Radioelectronic Technologies (KRET), Elettronica SpA, and Hensoldt. Electronic warfare market, key companies\n[6] (en) Key Companies in the Electronic Warfare Aircraft Market Include - Hindustan Aeronautics Limited - Lockheed Martin - Airbus Defence and Space - Raytheon Technologies - L3Harris Technologies - Elbit Systems\n[7] (en) Cognitive Electronic Warfare System Market Report Highlights Aspects | Details | By Capability | By Platform | By Region | Key Market Players | Israel Aerospace Industries, Cobham Advanced Electroncis Solutions, L3 Harris Technologies Inc., Elbit Systems, BAE Systems, Leonardo S.p.A., General Dynamics Corporation, Northrop Grumman Corporation, Raytheon Technologies Corporation, SAAB AB |\n[8] (en) for the forecast year up to 4/5(9). The electronic warfare market is highly fragmented with several industry players focusing on mergers, acquisitions, and joint ventures as a part of their growth strategy.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"electronic warfare\" itself or its known variants (\"elektronische Kriegsführung\", \"guerre électronique\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Electronic Warfare Industry Players\",\n  \"description\": \"The paragraphs describe major companies involved in the electronic warfare market and industry trends.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Thales Group\",\n    \"BAE Systems PLC\",\n    \"Elbit Systems\",\n    \"Lockheed Martin Corporation\",\n    \"Saab AB\",\n    \"Northrop Grumman Corporation\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 96,
+    "prompt_tokens": 1015,
+    "total_tokens": 1111,
+    "prompt_tokens_details": {
+      "cached_tokens": 119
+    }
+  },
+  "parsed": {
+    "label": "Electronic Warfare Industry Players",
+    "description": "The paragraphs describe major companies involved in the electronic warfare market and industry trends.",
+    "is_noise": false,
+    "search_terms": [
+      "Thales Group",
+      "BAE Systems PLC",
+      "Elbit Systems",
+      "Lockheed Martin Corporation",
+      "Saab AB",
+      "Northrop Grumman Corporation"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": []
+  },
+  "seconds": 18.5
+}

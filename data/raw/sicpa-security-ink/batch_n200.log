@@ -1,0 +1,4 @@
+2026-12-11 23:00:01,579 INFO query='SICPA security ink' mode=phrase languages=all excluded datasets=['stackv2-edu', 'starcoder', 'starcoder-extras']: 2 matching documents (exact count)
+2026-12-11 23:00:01,581 INFO reachable ranks 1..2; page size 2; 1 main sample positions
+2026-12-11 23:00:03,253 INFO page 0 (ranks 1-2): 2 hits, 2 new -> 2/200 docs
+2026-12-11 23:00:04,280 INFO run batch_n200 done: 2 docs saved to data/raw/sicpa-security-ink/batch_n200.jsonl.gz

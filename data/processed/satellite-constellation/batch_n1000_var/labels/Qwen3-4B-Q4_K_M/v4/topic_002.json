@@ -1,0 +1,32 @@
+{
+  "topic": 2,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"satellite constellation\"\nKnown variants of the seed (already searched): \"Satellitenkonstellation\", \"LEO constellation\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\niridium, globalstar, iridium communications, certus, voice, iridium certus, generation, second generation, voice data, communications\n\n8 example paragraphs from the cluster (290 paragraphs in total, from 109 documents):\n[1] (en) The Chairman of Iridium Satellite is Dan Colussy, a veteran of the aviation industry. Colussy's previous senior leadership positions include Chairman, President and CEO of UNC; Chairman, President and CEO of Canadian Pacific Airlines and President and COO of Pan American World Airways.\n[2] (en) Iridium has announced a strategic partnership with Furuno which will see the Japanese maritime technology manufacturer begin marketing Iridium satellite services and products, initially in Japan. Danish company Polaris Electronics has introduced a new tracking device, called SIRIUS One, operating via the Iridium network.\n[3] (en) Historically, earlier companies that have attempted to build satellite internet service networks and provide space-based internet connections have not fared well, as these services were hobbled by high costs which consequently attracted few users. Iridium SSC filed for bankruptcy protection in 1999, Globalstar did the same in 2002, and Teledesic officially suspended its satellite construction work on 1 October 2002.\n[4] (en) Iridium Satellite LLC provides global satellite voice and data solutions with complete coverage of the Earth (including oceans, airways, and Polar Regions). Through a constellation of 66 low-earth orbiting satellites operated by Boeing, Iridium delivers essential communications services to and from remote areas where no other form of communication is available. The service is ideally suited for industries such as maritime, aviation, government/military, emergency/humanitarian services, mining, forestry, oil and gas, and heavy construction. Iridium currently provides service to the U.S. Departm …\n[5] (en) satellites were launched from the Baikonur Cosmodrome in Kazakhstan, using the Soyuz launch vehicle. This was the third launch of Globalstar’s new satellites. The Globalstar satellite constellation is designed to support the company’s\n[6] (en) Metocean Stream 200/210/211 Transceiver Request a Quote– Request A Quote STREAM 200, 210 and 211 allow end users to send and receive data via the Iridium Satellite Constellation anywhere on the planet. The STREAM product line consists of a series...\n[7] (en) Demand for truly global MSS has helped fuel the company’s international expansion as well as plans to build its next-generation satellite constellation, Iridium NEXT. Iridium continues to pursue licenses in other significant geographical markets, such as Russia and China, which represent the opportunity for further expansion of the company’s products and services.\n[8] (en) Globalstar's interim solution In 2007, Globalstar launched eight spare satellites for its existing constellation with a view to reducing the gaps in its two-way voice and data services pending commercial availability of its second-generation satellite constellation, scheduled for initial launch in the second half of 2009. Globalstar will continue to operate its existing satellite constellation to provide and support services until the second-generation Globalstar satellites are available for service.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"satellite constellation\" itself or its known variants (\"Satellitenkonstellation\", \"LEO constellation\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Satellite Communication Networks\",\n  \"description\": \"The cluster focuses on satellite communication networks, including companies, services, and technologies related to satellite constellations.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Iridium Certus\",\n    \"Globalstar satellite\",\n    \"Metocean STREAM\",\n    \"Iridium NEXT\",\n    \"Satellite voice data\",\n    \"LEO satellite network\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 104,
+    "prompt_tokens": 1092,
+    "total_tokens": 1196,
+    "prompt_tokens_details": {
+      "cached_tokens": 115
+    }
+  },
+  "parsed": {
+    "label": "Satellite Communication Networks",
+    "description": "The cluster focuses on satellite communication networks, including companies, services, and technologies related to satellite constellations.",
+    "is_noise": false,
+    "search_terms": [
+      "Iridium Certus",
+      "Globalstar satellite",
+      "Metocean STREAM",
+      "Iridium NEXT",
+      "Satellite voice data",
+      "LEO satellite network"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": []
+  },
+  "seconds": 21.4
+}

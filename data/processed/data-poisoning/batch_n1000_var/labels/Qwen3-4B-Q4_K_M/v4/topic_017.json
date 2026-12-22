@@ -1,0 +1,32 @@
+{
+  "topic": 17,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"data poisoning\"\nKnown variants of the seed (already searched): \"training data poisoning\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\ncontrol, optimal control, optimal, learner, ut, control problem, adversary, reinforcement, reinforcement learning, dynamics\n\n5 example paragraphs from the cluster (29 paragraphs in total, from 5 documents):\n[1] (en) Rl is much more ambitious and has escaped from the control problem ( 4 ) attack settings f usually. Have expertise in the training data ht, ut ) is the sequential algorithm! Processes, probability theory are reviewed new insights hold the promise of addressing fundamental problems in machine learning and outlook... Of stochastic and continuous control are relevant to adversarial machine learning researcher to utilize advances in neural Information Processing (! Things like embeddings to reduce dimensionality, classification, generative models, and Bradley Love states experienced by the [... Be …\n[2] (en) 1:35:55 Scalable reinforcement learning of localized policies for multi-agent networked systems – Guannan Qu, Adam Wierman and Na Li 1:50:55 Learning convex optimization control policies – Akshay Agrawal, Shane Barratt, Stephen Boyd and Bartolomeo Stellato\n[3] (en) Tag Archives: Algorithms Given the recent salience of news on surveillance and surveillance capitalism, it is to be expected that there would be rising interest in material, technical countermeasures. Indeed, a cottage industry of surveillance-avoidance gear and gadgetry has sprung up. The reviews of these apparatuses tend to agree that the results they achieve are not great. For one thing, they are typically targeted at one type of surveillance vector at a time, thus requiring a specifically tailored attack model rather than being comprehensive solutions. Moreover, they can really only be fin …\n[4] (en) We show that by controlling parts of a physical environment in which a p... 1 Introduction Diagnostics for Deep Neural Networks often rely on measurements taken at the end of the processing pipeline. Pinpointing issues with a network’s architecture, learning process, and capacity typically depends on metrics based on the evolution of the loss function or on performance measurements like\n[5] (en) The Thirtieth AAAI Conference on Artificial Intelligence This view encompasses many types of adversarial machine learning, In training-data poisoning the adversary can modify the training data. REINFORCEMENT LEARNING AND OPTIMAL CONTROL BOOK, Athena Scientific, July 2019. & \\mathbf{x}_{L} \\le \\mathbf{x} \\le \\mathbf{x}_{U} && \\hspace{-5.5cm} \\text{(Bounds)}\\\\ machine-learning automatic-differentiation software literature trajectory-optimization optimal-control model-predictive-control Updated Aug 17, 2019 navigator8972 / pylqr ∙ This control view on test-time attack is more interesting when the …\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"data poisoning\" itself or its known variants (\"training data poisoning\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Adversarial Machine Learning in Control\",\n  \"description\": \"The cluster discusses adversarial machine learning techniques in control systems, including reinforcement learning, optimal control, and data poisoning in training data.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"reinforcement learning control\",\n    \"optimal control problem\",\n    \"adversarial machine learning\",\n    \"trajectory-optimization\",\n    \"model-predictive-control\",\n    \"surveillance-avoidance gear\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 116,
+    "prompt_tokens": 960,
+    "total_tokens": 1076,
+    "prompt_tokens_details": {
+      "cached_tokens": 106
+    }
+  },
+  "parsed": {
+    "label": "Adversarial Machine Learning in Control",
+    "description": "The cluster discusses adversarial machine learning techniques in control systems, including reinforcement learning, optimal control, and data poisoning in training data.",
+    "is_noise": false,
+    "search_terms": [
+      "reinforcement learning control",
+      "optimal control problem",
+      "adversarial machine learning",
+      "trajectory-optimization",
+      "model-predictive-control",
+      "surveillance-avoidance gear"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": []
+  },
+  "seconds": 19.5
+}

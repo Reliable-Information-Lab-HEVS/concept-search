@@ -1,0 +1,33 @@
+{
+  "topic": 36,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"zero-knowledge proof\"\nKnown variants of the seed (already searched): \"Zero-Knowledge-Beweis\", \"preuve à divulgation nulle\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\ninconsistent, contradiction, dec, consistency, pa, axiom, jason, mathbb, theories, david\n\n6 example paragraphs from the cluster (35 paragraphs in total, from 6 documents):\n[1] (en) Well, you could interpret $0 = 1$ in the sense that $0$ is the additive identity and $1$ is the multiplicative identity for $\\mathbb{R}$ (and in addition, that the identity element is unique for both addition and multiplication in $\\mathbb{R}$). The \"problem\", of course, is that the additive identity does not have a multiplicative inverse (at least in $\\mathbb{R}$). (You would typically call that a \"pseudoproblem\", but in my mind, that is the \"central problem\".) – Jose Arnaldo Bebita Dris Dec 10 '10 at 8:28\n[2] (en) That means, all the other points must be different in \\(Q(x)\\); so \\(P(x)\\) and \\(Q(x)\\) must have *at least *1,000 different points. We can extend this behaviour as much as we want. If we have noted 10,000 (instead of 2,000) points from \\(P(x)\\), at least 9,000 points would have been different. If we have noted 100,000 points, at least 99,000 points would have been different.\n[3] (en) • Wouldn't your impossibility proof sketch apply to any semi-decidable problem? \"If $X$ is semi-decidable then any proof of $x\\in X$ will give information on the position of $x$ in the computable enumeration of $X$ and hence won't be zero-knowledge\" Is there some specificity of this problem I'm missing? – xavierm02 Dec 19 '19 at 17:07\n[4] (en) Tell me more × Suppose one day I came up with a proof that 0 = 1 in some formal system such as PA or ZFC that cannot prove its own consistency (unless it is inconsistent). Would it be possible to have a zero-knowledge proof of this? In other words, would it be possible for me to convince you with high probability that I had derived such a proof without (feasibly) revealing the proof of the contradiction? (I haven't by the way...found such a contradiction.)\n[5] (en) Suppose one day I came up with a proof that 0 = 1 in some formal system such as PA or ZFC that cannot prove its own consistency (unless it is inconsistent). Would it be possible to have a zero-knowledge proof of this? In other words, would it be possible for me to convince you with high probability that I had derived such a proof without (feasibly) revealing the proof of the contradiction? (I haven't by the way...found such a contradiction.)\n[6] (en) I doubt it. If nothing else, you would have a proof of P=NP as well, and since zero-knowledge proofs depend on the hardness of certain problems, you would \"have a proof\" that you could not have a zero-knowledge proof.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"zero-knowledge proof\" itself or its known variants (\"Zero-Knowledge-Beweis\", \"preuve à divulgation nulle\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Zero-Knowledge Proof Concepts\",\n  \"description\": \"The cluster discusses theoretical concepts and proofs related to zero-knowledge proofs, including contradictions, formal systems, and implications for computational complexity.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"contradiction in formal systems\",\n    \"zero-knowledge proof implications\",\n    \"P=NP hardness in proofs\",\n    \"mathbb consistency issues\",\n    \"axiom-based contradictions\",\n    \"dec consistency problems\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 113,
+    "prompt_tokens": 1106,
+    "total_tokens": 1219,
+    "prompt_tokens_details": {
+      "cached_tokens": 121
+    }
+  },
+  "parsed": {
+    "label": "Zero-Knowledge Proof Concepts",
+    "description": "The cluster discusses theoretical concepts and proofs related to zero-knowledge proofs, including contradictions, formal systems, and implications for computational complexity.",
+    "is_noise": false,
+    "search_terms": [
+      "contradiction in formal systems",
+      "P=NP hardness in proofs",
+      "mathbb consistency issues",
+      "axiom-based contradictions",
+      "dec consistency problems"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "zero-knowledge proof implications"
+    ]
+  },
+  "seconds": 22.6
+}

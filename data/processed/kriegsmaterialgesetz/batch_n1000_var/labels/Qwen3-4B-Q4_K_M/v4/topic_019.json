@@ -1,0 +1,33 @@
+{
+  "topic": 19,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"Kriegsmaterialgesetz\"\nKnown variants of the seed (already searched): \"war material act\", \"arms exports Switzerland\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nwebseite, baby, nutzung, uns, unserer, solidarwerkstatt, ja, unterstutzen, unsere, app\n\n8 example paragraphs from the cluster (31 paragraphs in total, from 26 documents):\n[1] (deu) 14. Kurkuma mit Neem. Die antibakteriellen Eigenschaften von neem befassen sich mit Bakterien und Allergenen. Kurkuma reduziert Akne-Narben und hellt die Haut. Blend einige Neem Blätter, um eine feine Paste. 1/2 Teelöffel Neem dazugeben und gut verrühren; Diese Mischung auf die Haut auftragen und 20 Minuten einwirken lassen. Diese antibakterielle Himalaya Seife enthält Neem darin, die Ihre Haut schützt vor Staub, Keime und Verschmutzung. Es enthält auch Zitrone und Kurkuma, die bekannt sind Hautton zu verbessern. Darüber hinaus ist es hält Sie weg von Bakterien und macht Ihre Haut gesund und e …\n[2] (deu) Anmelden: Delegiertenversammlung mit Wahl-Highlight! An der 104. ordentliche Delegiertenversammlung am 25. März in Aarau: Parolenfassung OECD-Steuer und spannendes Wahlpodium. Hier geht’s zur Anmeldung:\n[3] (deu) Finanztechnisch wird uns der Verkehr beschäftigen. Es gilt, den Ausbauschritt 2023 für die Nationalstrassen, den Verpflichtungskredit und die Änderung des Bundesbeschlusses über das Nationalstrassengesetz zu verhandeln. Dazu gilt es, eine Korridorstudie für die A2 nach Italien zur Kenntnis zu nehmen. Daneben soll auch ein Unterstützungsprogramm für die Ukraine geschaffen werden. Die Rechtsgrundlage über fünf Milliarden Franken soll für humanitäre Hilfe, Schutz der Zivilbevölkerung, Friedensförderung und Wiederaufbau erstellt werden. Linke und liberale Politiker wollen sich profilieren. Wer fin …\n[4] (deu) Wenn Sie für unabhängige Artikel wie diesen etwas übrig haben, können Sie uns zum Beispiel mit einem Dauerauftrag von 2 Euro oder einer Einzelspende unterstützen. Oder senden Sie einfach eine SMS mit dem Stichwort Manova5 oder Manova10 an die 81190 und mit Ihrer nächsten Handyrechnung werden Ihnen 5, beziehungsweise 10 Euro in Rechnung gestellt, die abzüglich einer Gebühr von 17 Cent unmittelbar unserer Arbeit zugutekommen.\n[5] (deu) Liebe Leserinnen und Leser Aus der Frühlingssession greife ich für Sie fünf Themen heraus: Es sind dies die Diskussion über das Kriegsmaterialgesetz und die Neutralität infolge des Ukrainekrieges. Es ist dies die humanitäre Hilfe für die Ukraine: Zusammen mit Vertretern aller Parteien habe ich einen Vorstoss mitunterzeichnet, die Ukraine in den nächsten fünf bis zehn Jahren mit fünf Milliarden Franken für humanitäre Hilfe, den Schutz der Zivilbevölkerung und den Wiederaufbau der Infrastruktur zu unterstützen.\n[6] (deu) Was ist zu tun? - Wir halten an unserer Neutralität fest, werden aber zu einem glaubwürdigen Partner in der europäischen Sicherheitsarchitektur. Wir verurteilen in unserem eigenen Lebensraum, in Europa, explizit jede gewaltsame Grenzverschiebung und anerkennen das Recht auf kollektive Selbstverteidigung für unsere europäischen Nachbarn und Partner. Wir anerkennen das Primat der UNO-Charta über das Haagener Abkommen.\n[7] (rus) Движение против российской агрессии объединяет миллионы людей. В годовщину разрушительной и кровопролитной войны России против Украины жители разных стран заявляют... Идеи защиты свобод и прав человека и сопротивления российской агрессии объединяют людей из разных стран. О движении Svoboda Alliance рассказывает...\n[8] (deu) Bitte unterstützen sie die Petition „Ja zur Neutralität – Nein zur EU-SSZ!“ Hier online unterschreiben: https://www.solidarwerkstatt.at/medien/kampagnen/formular-ja-zur-neutralitaet-nein-zur-eu-ssz Weitere Informationen:\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"Kriegsmaterialgesetz\" itself or its known variants (\"war material act\", \"arms exports Switzerland\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Support for Ukraine and neutrality\",\n  \"description\": \"The cluster discusses support for Ukraine, neutrality, and related political and humanitarian issues.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"solidarwerkstatt\",\n    \"ja zur Neutralität – Nein zur EU-SSZ\",\n    \"humanitäre Hilfe für die Ukraine\",\n    \"Kriegsmaterialgesetz\",\n    \"UNO-Charta\",\n    \"Svoboda Alliance\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 114,
+    "prompt_tokens": 1442,
+    "total_tokens": 1556,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "parsed": {
+    "label": "Support for Ukraine and neutrality",
+    "description": "The cluster discusses support for Ukraine, neutrality, and related political and humanitarian issues.",
+    "is_noise": false,
+    "search_terms": [
+      "solidarwerkstatt",
+      "ja zur Neutralität – Nein zur EU-SSZ",
+      "humanitäre Hilfe für die Ukraine",
+      "UNO-Charta",
+      "Svoboda Alliance"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "Kriegsmaterialgesetz"
+    ]
+  },
+  "seconds": 28.6
+}

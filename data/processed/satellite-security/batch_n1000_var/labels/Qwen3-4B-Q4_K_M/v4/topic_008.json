@@ -1,0 +1,33 @@
+{
+  "topic": 8,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"satellite security\"\nKnown variants of the seed (already searched): \"Satellitensicherheit\", \"sécurité des satellites\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\ninvolves, ground, spoofing, ground stations, vulnerable, computer systems, attacks, disrupt, cyberattacks, susceptible\n\n8 example paragraphs from the cluster (38 paragraphs in total, from 26 documents):\n[1] (en) - Communication Links: Ground stations, used to communicate with satellites, are critical points of vulnerability. If attackers compromise these links, they can interfere with satellite operations. - Software and Firmware: Like any technological system, satellites rely on software and firmware, which can be vulnerable to exploitation if not properly secured. Vulnerabilities in these components can be exploited to manipulate the satellite's behavior.\n[2] (en) “Satellites are just as susceptible to ransomware and cyberattacks as Colonial Pipeline was earlier this year — when nearly half of the fuel supply was disrupted across the Southeastern U.S.,” Spicer warned.\n[3] (en) Satellites are vulnerable to cyber attacks due to their complex systems and the fact that they are often operated remotely. Cyber criminals can exploit vulnerabilities in satellite systems to gain unauthorized access, steal sensitive data, or even take control of the satellite. This can have serious consequences, including disrupting critical infrastructure, compromising national security, and causing significant financial losses.\n[4] (en) Among all the threats, the most severe one is the suspicious cyber activity that disrupts space communications, regardless of whether the risk is directed towards satellites or ground stations. In a March 2020 report, the Center for Strategic International Studies (CSIS) recorded increasing cyber threats and potentially physical dangers to U. S. satellites.\n[5] (en) As noted on GovTech, satellite security is increasingly important, and multilayered consisting of the technology on the ground, the equipment in orbit and the tech providing communication linkage between the two. The ground side involves systems for processing data and disseminating information. Ensuring that hackers cannot penetrate these systems means “communication between instruments in orbit and the ground systems must be encrypted and safeguarded against attacks like jamming or spoofing.” The other problem is that equipment in space could be there for 15 years or more, and technological  …\n[6] (en) One of the most significant risks to satellite security is cyber espionage. Cyber espionage involves the theft of sensitive information, such as satellite designs or operational procedures. This information can be used by other countries or organizations to develop their own satellite technology or to disrupt satellite operations.\n[7] (en) - Identification of the potential effect to revenue earning capability Satellite security breaches can take a number of different forms and the consequences of each are different to operators, their clients and the end users. We provide clarity and technical facts around this often misunderstood subject.\n[8] (en) Almost every critical industry relies heavily on satellites for daily operating functions, but recent reports have shown that thousands of satellites are widely vulnerable to an array of cyberattacks. Hackers can intercept proprietary information, block critical communications, and even take over and maneuver susceptible devices. Despite these threats, experts worry that satellite security is a low priority.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"satellite security\" itself or its known variants (\"Satellitensicherheit\", \"sécurité des satellites\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Satellite Cyber Threats\",\n  \"description\": \"The cluster discusses the vulnerabilities and threats related to satellite security, including cyberattacks, spoofing, and disruptions to satellite operations.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"cyber attacks on satellites\",\n    \"satellite spoofing\",\n    \"ground station security\",\n    \"space communication threats\",\n    \"satellite vulnerability\",\n    \"satellitensicherheit\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 108,
+    "prompt_tokens": 1029,
+    "total_tokens": 1137,
+    "prompt_tokens_details": {
+      "cached_tokens": 118
+    }
+  },
+  "parsed": {
+    "label": "Satellite Cyber Threats",
+    "description": "The cluster discusses the vulnerabilities and threats related to satellite security, including cyberattacks, spoofing, and disruptions to satellite operations.",
+    "is_noise": false,
+    "search_terms": [
+      "cyber attacks on satellites",
+      "satellite spoofing",
+      "ground station security",
+      "space communication threats",
+      "satellite vulnerability"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "satellitensicherheit"
+    ]
+  },
+  "seconds": 19.9
+}

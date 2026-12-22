@@ -1,0 +1,53 @@
+{
+  "input": [
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/counter-drone/batch_n1000.jsonl.gz",
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/drohnenabwehr/batch_n200.jsonl.gz",
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/lutte-anti-drones/batch_n200.jsonl.gz",
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/c-uas/batch_n200.jsonl.gz"
+  ],
+  "query": "counter-drone",
+  "variants": [
+    "Drohnenabwehr",
+    "lutte anti-drones",
+    "C-UAS"
+  ],
+  "keyword_regex": "(?<!\\w)counter\\W+drone(?:s|es)?(?!\\w)|(?<!\\w)drohnenabwehr(?:s|es)?(?!\\w)|(?<!\\w)lutte\\W+anti\\W+drones(?:s|es)?(?!\\w)|(?<!\\w)c\\W+uas(?:s|es)?(?!\\w)",
+  "docs": 1596,
+  "docs_per_query": {
+    "counter-drone": 1000,
+    "Drohnenabwehr": 200,
+    "lutte anti-drones": 200,
+    "C-UAS": 196
+  },
+  "docs_without_keyword_in_text": 1,
+  "paragraphs_split": 15681,
+  "paragraphs_junk": 29,
+  "paragraphs_selected": 8268,
+  "duplicates_dropped": 881,
+  "paragraphs_saved": 7387,
+  "role_counts": {
+    "keyword": 4138,
+    "neighbor": 3249
+  },
+  "median_chars": 370,
+  "max_chars": 1500,
+  "languages": {
+    "en": 6094,
+    "deu": 644,
+    "fra": 548,
+    "nld": 25,
+    "ita": 24,
+    "ell": 11,
+    "rus": 10,
+    "pol": 5,
+    "ukr": 5,
+    "en,de": 4
+  },
+  "params": {
+    "MIN_CHARS": 200,
+    "MAX_CHARS": 1500,
+    "MIN_KEEP": 40,
+    "MIN_ALPHA": 0.5,
+    "neighbors": 1
+  }
+}

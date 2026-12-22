@@ -1,0 +1,32 @@
+{
+  "topic": 24,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"unmanned ground vehicle\"\nKnown variants of the seed (already searched): \"UGV\", \"Bodenroboter\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nкомпания, компании, может, использовать, мы, могут, компаниеи, информации, эти, время\n\n3 example paragraphs from the cluster (48 paragraphs in total, from 3 documents):\n[1] (ita) Il testo originale del presente annuncio, redatto nella lingua di partenza, è la versione ufficiale che fa fede. Le traduzioni sono offerte unicamente per comodità del lettore e devono rinviare al testo in lingua originale, che è l’unico giuridicamente valido.\n[2] (rus) Услуги - это технологическая платформа, которая позволяет пользователям приложений UGV или веб-сайтов UGV, предусмотренных условиями предоставляемых услуг (отдельно именуемые «Приложения»), организовывать и планировать маршруты и / или предоставления услуг парковки с использованием зарядной станции. Если компания UGV не заключила с вами отдельного письменного соглашения, Услуги предоставляются вам исключительно для вашего личного некоммерческого использования.\n[3] (rus) Файлы cookie представляют собой небольшие текстовые файлы, которые сохраняются в вашем браузере или на вашем устройстве через веб-сайты, приложения, онлайн-ресурсы и рекламные объявления. Компания UGV использует файлы cookie и аналогичные технологии для таких целей, как:\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"unmanned ground vehicle\" itself or its known variants (\"UGV\", \"Bodenroboter\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"UGV service terms and privacy\",\n  \"description\": \"The paragraphs discuss UGV service agreements, privacy policies, and cookie usage in the context of unmanned ground vehicles.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"privacy policy UGV\",\n    \"cookie usage UGV\",\n    \"service terms UGV\",\n    \"company UGV\",\n    \"terms of use UGV\",\n    \"data collection UGV\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 106,
+    "prompt_tokens": 741,
+    "total_tokens": 847,
+    "prompt_tokens_details": {
+      "cached_tokens": 114
+    }
+  },
+  "parsed": {
+    "label": "UGV service terms and privacy",
+    "description": "The paragraphs discuss UGV service agreements, privacy policies, and cookie usage in the context of unmanned ground vehicles.",
+    "is_noise": false,
+    "search_terms": [],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "privacy policy UGV",
+      "cookie usage UGV",
+      "service terms UGV",
+      "company UGV",
+      "terms of use UGV",
+      "data collection UGV"
+    ]
+  },
+  "seconds": 15.2
+}

@@ -1,0 +1,33 @@
+{
+  "topic": 2,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"hypersonic missile\"\nKnown variants of the seed (already searched): \"Hyperschallwaffe\", \"missile hypersonique\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nrussland, raketen, usa, waffe, geschwindigkeit, hohe, erreichen, dies, welt, habe\n\n8 example paragraphs from the cluster (607 paragraphs in total, from 198 documents):\n[1] (deu) Die ARRW soll die USA in die Lage versetzen, zeitkritische Hochwertziele in umkämpften Gebieten aus der Ferne zu bekämpfen. Ausserdem wird sie die Fähigkeiten für Präzisionsschläge erweitern, indem sie schnelle Gegenschläge gegen stark verteidigte Landziele ermöglicht.\n[2] (deu) Doch trotz der Erfüllung aller Soldaten-Wünsche: Premier Li betonte, dass ein Krieg derzeit nicht ins Konzept passen würde: „Die Sache der Modernisierung unseres Landes braucht ein langfristig stabiles internationales Umfeld.“ Das entspricht den Grundfesten der Außenpolitik der Kommunisten: Die Wirtschaft hat Priorität vor Machtspielen. Der Aufbau des Wohlstands ist weiterhin wichtiger als globale Vorherrschaft, zumal immer noch 100 Millionen Chinesen in Armut leben.\n[3] (deu) Wie viel kostet eine Stinger Rakete? Der Verkaufspreis einer Stinger lag zwischen 80.000 und 150.000 US-Dollar. Nach Schätzungen der CIA waren 1996 noch etwa 600 im Umlauf, davon etwa 100 im Besitz des Iran. Die Taliban lehnten 1997 ein Angebot der CIA über den Rückkauf der rund 50 Stinger-Raketen in ihrem Besitz ab.\n[4] (deu) China wurde im US-Haushaltsentwurf als Bedrohung bezeichnet, weil das Land sein Militärbudget seit Jahren erhöht und das eigene Militär modernisiert. Das chinesische Militär verfolge die Entwicklung von Weltraumwaffen und im Cyberspace zu einem gefährlichen Gegner.\n[5] (deu) Zweitens: die Missachtung der territorialen Integrität, wodurch die Bemühungen um den Friedenserhalt im Südchinesischen Meer erschwert werden. Trotz der gemeinsamen Erklärung von ASEAN und China im November 2021 feuerte China aus einer Hyperschallwaffe eine Rakete über dem Südchinesischem Meer ab, griff innerhalb der Sonderwirtschaftszone der Philippinen nahe Anyungin Shoal zwei philippinische Versorgungsschiffe an und sandte eine diplomatische Note an Indonesien mit der Forderung, die indonesischen Öl- und Gasbohrungen im Seegebiet vor den Natuna-Inseln sofort einzustellen, da sie auf chinesi …\n[6] (deu) Eine weitere Hyperschallwaffe, die derzeit vom russischen Militär entwickelt wird und 2020-2021 zur Verfügung stehen soll, ist die Rakete Zirkon. Mit ihr sollen Schiffe und U-Boote der russischen Seestreitkräfte bewaffnet werden. Sie soll eine Geschwindigkeit von neun Mach sowie eine Flugreichweite von mehr als 1000 Kilometern haben. mka/gs/sna\n[7] (deu) Eine andere Hyperschallwaffe der USA ist inzwischen Geschichte: Seit 2003 entwickelten die DARPA (die Forschungsabteilung des Pentagons) und die US Air Force gemeinsam das „Falcon HTV-2“. Am 20. April 2010 fand der Erstflug statt. Das Fluggerät erreichte in den obersten Atmosphärenschichten die zwanzigfache Schallgeschwindigkeit, doch die Bodenstation verlor die Kontrolle über das Gefährt. Am 11. August 2011 startete das Testvehikel zum zweiten Mal – und geriet in der 26 Flugminute außer Kontrolle. Das Projekt wurde eingestellt.\n[8] (deu) Laut Wladimir Putin fliegt die „Kinschal“-Rakete zehn Mal schneller als der Schall und bleibt im gesamten Flugverlauf manövrierfähig. Dadurch kann diese Hyperschallwaffe „alle vorhandenen und, wie ich denke, auch zukünftige Flug- und Raketenabwehrsysteme“ umgehen. Die Rakete bringt nukleare und konventionelle Gefechtsköpfe auf 2000 km Entfernung ins Ziel.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"hypersonic missile\" itself or its known variants (\"Hyperschallwaffe\", \"missile hypersonique\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Hypersonic Weapon Development\",\n  \"description\": \"The cluster discusses the development, capabilities, and geopolitical implications of hypersonic weapons, including specific examples like the Zirkon and Falcon HTV-2.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Zirkon rocket\",\n    \"Falcon HTV-2\",\n    \"hyperschallwaffe\",\n    \"Mach 9 rocket\",\n    \"high-speed missile\",\n    \"raketenabwehrsysteme\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 121,
+    "prompt_tokens": 1451,
+    "total_tokens": 1572,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "parsed": {
+    "label": "Hypersonic Weapon Development",
+    "description": "The cluster discusses the development, capabilities, and geopolitical implications of hypersonic weapons, including specific examples like the Zirkon and Falcon HTV-2.",
+    "is_noise": false,
+    "search_terms": [
+      "Zirkon rocket",
+      "Falcon HTV-2",
+      "Mach 9 rocket",
+      "high-speed missile",
+      "raketenabwehrsysteme"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "hyperschallwaffe"
+    ]
+  },
+  "seconds": 29.0
+}

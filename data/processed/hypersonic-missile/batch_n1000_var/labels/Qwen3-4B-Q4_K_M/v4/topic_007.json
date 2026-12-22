@@ -1,0 +1,33 @@
+{
+  "topic": 7,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"hypersonic missile\"\nKnown variants of the seed (already searched): \"Hyperschallwaffe\", \"missile hypersonique\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nirgc, iran, hajizadeh, fattah, islamic, revolutionary, ali, iranian, commander, ali hajizadeh\n\n8 example paragraphs from the cluster (156 paragraphs in total, from 51 documents):\n[1] (en) The commander of the IRGC Aerospace Force has announced— Seyed Mohammad Marandi (@s_m_marandi) November 10, 2022 Iran has developed hypersonic ballistic missiles that can't be countered by any missile defense system.\n[2] (en) Speaking to reporters Brig. Gen. Hajizadeh said “The missile can target the enemy’s anti-missile systems and is a great generational leap in the missile field”. “I don’t think any technology would be found for tens of years capable of countering it,” the IRGC commander declared.\n[3] (en) 16 times faster than the speed of sound, prepared in Yemen itself… This Houthi missile is giving goosebumps to the world. On Sunday, Houthi rebels attacked Israel with a ballistic missile near the city of Tel Aviv. Taking responsibility for this attack, Houthi said that their new missile, which was made by Yemeni engineers, had penetrated the Israeli air defense. This missile fell in an open field, due to which there were no casualties but this attack has raised many questions about Israel's air defense system.\n[4] (en) The missile's warhead has a spherical engine that runs on solid fuel with a movable nozzle that allows the warhead to increase its own speed and move in all directions, according to the IRGC. In the unveiling ceremony, Hajizadeh boasted that Fattah is manufactured with the use of \"technology that is unknown to most countries\", is capable of bypassing anti-missile systems and can penetrate missile defence systems.\n[5] (en) What Is IRGC Unveiling Of Drones And Hypersonic Missiles Implying? + Video ISWNews Analysis Group – Islamic Revolution Guards Corps (IRGC) Aerospace Commander Brigadier General Amir Ali Hajizadeh has unveiled missile and drone achievements of the Islamic Republic of Iran, including a hypersonic missile, which can cruise at the speed of over Mach 13.\n[6] (en) Iran claims hypersonic breakthrough Iran claimed to have developed a hypersonic missile, with President Ebrahim Raisi stating it will ensure “lasting security” in the region The new missile will enhance Tehran’s “deterrent power” against rivals, the country’s president has said\n[7] (en) Iran unveils hypersonic missile hailing deterrent boost Iran’s Revolutionary Guards unveiled an intermediate range ballistic missile Tuesday capable of travelling at hypersonic speeds of up to 15 times the speed of sound, state television reported.\n[8] (en) Up to now, Iran has not provided much detailed technical information about Shahed-238. However, experts note that the new drone has had some structural changes compared to the recently displayed prototype, in which the optical sensor is mounted on the lower nose of the fuselage. Iran launches new advanced hypersonic missile November 20, 2023 Iran affirms that the Axis of Resistance is in solidarity with Hamas November 17, 2023 According to Pravda\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"hypersonic missile\" itself or its known variants (\"Hyperschallwaffe\", \"missile hypersonique\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Iranian hypersonic missile developments\",\n  \"description\": \"The cluster focuses on Iranian advancements in hypersonic missile technology, including developments, capabilities, and military implications.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"IRGC hypersonic missile\",\n    \"Ali Hajizadeh hypersonic missile\",\n    \"Fattah hypersonic missile\",\n    \"Shahed-238 drone\",\n    \"Islamic Revolutionary Guards Corps hypersonic\",\n    \"Iran hypersonic ballistic missile\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 119,
+    "prompt_tokens": 1096,
+    "total_tokens": 1215,
+    "prompt_tokens_details": {
+      "cached_tokens": 118
+    }
+  },
+  "parsed": {
+    "label": "Iranian hypersonic missile developments",
+    "description": "The cluster focuses on Iranian advancements in hypersonic missile technology, including developments, capabilities, and military implications.",
+    "is_noise": false,
+    "search_terms": [
+      "Shahed-238 drone",
+      "Islamic Revolutionary Guards Corps hypersonic",
+      "Iran hypersonic ballistic missile"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "IRGC hypersonic missile",
+      "Ali Hajizadeh hypersonic missile",
+      "Fattah hypersonic missile"
+    ]
+  },
+  "seconds": 21.4
+}

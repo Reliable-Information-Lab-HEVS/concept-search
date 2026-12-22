@@ -1,0 +1,35 @@
+{
+  "topic": 17,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"Kriegsmaterialgesetz\"\nKnown variants of the seed (already searched): \"war material act\", \"arms exports Switzerland\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\ngsoa, gruppe schweiz, ohne armee, schweiz ohne, armee gsoa, gpk, gruppe, pakistan, verbot kriegsmaterial, armee\n\n8 example paragraphs from the cluster (33 paragraphs in total, from 21 documents):\n[1] (deu) Der Nationalrat hat heute diejenigen ParlamentarierInnen aus seinen Reihen desavouiert, welche Anfang November 2006 im Rahmen ihrer Tätigkeit in der Geschäftsprüfungskommission (GPK-N) Kritik an der Ausfuhrpolitik des Bundesrates geäussert haben. Die Schelte der GPK-N zeigte aus Sicht der GSoA klar, dass der Bundesrat mit der heutigen Kriegsmaterial-Gesetzgebung einen zu grossen Ermessenspielraum hat und regelmässig wirtschaftliche Interessen der ...\n[2] (deu) Geschichte Das Initiativkomitee, zu dem rund vierzig Parteien, Hilfswerke sowie kirchliche und friedenspolitische Organisationen gehören, bezeichnete die Kriegsmaterial-Exporte als «Geschäft mit dem Tod». Nach der Veröffentlichung der Exportstatistik für Kriegsmaterial für die Berichtsperiode 2005 durch das Staatssekretariat für Wirtschaft gab die Gruppe für eine Schweiz ohne Armee bekannt, dass Handlungsbedarf bestehe und ein generelles Waffenausfuhrverbot angestrebt werden müsse. Die Gruppe stellte fest, dass die Schweiz Länder mit Kriegsmaterial beliefere, die am sogenannten «Krieg gegen de …\n[3] (deu) Eintrag in der Geschäftsdatenbank des Schweizer Parlaments - Revisionsentwurf 2009 Rede im Nationalrat von Ursula Haller - Bürgerlich Demokratische Partei Schweiz (BDP) am 1. März 2010 (PDF; 27 kB) Stellungnahme der Sozialdemokratischen Partei der Schweiz vom 30. Januar 2009 Botschaft des Bundesrates zur Änderung des Güterkontrollgesetzes - 2009 (PDF; 102 kB) Stellungnahme der Gruppe für eine Schweiz ohne Armee GSoA\n[4] (deu) Zudem fordert die GSoA einen sofortigen Stopp der militärischen Zusammenarbeit. Dies beinhaltet den sofortigen Rückruf des Schweizer Militärattachés aus Pakistan. Nationalrat Josef Lang wird in der kommenden Wintersession mit einem Vorstoss das Ende der militärischen Zusammenarbeit sowie den sofortigen Stopp der Waffenlieferungen nach Pakistan fordern.\n[5] (deu) GSoA kritisiert Vorschlag Während die SP ihre Haltung zum Thema geändert hat und nun von einem «pragmatischen Kompromissvorschlag» spricht, befürchtet die Gruppe für eine Schweiz ohne Armee (GSoA) im Falle einer Annahme der Motion resp. der parlamentarischen Initiative eine «Aushöhlung des Kriegsmaterialgesetzes». Aus ihrer Sicht lässt das Neutralitätsrecht die Aufhebung der Nichtwiederausfuhr-Erklärung für einzelne Länder nicht zu.\n[6] (deu) Die Schelte der GPK zeigt aus Sicht der GSoA klar, dass der Bundesrat mit der heutigen Kriegsmaterial-Gesetzgebung einen zu grossen Ermessenspielraum hat und regelmässig wirtschaftliche Interessen der Rüstungsindustrie über die Menschenrechte stellt. Die GSoA bedauert deshalb, dass die GPK in ihrem Bericht nicht empfiehlt, das Kriegsmaterialgesetz in Sinne ihrer Analyse zu verschärfen. Stattdessen hofft die GPK gutgläubig darauf, dass der Bundesrat künftig zurückhaltender entscheidet.\n[7] (deu) Nach dem Islamabad Anfang November den Ausnahmezustand ausgerufen hat, könnte die Schweizer Regierung am Mittwoch den Waffenexport nach Pakistan unterbinden. Da sie das Kriegsmaterialgesetz für zu wenig streng halten, haben linke Organisationen die eidgenössische Volksinitiative \"Für ein Verbot von Kriegsmaterial-Exporten\" eingereicht.\n[8] (deu) Eine Unterstellung unter das Kriegsmaterialgesetz hatte Mitte Februar auch die Aussenpolitische Kommission (APK) des Nationalrats abgelehnt. swissinfo und Agenturen Initiative Der Bundesrat lehnt die von der Gruppe Schweiz ohne Armee (GSoA) eingereichte Initiative für ein Verbot von Kriegsmaterial-Exporten ab.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"Kriegsmaterialgesetz\" itself or its known variants (\"war material act\", \"arms exports Switzerland\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Swiss Arms Export Criticism\",\n  \"description\": \"The cluster focuses on criticism and advocacy against Swiss arms exports, particularly involving the GSoA and other organizations.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"GSoA arms export criticism\",\n    \"Gruppe für eine Schweiz ohne Armee\",\n    \"Swiss arms export ban\",\n    \"Kriegsmaterialgesetz criticism\",\n    \"Gruppe schweiz\",\n    \"verbot kriegsmaterial\",\n    \"Schweiz ohne armee\",\n    \"Swiss arms export policy\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 137,
+    "prompt_tokens": 1483,
+    "total_tokens": 1620,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "parsed": {
+    "label": "Swiss Arms Export Criticism",
+    "description": "The cluster focuses on criticism and advocacy against Swiss arms exports, particularly involving the GSoA and other organizations.",
+    "is_noise": false,
+    "search_terms": [
+      "GSoA arms export criticism",
+      "Gruppe für eine Schweiz ohne Armee",
+      "Swiss arms export ban",
+      "Gruppe schweiz",
+      "verbot kriegsmaterial",
+      "Schweiz ohne armee",
+      "Swiss arms export policy"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "Kriegsmaterialgesetz criticism"
+    ]
+  },
+  "seconds": 33.5
+}

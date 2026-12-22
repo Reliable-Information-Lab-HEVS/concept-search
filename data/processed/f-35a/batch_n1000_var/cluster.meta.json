@@ -1,0 +1,54 @@
+{
+  "query": "F-35A",
+  "n_paragraphs": 9735,
+  "n_topics": 33,
+  "outlier_share": 0.241,
+  "outlier_share_keyword": 0.242,
+  "outlier_share_neighbor": 0.236,
+  "params": {
+    "umap": {
+      "n_neighbors": 15,
+      "n_components": 5,
+      "min_dist": 0.0,
+      "metric": "cosine",
+      "random_state": 42
+    },
+    "hdbscan": {
+      "min_cluster_size": 48,
+      "min_samples": null
+    },
+    "attempts": [
+      {
+        "min_cluster_size": 97,
+        "n_topics": 14,
+        "largest_share": 0.476
+      },
+      {
+        "min_cluster_size": 48,
+        "n_topics": 33,
+        "largest_share": 0.096
+      }
+    ],
+    "vectorizer": {
+      "ngram_range": [
+        1,
+        2
+      ],
+      "min_df": 2
+    },
+    "removed_keyword_words": [
+      "35",
+      "35a",
+      "35aes",
+      "35as",
+      "35es",
+      "35s",
+      "f",
+      "fes",
+      "fs",
+      "kampfflugzeug",
+      "kampfflugzeuges",
+      "kampfflugzeugs"
+    ]
+  }
+}

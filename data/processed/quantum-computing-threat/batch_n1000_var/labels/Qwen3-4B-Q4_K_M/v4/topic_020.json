@@ -1,0 +1,33 @@
+{
+  "topic": 20,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"quantum computing threat\"\nKnown variants of the seed (already searched): \"Quantencomputer\", \"Q-Day\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nprivate, private key, keys hacked, private keys, hacked, possibility private, computers comes, number values, comes computers, hacked comes\n\n8 example paragraphs from the cluster (35 paragraphs in total, from 17 documents):\n[1] (en) How private keys are generated? A sender encrypts data with the receiver’s public key; only the holder of the private key can decrypt this data. … Computer cryptography uses integers for keys. In some cases keys are randomly generated using a random number generator (RNG) or pseudorandom number generator (PRNG).\n[2] (en) Can you guess a bitcoin private key? It’s possible someone could guess a private key? Yes. A rare event it would be, but it’s technically possible. My private key is 256 bits (a bit is a 1 or 0) so the odds of correctly guessing it is the same as guessing a coin toss 256 times in a row.\n[3] (en) Is it possible for duplicate private keys to be generated? Given that private keys are assigned randomly, it is in fact true that two wallets could both come up with the same private key. As stated above the amount of private key combinations is represented by the number 10^77. This is 10 followed by 77 zeroes! In comparison, there’s roughly 10^18 grains of sand on planet earth.\n[4] (en) How can I get money from ATM? How to withdraw money from an ATM - Insert your debit or credit card into the ATM. - Confirm your identity by entering your personal identification number (PIN) - Choose the account you want to withdraw funds from.\n[5] (en) IT IS INTERESTING: What is the name of China Cryptocurrency? Can private key be hacked? The only possibility of private keys being hacked comes from the threat of quantum computers. The quantum computing threat comes from the fact that quantum computing takes advantage of quantum bits or “qubits” that can exist in any number of values between 0 and 1.\n[6] (en) ## Can you hack Bitcoin private key? The only possibility of private keys being hacked comes from the threat of quantum computers. The quantum computing threat comes from the fact that quantum computing takes advantage of quantum bits or “qubits” that can exist in any number of values between 0 and 1.\n[7] (en) How do I get my Coinbase private key? In your Coinbase account, go to Settings > Security. Under the selected 2-step verification method, you'll be able to manage your security key which includes adding another security key. Please note, there is a maximum of 5 keys.\n[8] (en) Who lost the most money in bitcoin? Jed McCaleb and Chris Larsen, two co-founders of blockchain-based payments system Ripple, have lost $300 million and $1.1 billion, respectively. Can private keys be hacked?\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"quantum computing threat\" itself or its known variants (\"Quantencomputer\", \"Q-Day\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Quantum Computing and Cryptographic Security\",\n  \"description\": \"The cluster discusses the potential threat of quantum computing to cryptographic security, particularly regarding the vulnerability of private keys.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"quantum computing threat to cryptography\",\n    \"private key vulnerability quantum computers\",\n    \"quantum computing impact on blockchain security\",\n    \"qubit threat to cryptographic systems\",\n    \"quantum decryption of private keys\",\n    \"quantum computing and cryptographic security\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 118,
+    "prompt_tokens": 1009,
+    "total_tokens": 1127,
+    "prompt_tokens_details": {
+      "cached_tokens": 112
+    }
+  },
+  "parsed": {
+    "label": "Quantum Computing and Cryptographic Security",
+    "description": "The cluster discusses the potential threat of quantum computing to cryptographic security, particularly regarding the vulnerability of private keys.",
+    "is_noise": false,
+    "search_terms": [
+      "private key vulnerability quantum computers",
+      "quantum computing impact on blockchain security",
+      "qubit threat to cryptographic systems",
+      "quantum decryption of private keys",
+      "quantum computing and cryptographic security"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "quantum computing threat to cryptography"
+    ]
+  },
+  "seconds": 20.3
+}

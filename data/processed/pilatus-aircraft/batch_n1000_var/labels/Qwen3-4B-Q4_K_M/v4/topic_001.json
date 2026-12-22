@@ -1,0 +1,33 @@
+{
+  "topic": 1,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"Pilatus Aircraft\"\nKnown variants of the seed (already searched): \"Pilatus PC-21\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nmarket, corporation, light, textron, players, analysis, report, embraer, light jets, jets\n\n8 example paragraphs from the cluster (232 paragraphs in total, from 98 documents):\n[1] (en) In November 2012, Textron’s Cessna agreed to establish two joint ventures with CAIGA to make Caravan utility turboprops and Citation XLS+ business jets. At the Shanghai showcase, Cessna displayed its first China-built Caravan, bought fresh off the assembly line by an AVIC subsidiary.\n[2] (en) The business jet market is on a trajectory of steady growth, driven by evolving market trends, increasing demand for time efficiency, and expanding into new regions. While challenges like high costs and regulatory hurdles persist, the industry’s commitment to sustainability and innovation ensures a bright future for business jet aviation. As the world continues to shrink through globalization, business jets will remain indispensable tools for those who seek to conquer the skies while reaching new heights in business success.\n[3] (en) Asia Pacific is expected to experience exceptional growth in the forecast period. The development is a result of China, India, and Japan's increased infrastructure investment and development. Furthermore, the growing use of business jets by operators and service providers in China, India, and Japan is projected to propel the Asia Pacific market for small and medium-sized aircraft. Due to various travel limitations as well as challenging long-distance journeys, Asia Pacific customers favor private aircraft. The Asia Pacific region has the biggest demand for jumbo jets even on the worldwide mark …\n[4] (deu) Rhein-Flugzeugbau Rhein-Westflug Robinson Robertson Aircraft Corporation (Robertson) Rockwell Rogozarski Rohrbach Roland Aircraft Rolladen Schneider Flugzeugbau Rotorway Royal Aircraft Establishment Rumpler Flugzeugwerke GmbH\n[5] (en) 6.1.6 Piper Aircraft Inc. 6.1.8 Aviation Industry Corporation Of China 6.1.9 Piaggio Aerospace A selection of companies mentioned in this report includes: - Airbus SE - Lockheed Martin Corporation - Textron Inc. - PILATUS AIRCRAFT LTD - Piper Aircraft Inc. - Aviation Industry Corporation Of China - Piaggio Aerospace\n[6] (en) 2.2.17 Pilatus Aircraft Limited: Products and services 2.2.18 Pilatus Aircraft Limited: Recent announcements and strategic initiatives 2.2.19 Pilatus Aircraft Limited: Alliances 2.2.20 Pilatus Aircraft Limited: Recent contract wins\n[7] (en) - The active fleet of training aircraft surged by around 6% from 2016 to 2021. Asia-Pacific and North America account for 27% and 24% of the total training aircraft active fleet globally. Military Training Aircraft Market Competitive AnalysisThe Global Military Training Aircraft Market is fairly consolidated, with the top five companies occupying 85.11%. The major players in this market are Korea Aerospace Industries, Leonardo S.p.A, Pilatus Aircraft Ltd, Turkish Aerospace Industries and United Aircraft Corporation (sorted alphabetically).\n[8] (en) Agusta Westland / Airbus Helicopter / Airbus Military / Boeing / Sikorsky / Bell / Aselsan / Honeywell Aerospace / Alenia Aermacchi / Pilatus Aircraft / Sukhoi / OMASud / Irkut / GROB Aircraft / Lockheed Martin / Saab / Aero Vodochody / Piaggio Aircraft / Dassault / Korean Aerospace / Honeywell Aerospace / Thales / Meggitt Avionics / GKN Aerospace / Cobham / GE Aviation Systems / Sirio Panel / Rockwell Collins / BAE Systems\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"Pilatus Aircraft\" itself or its known variants (\"Pilatus PC-21\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Business Jet Market Analysis\",\n  \"description\": \"The cluster discusses the business jet market, including growth trends, regional demand, and key players in the aviation industry.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"light jets market analysis\",\n    \"asia pacific business jet demand\",\n    \"textron aviation corporation\",\n    \"pilatus aircraft limited\",\n    \"small and medium aircraft market\",\n    \"business jet industry report\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 109,
+    "prompt_tokens": 1169,
+    "total_tokens": 1278,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "parsed": {
+    "label": "Business Jet Market Analysis",
+    "description": "The cluster discusses the business jet market, including growth trends, regional demand, and key players in the aviation industry.",
+    "is_noise": false,
+    "search_terms": [
+      "light jets market analysis",
+      "asia pacific business jet demand",
+      "textron aviation corporation",
+      "small and medium aircraft market",
+      "business jet industry report"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "pilatus aircraft limited"
+    ]
+  },
+  "seconds": 23.5
+}

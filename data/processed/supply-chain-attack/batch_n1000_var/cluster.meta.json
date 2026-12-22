@@ -1,0 +1,65 @@
+{
+  "query": "supply chain attack",
+  "n_paragraphs": 7397,
+  "n_topics": 55,
+  "outlier_share": 0.439,
+  "outlier_share_keyword": 0.422,
+  "outlier_share_neighbor": 0.461,
+  "params": {
+    "umap": {
+      "n_neighbors": 15,
+      "n_components": 5,
+      "min_dist": 0.0,
+      "metric": "cosine",
+      "random_state": 42
+    },
+    "hdbscan": {
+      "min_cluster_size": 18,
+      "min_samples": null
+    },
+    "attempts": [
+      {
+        "method": "eom",
+        "min_cluster_size": 73,
+        "n_topics": 2,
+        "largest_share": 0.968
+      },
+      {
+        "method": "eom",
+        "min_cluster_size": 36,
+        "n_topics": 2,
+        "largest_share": 0.968
+      },
+      {
+        "method": "eom",
+        "min_cluster_size": 18,
+        "n_topics": 55,
+        "largest_share": 0.133
+      }
+    ],
+    "vectorizer": {
+      "ngram_range": [
+        1,
+        2
+      ],
+      "min_df": 2
+    },
+    "removed_keyword_words": [
+      "attack",
+      "attackes",
+      "attacks",
+      "chain",
+      "chaines",
+      "chains",
+      "lieferkettenangriff",
+      "lieferkettenangriffes",
+      "lieferkettenangriffs",
+      "software",
+      "softwarees",
+      "softwares",
+      "supply",
+      "supplyes",
+      "supplys"
+    ]
+  }
+}

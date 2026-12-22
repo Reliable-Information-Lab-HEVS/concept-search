@@ -1,0 +1,33 @@
+{
+  "topic": 17,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"supply chain attack\"\nKnown variants of the seed (already searched): \"software supply chain\", \"Lieferkettenangriff\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nsecure elements, elements, elements network, damage organization, targeting secure, seeks damage, rootkit, based spying, government sector, product service\n\n8 example paragraphs from the cluster (70 paragraphs in total, from 57 documents):\n[1] (en) The intent of these attacks is to inflict damage through the supply chain, which includes all the systems and operations working together to develop, produce, process, distribute, and deliver products and services to your end customer.\n[2] (en) Supply chain activities include each step of the transformation of raw materials, components, and resources into a completed product, and its delivery to the end customer. Each step could be a complex process itself and cause a security incident.\n[3] (en) What is Supply Chain Attack? Definition, Types, and Prevention Supply chain attacks have become a significant threat to organizations of all sizes in recent years. This is due to the increasing complexity of supply chains and the growing use of technology in all stages of the supply chain process.\n[4] (en) Supply Chain Attack You should be wary of third-party providers Supply chain attack is a cyber-attack that seeks to damage an organization by targeting less-secure elements in the supply network. A supply chain attack can occur in any industry, from the financial sector, oil industry or government sector. Cybercriminals typically tamper with the manufacturing process of a product by installing a rootkit or hardware-based spying components.\n[5] (en) What exactly is a supply chain attack and how does it impact your organization? A supply chain attack is a type of cyber attack that targets an organization’s external suppliers and vendors. This can have major consequences for the organization, such as financial losses, damage to reputation, and costly recovery efforts.\n[6] (en) What is a Supply Chain Attack? A supply chain attack is a cyber-attack that seeks to damage an organization by exploiting vulnerabilities in its supply chain. This could involve infiltrating a less-secured system that has access to the target network or manipulating software source code.\n[7] (en) With the rising public awareness on cybersecurity, attackers tend to take the path where there is least resistance — third party providers. The Supply Chain Attack What took place is an example of a highly sophisticated, targeted, and manual supply chain attack. Where cyberattacks infiltrate a system through a third-party provider and attack the weakest link of a security network. This kind of attack can occur in any industry. Stretching from the financial sector to government sector.\n[8] (en) What is Supply Chain Attack? December 21, 2020 Listen to the Article A supply chain attack is a cyber-attack that seeks to damage an organization by targeting less-secure elements in the supply chain. A supply chain attack can occur in any industry, from the financial sector, oil industry or government sector. Cybercriminals typically tamper with the manufacturing process of a product by installing a rootkit or hardware based spying components. In an Internet Security Threat Report, powered by Symantec, it is stated that supply chain attacks still continue to be a feature of the threat landsca …\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"supply chain attack\" itself or its known variants (\"software supply chain\", \"Lieferkettenangriff\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Supply Chain Cyber Threats\",\n  \"description\": \"The cluster discusses cyber-attacks that target organizations by exploiting vulnerabilities in their supply chains, often involving third-party providers and malicious components.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"third-party provider attack\",\n    \"rootkit supply chain\",\n    \"government sector cyber threat\",\n    \"hardware based spying components\",\n    \"supply chain vulnerability exploitation\",\n    \"Lieferkettenangriff\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 112,
+    "prompt_tokens": 1043,
+    "total_tokens": 1155,
+    "prompt_tokens_details": {
+      "cached_tokens": 116
+    }
+  },
+  "parsed": {
+    "label": "Supply Chain Cyber Threats",
+    "description": "The cluster discusses cyber-attacks that target organizations by exploiting vulnerabilities in their supply chains, often involving third-party providers and malicious components.",
+    "is_noise": false,
+    "search_terms": [
+      "third-party provider attack",
+      "rootkit supply chain",
+      "government sector cyber threat",
+      "hardware based spying components",
+      "supply chain vulnerability exploitation"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "Lieferkettenangriff"
+    ]
+  },
+  "seconds": 22.0
+}

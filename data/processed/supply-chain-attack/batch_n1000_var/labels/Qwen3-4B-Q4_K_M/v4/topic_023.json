@@ -1,0 +1,32 @@
+{
+  "topic": 23,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"supply chain attack\"\nKnown variants of the seed (already searched): \"software supply chain\", \"Lieferkettenangriff\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\npatches, input, security patches, vendors developers, implement, files scripts, ssl, updates, xml, monitor\n\n8 example paragraphs from the cluster (56 paragraphs in total, from 46 documents):\n[1] (en) Conduct frequent security assessments and maintain software updates Ensure consistent monitoring for any vulnerabilities in your systems, including updating all software types, such as operating systems, applications, and security utilities. Swiftly implement available updates and patches as they are released.\n[2] (en) - Approve Services and Domains: This should include a careful analysis of all of the respective domains of each third-party service on the site. Each domain should be compared against the industry to see if it is a fake service or domain or one that is trusted in the industry.\n[3] (en) The latest security patches and updated anti-malware should be installed in all systems. Software updates should be tested in isolated environments before deploying them in production systems. Periodic security assessments and audits should be conducted to detect and remove vulnerabilities in systems.\n[4] (en) Device patching is often thought of as a basic cyber security process. At first glance, it looks to be a simple security practice where users apply updates to OT devices. The updates are usually provided by the vendors of the device to close any security holes in the OT assets. Industrial device patching management is the cycle of identifying available patches and vulnerabilities, reviewing patches, design deployment and mitigation steps, patch deployment and ensuring baseline data.\n[5] (en) To counter this latest threat and beyond, Tartare recommends developers employ an up-to-date anti-virus solution (one that can detect PipeMon) monitor newly installed Print Processors (since that is the means through which PipeMon gains persistence, and have “an up-to-date system (OS and software) to benefit from security fixes.\n[6] (en) For example, basic security groundwork needs to be laid, including the need to: - Perform a software audit to generate a list of all third-party applications in your organization. - Perform a hardware audit to generate a list of all devices in your organization, which may be where previously unaccounted for third-party applications are deployed.\n[7] (en) - Know your dependencies - Maintain a comprehensive inventory of all third-party libraries, modules, and components used. Monitor them for vulnerabilities. - Perform thorough due diligence on suppliers and third-party code before integrating into your software. Assess their security practices.\n[8] (en) Recommendations for software vendors and developers Software vendors and developers need to ensure they produce secure as well as useful software and services. To do that, we recommend: • Maintain a highly secure build and update infrastructure.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"supply chain attack\" itself or its known variants (\"software supply chain\", \"Lieferkettenangriff\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Software Security Management\",\n  \"description\": \"The cluster focuses on managing software security through updates, patches, and vendor practices.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"software patch management\",\n    \"third-party security audit\",\n    \"vulnerability monitoring\",\n    \"supply chain security practices\",\n    \"software update testing\",\n    \"industrial device patching\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 96,
+    "prompt_tokens": 952,
+    "total_tokens": 1048,
+    "prompt_tokens_details": {
+      "cached_tokens": 116
+    }
+  },
+  "parsed": {
+    "label": "Software Security Management",
+    "description": "The cluster focuses on managing software security through updates, patches, and vendor practices.",
+    "is_noise": false,
+    "search_terms": [
+      "software patch management",
+      "third-party security audit",
+      "vulnerability monitoring",
+      "supply chain security practices",
+      "software update testing",
+      "industrial device patching"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": []
+  },
+  "seconds": 18.9
+}

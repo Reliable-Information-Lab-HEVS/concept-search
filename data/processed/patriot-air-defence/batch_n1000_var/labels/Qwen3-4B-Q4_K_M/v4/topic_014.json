@@ -1,0 +1,33 @@
+{
+  "topic": 14,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"Patriot air defence\"\nKnown variants of the seed (already searched): \"Patriot\", \"Luftverteidigung grösserer Reichweite\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\ntornado, iff, radiation, anti radiation, crew, radiation missile, friendly, raf, classified, joseph\n\n8 example paragraphs from the cluster (66 paragraphs in total, from 13 documents):\n[1] (en) An official statement from the AFU’s General Staff noted only that “communication was lost” with an F-16 aircraft while it was approaching the next target. “As it turned out later, the plane had crashed, and the pilot was killed,” the statement read.\n[2] (en) Because the Scud’s accuracy is poor, it is unlikely to do serious damage to military targets. Its warhead carries only half as much explosive as a typical bomb dropped by an aircraft. Ted Postol, a physicist at the Massachusetts\n[3] (en) I’m not suggesting for a moment that you might be using Numbers spreadsheets for such critical tasks, but if you do any calculations in them, you need to have confidence that they’re not going to be inaccurate. This article reports the results of some tests of Numbers, Microsoft Excel and other software which you might use for these modest purposes.\n[4] (en) ZG710's flight profile met these criteria as it commenced its descent into Ali Al Salem. The Board considered that the criteria should have been much tauter, based on the known threat from Iraq, and concluded that the generic Anti-Radiation Missile classification criteria programmed into the Patriot computer were a contributory factor in the accident.\n[5] (en) Technology: Critics home in on Patriot missile Technology 2 February 1991 Military experts have cast doubt on the significance of the American Patriot air-defence missile – the much hyped media star of the early days\n[6] (en) Contemporary Operating Environment Lessons learned from blue on blue for air defence capabilities By Nicholas Wells September 3, 2019 The loss of Royal Air Force (RAF) Tornado ZG710 on 23 March 2003 was a tragic blue on blue incident during the second gulf war, and one of two similar incidents involving coalition ground based air defence (GBAD) within a matter of months. Returning to Ali Al Salem airbase after conducting a sortie in Iraq, ZG710 was incorrectly classified as an Anti-Radiation Missile (ARM) by a US Patriot battery and then, under self-defence rules of engagement (ROE), successfu …\n[7] (en) Lesson four: the importance of checking critical safety functions within an automated system Despite the procedural and situational awareness issues, how did a coalition aircraft get classified as a hostile threat by a coalition GBAD system with the IFF technologies that existed at the time? Identify Friend or Foe is the military designation of the civilian Air Traffic Control system based on a challenge and response procedure to determine whether an aircraft is friendly or unknown. There are five modes of IFF which can work in parallel or alone, two of which are for both military and civilian …\n[8] (en) Entity Tags: US Department of Defense, Raytheon, US Department of the Army, George Herbert Walker Bush, Joseph Cirincione Timeline Tags: Events Leading to Iraq Invasion During the first weeks of “Operation Iraqi Freedom,” US Patriot anti-missile batteries record twelve intercepts. Three of the twelve are friendly aircraft (see March 23-April 2, 2003). [Carter, 2004, pp. 52]\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"Patriot air defence\" itself or its known variants (\"Patriot\", \"Luftverteidigung grösserer Reichweite\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Patriot Missile System Incidents\",\n  \"description\": \"The cluster focuses on incidents involving the Patriot missile system, including misclassification of aircraft and technical issues with the system.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Anti-Radiation Missile classification\",\n    \"IFF system failure\",\n    \"ZG710 incident\",\n    \"RAF Tornado crash\",\n    \"Patriot missile system issues\",\n    \"Blue on blue incident\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 114,
+    "prompt_tokens": 1141,
+    "total_tokens": 1255,
+    "prompt_tokens_details": {
+      "cached_tokens": 122
+    }
+  },
+  "parsed": {
+    "label": "Patriot Missile System Incidents",
+    "description": "The cluster focuses on incidents involving the Patriot missile system, including misclassification of aircraft and technical issues with the system.",
+    "is_noise": false,
+    "search_terms": [
+      "Anti-Radiation Missile classification",
+      "IFF system failure",
+      "ZG710 incident",
+      "RAF Tornado crash",
+      "Blue on blue incident"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "Patriot missile system issues"
+    ]
+  },
+  "seconds": 30.6
+}

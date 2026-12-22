@@ -1,0 +1,33 @@
+{
+  "topic": 12,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"wargaming\"\nKnown variants of the seed (already searched): \"Kriegsspiel\", \"simulation militaire\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nwells, little wars, scruby, jane, toy, little, jack scruby, miniature, wars, toy soldiers\n\n8 example paragraphs from the cluster (102 paragraphs in total, from 27 documents):\n[1] (en) Voltaire they had missed out on the second generation of simulation wargames initiated by Reisswitz. During the early and mid 1800s a number of war chess war games were published in the United States but these had more in common with earlier versions of war chess\n[2] (en) - Car Wars – (Steve Jackson Games, 1982) – initially printed as a board game, it quickly evolved to incorporate elements of miniatures games. - Up Front – (Avalon Hill, 1983) – A popular card wargame.\n[3] (en) A mass market emerges In 1955 Jack Scruby started producing miniatures using RTV rubber molds, which greatly reduced their expense, and he turned this into a business (Scruby Miniatures) in 1957 and started publishing War Game Digest. It, and its successors, put fellow miniatures enthusiasts in touch with each other, and provided a forum for ideas and locally produced rules to be shared with the rest of the hobby.\n[4] (en) - Star Fleet Battles – (Task Force Games, 1978) one of the older still actively played and published wargames today; based on Star Trek, it is arguably the most successful tactical space combat system that does not rely on miniatures (published by Amarillo Design Bureau).\n[5] (en) The modern wargaming hobby has its origins at the beginning of the 19th century, with von Reiswitz’s Kriegsspiel rules. Later, H.G. Wells’ book Little Wars ushered in the age of miniatures games in which two or more players simulated a battle as a pastime. During the 1950s the first large-scale, mass-produced board games depicting military conflicts were published. These games were at the height of their popularity during the 1970s, and became quite complex and technical in that time.\n[6] (en) - Scott Mingus – founder of the international Johnny Reb Gaming Society and one of the world's most prolific authors of American Civil War scenario books. - Neville Dickinson – One of the original members of the UK wargaming scene and founder of Miniature Figurines, the first firm in the UK to popularize metal miniatures.\n[7] (en) Popularised modern miniature wargaming and organised perhaps the first miniatures convention in 1956. Those who continued to develop miniature wargaming preferred smaller scale models, the soldiers still made of soft plastic.\n[8] (en) Nevertheless, Wells' had an impact on wargaming far greater than his simplistic rules might suggest. His rules, coupled with inexpensive, mass produced toy soldiers, made wargaming available to almost anyone, not just the professional soldier or the rich.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"wargaming\" itself or its known variants (\"Kriegsspiel\", \"simulation militaire\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Wargaming History and Culture\",\n  \"description\": \"The cluster covers the history, development, and cultural impact of wargaming, including its origins, key figures, and popular games.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Jack Scruby miniatures\",\n    \"Little Wars military simulation\",\n    \"Star Trek space combat wargame\",\n    \"Kriegsspiel historical rules\",\n    \"Miniature Figurines UK\",\n    \"War Game Digest publications\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 119,
+    "prompt_tokens": 1038,
+    "total_tokens": 1157,
+    "prompt_tokens_details": {
+      "cached_tokens": 113
+    }
+  },
+  "parsed": {
+    "label": "Wargaming History and Culture",
+    "description": "The cluster covers the history, development, and cultural impact of wargaming, including its origins, key figures, and popular games.",
+    "is_noise": false,
+    "search_terms": [
+      "Jack Scruby miniatures",
+      "Little Wars military simulation",
+      "Star Trek space combat wargame",
+      "Miniature Figurines UK",
+      "War Game Digest publications"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "Kriegsspiel historical rules"
+    ]
+  },
+  "seconds": 21.0
+}

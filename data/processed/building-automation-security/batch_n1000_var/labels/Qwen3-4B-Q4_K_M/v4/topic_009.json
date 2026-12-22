@@ -1,0 +1,33 @@
+{
+  "topic": 9,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"building automation security\"\nKnown variants of the seed (already searched): \"Gebäudeautomation Sicherheit\", \"KNX\", \"BACnet\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nnbs, control, flexibility, systems, data communication, protocol, beckhoff, communication, open, interoperability\n\n8 example paragraphs from the cluster (73 paragraphs in total, from 42 documents):\n[1] (en) Bachelor Controls, Inc. BCI provides solutions in food, pharmaceuticals, plastics, specialty chemicals, high quality ethanol, bourbon, and feed and grain industries. Domain specialties include high-end batching systems, automated cooking extrusion, various processes and material handling. MES specialties include data collection, bar code and lot tracking systems (genealogy). These MES solutions employ a combination of standard tools and extensions to standard tools with tailored '.NET' and database applications.\n[2] (en) “The APOGEE and TALON product lines specifically address the growing need for sophisticated, standard protocol based controls,” says Nancy Stein, director, Product Management, Siemens Industry, Inc. “The improvements provide the flexibility to meet existing and emerging control requirements for smaller buildings and systems, as well as enable it to grow and be part of the largest campuses and systems.”\n[3] (en) The controller shows its strengths in large system projects, where it can reliably and simultaneously automate a large number of BACnet objects. This high-performance controller complies with applicable industry standards, meets all market requirements and has successfully passed standard BACnet interoperability tests. It also meets both BACnet Building Controller (B-BC) and BACnet Revision 14 standards.\n[4] (en) BACnet can also be used for lighting control and other building automation functions. At OSU, for example, elevators will be the next system brought online. With BACnet, the supervisor in charge of that system will be able to monitor their condition and know immediately when and why a car might stop moving. BACnet’s flexibility will allow a customized Web page to pop up when there is a problem.\n[5] (en) • Design, assemble and test control panels, ensuring they are correctly wired, operational, and compliant with safety standards. • Integrate BMS and REMS with IT infrastructure by configuring network settings and Industrystandard communication protocols like BACnet/IP and Modbus TCP/IP.\n[6] (en) - BACnet: Offers a wide range of application layer services, including alarm and event management, scheduling, and device discovery. These services make BACnet more suitable for sophisticated building automation and control tasks.\n[7] (en) At the field device level, a common consideration for interoperability is with respect to packaged equipment. Most packaged equipment is available with self-contained control systems to deliver simplicity, reliability and optimization of the equipment contained therein. These systems include, but are not limited to, integrated pump controllers, air-handling units, chillers and boilers. Increasingly, these equipment manufacturers are answering the industry’s call for integration and interoperability by providing these packaged solutions with open protocol communication such as BACnet or Modbus. …\n[8] (en) As part of this, BACnet/SC facilitates integration with other building system networks, such as networked lighting controls. The larger the project, the more likely the lighting control system will be integrated with the building automation system.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"building automation security\" itself or its known variants (\"Gebäudeautomation Sicherheit\", \"KNX\", \"BACnet\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Building Automation Systems and Interoperability\",\n  \"description\": \"The cluster focuses on building automation systems, their protocols, and interoperability solutions.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"BACnet interoperability\",\n    \"open protocol communication\",\n    \"building automation systems\",\n    \"BACnet/SC integration\",\n    \"packaged equipment control\",\n    \"BACnet Building Controller\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 103,
+    "prompt_tokens": 1075,
+    "total_tokens": 1178,
+    "prompt_tokens_details": {
+      "cached_tokens": 120
+    }
+  },
+  "parsed": {
+    "label": "Building Automation Systems and Interoperability",
+    "description": "The cluster focuses on building automation systems, their protocols, and interoperability solutions.",
+    "is_noise": false,
+    "search_terms": [
+      "open protocol communication",
+      "building automation systems",
+      "packaged equipment control"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "BACnet interoperability",
+      "BACnet/SC integration",
+      "BACnet Building Controller"
+    ]
+  },
+  "seconds": 35.9
+}

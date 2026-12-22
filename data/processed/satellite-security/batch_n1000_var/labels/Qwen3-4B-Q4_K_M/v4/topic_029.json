@@ -1,0 +1,33 @@
+{
+  "topic": 29,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"satellite security\"\nKnown variants of the seed (already searched): \"Satellitensicherheit\", \"sécurité des satellites\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nincentive, varies, safeguards, little, costly, invest, authentic, governing, providers, ignored\n\n8 example paragraphs from the cluster (16 paragraphs in total, from 9 documents):\n[1] (en) The study says some of the commands sent to commercial satellites are not encrypted and that the encryption that is used may be weaker than that employed by the military. Other security measures, such as user ID’s passwords are also less stringently enforced, according to the report.\n[2] (en) satellites for DOD is evident during times of conflict,\" the GAO concluded. The study does not attempt to rate the likelihood of such an attack, and found that there are some significant safeguards in place -- for example,\n[3] (en) One federal policy initiated in January 2001 theoretically requires satellite providers handling national security communications to meet minimal cybersecurity standards, but the report found that not a single company was entirely compliant with the directive, which is missing an enforcement mechanism.\n[4] (en) Yet, in January 2009, CBP on behalf of the OFO-INDUSTRY PARTNERSHIP will conduct their field test of only a single source provider (GE) of radio frequency CSDs with shipping containers crossing the U.S. Mexican border. It does this while knowing the failure of RFID usage in the North American Trade Prototype tests done in the mid 1990s. It has excluded other technology and is testing a sole-source RFID system only, even though a firm employing a container satellite system has offered to participate in the pilot at only the cost of some travel and the cost of the container satellite units neede …\n[5] (en) But the level of security varies significantly, the report found, and with little regulation governing satellite security, commercial providers have little incentive to invest in costly solutions. One federal policy initiated in January 2001 theoretically requires satellite providers handling national security communications to meet minimal cybersecurity standards, but the report found that not a single company was entirely compliant with the directive, which is missing an enforcement mechanism.\n[6] (en) their satellites, making it unlikely an attacker could overpower the authentic signal with a fake one. REGULATIONS IGNORED. But the level of security varies significantly, the report found, and with little regulation governing satellite security, commercial providers have little incentive to invest in costly solutions.\n[7] (en) authentic signal with a fake one. REGULATIONS IGNORED. But the level of security varies significantly, the report found, and with little regulation governing satellite security, commercial providers have little incentive to invest in costly solutions.\n[8] (en) During the test, the partners faced poor satellite service due to bad weather and a lack of capacity on the satellite. Otherwise, von der Heide says, the system worked without fail. A similar system was tested by the U.S. Department of Transportation’s Transportation Security Agency (TSA) in 2003 (see U.S. Tests Satellite Security System).\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"satellite security\" itself or its known variants (\"Satellitensicherheit\", \"sécurité des satellites\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Satellite Security Challenges\",\n  \"description\": \"The cluster discusses the security issues faced by commercial and government satellites, including encryption, regulation, and provider compliance.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"satellite encryption standards\",\n    \"national security satellite communications\",\n    \"RFID satellite security tests\",\n    \"governing regulations for satellite security\",\n    \"commercial satellite security compliance\",\n    \"satellite security test failures\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 109,
+    "prompt_tokens": 1028,
+    "total_tokens": 1137,
+    "prompt_tokens_details": {
+      "cached_tokens": 118
+    }
+  },
+  "parsed": {
+    "label": "Satellite Security Challenges",
+    "description": "The cluster discusses the security issues faced by commercial and government satellites, including encryption, regulation, and provider compliance.",
+    "is_noise": false,
+    "search_terms": [
+      "satellite encryption standards",
+      "national security satellite communications"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "RFID satellite security tests",
+      "governing regulations for satellite security",
+      "commercial satellite security compliance",
+      "satellite security test failures"
+    ]
+  },
+  "seconds": 20.2
+}

@@ -1,0 +1,13 @@
+2026-12-11 22:57:17,943 INFO query='Securiton' mode=all languages=all excluded datasets=['stackv2-edu', 'starcoder', 'starcoder-extras']: 1597 matching documents (exact count)
+2026-12-11 22:57:17,950 INFO reachable ranks 1..1597; page size 100; 10 main sample positions
+2026-12-11 22:57:19,534 INFO page 0 (ranks 1-100): 100 hits, 100 new -> 100/1000 docs
+2026-12-11 22:57:22,044 INFO page 1 (ranks 101-200): 100 hits, 100 new -> 200/1000 docs
+2026-12-11 22:57:24,549 INFO page 3 (ranks 301-400): 100 hits, 100 new -> 300/1000 docs
+2026-12-11 22:57:26,937 INFO page 4 (ranks 401-500): 100 hits, 100 new -> 400/1000 docs
+2026-12-11 22:57:29,364 INFO page 6 (ranks 601-700): 100 hits, 100 new -> 500/1000 docs
+2026-12-11 22:57:31,902 INFO page 8 (ranks 801-900): 100 hits, 100 new -> 600/1000 docs
+2026-12-11 22:57:34,663 INFO page 9 (ranks 901-1000): 100 hits, 100 new -> 700/1000 docs
+2026-12-11 22:57:37,216 INFO page 11 (ranks 1101-1200): 100 hits, 100 new -> 800/1000 docs
+2026-12-11 22:57:40,134 INFO page 12 (ranks 1201-1300): 100 hits, 100 new -> 900/1000 docs
+2026-12-11 22:57:43,376 INFO page 14 (ranks 1401-1500): 100 hits, 100 new -> 1000/1000 docs
+2026-12-11 22:57:44,393 INFO run batch_n1000 done: 1000 docs saved to data/raw/securiton/batch_n1000.jsonl.gz

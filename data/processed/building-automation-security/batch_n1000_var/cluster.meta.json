@@ -1,0 +1,63 @@
+{
+  "query": "building automation security",
+  "n_paragraphs": 5285,
+  "n_topics": 32,
+  "outlier_share": 0.399,
+  "outlier_share_keyword": 0.348,
+  "outlier_share_neighbor": 0.494,
+  "params": {
+    "umap": {
+      "n_neighbors": 15,
+      "n_components": 5,
+      "min_dist": 0.0,
+      "metric": "cosine",
+      "random_state": 42
+    },
+    "hdbscan": {
+      "min_cluster_size": 26,
+      "min_samples": null
+    },
+    "attempts": [
+      {
+        "min_cluster_size": 52,
+        "n_topics": 2,
+        "largest_share": 0.986
+      },
+      {
+        "min_cluster_size": 26,
+        "n_topics": 32,
+        "largest_share": 0.112
+      }
+    ],
+    "vectorizer": {
+      "ngram_range": [
+        1,
+        2
+      ],
+      "min_df": 2
+    },
+    "removed_keyword_words": [
+      "automation",
+      "automationes",
+      "automations",
+      "bacnet",
+      "bacnetes",
+      "bacnets",
+      "building",
+      "buildinges",
+      "buildings",
+      "gebaudeautomation",
+      "gebaudeautomationes",
+      "gebaudeautomations",
+      "knx",
+      "knxes",
+      "knxs",
+      "security",
+      "securityes",
+      "securitys",
+      "sicherheit",
+      "sicherheites",
+      "sicherheits"
+    ]
+  }
+}

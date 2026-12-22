@@ -1,0 +1,50 @@
+{
+  "input": [
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/satellite-security/batch_n1000.jsonl.gz",
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/satellitensicherheit/batch_n200.jsonl.gz",
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/s-curit-des-satellites/batch_n200.jsonl.gz"
+  ],
+  "query": "satellite security",
+  "variants": [
+    "Satellitensicherheit",
+    "sécurité des satellites"
+  ],
+  "keyword_regex": "(?<!\\w)satellite\\W+security(?:s|es)?(?!\\w)|(?<!\\w)satellitensicherheit(?:s|es)?(?!\\w)|(?<!\\w)securite\\W+des\\W+satellites(?:s|es)?(?!\\w)",
+  "docs": 1093,
+  "docs_per_query": {
+    "satellite security": 1000,
+    "Satellitensicherheit": 9,
+    "sécurité des satellites": 84
+  },
+  "docs_without_keyword_in_text": 14,
+  "paragraphs_split": 26266,
+  "paragraphs_junk": 100,
+  "paragraphs_selected": 3461,
+  "duplicates_dropped": 1228,
+  "paragraphs_saved": 2233,
+  "role_counts": {
+    "neighbor": 1326,
+    "keyword": 907
+  },
+  "median_chars": 395,
+  "max_chars": 1499,
+  "languages": {
+    "en": 1956,
+    "fra": 229,
+    "deu": 26,
+    "jpn": 3,
+    "spa": 3,
+    "arb": 3,
+    "ita": 3,
+    "fas": 3,
+    "rus": 2,
+    "afr": 2
+  },
+  "params": {
+    "MIN_CHARS": 200,
+    "MAX_CHARS": 1500,
+    "MIN_KEEP": 40,
+    "MIN_ALPHA": 0.5,
+    "neighbors": 1
+  }
+}

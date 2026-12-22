@@ -1,0 +1,33 @@
+{
+  "topic": 13,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"binary code analysis\"\nKnown variants of the seed (already searched): \"reverse engineering\", \"Binärcode-Analyse\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nlearning tool, tool way, currently market, market making, way make, purposes learning, data different, used purposes, remodeling, benefits\n\n8 example paragraphs from the cluster (55 paragraphs in total, from 28 documents):\n[1] (en) - Corporate Espionage & Competitor Intelligence RE powers innovation, as seen in the case study above about Porsche and Audi’s Tesla project. You can discover how a competitor’s product works and then make improvements to create your own, better product. This helps you gain a competitive edge and inspires engineers to produce the best possible product to serve a specific purpose.\n[2] (en) This is quite a common practice in many different fields of study. These include software engineering, entertainment, the automotive industry, chemical and mechanical design, electronics, and the list goes on. Nevertheless, the most common uses of RE tend to be similar across every field.\n[3] (en) Wondering why it’s so popular today? There are actually a number of different reasons. One of the most prominent reasons so many are turning to this- is that both the hardware and the software required are far more affordable than they once were.\n[4] (en) What are the advantages of reverse engineering? 6 Benefits of Reverse EngineeringExploring existing designs and maneuvers. … Reconstructing a product that is outdated. … Discovering any product vulnerabilities. … Bringing less expensive & more efficient products to the market. … Creating a reliable CAD model for future reference. … Inspiring creative minds with old ideas.\n[5] (en) When used in conjunction with other early procedures, including document analysis, it will enable you to formulate more effective questions for your stakeholders. Reverse engineering is particularly useful in the following situations:\n[6] (en) The Value of the Project Reverse engineering is, in many cases, the best way to remodel your home. The cost of this process can vary widely depending on the materials used and the degree of work involved. Additionally, it will take long periods ranging from weeks to months or even years. However, with all of this considered, you should realize that reverse engineering is an effective approach for remodeling your home because it provides many benefits:\n[7] (en) If you do this, you are much more likely to wind up with a professional experience that is going to feel in-line with what you would have needed. Many times, reverse engineering can give you answers to the questions that, at the moment, you might find quite tough to answer when your customers ask them of you.\n[8] (en) Overall, reverse engineering is crucial to our world from the mundane home use cases to things like national security. As the old adage goes, “If it isn’t broken, don’t fix it.” Hence reverse engineering will continue to be useful far into the future.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"binary code analysis\" itself or its known variants (\"reverse engineering\", \"Binärcode-Analyse\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Reverse Engineering Applications\",\n  \"description\": \"The cluster discusses the uses, benefits, and applications of reverse engineering across various industries and fields.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"home remodeling reverse engineering\",\n    \"product vulnerability analysis\",\n    \"competitive intelligence reverse engineering\",\n    \"software engineering reverse engineering\",\n    \"product design reverse engineering\",\n    \"home remodeling process\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 98,
+    "prompt_tokens": 973,
+    "total_tokens": 1071,
+    "prompt_tokens_details": {
+      "cached_tokens": 114
+    }
+  },
+  "parsed": {
+    "label": "Reverse Engineering Applications",
+    "description": "The cluster discusses the uses, benefits, and applications of reverse engineering across various industries and fields.",
+    "is_noise": false,
+    "search_terms": [
+      "product vulnerability analysis",
+      "home remodeling process"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "home remodeling reverse engineering",
+      "competitive intelligence reverse engineering",
+      "software engineering reverse engineering",
+      "product design reverse engineering"
+    ]
+  },
+  "seconds": 18.4
+}

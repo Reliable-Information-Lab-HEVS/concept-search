@@ -1,0 +1,50 @@
+{
+  "input": [
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/loitering-munition/batch_n1000.jsonl.gz",
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/kamikaze-drohne/batch_n200.jsonl.gz",
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/munition-r-deuse/batch_n200.jsonl.gz"
+  ],
+  "query": "loitering munition",
+  "variants": [
+    "Kamikaze-Drohne",
+    "munition rôdeuse"
+  ],
+  "keyword_regex": "(?<!\\w)loitering\\W+munition(?:s|es)?(?!\\w)|(?<!\\w)kamikaze\\W+drohne(?:s|es)?(?!\\w)|(?<!\\w)munition\\W+rodeuse(?:s|es)?(?!\\w)",
+  "docs": 1304,
+  "docs_per_query": {
+    "loitering munition": 1000,
+    "Kamikaze-Drohne": 199,
+    "munition rôdeuse": 105
+  },
+  "docs_without_keyword_in_text": 1,
+  "paragraphs_split": 13180,
+  "paragraphs_junk": 81,
+  "paragraphs_selected": 6341,
+  "duplicates_dropped": 1261,
+  "paragraphs_saved": 5080,
+  "role_counts": {
+    "keyword": 2719,
+    "neighbor": 2361
+  },
+  "median_chars": 371.0,
+  "max_chars": 1493,
+  "languages": {
+    "en": 3944,
+    "deu": 759,
+    "fra": 290,
+    "eng": 18,
+    "ind": 13,
+    "ita": 9,
+    "arb": 9,
+    "rus": 8,
+    "por": 6,
+    "spa": 6
+  },
+  "params": {
+    "MIN_CHARS": 200,
+    "MAX_CHARS": 1500,
+    "MIN_KEEP": 40,
+    "MIN_ALPHA": 0.5,
+    "neighbors": 1
+  }
+}

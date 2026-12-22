@@ -1,0 +1,50 @@
+{
+  "input": [
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/secure-messaging-military/batch_n1000.jsonl.gz",
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/tactical-communication/batch_n200.jsonl.gz",
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/threema/batch_n200.jsonl.gz"
+  ],
+  "query": "secure messaging military",
+  "variants": [
+    "tactical communication",
+    "Threema"
+  ],
+  "keyword_regex": "(?<!\\w)secure\\W+messaging\\W+military(?:s|es)?(?!\\w)|(?<!\\w)tactical\\W+communication(?:s|es)?(?!\\w)|(?<!\\w)threema(?:s|es)?(?!\\w)",
+  "docs": 409,
+  "docs_per_query": {
+    "secure messaging military": 9,
+    "tactical communication": 200,
+    "Threema": 200
+  },
+  "docs_without_keyword_in_text": 1,
+  "paragraphs_split": 3512,
+  "paragraphs_junk": 15,
+  "paragraphs_selected": 1979,
+  "duplicates_dropped": 162,
+  "paragraphs_saved": 1817,
+  "role_counts": {
+    "keyword": 1159,
+    "neighbor": 658
+  },
+  "median_chars": 333,
+  "max_chars": 1493,
+  "languages": {
+    "en": 1283,
+    "deu": 223,
+    "spa": 130,
+    "rus": 40,
+    "slk": 29,
+    "hun": 19,
+    "arb": 14,
+    "swe": 11,
+    "tha": 10,
+    "ind": 8
+  },
+  "params": {
+    "MIN_CHARS": 200,
+    "MAX_CHARS": 1500,
+    "MIN_KEEP": 40,
+    "MIN_ALPHA": 0.5,
+    "neighbors": 1
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "topic": 20,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"deepfake\"\nKnown variants of the seed (already searched): \"synthetic media\", \"Desinformation\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nprotect, cautious, individuals protect, sharing, suspicious, sources, personal information, cautious sharing, sharing personal, trusted\n\n8 example paragraphs from the cluster (127 paragraphs in total, from 94 documents):\n[1] (en) 1. Minimize the Number of Your Posts Whenever you post content on the internet, it effectively becomes a permanent presence. Even if you employ measures like blocking users or erasing posts, fragments of data persist. Exercising caution by restraining the extent of your social media sharing is a prudent approach.\n[2] (en) Use PeopleFinders to Be Safer There are lots of threats in the world, but if you’re smart, you can mitigate those threats on your own. The tools at PeopleFinders allow you to approach the world through a more security-heavy eye, making it easier for you to handle them. After all, you don’t need to be a security whiz to know you should be staying as safe as possible at all times.\n[3] (en) “We do allow this video if it provides sufficient education, documentary, scientific or artistic context,” Choi reportedly said in a statement. How can individuals secure their identities online? Read Silicon UK’s guide.\n[4] (en) But with better and better technology, we are heading into a future where videos cannot be trusted so easily. The best way to protect ourselves from fake news and disinformation is to hone our critical thinking skills. Always be skeptical of the content you see online, especially when it is designed to be shocking, sensational or irritating. And before reposting something on social media, try double-checking its authenticity to reduce the spread of fake content, whether it’s a video or a news article.\n[5] (en) Question 5: How can individuals protect themselves from the negative impacts of deepfakes? Individuals can protect themselves from the negative impacts of deepfakes by being vigilant and verifying the authenticity of media before sharing or believing it. It is important to rely on trusted sources and fact-check information. Additionally, organizations can invest in developing more robust deepfake detection technologies.\n[6] (en) - Embrace a Zero-Trust Approach to Online Content: Just as individuals can create fake profiles and manipulate images on the internet, scammers can take it a step further with deepfake software. To ensure your online safety, it’s advisable to adopt a zero-trust approach and exercise caution when encountering suspicious content.\n[7] (en) - Be aware of the signs of deepfakes: Learn to identify the signs of deepfakes, such as subtle inconsistencies in facial features or audio patterns. - Use trusted sources of information: Get your news and information from trusted sources, such as reputable news organizations and academic journals.\n[8] (en) Q2: How can individuals protect themselves from falling victim to deepfake manipulation? A2: Individuals can protect themselves by being vigilant consumers of media, verifying sources, and using tools like reverse image search to confirm the authenticity of content.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"deepfake\" itself or its known variants (\"synthetic media\", \"Desinformation\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Deepfake Security and Awareness\",\n  \"description\": \"The cluster discusses strategies for protecting individuals from deepfake-related threats and the importance of critical thinking and verification in online content.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"zero-trust approach to online content\",\n    \"deepfake detection technologies\",\n    \"suspicious content identification\",\n    \"trusted sources of information\",\n    \"reverse image search tools\",\n    \"critical thinking skills for media verification\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 113,
+    "prompt_tokens": 1007,
+    "total_tokens": 1120,
+    "prompt_tokens_details": {
+      "cached_tokens": 110
+    }
+  },
+  "parsed": {
+    "label": "Deepfake Security and Awareness",
+    "description": "The cluster discusses strategies for protecting individuals from deepfake-related threats and the importance of critical thinking and verification in online content.",
+    "is_noise": false,
+    "search_terms": [
+      "zero-trust approach to online content",
+      "suspicious content identification",
+      "trusted sources of information",
+      "reverse image search tools",
+      "critical thinking skills for media verification"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "deepfake detection technologies"
+    ]
+  },
+  "seconds": 20.0
+}

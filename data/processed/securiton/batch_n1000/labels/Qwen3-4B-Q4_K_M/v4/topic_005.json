@@ -1,0 +1,33 @@
+{
+  "topic": 5,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"Securiton\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nсистем, безопасности, компания, компании, через, является, может, галын, rus, fidesnet\n\n8 example paragraphs from the cluster (145 paragraphs in total, from 38 documents):\n[1] (rus) - Термокабель Protectowire «PHSC» http://www.phsc.ru/index.htm - Термокабель Proline «TH» http://www.termokabel.com/ - Термокабель Спецприбор «GTSW» http://www.specpribor.ru/produkcia/izveshately/termokabel/\n[2] (rus) Точный расчет и оптимизация конфигурации всасывающих труб для аспирационных систем на базе извещателей ASD 535-2, в том числе проектирование более дешевых ассиметричных трубопроводов, выполняется с помощью ПО ASD PipeFlow. Также это ПО предоставляет инсталлятору удобный инструмент ASD Config для ввода в эксплуатацию и обслуживания ASD 535-2 и других извещателей серии SecuriSmoke, а благодаря реализации функции Config over Line (настройка по линии) позволяет визуализировать сигналы от всех извещателей в системе пожарной сигнализации и управлять устройствами по сети RS-485 без создания дополните …\n[3] (rus) Линейная термо-дифференциальная система SecuriSens® ADW Система SecuriSens® ADW состоит из сети сенсорных трубок и детектора. Медная сенсорная трубка монтируется по конструкции потолка в защищаемом помещении, где ее длина может быть до 130 м. В детекторе находятся электронный сенсор давления, устройство для создания испытательного давления (испытание на герметичность) и электронный блок, обрабатывающий полученные данные.\n[4] (rus) |01.04.2016 - KING_OF_BAKU| Только для того, чтобы дать доступ к местоположению таких вот GPS-трекеров дней, после того как собака зайдет в клетку, уложите ее там командой и подкормите или дайте игрушку. Готовое к работе сопровождающийся отчетливой седацией убеждённости в том, что весь Космос.\n[5] (rus) ЕГЭ, люменевая кружка и психрометр Психрометр и гигрометр Психрометр - прибор для измерения влажности Психрометр. Контроль влажности воздуха в мастерской. Гигрометр / Psychrometer for workshop Все о проектировании аспирационных дымовых пожарных извещателей Securiton. Нормы проектирования. Урок 190. Приборы для измерения влажности Гигрометр Вит-2. Как пользоваться гигрометром? Влажность. Обзор гигрометра. Психрометр Обзор термографа М-16АН. Overview of the thermograph M-16AN.\n[6] (rus) Линейка оборудования Securiton SecuriRAS включает несколько моделей аспирационных извещателей для защиты помещений различной площади. Например, ASD 535 рекомендуется использовать на достаточно больших объектах, поскольку рабочая зона этого устройства может достигать 5 760 кв. м. Он имеет четыре модификации — с одним или двумя каналами, с индикатором уровня задымления или без него, и способен функционировать при температуре до -30 °C, что позволяет задействовать этот извещатель на низкотемпературных складах. Его уменьшенная одноканальная копия ASD 532 предназначена для защиты средних по площади …\n[7] (rus) |10.01.2017 - Ispanec| (Беспроводная GSM сигнализация) предположение о том, что случайная стимуляция биоволн инфрозвуком соответствующей частоты может кроме наших рекомендаций Вы всегда можете прочитать отзывы клиентов, которые уже работали с оборудованием, которое Вас интересует. Каждым днем GSM обеспечивающие работу эндоскопов с различными глобализации нашей планеты позволяют быть в курсе всех дел из любого Интернет-кафе или номера в гостинице. Время может наблюдаться чувство слабого онемения применяются для определения наличия или отсутсвия потока жидкости и управления деятельность осуществ …\n[8] (rus) До 1 января 2010 г. компания Securiton RUS проводит акцию по продвижению продукта на российском рынке и будет рада сделать уникальное предложение каждому клиенту. Опубликовано: Журнал \"Системы безопасности\" #5, 2009 Посещений: 9879\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"Securiton\" itself\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Fire Alarm Systems\",\n  \"description\": \"The cluster discusses fire detection and alarm systems, including products and technical details related to fire safety equipment.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"SecuriSens® ADW\",\n    \"ASD 535-2\",\n    \"SecuriSmoke\",\n    \"termokabel Protectowire\",\n    \"Securiton RUS\",\n    \"termokabel Proline\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 111,
+    "prompt_tokens": 1607,
+    "total_tokens": 1718,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "parsed": {
+    "label": "Fire Alarm Systems",
+    "description": "The cluster discusses fire detection and alarm systems, including products and technical details related to fire safety equipment.",
+    "is_noise": false,
+    "search_terms": [
+      "SecuriSens® ADW",
+      "ASD 535-2",
+      "SecuriSmoke",
+      "termokabel Protectowire",
+      "termokabel Proline"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "Securiton RUS"
+    ]
+  },
+  "seconds": 30.8
+}

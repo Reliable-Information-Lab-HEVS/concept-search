@@ -1,0 +1,51 @@
+{
+  "run_id": "batch_n200",
+  "params": {
+    "query": "Luftverteidigung mittlerer Reichweite",
+    "n_docs": 200,
+    "languages": [],
+    "mode": "phrase",
+    "exclude_datasets": [
+      "stackv2-edu",
+      "starcoder",
+      "starcoder-extras"
+    ]
+  },
+  "started_utc": "2026-12-11T21:10:11.922668+00:00",
+  "status": "done",
+  "pages_done": [
+    0
+  ],
+  "failures": [],
+  "count": 18,
+  "count_languages": [],
+  "reachable_ranks": 18,
+  "page_size": 18,
+  "planned_pages": [
+    0
+  ],
+  "dropped_excluded_dataset": 0,
+  "finished_utc": "2026-12-11T21:10:21.062835+00:00",
+  "docs_saved": 18,
+  "sampled_ranks": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18
+  ],
+  "output": "batch_n200.jsonl.gz"
+}

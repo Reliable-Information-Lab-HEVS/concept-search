@@ -1,0 +1,33 @@
+{
+  "topic": 8,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"swarm drones\"\nKnown variants of the seed (already searched): \"Drohnenschwarm\", \"essaim de drones\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nprocurement, crore, proposals, ministry, rs, rs crore, approved, worth, defence ministry, accorded\n\n8 example paragraphs from the cluster (51 paragraphs in total, from 24 documents):\n[1] (en) The Defence Acquisition Council headed by Rajnath Singh granted acceptance of necessity for a variety of systems that will only be procured from Indian companies and will need to meet stringent requirements for indigenised content.\n[2] (en) Over the past four years, 17 start-ups across 14 projects have already been granted Acceptance of Requirement (AoN) by the Defense Acquisition Board (DAC) for testing and procurement. The remaining projects of DISC 1 & 2 and some of DISC 3 are nearing completion and can be granted AoN by DAC by the end of the current financial year.\n[3] (en) These proposals will enhance the overall combat prowess of the armed forces along the northern and western borders. “The Acceptance of Necessity (AoN) for capital acquisition proposals of the armed forces amounting to Rs 28,732 crore were accorded by the DAC,” the Defence Ministry said in a statement.\n[4] (en) The procurement proposals were cleared by the Defence Acquisition Council (DAC) headed by Defence Minister Rajnath Singh. \"The Acceptance of Necessity (AoN) for capital acquisition proposals of the armed forces amounting to Rs 28,732 crore were accorded by the DAC,\" the defence ministry said in a statement.\n[5] (en) The Ministry of Defence approved the procurement of military equipment and platforms from domestic industries worth ₹76,390 crore in June 2022. The MOD approved the purchase of military equipment and weapons worth ₹28,000 crore in July 2022, including swarm drones, carbines, and bulletproof jackets, according to media reports.\n[6] (en) The Defence Acquisition Council (DAC) headed by Defence Minister Rajnath Singh approved the procurement of military equipment and weapons worth Rs 28,000 crore, including swarm drones and close-quarter battle carbines.\n[7] (en) An internet imagery NEW DELHI (PTI): The defence ministry has approved the procurement of military equipment and weapons worth Rs 28,000 crore, including swarm drones and close-quarter battle carbines, to bolster the overall combat prowess of the armed forces along the northern and western borders.\n[8] (en) On the procurement of the armed swarm drones, the ministry said, these are being acquired as drone technology has proved to be a force multiplier in military operations. “In the recent conflicts across the world, drone technology proved to be a force multiplier in military operations. Accordingly, to augment the Indian Army’s capability in modern warfare, AoN for procurement of autonomous surveillance and armed drone swarms has been accorded by the DAC under Buy (Indian-IDDM) category,” it said.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"swarm drones\" itself or its known variants (\"Drohnenschwarm\", \"essaim de drones\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Defense Drone Procurement\",\n  \"description\": \"The cluster focuses on the procurement of military drones, particularly swarm drones, by the Indian defense ministry.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"swarm drones procurement\",\n    \" Defence Acquisition Council\",\n    \"Rs crore military equipment\",\n    \"Acceptance of Necessity\",\n    \"Buy (Indian-IDDM) category\",\n    \"autonomous surveillance drones\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 106,
+    "prompt_tokens": 1023,
+    "total_tokens": 1129,
+    "prompt_tokens_details": {
+      "cached_tokens": 115
+    }
+  },
+  "parsed": {
+    "label": "Defense Drone Procurement",
+    "description": "The cluster focuses on the procurement of military drones, particularly swarm drones, by the Indian defense ministry.",
+    "is_noise": false,
+    "search_terms": [
+      "Defence Acquisition Council",
+      "Rs crore military equipment",
+      "Acceptance of Necessity",
+      "Buy (Indian-IDDM) category",
+      "autonomous surveillance drones"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "swarm drones procurement"
+    ]
+  },
+  "seconds": 19.5
+}

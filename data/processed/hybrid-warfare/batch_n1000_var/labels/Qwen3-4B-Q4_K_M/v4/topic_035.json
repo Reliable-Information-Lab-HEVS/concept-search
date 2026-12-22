@@ -1,0 +1,33 @@
+{
+  "topic": 35,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"hybrid warfare\"\nKnown variants of the seed (already searched): \"hybride Kriegsführung\", \"guerre hybride\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\ncourse, lecturer, students, able identify, module, semester, title, autumn, better assess, analyze impact\n\n8 example paragraphs from the cluster (26 paragraphs in total, from 12 documents):\n[1] (en) • Participants will be tasked to reflect on what will they do and what can they do to defend Singapore, as a soldier and as a civillian. 1000 - 1130 / 1330 - 1500 / 1600 - 1730 Pricing (per participant)\n[2] (en) Course title in Estonian Course title in English approximate amount of contact lessons autumn - spring lecturer of 2019/2020 Autumn semester Mika Aaltola (inglise keel) tavaline kursus lecturer of 2019/2020 Spring semester\n[3] (en) His awards include the Bronze Star (three oak leaf clusters), and his military training includes Ranger School, Air Assault School, Airborne School, Jumpmaster School and the Cold Weather Operations Course.\n[4] (en) - Researchers in defense and security Module 1: Introduction to Hybrid Warfare - Definition and scope - Historical context and evolution - Components of hybrid warfare - Key actors in hybrid conflicts\n[5] (en) The CHW project’s research team consists of academic scholars, military professionals and civil servants, that through two cycles , the first in 2015-16 and the second in 2017-18, have worked together in trying to develop a better understanding of the phenomena, as well as methods applicable for participating states in deterring, detecting and responding hybrid warfare.\n[6] (en) Conceptual Understanding of Hybrid Warfare School of Governance and Politics, MGIMO University; School of Governance and Politics, MGIMO University; School of Governance and Politics, MGIMO University.\n[7] (en) Hybrid Warfare Course code old course code Course title in Estonian Course title in English Hybrid Warfare ECTS credits Assessment form lecturer of 2021/2022 Autumn semester Mika Aaltola (language of instruction:English)\n[8] (en) POSC 285: The U.S. Intelligence Community This course covers the U.S. Intelligence Community, how intelligence supports national security policy development, and how intelligence is applied to execute strategy in pursuit of policy objectives (specifically, implementation of national security and foreign policy initiatives). Studying the structure, processes, procedures, oversight, and capabilities of the Intelligence Community will enhance understanding of how intelligence supported or failed policymakers in national security decision-making, including the areas of diplomatic and economic coop …\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"hybrid warfare\" itself or its known variants (\"hybride Kriegsführung\", \"guerre hybride\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Hybrid Warfare Education\",\n  \"description\": \"The cluster focuses on academic courses and programs related to hybrid warfare, including course titles, lecturers, and educational modules.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"hybrid warfare course\",\n    \"defense and security module\",\n    \"military training program\",\n    \"cold weather operations course\",\n    \"intelligence community course\",\n    \"hybride Kriegsführung\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 108,
+    "prompt_tokens": 966,
+    "total_tokens": 1074,
+    "prompt_tokens_details": {
+      "cached_tokens": 118
+    }
+  },
+  "parsed": {
+    "label": "Hybrid Warfare Education",
+    "description": "The cluster focuses on academic courses and programs related to hybrid warfare, including course titles, lecturers, and educational modules.",
+    "is_noise": false,
+    "search_terms": [
+      "defense and security module",
+      "military training program",
+      "cold weather operations course",
+      "intelligence community course"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "hybrid warfare course",
+      "hybride Kriegsführung"
+    ]
+  },
+  "seconds": 21.2
+}

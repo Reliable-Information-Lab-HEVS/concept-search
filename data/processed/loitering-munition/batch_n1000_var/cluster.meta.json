@@ -1,0 +1,62 @@
+{
+  "query": "loitering munition",
+  "n_paragraphs": 5080,
+  "n_topics": 56,
+  "outlier_share": 0.34,
+  "outlier_share_keyword": 0.329,
+  "outlier_share_neighbor": 0.352,
+  "params": {
+    "umap": {
+      "n_neighbors": 15,
+      "n_components": 5,
+      "min_dist": 0.0,
+      "metric": "cosine",
+      "random_state": 42
+    },
+    "hdbscan": {
+      "min_cluster_size": 12,
+      "min_samples": null
+    },
+    "attempts": [
+      {
+        "min_cluster_size": 50,
+        "n_topics": 3,
+        "largest_share": 0.788
+      },
+      {
+        "min_cluster_size": 25,
+        "n_topics": 3,
+        "largest_share": 0.788
+      },
+      {
+        "min_cluster_size": 12,
+        "n_topics": 56,
+        "largest_share": 0.147
+      }
+    ],
+    "vectorizer": {
+      "ngram_range": [
+        1,
+        2
+      ],
+      "min_df": 2
+    },
+    "removed_keyword_words": [
+      "drohne",
+      "drohnees",
+      "drohnes",
+      "kamikaze",
+      "kamikazees",
+      "kamikazes",
+      "loitering",
+      "loiteringes",
+      "loiterings",
+      "munition",
+      "munitiones",
+      "munitions",
+      "rodeuse",
+      "rodeusees",
+      "rodeuses"
+    ]
+  }
+}

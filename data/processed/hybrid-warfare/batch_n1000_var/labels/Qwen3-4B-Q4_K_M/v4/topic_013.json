@@ -1,0 +1,32 @@
+{
+  "topic": 13,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"hybrid warfare\"\nKnown variants of the seed (already searched): \"hybride Kriegsführung\", \"guerre hybride\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nsharing, intelligence sharing, cooperation, collaborative, joint exercises, partners, exercises, collaboration, international cooperation, partnerships\n\n8 example paragraphs from the cluster (74 paragraphs in total, from 42 documents):\n[1] (en) 3. Collaborative Research and Development Encouraging collaborative research and development between defense establishments, scientific communities, and private sectors can significantly accelerate technological advancements and innovation. This collaboration can lead to the development of cutting-edge defenses against non-traditional threats, improved surveillance techniques, and effective crisis management strategies.\n[2] (en) Key adjustments in defense budgets across NATO countries include: - Increased funding for cybersecurity measures. - Development of rapid response units to counter hybrid threats. - Enhanced cooperation with private sector partners for technology and intelligence sharing.\n[3] (deu) Alle Redner stellten die Perspektive aus verschiedenen Disziplinen auf dieses Thema dar, aber schlussfolgerten gemeinsam, dass Staaten mehr in die Bildung der Bürger investieren und enger zusammenarbeiten müssen, um besser gegen Desinformation und hybride Angriffe gewappnet zu sein.\n[4] (en) Ukraine’s increased ability to defend against tank attacks represents a testament to the nation’s resilience and determination to secure its territorial integrity. The integration of cutting-edge technologies, strategic planning, and collaborative partnerships has positioned Ukraine as a more formidable force on the global stage. As the country continues to navigate complex geopolitical challenges, its commitment to enhancing defense capabilities underscores the importance of adaptability and innovation in the face of evolving security landscapes.\n[5] (?) Enhancing cyber defenses: The US remains vulnerable to cyber attacks, which are a key component of hybrid warfare. Improving cyber defenses, including through better information sharing between government and the private sector, more robust cybersecurity standards, and enhanced incident response capabilities, is essential.\n[6] (en) b) International Cooperation: Hybrid warfare is a transnational challenge that requires collaboration with the international community. Pakistan can seek partnerships with like-minded nations to share best practices, exchange intelligence, and collectively develop strategies to mitigate the impact of hybrid warfare.\n[7] (en) Additionally, collaboration with other national agencies will become increasingly vital. The intertwining of military and civilian spheres in hybrid warfare calls for a multi-dimensional approach, where intelligence sharing and joint operations enhance overall security. Training programs that foster inter-agency cooperation will prepare soldiers for diverse hybrid challenges.\n[8] (en) Enhancing Cybersecurity Measures: Governments work to protect critical infrastructure from cyber threats, implementing robust cybersecurity protocols to safeguard national interests. Fostering International Alliances: Collaborative efforts among nations enhance collective security. This includes intelligence sharing and joint military exercises focused on countering hybrid warfare tactics.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"hybrid warfare\" itself or its known variants (\"hybride Kriegsführung\", \"guerre hybride\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Hybrid Warfare Strategies and Collaboration\",\n  \"description\": \"The cluster focuses on collaborative efforts and intelligence sharing to counter hybrid warfare threats.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"intelligence sharing\",\n    \"international cooperation\",\n    \"joint exercises\",\n    \"cybersecurity measures\",\n    \"collaborative research\",\n    \"defense partnerships\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 91,
+    "prompt_tokens": 963,
+    "total_tokens": 1054,
+    "prompt_tokens_details": {
+      "cached_tokens": 118
+    }
+  },
+  "parsed": {
+    "label": "Hybrid Warfare Strategies and Collaboration",
+    "description": "The cluster focuses on collaborative efforts and intelligence sharing to counter hybrid warfare threats.",
+    "is_noise": false,
+    "search_terms": [
+      "intelligence sharing",
+      "international cooperation",
+      "joint exercises",
+      "cybersecurity measures",
+      "collaborative research",
+      "defense partnerships"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": []
+  },
+  "seconds": 18.8
+}

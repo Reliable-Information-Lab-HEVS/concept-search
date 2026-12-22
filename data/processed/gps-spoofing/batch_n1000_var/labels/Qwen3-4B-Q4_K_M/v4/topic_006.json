@@ -1,0 +1,33 @@
+{
+  "topic": 6,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"GPS spoofing\"\nKnown variants of the seed (already searched): \"GNSS jamming\", \"GPS-Störung\", \"brouillage GPS\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nniantic, bans, permanent, cheaters, ban, bots, accounts, caught, banned, terms service\n\n8 example paragraphs from the cluster (113 paragraphs in total, from 61 documents):\n[1] (en) Source: Spirent Communications and trademe. The image is hard to read but the New Zealand seller appears to only want bitcoin payments (difficult to track). The seller’s name was intentionally removed from this image.\n[2] (en) Be warned developer Niantic Labs doesn’t hold any sympathy, and has been issuing soft bans on players who decide to cheat. Here is the working method for Android, working as of July 11th 2016 - Install the official version of Pokemon Go\n[3] (en) Previously, it became public knowledge that cheating in Pokemon GO can result in a soft ban for players. In other words - the penalty wasn't as major as one would expect. Fast forward to present day and Niantic is taking things up a notch when it comes to steps taken against cheaters.\n[4] (en) It is most often seen as an attack, especially when someone uses it in the context of network security. This way of falsifying data is bannable when it comes to many different services, including the game Pokemon Go.\n[5] (en) Just like GPS spoofing, botting violates Niantic’s terms of service. The company has implemented measures to detect and ban players who use bots. Furthermore, Pokemon caught by bots are often flagged and removed from the player’s account, rendering the cheating efforts useless.\n[6] (en) Finally, the news that we've all been waiting for, Niantic, the developer behind Ingress and Pokemon Go is putting their foot down and is now issuing permanent bans to players who violate its terms of service. Though TOS violations vary, these bans appear to be directed at cheaters who rely on GPS spoofing, bots, and other software techniques that allow Pokémon Go to be played beyond the realm of Niantic's design parameters. For instance, GPS spoofing lets you trick a smartphone into thinking you're located in a different country, allowing you to catch pokémon that may be more easily located i …\n[7] (en) This means if you are caught going against the games terms of service by using things like GPS spoofing, bots, emulations, and so on, your account will be banned for good! Here is the full details on the permanent ban directly from Niantic:\n[8] (en) If you are in self-imposed isolation or not able to go outside, using GPS spoofing software will help you to play Pokemon Go without walking. But, as many players start using these tools, Niantic started soft-banning players who used them. A lot of these GPS spoofing tools got banned by Niantic. Besides, you cannot safely use too many GPS tools to spoof your location in Pokemon Go.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"GPS spoofing\" itself or its known variants (\"GNSS jamming\", \"GPS-Störung\", \"brouillage GPS\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Pokemon Go cheating and bans\",\n  \"description\": \"The cluster discusses cheating methods in Pokemon Go and Niantic's response through bans and terms of service violations.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Niantic terms of service\",\n    \"Pokemon Go botting\",\n    \"GPS spoofing software\",\n    \"Pokemon Go cheating\",\n    \"Niantic bans\",\n    \"Pokemon Go bot detection\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 106,
+    "prompt_tokens": 1026,
+    "total_tokens": 1132,
+    "prompt_tokens_details": {
+      "cached_tokens": 120
+    }
+  },
+  "parsed": {
+    "label": "Pokemon Go cheating and bans",
+    "description": "The cluster discusses cheating methods in Pokemon Go and Niantic's response through bans and terms of service violations.",
+    "is_noise": false,
+    "search_terms": [
+      "Niantic terms of service",
+      "Pokemon Go botting",
+      "Pokemon Go cheating",
+      "Niantic bans",
+      "Pokemon Go bot detection"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "GPS spoofing software"
+    ]
+  },
+  "seconds": 25.5
+}

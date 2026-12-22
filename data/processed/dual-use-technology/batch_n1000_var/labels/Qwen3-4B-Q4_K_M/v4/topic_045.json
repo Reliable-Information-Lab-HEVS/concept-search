@@ -1,0 +1,33 @@
+{
+  "topic": 45,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"dual-use technology\"\nKnown variants of the seed (already searched): \"Dual-Use\", \"Exportkontrolle\", \"double usage\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nnsd, center nsd, tree, security center, tracking, faced, center, defense security, face, hs code\n\n6 example paragraphs from the cluster (19 paragraphs in total, from 6 documents):\n[1] (tha) โดยในงานนี้ สวทช. ได้นำผลงานวิจัยและนำเสนอเทคโนโลยีสองทางประกอบด้วย แอปพลิเคชั่นด้านฐานข้อมูล AI – ระบบรู้จำหน้า / ป้ายทะเบียนรถ ระบบแบตเตอรี่และกราฟิน จมูกอิเล็กทรอนิกส์และการรับรู้กลิ่นในการตรวจสารเสพติด โดรนแจมเมอร์ (Drone Jammer) และระบบบำบัดอากาศ PM 2.5 นอกจากนี้ยังร่วมจัดสัมมนาในหัวข้อ “Impact of the 4th Industrial Revolution on Defense and Security” วันที่ 20 พฤศจิกายน 2562 เวลา 13:00 – 15:30 น. ณ.ห้องจูปิเตอร์ 11 – 12 โดย ดร.อดิสร เตือนตรานนท์ นักวิจัยอาวุโส ฝ่ายวิจัยกราฟีนและนวัตกรรมการพิมพ์อิเล็กทรอนิกส์ ศูนย์เทคโนโลยีเพื่อความมั่นคงของประเทศและการประยุกต์เชิงพาณิชย์ สวทช. เพื่อจะได้ …\n[2] (tha) ดร.ศิวรักษ์ ศิวโมกษธรรม ผู้อำนวยการศูนย์ NSD สวทช. เปิดเผยว่า ทีมวิจัย สวทช. มุ่งมั่นวิจัยและพัฒนาเทคโนโลยีให้นำไปสู่ผลิตภัณฑ์ที่มีการถ่ายทอดสู่ภาคเอกชนใช้งานได้จริง และแก้ไขปัญหาของประเทศได้ สำหรับเครื่องกรองอากาศแบบไฟฟ้าสถิต IonFresh เป็นการพัฒนาเทคโนโลยีการกรองฝุ่นละอองขนาดอนุภาคเล็กกว่า 2.5 ไมครอน หลักการทำงานของเครื่อง IonFresh อาศัยการตกตะกอนเชิงไฟฟ้าสถิต IonFresh จะสร้างประจุบวกให้ไปจับกับฝุ่นละออง จากนั้นอนุภาคของฝุ่นละอองจะถูกดูดเข้าไปติดที่แผ่นโลหะซึ่งมีประจุลบภายในเครื่อง อากาศที่ออกมาจึงเป็นอากาศสะอาด อย่างไรก็ดีเป้าหมายของการพัฒนาเทคโนโลยีเครื่องกรองอากาศระบบไฟฟ้าสถิต ทีมวิจัย NSD …\n[3] (tha) โดยให้ความสำคัญและสนับสนุนให้เกิดการใช้ทรัพยากรร่วมกันเพื่อให้เกิดประโยชน์สูงสุด พร้อมทั้งส่งเสริมและแลกเปลี่ยนองค์ความรู้ บุคลากร และข้อมูลทางวิชาการในการวิจัยและพัฒนาให้มีศักยภาพและเพิ่มขีดความสามารถด้านนวัตกรรมเพื่อความมั่นคงปลอดภัยของประเทศ รวมทั้งขยายเครือข่ายความร่วมมือไปยังหน่วยงานที่เกี่ยวข้อง\n[4] (tha) ทอ.ใช้ FaceD-Tech: AI face Tracking ระบบจดจำใบหน้าบุคคลฯ ของ สวทช. ในตู้ปันสุขกองทัพอากาศ \"อินทรีปันสุข\" พร้อม ผบ.ทอ. มอบตู้ฯ ให้กับโรงพยาบาลภูมิพลกรมการแพทย์ทหารอากาศ กรมสรรพาวุธทหารอากาศ ได้จัดทำ ตู้ปันสุขกองทัพอากาศ \"อินทรีปันสุข\" ขึ้น พร้อมทั้งใช้อุปกรณ์ต้นแบบ FaceD-Tech:AI face Tracking จาก ศูนย์เทคโนโลยีเพื่อความมั่นคงของประเทศและการประยุกต์เชิงพาณิชย์ (NSD: NationalSecurity and Dual-Use Technology Center) สำนักงานพัฒนาวิทยาศาสตร์และเทคโนโลยีแห่งชาติ (สวทช.) โดย FaceD-Tech:AI face Tracking เป็นอุปกรณ์ที่ใช้เทคโนโลยี AI (ArtificialIntelligence)\n[5] (tha) e-Self Classification การจำแนกสินค้า ตรวจสอบ Cas Number หน่วยงานที่ควบคุม DUI เพิ่มเติม ท่องโลก TCWMD คู่มือการใช้งาน กฎหมายที่เกี่ยวข้อง ติดต่อเรา การจำแนกสินค้า e-Self Classification การจำแนกสินค้า ช่องทางการจำแนกสินค้าด้วย EU Dual-Use List 2019\n[6] (tha) @@@สวทช.- ดีเอสไอ ทำนวัตกรรมการสืบสวนสอบสวนคดีพิเศษ เป็นก้าวยาวๆ อีกก้าวของสำนักงานพัฒนาวิทยาศาสตร์และเทคโนโลยีแห่งชาติ(สวทช.) ล่าสุด…สวทช.ไปจับมือกับกรมสอบสวนคดีพิเศษ(ดีเอสไอ) เพื่อสร้าง “นวัตกรรมการสืบสวนสอบสวนคดีพิเศษ” เพิ่มศักยภาพและขีดความสามารถการปฏิบัติงานสืบสวนสอบสวนคดีพิเศษและงานความมั่นคง โดยใช้งานวิจัย และองค์ความรู้ทางด้านวิทยาศาสตร์และเทคโนโลยี มาช่วยคลี่คลายคดี โดย สวทช.ใช้ศูนย์เทคโนโลยีเพื่อความมั่นคงของประเทศและการประยุกต์เชิงพาณิชย์ (National Security and Dual-Use Technology Center: NSD) มาทำงานกับ ดีเอสไอ 3 ปี ตั้งแต่ปี 2563 – 2566 เพื่อการวิจัยและพัฒนาเครื่องมือสำหรับการสืบส …\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"dual-use technology\" itself or its known variants (\"Dual-Use\", \"Exportkontrolle\", \"double usage\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Dual-Use Technology and Security Applications\",\n  \"description\": \"The cluster focuses on the application of dual-use technologies in security, defense, and related fields, including AI, facial recognition, and environmental monitoring.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"National Security and Dual-Use Technology Center\",\n    \"FaceD-Tech:AI face Tracking\",\n    \"NSD: NationalSecurity and Dual-Use Technology Center\",\n    \"IonFresh air purifier\",\n    \"Drone Jammer technology\",\n    \"Dual-Use List 2019\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 136,
+    "prompt_tokens": 1992,
+    "total_tokens": 2128,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "parsed": {
+    "label": "Dual-Use Technology and Security Applications",
+    "description": "The cluster focuses on the application of dual-use technologies in security, defense, and related fields, including AI, facial recognition, and environmental monitoring.",
+    "is_noise": false,
+    "search_terms": [
+      "FaceD-Tech:AI face Tracking",
+      "IonFresh air purifier",
+      "Drone Jammer technology"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "National Security and Dual-Use Technology Center",
+      "NSD: NationalSecurity and Dual-Use Technology Center",
+      "Dual-Use List 2019"
+    ]
+  },
+  "seconds": 40.9
+}

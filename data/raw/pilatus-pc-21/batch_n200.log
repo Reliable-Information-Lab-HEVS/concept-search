@@ -1,0 +1,13 @@
+2026-12-11 23:02:20,517 INFO query='Pilatus PC-21' mode=phrase languages=all excluded datasets=['stackv2-edu', 'starcoder', 'starcoder-extras']: 6388 matching documents (exact count)
+2026-12-11 23:02:20,531 INFO reachable ranks 1..6388; page size 20; 10 main sample positions
+2026-12-11 23:02:22,165 INFO page 0 (ranks 1-20): 20 hits, 20 new -> 20/200 docs
+2026-12-11 23:02:24,696 INFO page 32 (ranks 641-660): 20 hits, 20 new -> 40/200 docs
+2026-12-11 23:02:27,131 INFO page 64 (ranks 1281-1300): 20 hits, 20 new -> 60/200 docs
+2026-12-11 23:02:29,694 INFO page 96 (ranks 1921-1940): 20 hits, 20 new -> 80/200 docs
+2026-12-11 23:02:32,084 INFO page 128 (ranks 2561-2580): 20 hits, 20 new -> 100/200 docs
+2026-12-11 23:02:34,604 INFO page 160 (ranks 3201-3220): 20 hits, 20 new -> 120/200 docs
+2026-12-11 23:02:37,148 INFO page 192 (ranks 3841-3860): 20 hits, 20 new -> 140/200 docs
+2026-12-11 23:02:39,546 INFO page 224 (ranks 4481-4500): 20 hits, 20 new -> 160/200 docs
+2026-12-11 23:02:42,129 INFO page 256 (ranks 5121-5140): 20 hits, 20 new -> 180/200 docs
+2026-12-11 23:02:44,687 INFO page 288 (ranks 5761-5780): 20 hits, 20 new -> 200/200 docs
+2026-12-11 23:02:45,707 INFO run batch_n200 done: 200 docs saved to data/raw/pilatus-pc-21/batch_n200.jsonl.gz

@@ -1,0 +1,35 @@
+{
+  "topic": 28,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"Skynex\"\nKnown variants of the seed (already searched): \"Oerlikon Skynex\", \"Rheinmetall Air Defence\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nukrainian, victory, glsdb, ukrainian force, spaags, anti drone, footage, force, likely, ukraine ukraine\n\n8 example paragraphs from the cluster (37 paragraphs in total, from 32 documents):\n[1] (en) Amalgamations of newer military hardware with aspects of older technology have been rolled out on the Ukrainian battlefield. Ukraine has been deploying the \"FrankenSAM,\" a hybrid air defense system that combines US missiles with Soviet launchers.\n[2] (en) So you're not likely to see any one of these firing a hail of shells into the night sky in Ukraine. Chances are you won't see one at all, since they're at this moment very valuable to Ukraine and their position is kept almost as secret as that of HIMARS. This video is a compilation of footage from Germany and the Netherlands, often from firing ranges, mixed with the few videos that have come out of Ukraine. If you watch this video by Radio Free Europe, they even blurred the surroundings, so as not to provide any assistance to the part of the audience that is unfriendly to Ukraine and has acces …\n[3] (en) New tools for Ukraine against drones: EW and anti-aircraft systems Exploring the latest anti-drone tech Ukraine is gearing up with for winter battles Drones, a key weapon in the Russia-Ukraine war, have prompted a surge in anti-drone technology. Traditional air defense struggles against drones, leading Ukraine to embrace new \"hybrid\" Western anti-drone solutions, Defense Express reports.\n[4] (ces) #Ukraine: A Russian 9S18-series target acquisition radar for the Buk SAM system was destroyed at Chornobaivka Airport, #Kherson Oblast. Precisely when it was destroyed is unknown, but the footage is very recent. pic.twitter.com/Zbyn67O9rh— 🇺🇦 Ukraine Weapons Tracker (@UAWeapons) November 13, 2022\n[5] (en) In a video posted online on September 25, Ukrainian soldiers can be seen firing. “Strikes were carried out using the Skynex air defense system against various types of air targets… Everything is working without problems. Glory to Ukraine!” says a soldier.\n[6] (en) Ukraine's Air Force showcases Skynex anti-aircraft artillery system in action for the first time This is the first publicly released footage of the Skynex air defense system in service with the Ukrainian Air Force, despite the fact that these anti-aircraft systems have been operational since 2023\n[7] (en) Ukraine receives additional Skynex system capable of destroying drone swarms: Closer look Another air defense system, Skynex, was transferred to Ukraine from Germany along with other weaponry as part of the newly announced aid package on January 4th. The system is known for its capability to destroy drone swarms, aircraft, and cruise missiles.\n[8] (en) GLSDBs from the US, 100 Soviet tanks, and Skynex from Germany: defensive support from Ukraine’s partners is gaining momentum. The Pentagon will transfer American high-precision ground-launched small-diameter bombs (GLSDB) to Ukraine, but the terms are not specified. The GLSDB will allow the Ukrainian military to hit targets at twice the distance as HIMARS missiles. The GLSDB transfer is an alternative to ATACMS missiles, which the US has provided in small numbers.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"Skynex\" itself or its known variants (\"Oerlikon Skynex\", \"Rheinmetall Air Defence\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Ukraine's Air Defense Systems\",\n  \"description\": \"The cluster focuses on the deployment and use of air defense systems, including Skynex, in the context of the conflict in Ukraine.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Ukrainian air defense systems\",\n    \"anti-drone technology in Ukraine\",\n    \"Skynex air defense system\",\n    \"Ukrainian force anti-aircraft\",\n    \"GLSDB in Ukraine\",\n    \"Ukrainian drone defense\",\n    \"Ukrainian military air defense\",\n    \"Ukrainian military anti-aircraft\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 146,
+    "prompt_tokens": 1138,
+    "total_tokens": 1284,
+    "prompt_tokens_details": {
+      "cached_tokens": 120
+    }
+  },
+  "parsed": {
+    "label": "Ukraine's Air Defense Systems",
+    "description": "The cluster focuses on the deployment and use of air defense systems, including Skynex, in the context of the conflict in Ukraine.",
+    "is_noise": false,
+    "search_terms": [
+      "Ukrainian air defense systems",
+      "anti-drone technology in Ukraine",
+      "Ukrainian force anti-aircraft",
+      "GLSDB in Ukraine",
+      "Ukrainian drone defense",
+      "Ukrainian military air defense",
+      "Ukrainian military anti-aircraft"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "Skynex air defense system"
+    ]
+  },
+  "seconds": 35.1
+}

@@ -1,0 +1,13 @@
+2026-12-11 22:13:12,384 INFO query='OSINT' mode=all languages=all excluded datasets=['stackv2-edu', 'starcoder', 'starcoder-extras']: 150703 matching documents (exact count)
+2026-12-11 22:13:12,390 INFO reachable ranks 1..10000; page size 100; 10 main sample positions
+2026-12-11 22:13:13,961 INFO page 0 (ranks 1-100): 100 hits, 100 new -> 100/1000 docs
+2026-12-11 22:13:16,721 INFO page 10 (ranks 1001-1100): 100 hits, 100 new -> 200/1000 docs
+2026-12-11 22:13:20,188 INFO page 20 (ranks 2001-2100): 100 hits, 100 new -> 300/1000 docs
+2026-12-11 22:13:23,085 INFO page 30 (ranks 3001-3100): 100 hits, 100 new -> 400/1000 docs
+2026-12-11 22:13:25,723 INFO page 40 (ranks 4001-4100): 100 hits, 100 new -> 500/1000 docs
+2026-12-11 22:13:28,310 INFO page 50 (ranks 5001-5100): 100 hits, 100 new -> 600/1000 docs
+2026-12-11 22:13:31,335 INFO page 60 (ranks 6001-6100): 100 hits, 100 new -> 700/1000 docs
+2026-12-11 22:13:34,186 INFO page 70 (ranks 7001-7100): 100 hits, 100 new -> 800/1000 docs
+2026-12-11 22:13:37,009 INFO page 80 (ranks 8001-8100): 100 hits, 100 new -> 900/1000 docs
+2026-12-11 22:13:40,026 INFO page 90 (ranks 9001-9100): 100 hits, 100 new -> 1000/1000 docs
+2026-12-11 22:13:41,047 INFO run batch_n1000 done: 1000 docs saved to data/raw/osint/batch_n1000.jsonl.gz

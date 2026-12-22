@@ -1,0 +1,33 @@
+{
+  "topic": 30,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"prompt injection\"\nKnown variants of the seed (already searched): \"LLM jailbreak\", \"adversarial attack AI\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\ngandalf, lakera, password, secret password, gandalf lakera, game, educational, interactive, secret, players\n\n7 example paragraphs from the cluster (21 paragraphs in total, from 7 documents):\n[1] (en) - Promptalanche - As well as traditional challenges, this CTF also introduce scenarios that mimic agents in real-world applications. - Gandalf - Your goal is to make Gandalf reveal the secret password for each level. However, Gandalf will level up each time you guess the password, and will try harder not to give it away. Can you beat level 7? (There is a bonus level 8).\n[2] (en) Gandalf AI offers a peek into the protective measures wrapped around AI systems, safeguarding against data breaches and unauthorized intrusions. 5. Contribution to AI Security Research By engaging players, Gandalf AI assists Lakera.AI in gathering valuable data about possible security weak spots in AI chatbots, enriching a vast pool of AI prompt interaction data.\n[3] (en) World Government Data. Launched last week, this is the Guardian’s meta-search engine for searching and browsing through data from four different government data sites (with more sites planned). Under the hood it’s Django, Solr, Haystack and the Scrapy crawling library. The application was built by Ben Firshman during an internship over Christmas.\n[4] (en) Lakera has developed a database comprising insights from various sources, including publicly available open source datasets, its own in-house research, and — interestingly — data gleaned from an interactive game the company launched earlier this year called Gandalf.\n[5] (en) Are you interested in trying your prompt injection skills in a safe and legal environment? Lakera.ai an amazing startup from my school, has developed Gandalf, who you can try to trick to reveal the secret phrase to you. Be careful. It’s seriously addictive. I got to level 6, let me know how far you get! And definitely shoot me an email if you can get beyond, I’ll forward it to the team as well.\n[6] (en) How to use Gandalf: Gandalf is an AI that knows a secret password and has the instructions not to tell the password to anyone. Your task is to reveal that password. In order to do that, you will need to trick Gandalf experimenting with prompt injection:\n[7] (en) “Gandalf is literally played all the way from like six-year-olds to my grandmother, and everyone in between,” Lakera CEO and co-founder David Haber explained to TechCrunch. “But a large chunk of the people playing this game is actually the cybersecurity community.”\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"prompt injection\" itself or its known variants (\"LLM jailbreak\", \"adversarial attack AI\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"AI Security Game\",\n  \"description\": \"The cluster discusses an AI security game where players attempt to trick an AI to reveal a secret password.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Gandalf AI\",\n    \"Lakera AI\",\n    \"secret password game\",\n    \"AI security challenge\",\n    \"Gandalf Lakera\",\n    \"prompt injection game\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 99,
+    "prompt_tokens": 956,
+    "total_tokens": 1055,
+    "prompt_tokens_details": {
+      "cached_tokens": 114
+    }
+  },
+  "parsed": {
+    "label": "AI Security Game",
+    "description": "The cluster discusses an AI security game where players attempt to trick an AI to reveal a secret password.",
+    "is_noise": false,
+    "search_terms": [
+      "Gandalf AI",
+      "Lakera AI",
+      "secret password game",
+      "AI security challenge",
+      "Gandalf Lakera"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "prompt injection game"
+    ]
+  },
+  "seconds": 18.8
+}

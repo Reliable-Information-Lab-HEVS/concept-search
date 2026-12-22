@@ -1,0 +1,13 @@
+2026-12-11 22:58:53,393 INFO query='RUAG International' mode=phrase languages=all excluded datasets=['stackv2-edu', 'starcoder', 'starcoder-extras']: 1374 matching documents (exact count)
+2026-12-11 22:58:53,402 INFO reachable ranks 1..1374; page size 20; 10 main sample positions
+2026-12-11 22:58:55,127 INFO page 0 (ranks 1-20): 20 hits, 20 new -> 20/200 docs
+2026-12-11 22:58:57,745 INFO page 6 (ranks 121-140): 20 hits, 20 new -> 40/200 docs
+2026-12-11 22:59:00,420 INFO page 13 (ranks 261-280): 20 hits, 20 new -> 60/200 docs
+2026-12-11 22:59:03,123 INFO page 20 (ranks 401-420): 20 hits, 20 new -> 80/200 docs
+2026-12-11 22:59:05,709 INFO page 27 (ranks 541-560): 20 hits, 20 new -> 100/200 docs
+2026-12-11 22:59:08,201 INFO page 34 (ranks 681-700): 20 hits, 20 new -> 120/200 docs
+2026-12-11 22:59:13,048 INFO page 41 (ranks 821-840): 20 hits, 20 new -> 140/200 docs
+2026-12-11 22:59:16,787 INFO page 48 (ranks 961-980): 20 hits, 20 new -> 160/200 docs
+2026-12-11 22:59:20,676 INFO page 55 (ranks 1101-1120): 20 hits, 20 new -> 180/200 docs
+2026-12-11 22:59:23,564 INFO page 62 (ranks 1241-1260): 20 hits, 20 new -> 200/200 docs
+2026-12-11 22:59:24,600 INFO run batch_n200 done: 200 docs saved to data/raw/ruag-international/batch_n200.jsonl.gz

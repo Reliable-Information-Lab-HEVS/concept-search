@@ -1,0 +1,5 @@
+2026-12-11 23:04:11,331 INFO query='arms exports Switzerland' mode=phrase languages=all excluded datasets=['stackv2-edu', 'starcoder', 'starcoder-extras']: 27 matching documents (exact count)
+2026-12-11 23:04:11,336 INFO reachable ranks 1..27; page size 20; 2 main sample positions
+2026-12-11 23:04:13,066 INFO page 0 (ranks 1-20): 20 hits, 20 new -> 20/200 docs
+2026-12-11 23:04:15,305 INFO page 1 (ranks 21-40): 7 hits, 7 new -> 27/200 docs
+2026-12-11 23:04:16,326 INFO run batch_n200 done: 27 docs saved to data/raw/arms-exports-switzerland/batch_n200.jsonl.gz

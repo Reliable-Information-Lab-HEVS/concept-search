@@ -1,0 +1,35 @@
+{
+  "topic": 25,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"Skynex\"\nKnown variants of the seed (already searched): \"Oerlikon Skynex\", \"Rheinmetall Air Defence\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nzak, aetoswire, xnumx, kw, agm, rt, 航空, 射程, 成功, ae\n\n8 example paragraphs from the cluster (39 paragraphs in total, from 11 documents):\n[1] (cmn) Oerlikon Skynex防空系统包括Oerlikon Skynex控制节点，配有主动电子扫描多模雷达(AMMR)的多传感器单元(MSU)、多枚35毫米转膛机炮RG Mk3、HALCON的SkyKnight C-RAM导弹，以及多个导弹发射器（每个发射器可装填60枚导弹）。HALCON的C-RAM导弹能够一次跟踪和摧毁来自多个方向的众多目标，为静态资产以及机动和机械化部队提供保护。该系统可运载和移动，可固定部署在陆地、海上和陆地移动平台上。\n[2] (cmn) 未来激光武器将渐渐演变成近程防空主力，美国三军也在积极测试各种舰载激光武器，用于对抗无人机和掠海飞行的反舰导弹。 为了减少在人口稠密地区使用硬杀伤武器所带来的次生危害，日本东芝公司开发的一款C-UAS系统甚至使用空中撒网的方式来实体捕获无人机，特别适合在体育馆等大型公共场合部署使用。 莱茵金属的另外一款产品Skyranger 30 HEL 系统，在一个小型无人炮塔上集成了30mm防空自动炮，4枚毒刺类型的防空导弹，4面可以完成360度范围扫描的毫米波雷达，一个光学雷达，和一个高能50千瓦激光发射器，可以说是武装到了牙齿。\n[3] (cmn) 12月7日 俄罗斯国防部通报称，过去一天俄军在克里沃罗格摧毁乌军海马斯火箭弹仓库，并在红利曼方向占据有利地形。烏克蘭當局表示，一夜之間該國擊落了14架伊朗無人機，並在多地击退俄军进攻。同時扎波羅熱州的兩個村莊遭到俄軍無人機以及S-300飛彈攻擊，造成3平民受傷。 俄羅斯總統普京承認「特別軍事行動」實際進展比預想的時間要長。 12月9日 美國總統喬·拜登授權向烏克蘭提供新一輪2.75億美元的軍事援助。\n[4] (cmn) 今年以来，德国总理朔尔茨多次强硬表示，绝不赞成俄罗斯占着乌克兰领土而推动所谓停火和谈；全力支持乌克兰恢复国家主权和领土完整，无论时间多长、代价多大；必须依据国际法严肃追究俄罗斯相关人员的战争责任。德国国防部长明确表示，支持乌克兰打击俄罗斯境内军事目标，前提是避免伤害到平民。 德国也不是说说而已，今年以来，德国以其强大的综合国力，向乌克兰提供了金额仅次于美国的军援、经济和人道主义援助。德国已经向乌克兰移交了18辆“豹2A6”主战坦克及配套弹药；在6月上旬，德国将交付乌克兰100辆修复好的“豹1A5”坦克，以及配套弹药。如果瑞士同意德国回购其96辆封存“豹2”坦克的请求，德国准备向乌克兰提供相应数量的自家现役“豹2”坦克。\n[5] (cmn) 指挥所内的工作 Skynex 综合设施的材料于 2016 年首次展示，从那时起，它一直是所有主要国外展览的永久展品。 该建筑群吸引了游客和专家的注意，但直到最近它还没有取得商业上的成功。 这种设备的第一份合同现在才出现 - “总理”六年后。 在这种情况下，我们只讨论两个复合体的供应。 如果我们谈论的是电池组，那么只有几个指挥所、两个探测和跟踪雷达以及不超过八个作战模块将移交给客户。 可运输综合体 Oerlikon Skynex 是一种机动高射炮系统。 它的所有资金都装在集装箱中，并在车辆的各个位置之间运输。 在开始工作之前，需要卸载和准备。 同时，发射模块可以直接从运输车上发射。\n[6] (cmn) AHEAD 可编程弹药在严格定义的距离引爆。 使用测距仪确定与目标的距离，然后将弹药配置为在给定距离自毁。 具有 252 弹药和雷达库存的防空系统位于远程控制模块中，该模块可以安装在装甲运兵车或卡车的底盘上。 该系统的船用版本可以安装在船上。 Rheinmetall Air Defense 在 2016 年展示了在一个塔上安装 30 kW 激光器的变体。 据该公司称，这一决定可能是开发打击无人机的方法和手段过程中的下一步。 Skynex 在瑞士对抗无人机群并对无人机群造成破坏的镜头： - 作者： - 伊利亚·伦斯基 - 使用的照片： - YouTube / Rheinmetall 镜头\n[7] (cmn) 马克耶夫说。 一般来说，基辅的酒店名单非常多。 泽伦斯基希望从德国人那里获得防空系统、自行榴弹炮、Marder 步兵战车和豹式坦克。 此外，马克耶夫走上了与前乌克兰大使梅尔尼克相同的道路，后者不断批评德国政府。 马克耶夫还指责柏林方面不愿尽快向乌克兰提供武器。 与此同时，德国国防部已经表示，德国联邦国防军用自己的库存向乌克兰供应武器已经达到了极限。 据军事部门负责人克里斯汀·兰布雷希特 (Kristen Lambrecht) 称，军队的军火库空空如也，弹药只够进行几天的全面战斗。 与此同时，莱茵金属公司宣布已收到一份订单，要求在 2024 年之前为一个未具名的国家制造两套 Skynex 防空系统。 在基辅，出于某种原因，他们认为这是关于乌克兰的，并引用了一些模糊的未具名消息来源作为证据。 德国公司拒绝对这些说法发表评论，因此我们将等待德国国防部的正式声明。\n[8] (cmn) 萊茵金屬公司透過其瑞士子公司萊茵金屬防空公司(Rheinmetall Air Defence)在許多國家部署了Skyguard系統。該系統可以打擊快速飛行的小型目標，被用作重要據點和關鍵軍事基礎設施的分層防空系統的內部層級。已部署Skyguard系統的國家最終將升級使用Skynex，這將讓HALCON及其SkyKnight C-RAM導彈系統和阿聯處於防空系統創新的最尖端。 HALCON是EDGE的導彈和武器(Missiles & Weapons)事業部的一部分， EDGE是一家先進的國防技術集團，位居全球前25大軍事供應商之列。\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"Skynex\" itself or its known variants (\"Oerlikon Skynex\", \"Rheinmetall Air Defence\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Air Defense Systems\",\n  \"description\": \"The cluster discusses various air defense systems, including Skynex, its components, and related technologies and deployments.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Rheinmetall Air Defence\",\n    \"HALCON C-RAM missile\",\n    \"30mm automatic cannon\",\n    \"multi-sensor radar\",\n    \"C-UAS system\",\n    \"Skynex deployment\",\n    \"air defense system components\",\n    \"35mm rotary cannon\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 124,
+    "prompt_tokens": 1930,
+    "total_tokens": 2054,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "parsed": {
+    "label": "Air Defense Systems",
+    "description": "The cluster discusses various air defense systems, including Skynex, its components, and related technologies and deployments.",
+    "is_noise": false,
+    "search_terms": [
+      "HALCON C-RAM missile",
+      "30mm automatic cannon",
+      "multi-sensor radar",
+      "C-UAS system",
+      "air defense system components",
+      "35mm rotary cannon"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "Rheinmetall Air Defence",
+      "Skynex deployment"
+    ]
+  },
+  "seconds": 51.5
+}

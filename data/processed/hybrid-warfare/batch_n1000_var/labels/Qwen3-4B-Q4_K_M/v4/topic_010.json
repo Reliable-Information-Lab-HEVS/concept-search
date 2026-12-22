@@ -1,0 +1,32 @@
+{
+  "topic": 10,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"hybrid warfare\"\nKnown variants of the seed (already searched): \"hybride Kriegsführung\", \"guerre hybride\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nelection, presidential election, social media, internet research, presidential, research agency, elections, hack, american, agency\n\n8 example paragraphs from the cluster (88 paragraphs in total, from 51 documents):\n[1] (en) And yet, despite the devastating destruction of its invasion in Ukraine, there appears to be a genuine consensus that Russia’s much vaunted information operations capability has greatly underperformed. Why is this the case?\n[2] (en) Russia has weaponized information by deploying its state-run media organizations to undermine Western societies and democratic institutions. And, taking advantage of historically low levels of confidence in journalism, Russia’s information warfare is precision-targeted on Western populations through the internet and social media.\n[3] (en) region of Ukraine. The Russian action was preceded by a wave of cyberattacks on Ukraine involving two banks, its defence, foreign, and cultural ministries and the army. Ukraine’s Deputy Prime Minister\n[4] (en) will surely have used its access to further gain administrative control over the networks.”[xiii] The S.V.R.’s unimpeded access for the better part of a year makes it difficult for experts to assess what other systems may be compromised, and the exact purpose of the attack. Speculating on possible Russian strategy, Bossert assesses that “the actual and perceived control of so many important networks could easily be used to undermine public and consumer trust in data…in the networks that the Russians control, they have the power to destroy or alter data, and impersonate legitimate people. Domes …\n[5] (?) The US government has imposed sanctions on individuals and entities involved in hybrid warfare activities, such as Russian officials and companies linked to election interference. This aims to deter and punish those involved in hybrid warfare and to disrupt their ability to operate.\n[6] (en) Indeed, hybrid warfare's focus on leveraging global communications, media and social media outlets combined with the increasing prominence of political influence peddling served as the basis for claims of Russian collusion against US President Donald Trump.\n[7] (en) Another question that needed answering: How exactly is pro-Russian trolling used to influence public opinion, especially in NATO member countries? To fill this information gap, NATO recruited the study Internet Trolling as a Tool of Hybrid Warfare: the Case of Latvia.\n[8] (en) An allied military presence in Eastern Europe does not only have implications for NATO-Russia and US-Russia relations but will almost certainly increase Russian hybrid warfare tactics. To undermine US authority, it is highly likely that Russia will spread disinformation campaigns about Western political institutions, values, and leaders to influence and alter public opinion. Russia has actively used the Internet Research Agency (IRA) to operate social media accounts posing as citizens worldwide to spread discord throughout Western countries, most notably during the 2016 US presidential electio …\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"hybrid warfare\" itself or its known variants (\"hybride Kriegsführung\", \"guerre hybride\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Hybrid Warfare and Information Operations\",\n  \"description\": \"The cluster discusses hybrid warfare strategies involving information operations, social media, and election interference, particularly in relation to Russian activities and their impact on democratic institutions.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"information operations\",\n    \"election interference\",\n    \"social media manipulation\",\n    \"internet research agency\",\n    \"pro-Russian trolling\",\n    \"NATO-Russia relations\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 108,
+    "prompt_tokens": 989,
+    "total_tokens": 1097,
+    "prompt_tokens_details": {
+      "cached_tokens": 118
+    }
+  },
+  "parsed": {
+    "label": "Hybrid Warfare and Information Operations",
+    "description": "The cluster discusses hybrid warfare strategies involving information operations, social media, and election interference, particularly in relation to Russian activities and their impact on democratic institutions.",
+    "is_noise": false,
+    "search_terms": [
+      "information operations",
+      "election interference",
+      "social media manipulation",
+      "internet research agency",
+      "pro-Russian trolling",
+      "NATO-Russia relations"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": []
+  },
+  "seconds": 20.6
+}

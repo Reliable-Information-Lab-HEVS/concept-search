@@ -1,0 +1,32 @@
+{
+  "topic": 14,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"supply chain attack\"\nKnown variants of the seed (already searched): \"software supply chain\", \"Lieferkettenangriff\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nzero trust, zero, trust, privileged, pam, access management, privilege, authentication, trust architecture, privileged access\n\n8 example paragraphs from the cluster (78 paragraphs in total, from 48 documents):\n[1] (en) - Micro-segmentation: This technique uses the host workload to enforce a segmented network, and whitelist models to block all traffic except what is permitted. 5. Implement advanced authentication and least privilege\n[2] (en) “Zero Trust principles are recommended for an architecture to mitigate lateral movement and communication to malicious C2s. Privilege escalation must be addressed by a virtually fanatical approach to detection in accounts – this should include both ongoing and triggered access reviews on privilege accounts and groups.”\n[3] (en) The role of mobile security in a Zero Trust strategy In order to execute a true defense-in-depth security strategy that follows the principles of Zero Trust, organizations must secure their mobile devices with the same level of priority as traditional endpoints such as desktops and laptops.\n[4] (deu) Das Least-Privilege-Prinzip ist ein Konzept und Verfahren zur Gewährleistung der Computersicherheit, bei dem Benutzern lediglich die Zugriffsrechte eingeräumt werden, die sie für die Ausübung ihrer Tätigkeit benötigen.\n[5] (en) Learn how to prevent supply chain attacks by securing Privileged Access Management. Learn how to prevent supply chain attacks with an Assume Breach mentality. Learn how to prevent supply chain attack with a Zero Trust Architecture.\n[6] (en) By disrupting an attacker's progression along this pathway, breach attempts, and therefore supply chain attacks, could be prevented. An effective Privileged Access Management (PAM) framework will disrupt this common attack trajectory, but to further mitigate the chances of a supply chain attack, the PAM itself needs to be protected.\n[7] (en) Making use of Privileged Access Management Offering an integrated security system against cyber attacks that are increasingly growing and varying, privileged access management (PAM) also includes all the steps required by the zero trust method. In this way, privileged access management protects the inner legacy system of your company and identifies the software and updates that can lead to supply chain attacks since they are included in the system externally. This method needs private and multiple verification for each access demand inside or outside the system, so it meets the most basic requ …\n[8] (en) 1. Implementing least privilege. Many organizations assign excessive access and permissions to employees, partners and software. Excessive permissions render supply chain attacks easier to execute than needed. Implement least privilege and assign all individuals required permissions only.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"supply chain attack\" itself or its known variants (\"software supply chain\", \"Lieferkettenangriff\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Zero Trust and Privileged Access Security\",\n  \"description\": \"The cluster focuses on security strategies involving zero trust principles, privileged access management, and mitigating supply chain attacks through access control and least privilege.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"zero trust architecture\",\n    \"privileged access management\",\n    \"least privilege\",\n    \"trust architecture\",\n    \"mobile security zero trust\",\n    \"Deutsche Sicherheitskonzepte\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 110,
+    "prompt_tokens": 953,
+    "total_tokens": 1063,
+    "prompt_tokens_details": {
+      "cached_tokens": 116
+    }
+  },
+  "parsed": {
+    "label": "Zero Trust and Privileged Access Security",
+    "description": "The cluster focuses on security strategies involving zero trust principles, privileged access management, and mitigating supply chain attacks through access control and least privilege.",
+    "is_noise": false,
+    "search_terms": [
+      "zero trust architecture",
+      "privileged access management",
+      "least privilege",
+      "trust architecture",
+      "mobile security zero trust",
+      "Deutsche Sicherheitskonzepte"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": []
+  },
+  "seconds": 19.4
+}

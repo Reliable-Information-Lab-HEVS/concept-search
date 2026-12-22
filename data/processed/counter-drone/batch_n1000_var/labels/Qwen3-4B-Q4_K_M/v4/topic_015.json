@@ -1,0 +1,33 @@
+{
+  "topic": 15,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"counter-drone\"\nKnown variants of the seed (already searched): \"Drohnenabwehr\", \"lutte anti-drones\", \"C-UAS\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nukraine, package, latvia, assistance, russia, tank, aid, tank missiles, kyiv, canadian\n\n8 example paragraphs from the cluster (64 paragraphs in total, from 27 documents):\n[1] (en) This new donation represents another in a series that Norway has sent to Ukraine this year. In July, Norway decided to transfer the NASAMS support package to Ukraine, including two additional fire control centers, two launchers, and spare parts. Previously, Norway provided Ukraine with a thousand Black Hornet reconnaissance drones.\n[2] (en) \"While Ukraine's armed forces succeed in pushing back Russian forces on the ground, civilians are being brutally bombarded from the air,\" Sunak said in his statement. \"We are today providing new air defence, including anti-aircraft guns, radar and anti-drone equipment, and stepping up humanitarian support for the cold, hard winter ahead.\" Ukrainian President Volodymyr Zelenskiy posted a video on Saturday of the two meeting in Kyiv, and he welcomed the continued support from London.\n[3] (en) Commitment to NATO Canada’s leadership of the NATO battlegroup in Latvia demonstrates the country’s unwavering commitment to the alliance. This commitment has been reinforced by the ongoing conflict in Ukraine, where Canada has spent over CA$1 billion (U.S. $724 million) on equipping Ukraine’s military since Russia invaded the country in February 2022.\n[4] (ukr) Пакет також включає велику кількість боєприпасів для 155-мм артилерійських систем та високомобільних артилерійських ракетних систем (HIMARS), які довели свою ефективність на полі бою, а також техніка для розмінування.\n[5] (en) Ukraine Receives Drone Hunters to Neutralize Iranian Shaheds Ukraine has received six counter-drone systems to help neutralize the Iranian-made Shaheds deployed by Russia, Minister of Digital Transformation Mykhailo Fedorov revealed.\n[6] (en) NATO will provide Ukraine with counter-drone systems NATO will deliver air defense systems to Ukraine “in the coming days” to help the country defend itself against drones, NATO Secretary-General Jens Stoltenberg said.\n[7] (en) These systems are expected to bolster Ukraine’s defense against heavily-armed Russia. However, the beleaguered country, which was left without electricity and water for two days, probably needs more. It is where the Vampire counter-drone weapon system promised by the US comes into the picture.\n[8] (en) The Pentagon said the US security assistance included capabilities “to enhance the lethality, command and control and situational awareness of Ukraine’s forces”. It would provide counter-artillery radars, counter-drone systems, secure communications gear, electronic warfare and military medical evacuation equipment.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"counter-drone\" itself or its known variants (\"Drohnenabwehr\", \"lutte anti-drones\", \"C-UAS\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Ukraine Air Defense Aid\",\n  \"description\": \"The cluster focuses on air defense support for Ukraine, including counter-drone systems, military aid, and related equipment.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Ukraine air defense\",\n    \"counter-drone systems for Ukraine\",\n    \"NATO support for Ukraine\",\n    \"Ukrainian military aid\",\n    \"Kyiv air defense\",\n    \"Latvia NATO battlegroup\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 113,
+    "prompt_tokens": 1050,
+    "total_tokens": 1163,
+    "prompt_tokens_details": {
+      "cached_tokens": 122
+    }
+  },
+  "parsed": {
+    "label": "Ukraine Air Defense Aid",
+    "description": "The cluster focuses on air defense support for Ukraine, including counter-drone systems, military aid, and related equipment.",
+    "is_noise": false,
+    "search_terms": [
+      "Ukraine air defense",
+      "NATO support for Ukraine",
+      "Ukrainian military aid",
+      "Kyiv air defense",
+      "Latvia NATO battlegroup"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "counter-drone systems for Ukraine"
+    ]
+  },
+  "seconds": 26.5
+}

@@ -1,0 +1,33 @@
+{
+  "topic": 11,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"satellite security\"\nKnown variants of the seed (already searched): \"Satellitensicherheit\", \"sécurité des satellites\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nsay, industry experts, spaceflight, space shuttle, pressures, fiscal, constantly, laws governing, creative, contracts\n\n8 example paragraphs from the cluster (35 paragraphs in total, from 26 documents):\n[1] (en) Radar system to boost space situational awareness Lockheed Martin has developed a prototype of a new radar system that is designed to track orbiting space objects and boost space situational awareness.\n[2] (en) An ILS official said July 27 that recent studies have shown that commercial launch prices have actually decreased over the past 20 years and that the recent rise in prices was after a period in which commercial prices dipped to levels that were not sustainable.\n[3] (en) To make Nigeria’s security capacity better, in 2011, Nigeria launched the first satellite built by an African country, the NigeriaSat-X. The satellite was intended to complement existing satellite infrastructure and to improve the security of foodstuff, lives, and land in Nigeria.\n[4] (en) Northrop Grumman doesn't know when the Air Force is going to cancel its Block 30 Global Hawk program. DARPA is reaching out to a number of commercial industries to find parts for low-cost spacecraft that would be deployed to give warfighters in remote locations access to space-based imagery for tactical purposes.\n[5] (en) We need to fund and staff the FTC, whose privacy enforcement division is pathetic by international standards. We need real technical solutions for real problems (the cellular network SS7 flaw, the sorry state of satellite security, the rampant lack of security in the Internet of things space).\n[6] (en) Ultimately, nation states need to come to an international agreement on satellite security standards, Wilson opined, as well as on the issue of space debris. While we haven't gone full Kessler effect yet, that day may be in our futures. ®\n[7] (en) Satellite security problems change constantly, but contracts don't, officials say. It's going to be a brave new world in space Between fiscal pressures and the end of the space shuttle program, the U.S. government must find creative ways of meeting spaceflight needs.\n[8] (en) Industry experts are already calling for regulation of satellite security. They believe that governments need to step in to mandate that satellite constellations be as safe as possible. While this could be done voluntarily by the industry, there doesn't seem to be any such effort afoot. The consequences of not getting this right could be a disaster for the planet.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"satellite security\" itself or its known variants (\"Satellitensicherheit\", \"sécurité des satellites\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Satellite Security Challenges\",\n  \"description\": \"The cluster discusses issues and solutions related to satellite security, including regulatory concerns, technological challenges, and international cooperation.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"space situational awareness\",\n    \"satellite security standards\",\n    \"space debris regulations\",\n    \"satellite constellations safety\",\n    \"international space law\",\n    \"satellite security contracts\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 104,
+    "prompt_tokens": 929,
+    "total_tokens": 1033,
+    "prompt_tokens_details": {
+      "cached_tokens": 118
+    }
+  },
+  "parsed": {
+    "label": "Satellite Security Challenges",
+    "description": "The cluster discusses issues and solutions related to satellite security, including regulatory concerns, technological challenges, and international cooperation.",
+    "is_noise": false,
+    "search_terms": [
+      "space situational awareness",
+      "space debris regulations",
+      "satellite constellations safety",
+      "international space law"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "satellite security standards",
+      "satellite security contracts"
+    ]
+  },
+  "seconds": 18.2
+}

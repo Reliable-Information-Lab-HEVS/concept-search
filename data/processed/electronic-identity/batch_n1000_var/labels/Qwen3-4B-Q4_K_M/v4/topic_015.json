@@ -1,0 +1,33 @@
+{
+  "topic": 15,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"electronic identity\"\nKnown variants of the seed (already searched): \"E-ID\", \"identité électronique\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\ngenerator, rf, tag, frequency, fig, coded, animal, circuit, feed, code generator\n\n2 example paragraphs from the cluster (53 paragraphs in total, from 2 documents):\n[1] (en) FIG. 7 illustrates a multiplexing arrangement for use when a plurality of animals in adjacent feeding stations are to be identified; FIG. 8 graphically depicts a lactation curve for a hypothetical cow; and\n[2] (en) The present invention relates to a system for feeding and monitoring individual animals in a herd of animals, and more specifically relates to a system which electronically identifies individual animals by means of a coded identifier signal transmitted from an electronic identity tag worn by the animal and which thereafter dispenses measured quantities of feed to the identified animal while performing related animal monitoring and diagnosing functions.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"electronic identity\" itself or its known variants (\"E-ID\", \"identité électronique\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Animal Identification Systems\",\n  \"description\": \"The paragraphs discuss systems for electronically identifying animals using coded signals and tags, along with feeding and monitoring functions for herds.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"animal identification tag\",\n    \"coded identifier signal\",\n    \"electronic identity tag\",\n    \"animal feeding monitoring system\",\n    \"rf tag animal identification\",\n    \"frequency coded animal identification\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 103,
+    "prompt_tokens": 563,
+    "total_tokens": 666,
+    "prompt_tokens_details": {
+      "cached_tokens": 113
+    }
+  },
+  "parsed": {
+    "label": "Animal Identification Systems",
+    "description": "The paragraphs discuss systems for electronically identifying animals using coded signals and tags, along with feeding and monitoring functions for herds.",
+    "is_noise": false,
+    "search_terms": [
+      "animal identification tag",
+      "coded identifier signal",
+      "animal feeding monitoring system",
+      "rf tag animal identification",
+      "frequency coded animal identification"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "electronic identity tag"
+    ]
+  },
+  "seconds": 12.1
+}

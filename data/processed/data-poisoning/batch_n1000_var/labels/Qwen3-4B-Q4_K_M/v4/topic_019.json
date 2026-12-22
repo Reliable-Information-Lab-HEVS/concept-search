@@ -1,0 +1,33 @@
+{
+  "topic": 19,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"data poisoning\"\nKnown variants of the seed (already searched): \"training data poisoning\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nsite, website, files, file, access, website security, direct access, mail, certificate, ssl\n\n8 example paragraphs from the cluster (27 paragraphs in total, from 17 documents):\n[1] (en) There are several common website security threats: Malicious software can be used to steal passwords, hack into ill-secured websites or computers and so on. If your site allows uploads, keep in mind that uploaded files may not always be what they seem. An anti-virus software is needed to check the files.\n[2] (en) Just like with SSL, even if your data is encrypted, it doesn't necessarily mean that your company's confidential information or trade secrets are completely safe from the hands of cyber crooks everywhere.\n[3] (en) - Once an attacker finds an RDP server, he would attempt to log on, particularly as an Administrator. - Since there is no default restriction on the number of failed attempts, an attacker can try hitting the EDP connections with a large number of password combinations, until they are able to penetrate into the remote machine.\n[4] (en) 5.A firewall is enough to maintain the safety of your website: Most of the time, firewalls only protect the front end of a web server control traffic; a site that's worth it salt will need to peruse web requests that cannot be filtered by a mere firewall. Moreover, even though these applications are great for safeguarding your site against reported vulnerabilities, newer and deadlier programming bugs are typically discovered on a daily basis, so that's two issues that the standard firewall usually fails to cover.\n[5] (en) Direct data access. If data exists, it can and will be viewed and extracted. This includes personal information and banking information. Data poisoning. This is the modification of data, such as wiping a websites blacklist of blocked IPs.\n[6] (en) Watson Hall compiled a top ten list of security issues that websites may face, which is handy for web developers to look at. The biggest was the validation of input and output data; all data that goes into a website needs to be validated, including from that of the user who could potentially be a hacker, so it is important that this data can be checked to ensure that it is safe to view on all browsers. Of course, the list also contained a number of the usual suspects in terms of security concerns, such as phishing, direct access to and theft of data, executing malicious files and data poisonin …\n[7] (en) Data Poisoning Real-World Consequences Data Poisoning in Cybersecurity - Security Breaches: Poisoned data can be used to exploit vulnerabilities in security systems. For example, manipulated firewall logs might allow attackers to evade detection.\n[8] (en) Attackers use brute force methods to crack the passwords and thus gain full access to the system for stealing sensitive data, dropping malware, data poisoning and other malicious activities. There are a few things you can do to make it a lot harder to gain access to your network over unauthorized RDP connections:\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"data poisoning\" itself or its known variants (\"training data poisoning\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Website Security Threats\",\n  \"description\": \"The cluster discusses various security threats to websites, including data poisoning, malicious software, and vulnerabilities in web security systems.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"website security threats\",\n    \"data poisoning examples\",\n    \"ssl security vulnerabilities\",\n    \"website access control\",\n    \"firewall security issues\",\n    \"data poisoning consequences\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 100,
+    "prompt_tokens": 1009,
+    "total_tokens": 1109,
+    "prompt_tokens_details": {
+      "cached_tokens": 106
+    }
+  },
+  "parsed": {
+    "label": "Website Security Threats",
+    "description": "The cluster discusses various security threats to websites, including data poisoning, malicious software, and vulnerabilities in web security systems.",
+    "is_noise": false,
+    "search_terms": [
+      "website security threats",
+      "ssl security vulnerabilities",
+      "website access control",
+      "firewall security issues"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "data poisoning examples",
+      "data poisoning consequences"
+    ]
+  },
+  "seconds": 19.3
+}

@@ -1,0 +1,33 @@
+{
+  "topic": 5,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"supply chain attack\"\nKnown variants of the seed (already searched): \"software supply chain\", \"Lieferkettenangriff\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nrespondents, survey, percent, average, surveyed, average cost, experienced, study, thirds, cost\n\n8 example paragraphs from the cluster (134 paragraphs in total, from 79 documents):\n[1] (en) Forrester data reveals that 55% of security pros reported their organization experienced an incident or breach involving supply chain or third-party providers in the past 12 months. At the same time, a recent Gartner survey found that 76% of supply chain executives say their company is facing more frequent disruptions than three years ago.\n[2] (en) - Regularly reach out to your third-party vendors with security questionnaires. Such security questionnaires can help organizations assess third-party security posture. - Ask your third party vendors about the data that is or isn’t shared with other suppliers. In a 2018 Ponemon Institute Cyber Risk Report, the misuse or unauthorized sharing of data by third-parties was found to contribute to 41% of security incidents.\n[3] (en) CrowdStrike® Inc., the leader in cloud-delivered endpoint protection, today announced the results of its global supply chain survey, Securing the Supply Chain, produced by independent research firm Vanson Bourne. The study surveyed 1,300 senior IT decision-makers and IT security professionals in the US, Canada, UK, Mexico, Australia, Germany, Japan, and Singapore across major industry sectors.\n[4] (en) 90% state that advancing zero trust strategies is one of their top three security priorities this year as a way to improve cyber resiliency and reduce the rising threat of attacks turning into disasters.\n[5] (en) Scribe was founded by cyber security and cryptography veterans on a mission to build and provide innovative end-to-end software supply chain security solutions. Software supply chain attacks are one of the fastest-growing cyber threats today, expected to impact nearly half of all organizations around the globe by 2025, de facto changing the expected behavior of software components and artifacts.\n[6] (en) The high cost of software supply chain attacks Software supply chain security is critical for organizations that depend on applications and digital services to operate. - Average cost of a software supply chain attack: US $4.63 million\n[7] (en) A Summary of Key Survey Findings - A majority of surveyed organizations report being attacked: Two-thirds of respondents reported that their organizations had experienced a software supply chain attack, and 90 percent of those confirmed that they had incurred financial cost as a result. The average cost of an attack was over $1.1 million.\n[8] (en) - 90 percent of respondents confirmed they incurred a financial cost as a result of experiencing a software supply chain attack. The average cost of an attack was over $1.1 million dollars. While supply chain threats can occur in every sector of the economy, the industries that mostly experience these attacks are biotechnology and pharmaceuticals, hospitality, entertainment and media, and IT services. Following last year’s NotPetya attack and with GDPR in effect, organizations are more concerned about vetting their suppliers and partners. In fact, 58 percent of senior IT decision-makers whose  …\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"supply chain attack\" itself or its known variants (\"software supply chain\", \"Lieferkettenangriff\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Supply Chain Security Threats\",\n  \"description\": \"The cluster focuses on security threats related to supply chains, including third-party vulnerabilities, financial impacts, and industry-specific concerns.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"software supply chain attacks\",\n    \"third-party security risks\",\n    \"supply chain security survey\",\n    \"cybersecurity third-party threats\",\n    \"supply chain attack costs\",\n    \"Securing the Supply Chain\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 110,
+    "prompt_tokens": 1066,
+    "total_tokens": 1176,
+    "prompt_tokens_details": {
+      "cached_tokens": 116
+    }
+  },
+  "parsed": {
+    "label": "Supply Chain Security Threats",
+    "description": "The cluster focuses on security threats related to supply chains, including third-party vulnerabilities, financial impacts, and industry-specific concerns.",
+    "is_noise": false,
+    "search_terms": [
+      "third-party security risks",
+      "supply chain security survey",
+      "cybersecurity third-party threats",
+      "Securing the Supply Chain"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "software supply chain attacks",
+      "supply chain attack costs"
+    ]
+  },
+  "seconds": 21.0
+}

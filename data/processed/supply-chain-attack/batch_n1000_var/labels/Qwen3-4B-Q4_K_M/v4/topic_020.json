@@ -1,0 +1,33 @@
+{
+  "topic": 20,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"supply chain attack\"\nKnown variants of the seed (already searched): \"software supply chain\", \"Lieferkettenangriff\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nrisk management, risks, management help, potential risks, risk, mitigating risks, management, mitigate, source codebases, help organizations\n\n8 example paragraphs from the cluster (61 paragraphs in total, from 23 documents):\n[1] (en) - Vendor risk assessment: Complyan provides tools and features for conducting risk assessments of software vendors to identify potential vulnerabilities or threats in the supply chain. This helps organizations prioritize vendor risk and take appropriate measures to mitigate or eliminate those risks.\n[2] (en) - integrates security practices throughout the software development lifecycle, bringing security closer to developers and development workflows. - has Security teams provide guardrails, tools, and automation to help developers build in security rather than relying solely on retroactive audits.\n[3] (en) Products built on open source software give everyone a chance to review, audit, comment, or contribute to the software’s codebase, which also helps to expedite priority product enhancements. Users also benefit from more cost-effective, transparent, and flexible software. Some software providers offer an additional level of security by conducting third-party security audits and aligning to industry compliance standards such as SOC 2, HIPAA, or Data Privacy Framework (DPF).\n[4] (en) Sparity can help your organization by performing environmental assessments to and develop a security code review process before code is pushed to production. We maintain awareness of these types of threats through having spent years in code, application, and database development. In addition, we maintain awareness of threats to various business models both within the US and Asia Pacific.\n[5] (en) Integrating security into the software development process prevents supply chain attacks as developers remove vulnerabilities before the application goes into production. Additionally, by continually reviewing code during the construction phase, organizations reduce costs.\n[6] (en) Develop and implement risk mitigation strategies A software supply chain risk management strategy should include identifying and mitigating risks throughout the supply chain. By investigating the likelihood of an attack, you can develop preventive measures. You need to map out your entire software supply chain in order to identify risks and protect yourself. Transparency in your supply chain is key for implementing protective measures and detecting defects.\n[7] (en) Security of the software supply chain can be enhanced with: - code signing and continuous integration and delivery (CI/CD), as well as - verifying the integrity of software, and - ensuring transparency and accountability throughout the software development process.\n[8] (en) To maintain robust software supply chain security, organizations must use automated tools and frameworks to detect and mitigate risks. Regular security assessments, vulnerability scans, and audits help in identifying potential issues early. Collaboration with suppliers and partners is also essential to ensure that security practices are upheld throughout the entire supply chain. By prioritizing software supply chain security, organizations can protect their software assets, maintain the integrity of their systems, and build trust with stakeholders. World Economic Forum: Centre for Cybersecurit …\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"supply chain attack\" itself or its known variants (\"software supply chain\", \"Lieferkettenangriff\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Software Supply Chain Security\",\n  \"description\": \"The cluster focuses on strategies and practices for securing software supply chains against potential threats and vulnerabilities.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"vendor risk assessment\",\n    \"code signing and CI/CD\",\n    \"third-party security audits\",\n    \"SOC 2 compliance\",\n    \"supply chain transparency\",\n    \"Lieferkettenangriff\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 103,
+    "prompt_tokens": 1000,
+    "total_tokens": 1103,
+    "prompt_tokens_details": {
+      "cached_tokens": 116
+    }
+  },
+  "parsed": {
+    "label": "Software Supply Chain Security",
+    "description": "The cluster focuses on strategies and practices for securing software supply chains against potential threats and vulnerabilities.",
+    "is_noise": false,
+    "search_terms": [
+      "vendor risk assessment",
+      "code signing and CI/CD",
+      "third-party security audits",
+      "SOC 2 compliance",
+      "supply chain transparency"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "Lieferkettenangriff"
+    ]
+  },
+  "seconds": 23.9
+}

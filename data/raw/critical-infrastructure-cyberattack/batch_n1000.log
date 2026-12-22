@@ -1,0 +1,5 @@
+2026-12-11 22:18:30,958 INFO query='critical infrastructure cyberattack' mode=phrase languages=all excluded datasets=['stackv2-edu', 'starcoder', 'starcoder-extras']: 199 matching documents (exact count)
+2026-12-11 22:18:30,961 INFO reachable ranks 1..199; page size 100; 2 main sample positions
+2026-12-11 22:18:33,510 INFO page 0 (ranks 1-100): 100 hits, 100 new -> 100/1000 docs
+2026-12-11 22:18:37,296 INFO page 1 (ranks 101-200): 99 hits, 99 new -> 199/1000 docs
+2026-12-11 22:18:38,319 INFO run batch_n1000 done: 199 docs saved to data/raw/critical-infrastructure-cyberattack/batch_n1000.jsonl.gz

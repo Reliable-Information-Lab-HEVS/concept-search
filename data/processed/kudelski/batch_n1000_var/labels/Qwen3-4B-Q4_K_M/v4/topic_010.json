@@ -1,0 +1,33 @@
+{
+  "topic": 10,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"Kudelski\"\nKnown variants of the seed (already searched): \"Kudelski Security\", \"Nagra\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nparminder, rolls, km, actress, ravi, actor, contact, net worth, social, phone\n\n8 example paragraphs from the cluster (129 paragraphs in total, from 23 documents):\n[1] (en) Besides, she has been noted for several roles like Dr. Neela Rasgotra in the NBC medical drama series ER, Meera Malik in the NBC crime series The Blacklist, and the recurring role of Ellen Nadeer in Agents of S.H.I.E.L.D. Additionally, she joined the Netflix 13 Reasons Why as Priya Singh in its second season. Katherine Langford, Timothy Granaderos, Alisha Boe, & Miles Heizer are also in the main cast of the series.\n[2] (en) - First day of Maslenitsa in Russia (2006) - Saint Honorine - Dominican Republic - National Day. - Roman Empire - Equirria, horse races in honour of the pagan war god Mars were held. - Saint Gabriel of the Mother of Sorrows\n[3] (en) 5' 3\" (1.6 m) Stenson, Kai David Singh Did You Know? On her first sex scene in Compulsion (2008): I always said I'd never do a nude scene but now I have. I know there will be a huge fuss when \"Compulsion\" comes out. It's partly because of the fact I'm Asian. People don't expect me to do that. I never expected myself to do that. I always said 'No' and then, finally, I reached a point where I thought, 'It's now or never'. My mum will probably ... Gave birth to her first child at age 33, a son Kai David Singh Stenson on May 19, 2009. Child's father is her ex-husband, James Stenson\n[4] (en) - International Polar Bear Day. - Saint Antigone - Saint Leander - First day of Maslenitsa in Russia (2006) - Saint Honorine - Dominican Republic - National Day. - Roman Empire - Equirria, horse races in honour of the pagan war god Mars were held.\n[5] (en) Don’t worry if you didn’t find some contact information because of privacy. But, you still get in touch with him through Simarjeet Singh Nagra Instagram accounts, Simarjeet Singh Nagra facebook account, Simarjeet Singh Nagra twitter account, and his other social accounts. You can also comment or send a message there to reach if they allow you.\n[6] (en) How to Find Actor Rupinder Nagra Contact Information There are several ways to get in touch with Rupinder Nagra as a fan, as well as for inviting in a party, for charity, functions, etc. You can find here Rupinder Nagra phone number, Rupinder Nagra Whatsapp number, Rupinder Nagra manager phone no, Rupinder Nagra secretary phone number, Rupinder Nagra booking email id, etc. In addition to the contact numbers of Rupinder Nagra, you can also get social pages of Rupinder Nagra like the facebook page, twitter account, Instagram page, website, and more. Before choosing any option to reach Rupinder N …\n[7] (en) Chandigarh is the state capital for Nagra village. It is located around 59.9 kilometer away from Nagra.. The other nearest state capital from Nagra is Chandigarh and its distance is 59.9 KM. The other surrouning state capitals are Chandigarh 59.9 KM., Shimla 101.8 KM., Dehradun 192.8 KM.,\n[8] (en) Ravi Nagra Net Worth & Salary Ravi Nagra is one of the richest Cricketer. Ravi Nagra is also listed in famous people born on September 29 & Richest celebrities born in United Kingdom. According to our analysis based on Forbes, IMDb, Wikipedia & online resource, Ravi Nagra net worth is approximately $1.5 Million.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"Kudelski\" itself or its known variants (\"Kudelski Security\", \"Nagra\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Celebrity and Actor Information\",\n  \"description\": \"The cluster contains information about celebrities, actors, and their personal details, including roles in TV shows, net worth, contact information, and geographical locations.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Rupinder Nagra contact information\",\n    \"Kai David Singh Stenson net worth\",\n    \"Ravi Nagra salary\",\n    \"Nagra village Chandigarh\",\n    \"Compulsion 2008 sex scene\",\n    \"Stenson Kai David Singh birth\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 130,
+    "prompt_tokens": 1277,
+    "total_tokens": 1407,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "parsed": {
+    "label": "Celebrity and Actor Information",
+    "description": "The cluster contains information about celebrities, actors, and their personal details, including roles in TV shows, net worth, contact information, and geographical locations.",
+    "is_noise": false,
+    "search_terms": [
+      "Kai David Singh Stenson net worth",
+      "Compulsion 2008 sex scene",
+      "Stenson Kai David Singh birth"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "Rupinder Nagra contact information",
+      "Ravi Nagra salary",
+      "Nagra village Chandigarh"
+    ]
+  },
+  "seconds": 28.7
+}

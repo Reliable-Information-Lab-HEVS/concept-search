@@ -1,0 +1,33 @@
+{
+  "topic": 11,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"data poisoning\"\nKnown variants of the seed (already searched): \"training data poisoning\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nstrikes, tech, ad, extension, browser, contribution, big tech, clicks, conscious, conscious contribution\n\n8 example paragraphs from the cluster (63 paragraphs in total, from 17 documents):\n[1] (en) Adding fake information to your online profiles. Trading accounts (like Spotify) with someone else (or, in the physical world, even trading loyalty cards). Using a browser extension that automatically clicks on every ad shown to you.\n[2] (en) Playing content that doesn’t interest you while you sleep may throw off the recommendation algorithms on whatever platform you’re using, but doing so will also require resources you may not have at your disposal. You’ll need a device consuming electricity for hours on end, and an uncapped internet connection fast enough to stream whatever comes through the tubes. Messing with the algorithms also messes up your user experience. If you depend on Netflix to tell you what you watch next or Instagram to keep you updated on emerging fashion trends, you’re not likely to enjoy what shows up if the pla …\n[3] (en) A key ingredient in the successful passing of illusion as reality is consistency. This means that once you pick your initial disinformative characteristics, you’ll have to stick with them for all locales you later frequent (e.g., use the same username on all forums, and tell different people the same lies). After you have the initial information, here are a few more things you might want to take care of (again, these are just a couple examples to prod your own brain into thinking of more nuts on its own):\n[4] (en) Google also announced the release of third-party extensions for marketing, search, and payment processing. Two new Snap extensions, for example, allow users to connect with Snap and promote their products in their stories.\n[5] (en) How to poison the data that Big Tech uses to surveil you: Algorithms are meaningless without good data. The public can exploit that to demand change. In a new paper being presented at the Association for Computing Machinery’s Fairness, Accountability, and Transparency conference next week, researchers including PhD students Nicholas Vincent and Hanlin Li propose three ways the public can exploit this to their advantage:• Data strikes, inspired by the idea of labor strikes, which involve withholding or deleting your data so a tech firm cannot use it—leaving a platform or installing privacy tool …\n[6] (en) - Data poisoning, which involves the contribution of meaningless or harmful data. AdNauseam, for example, is a browser extension that clicks on every ad served to you, thus muddling Google’s ad targeting algorithms.\n[7] (en) Can Users Throw a Wrench in Big Tech’s Works? The answer is yes, every user can sabotage the data tech giants. There are four ways to do this: - Data strikes - Data poisoning - Conscious data contribution\n[8] (en) • Data poisoning involves producing deceptive data. For instance, a group might interact with music they dislike to “mislead” a recommender system. • Conscious data contribution involves contributing data to support a competing organization. For instance, instead of (or alongside) deleting their browsing history, a group might download that history and give it to a new start-up, to help that start-up train data-dependent technologies that can compete with incumbents.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"data poisoning\" itself or its known variants (\"training data poisoning\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Data Manipulation Techniques\",\n  \"description\": \"The cluster discusses methods to manipulate data used by tech companies, including data poisoning, data strikes, and conscious data contribution.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"data poisoning techniques\",\n    \"browser extension ad clicker\",\n    \"data strikes methods\",\n    \"conscientious data contribution\",\n    \"adNauseam browser extension\",\n    \"data manipulation strategies\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 107,
+    "prompt_tokens": 1066,
+    "total_tokens": 1173,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "parsed": {
+    "label": "Data Manipulation Techniques",
+    "description": "The cluster discusses methods to manipulate data used by tech companies, including data poisoning, data strikes, and conscious data contribution.",
+    "is_noise": false,
+    "search_terms": [
+      "browser extension ad clicker",
+      "data strikes methods",
+      "conscientious data contribution",
+      "adNauseam browser extension",
+      "data manipulation strategies"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "data poisoning techniques"
+    ]
+  },
+  "seconds": 22.4
+}

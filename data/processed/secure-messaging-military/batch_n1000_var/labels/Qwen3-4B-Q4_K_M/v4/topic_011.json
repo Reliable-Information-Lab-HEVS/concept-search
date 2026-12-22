@@ -1,0 +1,33 @@
+{
+  "topic": 11,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"secure messaging military\"\nKnown variants of the seed (already searched): \"tactical communication\", \"Threema\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\ntelefonu, discord, bez, nu, od, care, nie, mai, ale, fi\n\n6 example paragraphs from the cluster (28 paragraphs in total, from 6 documents):\n[1] (hrv) - Lozinkom zaštitite svoje chatove kontra - Plaćena aplikacija Rangiranje: 4,6 / 5 3. Telegram S više od 200 milijuna aktivnih korisnika, Telegram je popularna alternativa WhatsApp-u. aplikacija utemeljena na oblaku funkcionira na više platformi. Slično kao i WhatsApp, koristi se dvostrukim kvačicama da vidi kada je netko primio poruku.\n[2] (ron) De asemenea poți seta mesajele să se șteargă automat într-un timp dorit de tine. În această aplicație, însă, nu poți folosi stickere și nu are GIF-uri încorporate. Aplicația se poate descărca gratuit pe Andoid și iOS.\n[3] (tur) Bu kimliğinizin bir parçası. İkincisi bir anahtar çifti – şifreleme için gerekli olan bir ortak anahtar ve özel bir anahtar. Birisi size bir mesaj gönderdiğinde, onu ortak anahtarınızı kullanarak şifreler. Yalnızca cihazınızda kalan özel anahtarınız şifresini çözebilir. Uygulamayı kullanmak için adres defterinize erişim izni vermenize bile gerek yok.\n[4] (pol) Jeśli szukasz komunikatora, który pozwoli Ci rozmawiać bez podawania numeru telefonu, nie szukaj dalej. Jest wiele opcji do wyboru, w tym Discord, Wickr Me i TextNow. To tylko kilka z najbardziej popularnych opcji, ale jest też wiele innych. Te darmowe komunikatory ułatwiają komunikację z przyjaciółmi i rodziną bez ujawniania swojego numeru telefonu. Korzystanie z komunikatora bez numeru telefonu może pomóc w szybkim nawiązywaniu znajomości i budowaniu relacji.\n[5] (ita) L'azienda con sede in Svizzera fornisce chiamate vocali e video crittografate end-to-end ininterrotte, chat di gruppo e file condivisi per gli utenti. A differenza di altre app che abbiamo nominato, Threema è progettata in modo da produrre meno dati possibile. Poiché l'app non ha una versione gratuita, è difficile per le persone migrare ad essa da altre applicazioni.\n[6] (en) fr: Threema peut être utilisé de manière complètement anonyme, vous permettant de passer des appels vocaux chiffrés de bout en bout et offre toutes les fonctionnalités qu’on attend d’une messagerie instantanée de pointe. Avec Threema Web, vous pouvez aussi utiliser Threema depuis votre PC.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"secure messaging military\" itself or its known variants (\"tactical communication\", \"Threema\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Secure Messaging for Military Use\",\n  \"description\": \"The cluster discusses secure communication tools and applications used in military contexts, including encryption, privacy, and cross-platform messaging.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Telegram secure military\",\n    \"Discord encrypted communication\",\n    \"Threema end-to-end encryption\",\n    \"Rangiranje 4.6/5\",\n    \"bez nu od care\",\n    \"TextNow anonymous messaging\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 114,
+    "prompt_tokens": 1102,
+    "total_tokens": 1216,
+    "prompt_tokens_details": {
+      "cached_tokens": 112
+    }
+  },
+  "parsed": {
+    "label": "Secure Messaging for Military Use",
+    "description": "The cluster discusses secure communication tools and applications used in military contexts, including encryption, privacy, and cross-platform messaging.",
+    "is_noise": false,
+    "search_terms": [
+      "Telegram secure military",
+      "Discord encrypted communication",
+      "Rangiranje 4.6/5",
+      "bez nu od care",
+      "TextNow anonymous messaging"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "Threema end-to-end encryption"
+    ]
+  },
+  "seconds": 22.5
+}

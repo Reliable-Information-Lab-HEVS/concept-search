@@ -1,0 +1,33 @@
+{
+  "topic": 9,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"SIGINT\"\nKnown variants of the seed (already searched): \"signals intelligence\", \"Funkaufklärung\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nisrael, israeli, person, fisa, persons, raw, nsa, memorandum, executive order, relationship\n\n8 example paragraphs from the cluster (202 paragraphs in total, from 52 documents):\n[1] (en) All with no apparent discussion of the concerns a FISC judge expressed when data from EO 12333 had spoiled Section 215 data. We will, I expect, finally start discussing how NSA has been using EO 12333 authorities — and how they’ve represented their overlap with FISA authorized collection. This discussion is an important place to start.\n[2] (en) The NSA is required by law to target only non-US persons without an individual warrant, but it can collect the content and metadata2 of Americans' emails and calls without a warrant when such communication is with a foreign target. US persons are defined in surveillance legislation as US citizens, permanent residents and anyone located on US soil at the time of the interception, unless it has been positively established that they are not a citizen or permanent resident.\n[3] (en) \"Nevertheless,\" the excerpt continues in a screenshot on The Guardian's site, \"the survival of the state of Israel is a paramount goal of US Middle East policy.\" Photo: Obama and Israel's Netanyahu. (AP)\n[4] (en) This background document for a visit to NSA by offcials from France’s Directorate for External Security and National Systems Security shows that US involvement in a May 2012 cyber-attack on the French Presidency was one of the issues up for discussion: see Le Monde article The NSA’s intern inquiry about the Elysée hacking revealed, 25 October 2013.\n[5] (en) In another top-secret document seen by the Guardian, dated 2008, a senior NSA official points out that Israel aggressively spies on the US. \"On the one hand, the Israelis are extraordinarily good Sigint partners for us, but on the other, they target us to learn our positions on Middle East problems,\" the official says. \"A NIE [National Intelligence Estimate] ranked them as the third most aggressive intelligence service against the US.\"\n[6] (en) SIGINT NATIONAL UNIT (ISNU) PERTAINING TO THE PROTECTION OF U.S. PERSONS agreement between NSA and The Israeli SIGINT National Unit (ISNU) prescribes procedures and responsibilities for ensuring that ISNU handling of materials provided by\n[7] (en) Snowden latest: NSA targets Gaza, pumps intelligence to Israel Dragnet spook agency passes info to Middle East combatants According to the latest drop of leaks from NSA whistleblower Edward Snowden, the US spy agency provides financial assistance, weapons and signals intelligence to Israel.\n[8] (en) Title: NSA Intelligence Relationship with Israel Release Date: 2014-08-04 Document Date: 2013-04-19 Description: This internal NSA information paper, dated 19 April 2013, describes a “far reaching technical and analytic relationship” with Israel’s SIGINT National Unit (ISNU): see the Intercept article Cash, Weapons and Surveillance: the U.S. is a Key Party to Every Israeli Attack, 4 August 2014.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"SIGINT\" itself or its known variants (\"signals intelligence\", \"Funkaufklärung\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"NSA and Israel Intelligence Relationship\",\n  \"description\": \"The cluster discusses the relationship between the NSA and Israel's SIGINT National Unit, including intelligence sharing, surveillance, and diplomatic ties.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"NSA and Israel SIGINT National Unit\",\n    \"NSA Israel intelligence sharing\",\n    \"NSA Israel surveillance cooperation\",\n    \"ISNU and NSA relationship\",\n    \"Israel SIGINT National Unit procedures\",\n    \"NSA Israel diplomatic ties\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 120,
+    "prompt_tokens": 1076,
+    "total_tokens": 1196,
+    "prompt_tokens_details": {
+      "cached_tokens": 112
+    }
+  },
+  "parsed": {
+    "label": "NSA and Israel Intelligence Relationship",
+    "description": "The cluster discusses the relationship between the NSA and Israel's SIGINT National Unit, including intelligence sharing, surveillance, and diplomatic ties.",
+    "is_noise": false,
+    "search_terms": [
+      "NSA Israel intelligence sharing",
+      "NSA Israel surveillance cooperation",
+      "ISNU and NSA relationship",
+      "NSA Israel diplomatic ties"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "NSA and Israel SIGINT National Unit",
+      "Israel SIGINT National Unit procedures"
+    ]
+  },
+  "seconds": 22.1
+}

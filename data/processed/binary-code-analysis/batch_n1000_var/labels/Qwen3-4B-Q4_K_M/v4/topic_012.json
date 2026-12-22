@@ -1,0 +1,33 @@
+{
+  "topic": 12,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"binary code analysis\"\nKnown variants of the seed (already searched): \"reverse engineering\", \"Binärcode-Analyse\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\naccess build, use cases, build environment, don access, open source, use case, management tools, source security, party components, build\n\n8 example paragraphs from the cluster (56 paragraphs in total, from 26 documents):\n[1] (en) In a report published by slashdot which says 96% of today’s enterprise software development process includes open source code. These components are used to expose a business to critical security issues due to improper code assessment since a large number of contributions are happening to these open source components or libraries.\n[2] (en) Use case #2: Analyzing third-party components in your software Your company uses third-party libraries or components, and you need to analyze them in the development pipeline. In this use case, you’re not keeping third-party software separate from your own build. Instead, you’re integrating third-party libraries or components into your applications. As in the first use case, you don’t have access to any third-party source code. But you still need to identify, track, manage, and monitor the open source embedded in those third-party components just as you do the open source components you pull i …\n[3] (en) Yet, a policy without enforcement isn’t very useful. This is where automated solutions can help, scanning your software and alerting R&D and legal team of non-conforming licenses found in OSS, thus effectively enforcing your licensing policy.\n[4] (en) Your company is a large organization with a centralized security team that does not have access to the build environment. Large organizations whose application portfolios are spread across multiple business units or teams may also have centralized security teams. These teams are tasked with open source risk management. But often they don’t have access to the build system for every application. In other cases, they don’t have permission to view or analyze sensitive source code.\n[5] (en) However, most open source management tools work best when they have access to source code in the build environment. In some use cases, such integration or visibility just isn’t possible. Let’s walk through three of these use cases and look at why binary code analysis is essential.\n[6] (en) Why You Need a Binary Code Analysis Tool We’ve seen many more use cases where binary code scanning is a critical part of open source management. So, when you’re thinking about open source management tools, consider whether a tool can scan binary code both as part of the build process and outside it. This UrIoTNews article is syndicated fromDzone\n[7] (en) Why You Need a Binary Code Analysis Tool We’ve seen many more use cases where binary code scanning is a critical part of open source management. So, when you’re thinking about open source management tools, consider whether a tool can scan binary code both as part of the build process and outside it.\n[8] (en) SCA tools such as Black Duck Binary Analysis from Synopsys can generate a bill of materials from source code analysis, binary code analysis, or both. Once the BOM is available, Black Duck Binary Analysis finds all known vulnerabilities corresponding to the third-party components in the BoM. This is a quick and accurate method for understanding the risk associated with third-party components. Black Duck Binary Analysis also tracks vulnerability feeds and can alert you when a new vulnerability is reported against a component in your application’s BOM.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"binary code analysis\" itself or its known variants (\"reverse engineering\", \"Binärcode-Analyse\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Open Source Risk Management\",\n  \"description\": \"The paragraphs discuss the use of binary code analysis in managing open source components and addressing security risks in software development.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"open source risk management\",\n    \"third-party component analysis\",\n    \"binary code scanning tools\",\n    \"source code accessibility\",\n    \"software security audits\",\n    \"Binärcode-Analyse\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 104,
+    "prompt_tokens": 1088,
+    "total_tokens": 1192,
+    "prompt_tokens_details": {
+      "cached_tokens": 114
+    }
+  },
+  "parsed": {
+    "label": "Open Source Risk Management",
+    "description": "The paragraphs discuss the use of binary code analysis in managing open source components and addressing security risks in software development.",
+    "is_noise": false,
+    "search_terms": [
+      "open source risk management",
+      "third-party component analysis",
+      "binary code scanning tools",
+      "source code accessibility",
+      "software security audits"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "Binärcode-Analyse"
+    ]
+  },
+  "seconds": 20.5
+}

@@ -1,0 +1,4 @@
+2026-12-11 22:03:54,636 INFO query='adversarial attack AI' mode=phrase languages=all excluded datasets=['stackv2-edu', 'starcoder', 'starcoder-extras']: 3 matching documents (exact count)
+2026-12-11 22:03:54,645 INFO reachable ranks 1..3; page size 3; 1 main sample positions
+2026-12-11 22:03:56,343 INFO page 0 (ranks 1-3): 3 hits, 3 new -> 3/200 docs
+2026-12-11 22:03:57,409 INFO run batch_n200 done: 3 docs saved to data/raw/adversarial-attack-ai/batch_n200.jsonl.gz

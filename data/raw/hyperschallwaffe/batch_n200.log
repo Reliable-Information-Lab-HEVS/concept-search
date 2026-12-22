@@ -1,0 +1,13 @@
+2026-12-11 22:50:04,193 INFO query='Hyperschallwaffe' mode=all languages=all excluded datasets=['stackv2-edu', 'starcoder', 'starcoder-extras']: 302 matching documents (exact count)
+2026-12-11 22:50:04,198 INFO reachable ranks 1..302; page size 20; 10 main sample positions
+2026-12-11 22:50:06,693 INFO page 0 (ranks 1-20): 20 hits, 20 new -> 20/200 docs
+2026-12-11 22:50:08,614 INFO page 1 (ranks 21-40): 20 hits, 20 new -> 40/200 docs
+2026-12-11 22:50:11,964 INFO page 3 (ranks 61-80): 20 hits, 20 new -> 60/200 docs
+2026-12-11 22:50:14,059 INFO page 4 (ranks 81-100): 20 hits, 20 new -> 80/200 docs
+2026-12-11 22:50:15,993 INFO page 6 (ranks 121-140): 20 hits, 20 new -> 100/200 docs
+2026-12-11 22:50:19,060 INFO page 8 (ranks 161-180): 20 hits, 20 new -> 120/200 docs
+2026-12-11 22:50:21,135 INFO page 9 (ranks 181-200): 20 hits, 20 new -> 140/200 docs
+2026-12-11 22:50:24,500 INFO page 11 (ranks 221-240): 20 hits, 20 new -> 160/200 docs
+2026-12-11 22:50:26,711 INFO page 12 (ranks 241-260): 20 hits, 20 new -> 180/200 docs
+2026-12-11 22:50:29,597 INFO page 14 (ranks 281-300): 20 hits, 20 new -> 200/200 docs
+2026-12-11 22:50:30,628 INFO run batch_n200 done: 200 docs saved to data/raw/hyperschallwaffe/batch_n200.jsonl.gz

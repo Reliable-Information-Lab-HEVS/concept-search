@@ -1,0 +1,13 @@
+2026-12-11 22:21:51,438 INFO query='KNX' mode=all languages=all excluded datasets=['stackv2-edu', 'starcoder', 'starcoder-extras']: 119354 matching documents (exact count)
+2026-12-11 22:21:51,441 INFO reachable ranks 1..10000; page size 20; 10 main sample positions
+2026-12-11 22:21:53,095 INFO page 0 (ranks 1-20): 20 hits, 20 new -> 20/200 docs
+2026-12-11 22:21:55,635 INFO page 50 (ranks 1001-1020): 20 hits, 20 new -> 40/200 docs
+2026-12-11 22:21:58,340 INFO page 100 (ranks 2001-2020): 20 hits, 20 new -> 60/200 docs
+2026-12-11 22:22:00,873 INFO page 150 (ranks 3001-3020): 20 hits, 20 new -> 80/200 docs
+2026-12-11 22:22:03,355 INFO page 200 (ranks 4001-4020): 20 hits, 20 new -> 100/200 docs
+2026-12-11 22:22:05,545 INFO page 250 (ranks 5001-5020): 20 hits, 20 new -> 120/200 docs
+2026-12-11 22:22:08,080 INFO page 300 (ranks 6001-6020): 20 hits, 20 new -> 140/200 docs
+2026-12-11 22:22:10,489 INFO page 350 (ranks 7001-7020): 20 hits, 20 new -> 160/200 docs
+2026-12-11 22:22:13,022 INFO page 400 (ranks 8001-8020): 20 hits, 20 new -> 180/200 docs
+2026-12-11 22:22:15,259 INFO page 450 (ranks 9001-9020): 20 hits, 20 new -> 200/200 docs
+2026-12-11 22:22:16,286 INFO run batch_n200 done: 200 docs saved to data/raw/knx/batch_n200.jsonl.gz

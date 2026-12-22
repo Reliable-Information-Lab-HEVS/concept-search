@@ -1,0 +1,50 @@
+{
+  "input": [
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/hybrid-warfare/batch_n1000.jsonl.gz",
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/hybride-kriegsf-hrung/batch_n200.jsonl.gz",
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/guerre-hybride/batch_n200.jsonl.gz"
+  ],
+  "query": "hybrid warfare",
+  "variants": [
+    "hybride Kriegsführung",
+    "guerre hybride"
+  ],
+  "keyword_regex": "(?<!\\w)hybrid\\W+warfare(?:s|es)?(?!\\w)|(?<!\\w)hybride\\W+kriegsfuhrung(?:s|es)?(?!\\w)|(?<!\\w)guerre\\W+hybride(?:s|es)?(?!\\w)",
+  "docs": 1398,
+  "docs_per_query": {
+    "hybrid warfare": 1000,
+    "hybride Kriegsführung": 199,
+    "guerre hybride": 199
+  },
+  "docs_without_keyword_in_text": 1,
+  "paragraphs_split": 17270,
+  "paragraphs_junk": 24,
+  "paragraphs_selected": 9027,
+  "duplicates_dropped": 1754,
+  "paragraphs_saved": 7273,
+  "role_counts": {
+    "keyword": 4144,
+    "neighbor": 3129
+  },
+  "median_chars": 406,
+  "max_chars": 1500,
+  "languages": {
+    "en": 6064,
+    "fra": 661,
+    "deu": 467,
+    "": 21,
+    "en,fr": 18,
+    "tha": 10,
+    "en,de": 8,
+    "rus": 7,
+    "en,pl": 4,
+    "en,vi": 3
+  },
+  "params": {
+    "MIN_CHARS": 200,
+    "MAX_CHARS": 1500,
+    "MIN_KEEP": 40,
+    "MIN_ALPHA": 0.5,
+    "neighbors": 1
+  }
+}

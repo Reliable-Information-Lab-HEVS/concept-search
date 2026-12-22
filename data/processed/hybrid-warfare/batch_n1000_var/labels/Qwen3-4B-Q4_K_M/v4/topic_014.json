@@ -1,0 +1,32 @@
+{
+  "topic": 14,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"hybrid warfare\"\nKnown variants of the seed (already searched): \"hybride Kriegsführung\", \"guerre hybride\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\npingback, pingback wars, oriental review, oriental, africa, afrique, sud soudan, soudan, centrale orientale, effondrement\n\n8 example paragraphs from the cluster (61 paragraphs in total, from 28 documents):\n[1] (en) Deniz BERKTAY 15.04.2021 SIRBİSTAN İLE KOSOVA İLİŞKİLERİNİ İYİLEŞTİRİYOR MU? Dr. Erhan TÜRBEDAR THE MAJOR STUMBLING BLOCK OF THE NAGORNO-KARABAKH PEACE PROCESS Gulshan Pashayeva 05.10.2016 THE ILLEGAL SETTLEMENTS OF LEBANESE AND SYRIAN ARMENIANS IN NK - 22.09.2020 Pat WALSH 05.10.2020 KIBRIS’IN KADERİNİN DEĞİŞTİĞİ GÜN - KIBRIS POSTASI - 20.12.2021 Ata ATUN 20.12.2021\n[2] (en) 25. Pingback: Here’s Why Those 30 Countries Attended The US Embassy Opening In Jerusalem | OrientalReview.org 26. Pingback: Right here’s Why These 30 International locations Attended The US Embassy Opening In Jerusalem – ICEPI TEXT NEWS\n[3] (en) Print Friendly, PDF & Email 1. Pingback: How the West Plans to Prevent the Shanghai Cooperation Organization (SCO) from Mediating in Nagorno-Karabakh | Counter Information 2. Pingback: How the West Plans to Prevent Russia and China from Mediating the Armenian-Azerbaijani Conflict – Andrew Korybko | Timber Exec\n[4] (en) 26. Pingback: Here’s Why Those 30 Countries Attended The US Embassy Opening In Jerusalem | OrientalReview.org 27. Pingback: Right here’s Why These 30 International locations Attended The US Embassy Opening In Jerusalem – ICEPI TEXT NEWS\n[5] (en) Ranneeti: Balakot & Beyond Season 1 : 123movies Watch Ranneeti: Balakot & Beyond Season 1 : 123movies Episode 9 on 123movies for free. Post the deadly Pulwama attacks, Kashyap and his team strike back with a fitting reply. In the age of hybrid warfare, they must race against time to bring back their captured pilot while also battling Pakistanâ€™s lies in global media. You May Also Like\n[6] (en) Pingback: Guerre hybride 8. L'effondrement total du Sud-Soudan pourrait détruire l'Afrique centrale et orientale - Cameroonvoice Pingback: Angelina Jolie était-elle un agent du Pentagone en Afrique ? | Arrêt sur Info\n[7] (en) 2. Pingback: How the West Plans to Prevent Russia and China from Mediating the Armenian-Azerbaijani Conflict – Andrew Korybko | Timber Exec 4. Pingback: The US Is Trying to Pry Armenia out of Russia's Orbit – Andrew Korybko | Timber Exec 5. Pingback: Les tensions azéri-arméniennes. Un nouveau front dans la guerre hybride ? (2/2) | Arrêt sur Info Leave a Reply\n[8] (en) 5. Pingback: Hybrid Wars 8. Malawi And Zambia | Oriental Review 6. Pingback: Guerre Hybride 8. Les dessous chic du Mozambique | Réseau International 7. Pingback: Guerre Hybride 8. Malawi et Zambie | Réseau International\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"hybrid warfare\" itself or its known variants (\"hybride Kriegsführung\", \"guerre hybride\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Hybrid Warfare and Regional Conflicts\",\n  \"description\": \"The cluster focuses on hybrid warfare strategies and their impact on regional conflicts in Africa and the Middle East.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Pingback wars\",\n    \"Oriental Review\",\n    \"Nagorno-Karabakh peace process\",\n    \"Shanghai Cooperation Organization\",\n    \"Afrique centrale et orientale\",\n    \"Sud-Soudan\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 113,
+    "prompt_tokens": 1234,
+    "total_tokens": 1347,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "parsed": {
+    "label": "Hybrid Warfare and Regional Conflicts",
+    "description": "The cluster focuses on hybrid warfare strategies and their impact on regional conflicts in Africa and the Middle East.",
+    "is_noise": false,
+    "search_terms": [
+      "Pingback wars",
+      "Oriental Review",
+      "Nagorno-Karabakh peace process",
+      "Shanghai Cooperation Organization",
+      "Afrique centrale et orientale",
+      "Sud-Soudan"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": []
+  },
+  "seconds": 26.1
+}

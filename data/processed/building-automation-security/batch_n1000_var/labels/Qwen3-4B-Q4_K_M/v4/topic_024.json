@@ -1,0 +1,33 @@
+{
+  "topic": 24,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"building automation security\"\nKnown variants of the seed (already searched): \"Gebäudeautomation Sicherheit\", \"KNX\", \"BACnet\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\njr, hvac engineer, engineer shift, shift jr, shift, facility operations, operations, engineer, operations bethesda, bethesda east\n\n8 example paragraphs from the cluster (39 paragraphs in total, from 39 documents):\n[1] (en) - Building Automation & Security Technicians » - HVAC Building Engineer (3rd Shift) JR 24574 » - Mechanic, Facility Operations, Bethesda East » - Plumber, Facility Operations, Bethesda East » - Manager Plant Operations, Facility Operations »\n[2] (en) - Mechanic, Facility Operations, Bethesda East » - Groundskeeper » - HVAC Building Engineer (3rd Shift) JR 24574 » - Building Automation & Security Technicians » - Space Management Specialist » Using CFD Analysis to Prevent HVAC Equipment Oversizing\n[3] (en) - Groundskeeper » - Building Technician » - HVAC Building Engineer (3rd Shift) JR 24574 » - Mechanic, Facility Operations, Bethesda East » - Building Automation & Security Technicians » Energy Savings At The Building's Envelope\n[4] (en) - Building Technician » - Building Automation & Security Technicians » - HVAC Building Engineer (3rd Shift) JR 24574 » - Space Management Specialist » - Plumber, Facility Operations, Bethesda East » Staffing: The Never-Ending Challenge\n[5] (en) - Space Management Specialist » - HVAC Building Engineer (3rd Shift) JR 24574 » - Plumber, Facility Operations, Bethesda East » - Manager Plant Operations, Facility Operations » - Building Automation & Security Technicians »\n[6] (en) - Manager Plant Operations, Facility Operations » - Building Automation & Security Technicians » - Space Management Specialist » - Mechanic, Facility Operations, Bethesda East » - HVAC Building Engineer (3rd Shift) JR 24574 »\n[7] (en) - HVAC Building Engineer (3rd Shift) JR 24574 » - Building Technician » - Space Management Specialist » - Building Automation & Security Technicians » - Mechanic, Facility Operations, Bethesda East » Draft Standard Targets Door Control Panels\n[8] (en) - Manager Plant Operations, Facility Operations » - Director of Facilities - SFPL » - Building Automation & Security Technicians » - HVAC Building Engineer (3rd Shift) JR 24574 » - Plumber, Facility Operations, Bethesda East »\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"building automation security\" itself or its known variants (\"Gebäudeautomation Sicherheit\", \"KNX\", \"BACnet\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Facility Operations and Building Automation\",\n  \"description\": \"The cluster focuses on job roles and professionals involved in building automation, security, and facility operations, including specific positions and locations.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Facility Operations Bethesda East\",\n    \"Building Automation Technicians\",\n    \"HVAC Building Engineer 3rd Shift\",\n    \"Space Management Specialist\",\n    \"Mechanic Facility Operations\",\n    \"BACnet\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 112,
+    "prompt_tokens": 925,
+    "total_tokens": 1037,
+    "prompt_tokens_details": {
+      "cached_tokens": 120
+    }
+  },
+  "parsed": {
+    "label": "Facility Operations and Building Automation",
+    "description": "The cluster focuses on job roles and professionals involved in building automation, security, and facility operations, including specific positions and locations.",
+    "is_noise": false,
+    "search_terms": [
+      "Facility Operations Bethesda East",
+      "Building Automation Technicians",
+      "HVAC Building Engineer 3rd Shift",
+      "Space Management Specialist",
+      "Mechanic Facility Operations"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "BACnet"
+    ]
+  },
+  "seconds": 36.5
+}

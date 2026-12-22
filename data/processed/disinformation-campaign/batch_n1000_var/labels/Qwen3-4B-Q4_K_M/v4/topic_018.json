@@ -1,0 +1,33 @@
+{
+  "topic": 18,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"disinformation campaign\"\nKnown variants of the seed (already searched): \"Desinformation\", \"désinformation\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nsite, advice, medical, professional, doctor, cook, provider, entertainment, licensing, health\n\n8 example paragraphs from the cluster (48 paragraphs in total, from 44 documents):\n[1] (en) THE RAZZIES. The nominations are in…. PARASITE. The TV series? Starring Mark Ruffalo? TOTAL RACIST. Trump deletes tweet attacking Bloomberg after realizing he supported same stop-and-frisk policy. CORRUPT TO THE CORE. DOJ to reduce Roger Stone sentencing recommendation after Trump calls it unfair: ‘In a stunning\n[2] (en) Join our commenting forum Join thought-provoking conversations, follow other Independent readers and see their replies Subscribe to Independent Premium to bookmark this article Want to bookmark your favourite articles and stories to read or reference later? Start your Independent Premium subscription today.\n[3] (en) Hollywood leading lady Lauren Bacall, who has reportedly died, famously starred in a slew of movies, including Key Largo and The Big Sleep, with her actor husband Humphrey Bogart. She won a Golden Globe Award for Best Supporting Actress in the 1997 film The Mirror Has Two Faces. Bacall was given an Academy Honorary Award in 2009.\n[4] (en) Family Life and Friends | July 19, 2019 | by Regina Hartley The Significance of Archie’s Great Aunts at his Christening Quite significantly present in the official photo were Princess Diana’s sisters Lady Sarah McCorquodale and Lady Jane Fellowes.\n[5] (en) About 60 results. ... traditional medicine as an antispas- of Mashhad at 16 h light and 8 h dark, is also essential for their conservation modic, nervine, and diuretic (10). The ‘Therapeutic Grade’ Essential Oils Disinformation Campaign.\n[6] (en) Sign up for Prepper Daves Free Newsletter HERE - NOTE: you need to be aware of the risks involved in launching a disinformation campaign, such as being sued for libel or defamation. - Disclosure: The information below is for entertainment purposes only and should not be taken as legal or professional advice. Please consult with a qualified lawyer if you have any legal questions.\n[7] (en) Token Daily is a place to discover trending news and products in crypto and blockchain. or Join our Daily Newsletter. The company was hacked at one of the most difficult times in its history. It still faces fallout over its role in a Russian disinformation campaign. posted 4 months ago Are you sure you want to delete your comment? Send me daily crypto updates\n[8] (en) When you eat octopus in a Portuguese restaurant, it is always tender and delicious. But, when you buy fresh octopus and cook it at home, it often turns into a rubbery disappointment. Portuguese chefs stage an elaborate disinformation campaign to keep secret their cooking technique. They tell you to cook the octopus with an onion, a cork, or a nail; or leave it in the pot until the water is cold; or cook it in red wine or in red vinegar; or beat it three times on the kitchen counter; or “scare” it by raising it from the boiling water. All these tricks produce inedible, chewy octopus.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"disinformation campaign\" itself or its known variants (\"Desinformation\", \"désinformation\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Disinformation Tactics in Media\",\n  \"description\": \"The cluster contains paragraphs discussing disinformation campaigns, media, and related topics in various contexts.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Russian disinformation campaign\",\n    \"essential oils disinformation campaign\",\n    \"token daily crypto news\",\n    \"Portuguese octopus cooking technique\",\n    \"Golden Globe Award Best Supporting Actress\",\n    \"Key Largo movie\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 107,
+    "prompt_tokens": 1080,
+    "total_tokens": 1187,
+    "prompt_tokens_details": {
+      "cached_tokens": 111
+    }
+  },
+  "parsed": {
+    "label": "Disinformation Tactics in Media",
+    "description": "The cluster contains paragraphs discussing disinformation campaigns, media, and related topics in various contexts.",
+    "is_noise": false,
+    "search_terms": [
+      "token daily crypto news",
+      "Portuguese octopus cooking technique",
+      "Golden Globe Award Best Supporting Actress",
+      "Key Largo movie"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "Russian disinformation campaign",
+      "essential oils disinformation campaign"
+    ]
+  },
+  "seconds": 20.6
+}

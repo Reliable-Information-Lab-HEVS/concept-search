@@ -1,0 +1,33 @@
+{
+  "topic": 18,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"electronic identity\"\nKnown variants of the seed (already searched): \"E-ID\", \"identité électronique\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nqes, digital certificate, signatory, signature, skribble, signer, digital signature, certificate, sign, sign document\n\n8 example paragraphs from the cluster (43 paragraphs in total, from 26 documents):\n[1] (en) Simple or Basic electronic signature (SES) The most basic and popular form of e-sign, which is used widely. This signature is not cryptographically encrypted. The intention of the signer to sign the document is used as confirmation of its validity. This signature form is simple, but it’s also simple to forge because there are minimal security mechanisms to verify the signer’s legitimacy.\n[2] (en) Digital signature can be used for GST, Income Tax,Trademark,Document Signer, etc paving the way for a paperless future for your organisation. BENEFITS OF DIGITAL SIGNATURE Up to 80% Savings on Paper Based Cost\n[3] (en) A digital certificate is used to sign a macro; the macro then has a digital signature attached to it. You may remember exactly what certificates, signatures, and publishers are; if not, here's a quick reminder:\n[4] (en) - No paper is wasted: save more trees by using digitized documents. - Privacy: digital documents are more reliable than paper documents stored in unsupervised filing cabinets. - Clear: everything is saved in chronological order and is thus easier to retrieve.\n[5] (en) Digital signatures cryptographically bind an electronic identity to an electronic document or message. Signing an electronic document with a digital signature provides the recipient with these assurances regarding the document:\n[6] (en) For all of these reasons – and many more – cloud-based electronic identity gateway SignWise Services, are a crucial component of any modern human resources department for a company of any size. POST IS WRITTEN BY\n[7] (en) Identification options for the qualified electronic signature (QES): Enable the QES by getting yourself identified online via video-call or by personal contact with the ID app by Swisscom. Electronic identity (e-ID)\n[8] (en) The pillars of eID Lifecycle Management Successful implementation of electronic identity does not end with issuance and technology. In fact, eID success lies on the balanced development of four pillars: legal infrastructure, technology, services, human behavior and inclusion.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"electronic identity\" itself or its known variants (\"E-ID\", \"identité électronique\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Digital Identity and Signatures\",\n  \"description\": \"The cluster discusses digital signatures, electronic identity, and related technologies used for document authentication and security.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"digital certificate\",\n    \"signatory\",\n    \"eID lifecycle management\",\n    \"QES identification\",\n    \"digital signature benefits\",\n    \"electronic identity lifecycle\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 96,
+    "prompt_tokens": 873,
+    "total_tokens": 969,
+    "prompt_tokens_details": {
+      "cached_tokens": 113
+    }
+  },
+  "parsed": {
+    "label": "Digital Identity and Signatures",
+    "description": "The cluster discusses digital signatures, electronic identity, and related technologies used for document authentication and security.",
+    "is_noise": false,
+    "search_terms": [
+      "digital certificate",
+      "signatory",
+      "eID lifecycle management",
+      "QES identification",
+      "digital signature benefits"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "electronic identity lifecycle"
+    ]
+  },
+  "seconds": 16.6
+}

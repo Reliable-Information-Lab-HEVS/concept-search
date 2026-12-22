@@ -1,0 +1,33 @@
+{
+  "topic": 30,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"counter-drone\"\nKnown variants of the seed (already searched): \"Drohnenabwehr\", \"lutte anti-drones\", \"C-UAS\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nniagara, parks, inches, mistake bird, panel discussion, example detection, personal use, cpp, credibility, challenges current\n\n8 example paragraphs from the cluster (30 paragraphs in total, from 27 documents):\n[1] (en) So, the video above is nice and all, but don't you want to get your hands on the real software? So you can run through all the options, configurations, and settings? And see just how easy it can be to protect your airspace?\n[2] (en) Is the system highly weather- and stress-resistant? Does it meet the required environmental standards? Will communications be disturbed or hampered by the solution? Can the technology be simply installed onsite and/or integrated into the existing security system?\n[3] (en) We already have electronic countermeasures; do we need anything else? Electronic countermeasures predominantly work to prevent a rogue drone from entering the airspace above your premises. With the advances in drone technology and organised crime groups altering the coding of drones, electronic countermeasures do not always work, and certainly don’t prevent images from being obtained of your premise with long-range cameras.\n[4] (en) How can I protect myself from drone surveillance? To protect yourself from drone surveillance, be aware of your surroundings and watch for signs of drone activity. Avoid traveling to areas where drones are commonly used, such as near airports or military bases. When outdoors, avoid areas with open skies and try to stay near buildings or structures that can provide cover.\n[5] (en) The Niagara Parks website reminds visitors that drones are not permitted on Niagara Parks property unless authorised with a permit. “This restriction includes the operation of drones without permit approval from Transport Canada,” the website states. “This restricted zone extends from the ground up to, but not including 1066 metres (3500 feet) above sea level and approximately 914 metres (3000 feet) above ground level.” Beatty told the Summit that D-Fend’s counter-drone system was in use in an exercise with Niagara Police during the solar eclipse to monitor drones. For more information Image:  …\n[6] (en) An investigation into drone technology and counter-drone systems within modern airports counter-drone systems within modern airports Questions in regards to the development of anti drone systems. 1. Going forward, what do you believe will be the biggest obstacle for counter-drone technology development?Your answer\n[7] (en) Drones have so many benefits, but they can also be mis-used. What kinds of options are available to organizations that want to get a better sense of the threats that are in their airspace and in turn take action around them? How are different government agencies approaching approvals for counter-drone programs that fit specific security needs while also ensuring they don't interfere with the NAS? These answers will be outlined as part of two distinct conversations that feature insights from both industry and government stakeholders.\n[8] (en) This is a very interesting prospect to consider. Will future capabilities require one member of an infantry squad to be solely responsible for counter-drone activity? In conjunction, will one operator carry a sUAV, a DroneKiller for example, and be the main individual tasked with dealing with enemy drones? Will more police forces utilise systems Smart Shooter-like systems with drone locks?\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"counter-drone\" itself or its known variants (\"Drohnenabwehr\", \"lutte anti-drones\", \"C-UAS\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Counter-Drone Systems and Applications\",\n  \"description\": \"The cluster discusses counter-drone technology, its applications, challenges, and related security concerns.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"D-Fend counter-drone system\",\n    \"Niagara Parks drone restrictions\",\n    \"C-UAS technology\",\n    \"DroneKiller system\",\n    \"Smart Shooter drone countermeasures\",\n    \"NAS security drone regulations\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 110,
+    "prompt_tokens": 1099,
+    "total_tokens": 1209,
+    "prompt_tokens_details": {
+      "cached_tokens": 122
+    }
+  },
+  "parsed": {
+    "label": "Counter-Drone Systems and Applications",
+    "description": "The cluster discusses counter-drone technology, its applications, challenges, and related security concerns.",
+    "is_noise": false,
+    "search_terms": [
+      "Niagara Parks drone restrictions",
+      "DroneKiller system",
+      "Smart Shooter drone countermeasures",
+      "NAS security drone regulations"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "D-Fend counter-drone system",
+      "C-UAS technology"
+    ]
+  },
+  "seconds": 27.0
+}

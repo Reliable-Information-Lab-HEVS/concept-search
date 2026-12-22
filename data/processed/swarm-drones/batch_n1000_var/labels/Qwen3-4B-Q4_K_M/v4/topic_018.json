@@ -1,0 +1,35 @@
+{
+  "topic": 18,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"swarm drones\"\nKnown variants of the seed (already searched): \"Drohnenschwarm\", \"essaim de drones\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nκαι, enemy forces, early stages, capabilities force, capabilities taking, various defense, conflicts, massively, new opportunities, frequent\n\n8 example paragraphs from the cluster (27 paragraphs in total, from 22 documents):\n[1] (en) From a military standpoint, swarm drone technology is expected to proliferate across the globe in the short term. At least eleven countries have committed to developing swarm drone programs, and more are likely to follow.\n[2] (en) Right here, the workforce requested if it’s potential to realize the identical engineering prowess with a swarm of smaller robots. It’s a troublesome drawback—most earlier approaches are solely at an “early exploratory stage,” the workforce stated, with “restricted operational top.”\n[3] (en) Militaries like the US, Russia, the UK, Netherlands, Denmark, France, and Norway, among others, have well-comprehended the potential of swam drones, and thus, are investing massively in this technology for various defense applications like surveying, surveillance, mapping, monitoring, and aerial photography.\n[4] (en) Swarm intelligence leverages advanced communication and coordination, offering a glimpse into the future of military operations. This innovation could dramatically alter the balance of power on the battlefield.\n[5] (en) As nations around the globe come to terms with the strategic imperatives of the modern era, the race to harness the full potential of autonomous swarm drones will undoubtedly intensify. Early adopters stand to gain a decisive edge, both in terms of direct combat efficacy and the broader psychological warfare landscape.\n[6] (en) The global military technology landscape is rapidly changing, with artificial intelligence (AI) and drone capabilities taking center stage. AI-enabled swarm drones, in particular, have been a game-changer, providing better situational awareness, surveillance capabilities and force projection.\n[7] (en) Several countries are investing massively in the development of military robotic technologies, including downsizing troop installations and using drones for many wartime functions. Robot Soldiers: Swarm Drones\n[8] (en) 3. Escalation of Warfare The development of autonomous drones could lead to an arms race, where countries invest heavily in drone technology to maintain superiority. The widespread deployment of swarm drones could also make warfare more frequent and less human-involved, increasing the risk of unintended conflicts.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"swarm drones\" itself or its known variants (\"Drohnenschwarm\", \"essaim de drones\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Swarm Drone Technology and Military Applications\",\n  \"description\": \"The cluster discusses the development, military use, and implications of swarm drone technology across various countries and defense applications.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"swarm intelligence\",\n    \"autonomous drone systems\",\n    \"military robotics\",\n    \"drone capabilities\",\n    \"AI-enabled swarm drones\",\n    \"defense applications of drones\",\n    \"swarm drone programs\",\n    \"swarm drone technology\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 118,
+    "prompt_tokens": 877,
+    "total_tokens": 995,
+    "prompt_tokens_details": {
+      "cached_tokens": 115
+    }
+  },
+  "parsed": {
+    "label": "Swarm Drone Technology and Military Applications",
+    "description": "The cluster discusses the development, military use, and implications of swarm drone technology across various countries and defense applications.",
+    "is_noise": false,
+    "search_terms": [
+      "swarm intelligence",
+      "autonomous drone systems",
+      "military robotics",
+      "drone capabilities",
+      "defense applications of drones",
+      "swarm drone programs",
+      "swarm drone technology"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "AI-enabled swarm drones"
+    ]
+  },
+  "seconds": 17.6
+}

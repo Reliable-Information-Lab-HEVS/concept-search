@@ -1,0 +1,13 @@
+2026-12-11 22:23:50,293 INFO query='aircraft transponder' mode=phrase languages=all excluded datasets=['stackv2-edu', 'starcoder', 'starcoder-extras']: 5957 matching documents (exact count)
+2026-12-11 22:23:50,296 INFO reachable ranks 1..5957; page size 20; 10 main sample positions
+2026-12-11 22:23:52,090 INFO page 0 (ranks 1-20): 20 hits, 20 new -> 20/200 docs
+2026-12-11 22:23:54,640 INFO page 29 (ranks 581-600): 20 hits, 20 new -> 40/200 docs
+2026-12-11 22:23:57,227 INFO page 59 (ranks 1181-1200): 20 hits, 20 new -> 60/200 docs
+2026-12-11 22:24:00,065 INFO page 89 (ranks 1781-1800): 20 hits, 20 new -> 80/200 docs
+2026-12-11 22:24:02,816 INFO page 119 (ranks 2381-2400): 20 hits, 20 new -> 100/200 docs
+2026-12-11 22:24:05,603 INFO page 149 (ranks 2981-3000): 20 hits, 20 new -> 120/200 docs
+2026-12-11 22:24:08,954 INFO page 178 (ranks 3561-3580): 20 hits, 20 new -> 140/200 docs
+2026-12-11 22:24:11,856 INFO page 208 (ranks 4161-4180): 20 hits, 20 new -> 160/200 docs
+2026-12-11 22:24:14,764 INFO page 238 (ranks 4761-4780): 20 hits, 20 new -> 180/200 docs
+2026-12-11 22:24:17,902 INFO page 268 (ranks 5361-5380): 20 hits, 20 new -> 200/200 docs
+2026-12-11 22:24:18,919 INFO run batch_n200 done: 200 docs saved to data/raw/aircraft-transponder/batch_n200.jsonl.gz

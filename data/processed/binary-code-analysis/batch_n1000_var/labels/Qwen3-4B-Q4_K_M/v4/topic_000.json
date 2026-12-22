@@ -1,0 +1,33 @@
+{
+  "topic": 0,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"binary code analysis\"\nKnown variants of the seed (already searched): \"reverse engineering\", \"Binärcode-Analyse\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nart tools, state art, art, state, variable, segment, command, options, graph, idc\n\n8 example paragraphs from the cluster (126 paragraphs in total, from 78 documents):\n[1] (en) Extending IDC Every IDC variable is represented by an idc_value_t object in the SDK. The IDC variable type is stored in the idc_value->vtype field and have one of the following values: • VT_LONG: Used to store 32bit signed numbers (or 64bit numbers if __EA64__ is set). Use idc_value->set_long() to set a value and idc_value->num to read it.\n[2] (en) 1. function prototypes, e.g.: void *__cdecl memcpy(void *, const void *Src, size_t Size); BOOL __stdcall EnumWindows(WNDENUMPROC lpEnumFunc, LPARAM lParam); 2. typedefs, e.g.: typedef unsigned long DWORD;\n[3] (en) ida -B -Lida.log <other switches> <filename> IDA will load the file, wait for the end of analysis, and write the full disassembly to <filename>.asm How it works In fact, -B is a shorthand for -A -Sanalysis.idc:\n[4] (en) You will need to use this command only if IDA was not able to trace the value of the SP register. Usually IDA can handle it but in some special cases it fails. An example of such a situation is an indirect call of a function that purges its parameters from the stack. In this case, IDA has no information about the function and cannot properly trace the value of SP.\n[5] (en) Static Code Analysis: How do The Tools Work? These tools can assess the compiled code even before the application is running. It includes both binary and source code analysis. Take a look: ‣ Binary code analysis: This type of static code analysis means assessing the binary code with the help of the hex editor. Here you can find out all the characters in the form of hexadecimal numbers. It is going to get to be converted into machine code that can help in the process of uncovering the weakness available.\n[6] (en) Hex-Rays logo State-of-the-art binary code analysis tools email icon Z80 case Suppose we need to create a segment occuping virtual addresses 8000-C000. Since we are free to place our segment anywhere in the linear address space, we choose the linear addresses at our convenience. Let's say we choose a linear address 0x20000:\n[7] (en) State-of-the-art binary code analysis tools Even if you prefer to move around IDA by clicking, the G shortcut should be the one to remember. The action behind it is called simply “Jump to address” but it can do many more things than what can be guessed from the name.\n[8] (en) State-of-the-art binary code analysis tools Action name: AskBinaryText This command searches for the specified substring in the file being disassembled. This command can be used for fast lookups of text strings in the executable file or even to find references to a data. You can interrupt it pressing Ctrl-Break.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"binary code analysis\" itself or its known variants (\"reverse engineering\", \"Binärcode-Analyse\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Binary Code Analysis Tools\",\n  \"description\": \"The cluster focuses on tools and techniques for analyzing binary code, including disassembly, static analysis, and specific commands for handling complex scenarios in reverse engineering.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"IDA Pro analysis\",\n    \"disassembly tools\",\n    \"binary code analysis commands\",\n    \"IDA Pro -B option\",\n    \"static code analysis techniques\",\n    \"hex editor analysis\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 110,
+    "prompt_tokens": 1079,
+    "total_tokens": 1189,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "parsed": {
+    "label": "Binary Code Analysis Tools",
+    "description": "The cluster focuses on tools and techniques for analyzing binary code, including disassembly, static analysis, and specific commands for handling complex scenarios in reverse engineering.",
+    "is_noise": false,
+    "search_terms": [
+      "IDA Pro analysis",
+      "disassembly tools",
+      "IDA Pro -B option",
+      "static code analysis techniques",
+      "hex editor analysis"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "binary code analysis commands"
+    ]
+  },
+  "seconds": 21.8
+}

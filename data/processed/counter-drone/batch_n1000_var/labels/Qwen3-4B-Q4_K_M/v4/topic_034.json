@@ -1,0 +1,33 @@
+{
+  "topic": 34,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"counter-drone\"\nKnown variants of the seed (already searched): \"Drohnenabwehr\", \"lutte anti-drones\", \"C-UAS\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nskywall, multiple systems, patrol, capture, handheld, area multiple, pickup, dsei, skywall auto, physically capture\n\n8 example paragraphs from the cluster (27 paragraphs in total, from 10 documents):\n[1] (en) This operational deployment demonstrates how the unique SkyWall100 capability can provide protection from drone threats for heads of state while in mobile and urban environments. The SkyWall100 system allows operators to physically capture any suspicious drone and bring it to the ground safely, without raising alarm in the surrounding area or causing collateral damage.\n[2] (en) Designed to defend against all sizes of drones, from nano drones to large-sized drones; and against all levels of autonomous drones over an area of 4,000 square kilometers, Indrajaal is a modular solution. The firm maintains that it can be used in multiple scenarios, from protecting military installations to critical industries and moving targets or large surface areas such as borders.\n[3] (en) It’s the ideal solution for militaries and law enforcement and is based on existing operationally deployed technology. Visually similar to a typical commercial vehicle, the drone defeat system is strategically hidden under rapidly deployable covers, ensuring the system remains discreet when not in use. When a drone threat has been detected, the vehicle can be manoeuvred quickly to defeat the target drone using SteelRock’s industry-leading NightFighter® RF-based effector technology or the SkyWall net capture system.\n[4] (en) Such a tool is required when a rogue drone is needed to be captured safely to extract incriminating evidence from it, the paper presented by IPS officer P.K. Singh said. A ‘skywall 100’, the paper said, is the ground version of the ‘drone catcher’ and it works by bringing down an UAV using a parachute that is hurled through a net from 100 meters distance.\n[5] (en) SkyWall powerful counter-drone system mounted on a pickup truck, with its original handheld version displayed on the back of the vehicle (Picture source: Army Recognition) Cookies settings Functional Cookies Please login to see yours activities! Other cookies\n[6] (en) SkyWall Patrol can be used as a standalone drone defense system but can also be integrated with a wider security system, using the skylink module, to offer a highly capable counter drone package. A single SkyWall Patrol system can protect an area or multiple systems can be deployed from mobile units to protect a large site.\n[7] (en) SkyWall100 is a handheld system that gives a mobile operator the ability to physically capture a drone in a specifically designed ‘drone entangling’ net. New counter drone system was developed by the British OpenWorks Engineering company.\n[8] (en) Some new engineering businesses have also recently been emerging in the drone industry. OpenWorks, based in Northumberland, have developed a system called the ‘SkyWall’ counter-drone which many military and security companies have already expressed interest in. The counter-drone is a launcher that fires a net into the sky to capture a rogue drone and land it in a parachute. As you can see from the video below, it’s pretty impressive!\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"counter-drone\" itself or its known variants (\"Drohnenabwehr\", \"lutte anti-drones\", \"C-UAS\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Counter-Drone Systems\",\n  \"description\": \"The cluster discusses various systems and methods for detecting and capturing drones in security and military contexts.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"SkyWall100\",\n    \"SkyWall Patrol\",\n    \"drones capture system\",\n    \"drone entangling net\",\n    \"Indrajaal\",\n    \"Drohnenabwehr\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 104,
+    "prompt_tokens": 1076,
+    "total_tokens": 1180,
+    "prompt_tokens_details": {
+      "cached_tokens": 122
+    }
+  },
+  "parsed": {
+    "label": "Counter-Drone Systems",
+    "description": "The cluster discusses various systems and methods for detecting and capturing drones in security and military contexts.",
+    "is_noise": false,
+    "search_terms": [
+      "SkyWall100",
+      "SkyWall Patrol",
+      "drones capture system",
+      "drone entangling net",
+      "Indrajaal"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "Drohnenabwehr"
+    ]
+  },
+  "seconds": 26.3
+}

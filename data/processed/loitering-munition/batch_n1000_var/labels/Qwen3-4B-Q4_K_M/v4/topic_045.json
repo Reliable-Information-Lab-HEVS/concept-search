@@ -1,0 +1,32 @@
+{
+  "topic": 45,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"loitering munition\"\nKnown variants of the seed (already searched): \"Kamikaze-Drohne\", \"munition rôdeuse\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\narv, ababil, helikopter, bell, tasl, battle proven, ale, drone mini, based midcourse, defense gbmd\n\n7 example paragraphs from the cluster (17 paragraphs in total, from 7 documents):\n[1] (ind) Battle Proven Satu hal yang menarik dari Ababil 2 adalah drone kamikaze ini ternyata juga dipasang di high speed boat. Sekilas tentang Ababil 2, drone mini ini meski tak masuk kualifikasi drone MALE (Medium Altitude Long Endurance), namun drone ini sudah menyandang predikat battle proven.\n[2] (cmn) 陸戰隊新型ACV 8x8系列兩棲裝甲車輛. 關於美國陸戰隊(USMC)先進偵察車Advanced Reconnaissance Vehicle (ARV),美國陸戰隊規格要求包括車重低於18.5噸,將採用多種構型的開放系統架構,具備 陸地機動性能,兩棲浮游能力和登陸作業,並且可由新型LCAC-100型氣墊登陸載具(SSC)搭載4輛ARV車,未來將可讓陸戰隊輕型裝甲偵察(LAR)單位能夠作為戰場管 制作業,另外UVision公司HERO-120型空中遊蕩彈藥系統(ALMS),相關規格包括重量: 可攜帶3.5公斤彈頭,可飛行60分鐘和距離60公里,採用電動發動機,以實現高 精確追蹤和鎖定打擊能力並減少附帶損害. 美國Textron系統公司新型裝甲偵察車輛(ARV) 6x6原型車展,其中可搭載2名(駕駛和車長)+5名人員,並在車頂安裝一門12.7公厘機槍M153通用遙控武器系統 (CROWS)和一枚Javelin反裝甲飛彈組合. 相關連結:\n[3] (ind) Baca juga: Iran dan Rusia Mulai Bangun Pabrik Drone Kamikaze di Kota Yelabuga Kemunculan drone kamikaze Shaded-136 bermesin turbojet terlihat jelas dalam unggahan akun Twitter/X Press TV. Dituliskan bahwa video tersebut adalah drone Shahed generasi terbaru yang didemokan berhasil menyerangan target.\n[4] (ind) Produsen helikopter AS terkenal, Bell, merilis video baru helikopter intai-serang terbarunya, menggambarkan Bell 360 Invictus dengan kemampuan jaringan dan air-launched effects (ALE). ALE adalah UAV yang dapat dibawa dan dikerahkan dari pesawat terbang untuk digunakan dalam berbagai peran, seperti intelligence, surveillance and reconnaissance (ISR), sebagai loetering munition atau diterapkan dalam peperangan elektronik.\n[5] (cmn) 俄羅斯「手術刀」（Lancet-3）滯空彈（Loitering Munition，或稱自殺無人機）於烏俄戰爭中造成烏軍非常大的困擾，本週四（15）、週五（16）俄方公佈了兩支影片，分別在烏北蘇梅州（Sumy）、和烏南札波羅熱州擊毀了專門用來一壓制無人機的電戰系統，有如矛盾大對決。 布科韋爾（Bukovel-AD）是一套烏克蘭開發的電戰系統，專門用於對抗和壓制各種不同型號的無人機。它擁有數百次成功的實戰經驗。Bukovel-AD系統旨在早期檢測敵方無人機的接近，並完全阻斷網路數據和美國全球定位系統，或是俄羅斯的格洛納斯定位系統（GLONASS）控制通道，或者其他類似的衛星導航系統（GNSS），這套電戰系統的關鍵元素是由檢測和控制模組成的地面站。\n[6] (ind) Ketika dunia tengah gandrung pada apa yang disebut drone kamikaze (loitering munition), sudah barang tentu Negeri Anak Benua tidak akan ketinggalan inovasi di segmen yang satu ini. Dari ajang DefExpo 2022 yang belum lama dihelat di Gandhinagar, Gujarat, India, Tata Advanced Systems Limited (TASL), merilis prototipe drone kamikaze yang diberi label ASL 50.\n[7] (ind) Sebagai tanggapan untuk itu, Angkatan Darat mendorong maju dengan mengadopsi sistem “Howler”, yang menggabungkan Coyote loitering munition, semacam “Drone bunuh diri” – dengan radar jarak-pendek KuRFS Ku-band untuk menghasilkan sistem pertahanan udara titik.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"loitering munition\" itself or its known variants (\"Kamikaze-Drohne\", \"munition rôdeuse\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Loitering Munition Technology\",\n  \"description\": \"The cluster discusses various aspects of loitering munition technology, including drones, helicopters, and defense systems used in military operations.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Ababil 2\",\n    \"Bell 360 Invictus\",\n    \"Bukovel-AD\",\n    \"HERO-120 ALMS\",\n    \"Javelin missile\",\n    \"TATA ASL 50\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 122,
+    "prompt_tokens": 1548,
+    "total_tokens": 1670,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "parsed": {
+    "label": "Loitering Munition Technology",
+    "description": "The cluster discusses various aspects of loitering munition technology, including drones, helicopters, and defense systems used in military operations.",
+    "is_noise": false,
+    "search_terms": [
+      "Ababil 2",
+      "Bell 360 Invictus",
+      "Bukovel-AD",
+      "HERO-120 ALMS",
+      "Javelin missile",
+      "TATA ASL 50"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": []
+  },
+  "seconds": 30.8
+}

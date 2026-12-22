@@ -1,0 +1,33 @@
+{
+  "topic": 11,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"electronic identity\"\nKnown variants of the seed (already searched): \"E-ID\", \"identité électronique\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nphishing, countermeasures, spoofing, fraud, mortgage fraud, mortgage, scam, engineering, criminal, data protection\n\n8 example paragraphs from the cluster (71 paragraphs in total, from 42 documents):\n[1] (en) EAGER: Exploiting Keystroke Logging and Eye … SSH Proxying and Keystroke Logging through Secret Server Keystroke Logging – LifeLock High treason External links: High Treason | Definition of High Treason by Merriam-Webster\n[2] (en) Types of Bank Fraud Criminals commit bank scams to get any person’s personal and financial details. These scammers employ various tactics to deceive people into disclosing sensitive information such as bank account numbers and passwords.\n[3] (en) - 5 Tips to Prevent Social Engineering - November 22, 2020 - What Is Social Engineering? - November 5, 2020 - 5 Biggest Data Breaches Of The 21st Century - October 22, 2020 - 5 Cyber Security Best Practices For Your Business - October 12, 2020\n[4] (en) AML/KYC Solutions Automate onboarding and monitoring processes, whilst minimizing false positives, by utilizing a live global AML database of Sanctions and Watchlists, PEPs and Adverse Media. Share your thoughts and start a conversation.\n[5] (en) Jump to navigation Jump to search Dr. Markus Jakobsson is a computer security researcher, entrepreneur and writer, whose work is focused on the issue of digital security. - with Steven Myers (eds.), Phishing and Countermeasures: Understanding the Increasing Problem of Electronic Identity Theft, Wiley-Interscience, 2006\n[6] (en) The following domains are covered: Electronic Identity Theft, Mass surveillance, Medicare fraud, Data aggregators, Price fixing, Drug possession, Sexual assault, European Data Protection Supervisor, Global Network Initiative, Telemarketing fraud, Identity Theft Resource Center, Scams in intellectual property, Fair and Accurate Credit Transactions Act, Global surveillance, Forex scam, Privacy International, Privacy law in Denmark, Federal Bureau of Investigation, Credit rating, National identification number, Surveillance state, Spanish Data Protection Agency, Identity fraud, Disability fraud,  …\n[7] (en) Phishing and Countermeasures: Understanding the Increasing Problem of Electronic Identity Theft Markus Jakobsson, Steven Myers John Wiley & Sons, Dec 5, 2006 - Technology & Engineering - 739 pages \"Phishing and Counter-Measures\" discusses how and why phishing is a threat, and presents effective countermeasures. Showing you how phishing attacks have been mounting over the years, how to detect and prevent current as well as future attacks, this text focuses on corporations who supply the resources used by attackers. The authors subsequently deliberate on what action the government can take to re …\n[8] (en) How Does Internet Fraud Affect Personal Privacy? The breach of legal parameters and protocols that exist in tandem with personal privacy, space, and domain entitled to every citizen of the United States may take place in the event of a forged electronic signature, the unlawful access of personal records, and the illicit attainment of data belonging to the victim of electronic identity theft. Cyber Law – or Internet Legality – is considered to be one of the newest legal fields due to its evolution in conjunction with the advancement of technological industry.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"electronic identity\" itself or its known variants (\"E-ID\", \"identité électronique\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Electronic Identity Theft and Fraud\",\n  \"description\": \"The cluster focuses on electronic identity theft, phishing, and related fraud schemes, including mortgage fraud and data protection issues.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"phishing and countermeasures\",\n    \"electronic identity theft\",\n    \"mass surveillance\",\n    \"data protection\",\n    \"identity fraud\",\n    \"telemarketing fraud\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 103,
+    "prompt_tokens": 1113,
+    "total_tokens": 1216,
+    "prompt_tokens_details": {
+      "cached_tokens": 113
+    }
+  },
+  "parsed": {
+    "label": "Electronic Identity Theft and Fraud",
+    "description": "The cluster focuses on electronic identity theft, phishing, and related fraud schemes, including mortgage fraud and data protection issues.",
+    "is_noise": false,
+    "search_terms": [
+      "phishing and countermeasures",
+      "mass surveillance",
+      "data protection",
+      "identity fraud",
+      "telemarketing fraud"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "electronic identity theft"
+    ]
+  },
+  "seconds": 20.7
+}

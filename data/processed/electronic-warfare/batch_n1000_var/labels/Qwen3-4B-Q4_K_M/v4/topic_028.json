@@ -1,0 +1,33 @@
+{
+  "topic": 28,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"electronic warfare\"\nKnown variants of the seed (already searched): \"elektronische Kriegsführung\", \"guerre électronique\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\narexis, ek, typhoon, german, saab, tornado, german air, ecr, airbus, germany\n\n7 example paragraphs from the cluster (37 paragraphs in total, from 7 documents):\n[1] (en) The Typhoon EK is more in line with a single-seat SEAD/DEAD optimized version that Airbus previously presented as a companion to the ECR version. However, that older configuration also included a single Hensoldt pod.\n[2] (en) For this deal, Saab collaborated with Helsing, an artificial intelligence specialist focused on military applications. Thus, Arexis will allow for the detection, localization, and identification of radar emitters in complex and cluttered electromagnetic settings, says Micael Johansson.\n[3] (en) Saab received the order from Airbus, which will equip 15 of the German Air Force’s Eurofighters for EW missions with solutions including Saab’s AREXIS. These aircraft will replace the German Air Force’s Tornado ECR, which are set to be decommissioned from 2030.\n[4] (en) “Electronic Warfare is actually about the ability to use and control signals ranging from infrared to radio and even high radar frequencies. So it has a very high frequency range,” explains Per Sjöstrand, Technical Product Manager Electronic Warfare- Saab. This ability allows Gripen to obtain various data and information collected from sensors and radars, process it and then present it to the pilot on the aircraft’s WAD (Wide Area Display). This way, the pilot remains aware of his environment and even knows the actions that need to be taken before the opponent can even detect the aircraft.\n[5] (en) Why Electronic Warfare is the Future Over the years, electronic warfare (EW) has become increasingly important and large investments have been made in this technology. Over 50 years of electronic warfare innovation for Saab has meant that today, Saab not only offers EW solutions for military aircraft but for a variety of platforms in the land and sea domain as well. But the need to protect fighters from air-to-air missiles and to achieve ground-based air defence was the main reason for this development. As a result, Gripen features superior EW capabilities adapted for complex threat environmen …\n[6] (en) Saab is sharpening its electronic attack capabilities and the new advanced pod is an important element of this development. The EAJP is a strong complement to the built-in electronic attack capabilities of the highly advanced on-board electronic warfare system on Saab’s new Gripen E/F fighter. It can also be used on other aircraft types. The pod forms part of Saab’s Arexis family of electronic warfare systems.\n[7] (en) What you will be a part of? Your work place will be Saab Technology Center in Tampere downtown, but since Saab is a global company, this role will require some travelling and being able to communicate with your colleagues abroad. At Saab Technology Center, you will be part of the Electronic Warfare Systems Business Unit. Saab Technology Center contributes to the next generation distributed systems for Electronic Support and Electronic Attack utilizing highly innovative hardware and software.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"electronic warfare\" itself or its known variants (\"elektronische Kriegsführung\", \"guerre électronique\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Electronic Warfare Systems and Solutions\",\n  \"description\": \"The cluster focuses on electronic warfare systems, their development, applications, and integration into military aircraft.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Typhoon EK\",\n    \"Arexis\",\n    \"Gripen E/F\",\n    \"Saab AREXIS\",\n    \"German Air Force Eurofighters\",\n    \"EAJP pod\",\n    \"Tornado ECR\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 109,
+    "prompt_tokens": 1062,
+    "total_tokens": 1171,
+    "prompt_tokens_details": {
+      "cached_tokens": 119
+    }
+  },
+  "parsed": {
+    "label": "Electronic Warfare Systems and Solutions",
+    "description": "The cluster focuses on electronic warfare systems, their development, applications, and integration into military aircraft.",
+    "is_noise": false,
+    "search_terms": [
+      "Typhoon EK",
+      "Arexis",
+      "Gripen E/F",
+      "Saab AREXIS",
+      "German Air Force Eurofighters",
+      "EAJP pod",
+      "Tornado ECR"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": []
+  },
+  "seconds": 20.2
+}

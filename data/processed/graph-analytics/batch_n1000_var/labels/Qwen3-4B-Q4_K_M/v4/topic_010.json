@@ -1,0 +1,32 @@
+{
+  "topic": 10,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"graph analytics\"\nKnown variants of the seed (already searched): \"Graphanalyse\", \"knowledge graph intelligence\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nai, learning, machine learning, machine, ml, deep, artificial, deep learning, artificial ai, natural language\n\n8 example paragraphs from the cluster (72 paragraphs in total, from 48 documents):\n[1] (en) Most excitingly, combining graph data science with machine learning (known as geometric deep learning) will unlock new predictive capabilities through approaches like graph neural networks and graph embedding.\n[2] (en) - Explainable AI Artificial intelligence (AI) is playing an important role in today's business environments. AI models can help businesses in predictions, business analytics, and concreted decision making. Explainable AI can explain the impact of an AI-driven decision and can be helpful if the organisations are affected negatively after making an AI-Driven decision.\n[3] (en) - Simpler and more natural data modeling – Assign semantic meaning to represent relationships that help businesses understand their customers, resources, and risks with actionable insights - Reduced infrastructure costs — Offloading memory-intensive graph algorithms to Alveo reduces RAM requirements by 67%\n[4] (en) The adoption of AI in part depends largely on the ability to trust the results. Human-friendly graph visualizations display or explain machine learning processes that are often never exposed within ML's \"black box.\" These visualizations serve as an abstraction to accelerate data scientists' work and to provide a visual record of how a system's logic has changed over time. Visualizations help explain and build confidence in and comfort with AI solutions.\n[5] (en) We’ll provide examples and specifically look how: • - Knowledge Graphs make AI solutions smarter • - Graph Enhanced Modeling accelerates ML solution development and AI decisions • - Global Graph Analytics learn principals for theory development\n[6] (en) • Examine how in-database machine learning such as deep learning, community detection, and low rank approximation is possible with scalable native graph databases; • Demonstrate how modern graph analytics tools can provide no-code data import, querying, feature extraction, and ML training.\n[7] (en) Deep Learning Engineer: Deep learning engineers utilize graph analytics to model and understand complex systems. By leveraging graphs to represent relationships between entities, they build neural networks that can learn from interconnected data, enabling advanced applications such as recommendation systems and natural language processing.\n[8] (en) Using graph analytics to improve machine learning A simple architecture mixing machine learning and graph analytics might look like the following. It starts with the data you already have, maybe in legacy systems such as relational databases. That data then flows into an AI platform, such as Dataiku. There it is cleaned and enriched.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"graph analytics\" itself or its known variants (\"Graphanalyse\", \"knowledge graph intelligence\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Graph and AI Integration\",\n  \"description\": \"The cluster discusses the integration of graph analytics with machine learning and AI for predictive capabilities and data modeling.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"graph neural networks\",\n    \"geometric deep learning\",\n    \"explainable AI\",\n    \"knowledge graphs\",\n    \"graph enhanced modeling\",\n    \"deep learning engineer\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 97,
+    "prompt_tokens": 925,
+    "total_tokens": 1022,
+    "prompt_tokens_details": {
+      "cached_tokens": 111
+    }
+  },
+  "parsed": {
+    "label": "Graph and AI Integration",
+    "description": "The cluster discusses the integration of graph analytics with machine learning and AI for predictive capabilities and data modeling.",
+    "is_noise": false,
+    "search_terms": [
+      "graph neural networks",
+      "geometric deep learning",
+      "explainable AI",
+      "knowledge graphs",
+      "graph enhanced modeling",
+      "deep learning engineer"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": []
+  },
+  "seconds": 17.4
+}

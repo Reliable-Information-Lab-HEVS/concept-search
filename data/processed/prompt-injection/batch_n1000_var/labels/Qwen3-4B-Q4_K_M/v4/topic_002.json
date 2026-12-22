@@ -1,0 +1,33 @@
+{
+  "topic": 2,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"prompt injection\"\nKnown variants of the seed (already searched): \"LLM jailbreak\", \"adversarial attack AI\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\ninput validation, validation, monitoring, input, suspicious, patterns, implement, sanitization, anomaly, anomaly detection\n\n8 example paragraphs from the cluster (163 paragraphs in total, from 60 documents):\n[1] (en) Picture an isolated safety chamber that quarantines a potentially dangerous substance. An operator (here the planning LLM) can reach in with protective gloves and use trusted instruments to make measurements and learn what is going and plan next steps. Sometimes this requires inventing new instruments and/or separately establishing the safety of these instruments.\n[2] (en) - Develop a Mitigation Plan: Based on the assessment, develop a comprehensive mitigation plan that addresses identified vulnerabilities. This plan should outline specific actions, timelines, and responsibilities for implementing protective measures.\n[3] (en) - Monitoring LLMs involves looking at user satisfaction and defining performance metrics, like response length or common issues in production. - Gather user feedback via low friction methods, such as thumbs up/down or short messages.\n[4] (en) The other method is to filter prompts by having the LLM itself assess the intent behind them to check for malicious behavior. This opens the door to much more flexible prompt analysis, but it also means that filtering will only be as effective as the LLM’s ability to detect malicious prompts.\n[5] (en) - Approach LLMs with the same caution given to a new, untested user: define clear operational guidelines and establish boundaries to ensure safe and controlled usage. - Test LLM models with known prompt injection techniques.\n[6] (en) - Use context-aware filtering and output encoding to prevent prompt manipulation. - Regularly update and fine-tune the LLM to improve its understanding of malicious inputs and edge cases. - Monitor and log LLM interactions to detect and analyze potential prompt injection attempts.\n[7] (en) - Input validation: Implementing robust checks on the inputs fed into AI models to ensure they are safe and as intended. - Context Awareness: Designing AI systems to better understand the context of queries, reducing the risk of harmful prompt injections.\n[8] (en) - HTML encoding: Replace special characters with their corresponding HTML entities. - URL encoding: Replace unsafe characters with their percent-encoded representations. Use of Parameterized Queries Parameterized queries help prevent prompt injection by separating user inputs from the code that operates on them. This separation ensures that user data cannot be interpreted as part of the code, thereby preventing injection attacks. Parameterized queries can be implemented in various ways, such as:\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"prompt injection\" itself or its known variants (\"LLM jailbreak\", \"adversarial attack AI\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"AI Input Security\",\n  \"description\": \"The cluster discusses methods to detect and prevent malicious input manipulation in AI systems, focusing on input validation, monitoring, and anomaly detection.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"input validation AI\",\n    \"anomaly detection AI\",\n    \"prompt injection prevention\",\n    \"suspicious input detection\",\n    \"context-aware filtering AI\",\n    \"malicious input detection\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 106,
+    "prompt_tokens": 915,
+    "total_tokens": 1021,
+    "prompt_tokens_details": {
+      "cached_tokens": 114
+    }
+  },
+  "parsed": {
+    "label": "AI Input Security",
+    "description": "The cluster discusses methods to detect and prevent malicious input manipulation in AI systems, focusing on input validation, monitoring, and anomaly detection.",
+    "is_noise": false,
+    "search_terms": [
+      "input validation AI",
+      "anomaly detection AI",
+      "suspicious input detection",
+      "context-aware filtering AI",
+      "malicious input detection"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "prompt injection prevention"
+    ]
+  },
+  "seconds": 18.2
+}

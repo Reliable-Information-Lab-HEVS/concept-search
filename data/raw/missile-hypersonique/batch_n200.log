@@ -1,0 +1,13 @@
+2026-12-11 22:50:33,224 INFO query='missile hypersonique' mode=phrase languages=all excluded datasets=['stackv2-edu', 'starcoder', 'starcoder-extras']: 2172 matching documents (exact count)
+2026-12-11 22:50:33,232 INFO reachable ranks 1..2172; page size 20; 10 main sample positions
+2026-12-11 22:50:34,643 INFO page 0 (ranks 1-20): 20 hits, 20 new -> 20/200 docs
+2026-12-11 22:50:38,640 INFO page 10 (ranks 201-220): 20 hits, 20 new -> 40/200 docs
+2026-12-11 22:50:43,179 INFO page 21 (ranks 421-440): 20 hits, 20 new -> 60/200 docs
+2026-12-11 22:50:45,804 INFO page 32 (ranks 641-660): 20 hits, 20 new -> 80/200 docs
+2026-12-11 22:50:49,892 INFO page 43 (ranks 861-880): 20 hits, 20 new -> 100/200 docs
+2026-12-11 22:50:52,371 INFO page 54 (ranks 1081-1100): 20 hits, 20 new -> 120/200 docs
+2026-12-11 22:50:54,860 INFO page 65 (ranks 1301-1320): 20 hits, 20 new -> 140/200 docs
+2026-12-11 22:50:57,508 INFO page 76 (ranks 1521-1540): 20 hits, 20 new -> 160/200 docs
+2026-12-11 22:51:00,446 INFO page 87 (ranks 1741-1760): 20 hits, 20 new -> 180/200 docs
+2026-12-11 22:51:03,296 INFO page 98 (ranks 1961-1980): 20 hits, 20 new -> 200/200 docs
+2026-12-11 22:51:04,326 INFO run batch_n200 done: 200 docs saved to data/raw/missile-hypersonique/batch_n200.jsonl.gz

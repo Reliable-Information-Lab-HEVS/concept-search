@@ -1,0 +1,2 @@
+2026-12-11 22:18:41,416 INFO query='kritische Infrastruktur Cyberangriff' mode=phrase languages=all excluded datasets=['stackv2-edu', 'starcoder', 'starcoder-extras']: 0 matching documents (exact count)
+2026-12-11 22:18:41,434 INFO nothing to extract

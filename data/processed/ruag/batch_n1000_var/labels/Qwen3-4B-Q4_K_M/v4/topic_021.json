@@ -1,0 +1,33 @@
+{
+  "topic": 21,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"RUAG\"\nKnown variants of the seed (already searched): \"RUAG MRO\", \"RUAG International\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\ncarri, armati, carri armati, contratto, ha, cdf, acquisto, stato, accordo, germania\n\n8 example paragraphs from the cluster (61 paragraphs in total, from 10 documents):\n[1] (ita) L’azienda di proprietà della Confederazione ne aveva comprati un centinaio. Giacciono inutilizzati da anni. Non sono stati né smontati – per riutilizzarne le componenti – né ricondizionati, per renderli operativi.\n[2] (ita) A fine aprile il gruppo ha riscritto alla Città sollecitando una risposta: \"Il 31 marzo abbiamo manifestato a Lugano Airport la nostra intenzione di sottoporre un’idea di collaborazione per la gestione dell’aeroporto, rimasta purtroppo finora senza risposta concreta. Ci permettiamo pertanto di sottoporvi la nostra preoccupazione per la situazione attuale\", si legge nella lettera.\n[3] (ita) Tuttavia, la NZZ sottolinea che il caso si presenta piuttosto \"complesso\" perché le aziende private come UMO SP non sono tenute a firmare una dichiarazione di riesportazione. Da parte sua, l'azienda polacca UMO SP, specializzata in servizi per la polizia e le forze speciali polacche, ha spiegato che tutti i suoi contratti internazionali \"vengono eseguiti con cura, in conformità con le procedure di certificazione e le regole di conformità\".\n[4] (ita) A seguito di incoerenze relative all’affare legato al carro armato Leopard 1, nell’agosto scorso la presidente della Confederazione e capa del DDPS, Viola Amherd, ha chiesto al CDF di indagare sul rispetto delle direttive in tale ambito.\n[5] (ita) Le aziende rispondonoL'accordo di Ruag sui Leopard 1 è pieno di incongruenze, ecco le principali Von Sven Ziegler 21.2.2024 L'acquisto senza un cliente, gli aumenti discutibili dell'affitto di uno spazio di stoccaggio e centinaia di migliaia di franchi di spese inutili: il rapporto del Controllo federale delle finanze (CDF) sull'acquisto di carri armati Leopard da parte di Ruag solleva molti interrogativi. blue News ha interpellato i diretti interessati.\n[6] (ita) Stoccati in Italia Nell'agosto 2017, Ruag Defence firma un contratto quinquennale con la società di logistica Goriziane per lo stoccaggio dei 100 carri armati a Villesse (I), al confine con la Slovenia. Secondo il CDF, il contratto è stato firmato in conformità con le disposizioni.\n[7] (ita) Secondo il portavoce, la Procura ritiene che nessun dipendente della RUAG sia coinvolto nel traffico: \"La cocaina è rimasta per due settimane nel container aperto e non sorvegliato\", se qualcuno nell'impresa fosse stato coinvolto non vi sarebbe rimasta tanto a lungo, ha aggiunto. SDA-ATS\n[8] (ita) La consigliera federale Viola Amherd ha espresso il suo disappunto per le indiscrezioni apparse sulla stampa riguardo il fabbricante d’armi elvetico Ruag. Per la ministra della difesa non sono escluse ulteriori sorprese riguardo al controverso acquisto di 96 carri armati Leopard 1 effettuato in Italia nel 2016 da parte della Ruag Holding, società che nel frattempo non esiste più.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"RUAG\" itself or its known variants (\"RUAG MRO\", \"RUAG International\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"RUAG defense contracts and controversies\",\n  \"description\": \"The cluster focuses on defense contracts, controversies, and legal issues related to RUAG's involvement with armored vehicles and logistics.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"carri armati Leopard 1\",\n    \"contratto stoccaggio\",\n    \"acquisto carri armati\",\n    \"CDF Swiss federal financial oversight\",\n    \"RUAG International logistics\",\n    \"armati contratto Goriziane\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 119,
+    "prompt_tokens": 1287,
+    "total_tokens": 1406,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "parsed": {
+    "label": "RUAG defense contracts and controversies",
+    "description": "The cluster focuses on defense contracts, controversies, and legal issues related to RUAG's involvement with armored vehicles and logistics.",
+    "is_noise": false,
+    "search_terms": [
+      "carri armati Leopard 1",
+      "contratto stoccaggio",
+      "acquisto carri armati",
+      "CDF Swiss federal financial oversight",
+      "armati contratto Goriziane"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "RUAG International logistics"
+    ]
+  },
+  "seconds": 25.7
+}

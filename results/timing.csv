@@ -1,0 +1,363 @@
+time,keyword,stage,seconds,status
+2026-12-11 19:55:09,Drohnenabwehr,extract,22.8,ok
+2026-12-11 19:55:10,Drohnenabwehr,paragraphs,1.1,ok
+2026-12-11 19:55:31,Drohnenabwehr,embed,20.8,ok
+2026-12-11 19:55:54,Drohnenabwehr,cluster,23.3,ok
+2026-12-11 20:00:02,Drohnenabwehr,label,247.5,ok
+2026-12-11 20:07:43,counter-drone,extract,41.7,ok
+2026-12-11 20:07:44,counter-drone,paragraphs,0.9,ok
+2026-12-11 20:09:19,counter-drone,embed,94.2,ok
+2026-12-11 20:09:37,counter-drone,cluster,19.0,ok
+2026-12-11 20:10:47,counter-drone,label,69.2,ok
+2026-12-11 20:14:19,counter-drone,cluster,23.9,ok
+2026-12-11 20:25:12,counter-drone,label,652.8,ok
+2026-12-11 21:54:21,counter-drone,extract_variant,0,FAILED 1
+2026-12-11 21:54:21,counter-drone,extract_variant,0,FAILED 1
+2026-12-11 21:54:22,counter-drone,extract_variant,0,FAILED 1
+2026-12-11 21:54:22,GPS spoofing,extract,0,FAILED 1
+2026-12-11 21:54:22,GPS spoofing,extract_variant,0,FAILED 1
+2026-12-11 21:54:23,GPS spoofing,extract_variant,0,FAILED 1
+2026-12-11 21:54:23,GPS spoofing,extract_variant,0,FAILED 1
+2026-12-11 21:54:24,post-quantum cryptography,extract,0,FAILED 1
+2026-12-11 21:54:24,post-quantum cryptography,extract_variant,0,FAILED 1
+2026-12-11 21:54:25,post-quantum cryptography,extract_variant,0,FAILED 1
+2026-12-11 21:57:46,counter-drone,extract_variant:Drohnenabwehr,21.0,ok
+2026-12-11 21:58:22,counter-drone,extract_variant:lutte anti-drones,35.8,ok
+2026-12-11 21:58:59,counter-drone,extract_variant:C-UAS,37.3,ok
+2026-12-11 21:59:38,GPS spoofing,extract,39.5,ok
+2026-12-11 22:00:11,GPS spoofing,extract_variant:GNSS jamming,32.7,ok
+2026-12-11 22:00:25,GPS spoofing,extract_variant:GPS-Störung,14.2,ok
+2026-12-11 22:00:55,GPS spoofing,extract_variant:brouillage GPS,29.3,ok
+2026-12-11 22:01:42,post-quantum cryptography,extract,47.1,ok
+2026-12-11 22:02:13,post-quantum cryptography,extract_variant:Post-Quanten-Kryptografie,31.4,ok
+2026-12-11 22:02:44,post-quantum cryptography,extract_variant:cryptographie post-quantique,30.3,ok
+2026-12-11 22:03:23,prompt injection,extract,39.9,ok
+2026-12-11 22:03:43,prompt injection,extract_variant:LLM jailbreak,19.1,ok
+2026-12-11 22:03:57,prompt injection,extract_variant:adversarial attack AI,14.3,ok
+2026-12-11 22:04:38,hybrid warfare,extract,41.6,ok
+2026-12-11 22:05:08,hybrid warfare,extract_variant:hybride Kriegsführung,29.3,ok
+2026-12-11 22:05:38,hybrid warfare,extract_variant:guerre hybride,30.7,ok
+2026-12-11 22:06:27,satellite security,extract,48.5,ok
+2026-12-11 22:06:31,satellite security,extract_variant:Satellitensicherheit,4.4,ok
+2026-12-11 22:06:53,satellite security,extract_variant:sécurité des satellites,21.9,ok
+2026-12-11 22:07:44,zero-knowledge proof,extract,50.5,ok
+2026-12-11 22:08:18,zero-knowledge proof,extract_variant:Zero-Knowledge-Beweis,33.6,ok
+2026-12-11 22:08:57,zero-knowledge proof,extract_variant:preuve à divulgation nulle,39.2,ok
+2026-12-11 22:09:37,IRIS-T SLM,extract,40.1,ok
+2026-12-11 22:10:11,IRIS-T SLM,extract_variant:IRIS-T,34.4,ok
+2026-12-11 22:10:21,IRIS-T SLM,extract_variant:Luftverteidigung mittlerer Reichweite,9.3,ok
+2026-12-11 22:11:13,dual-use technology,extract,52.1,ok
+2026-12-11 22:11:58,dual-use technology,extract_variant:Dual-Use,44.9,ok
+2026-12-11 22:12:28,dual-use technology,extract_variant:Exportkontrolle,30.6,ok
+2026-12-11 22:13:08,dual-use technology,extract_variant:double usage,39.6,ok
+2026-12-11 22:13:41,OSINT,extract,32.5,ok
+2026-12-11 22:14:36,OSINT,extract_variant:open source intelligence,55.8,ok
+2026-12-11 22:14:54,OSINT,extract_variant:renseignement d'origine sources ouvertes,17.3,ok
+2026-12-11 22:15:37,electronic identity,extract,43.8,ok
+2026-12-11 22:16:25,electronic identity,extract_variant:E-ID,47.6,ok
+2026-12-11 22:16:56,electronic identity,extract_variant:identité électronique,30.6,ok
+2026-12-11 22:17:33,ransomware,extract,37.3,ok
+2026-12-11 22:17:53,ransomware,extract_variant:Erpressungstrojaner,19.6,ok
+2026-12-11 22:18:18,ransomware,extract_variant:rançongiciel,25.0,ok
+2026-12-11 22:18:38,critical infrastructure cyberattack,extract,20.1,ok
+2026-12-11 22:18:41,critical infrastructure cyberattack,extract_variant:kritische Infrastruktur Cyberangriff,3.1,ok
+2026-12-11 22:19:18,SCADA security,extract,37.5,ok
+2026-12-11 22:20:19,SCADA security,extract_variant:industrial control system,60.0,ok
+2026-12-11 22:20:51,SCADA security,extract_variant:ICS security,32.3,ok
+2026-12-11 22:21:40,building automation security,extract,48.8,ok
+2026-12-11 22:21:48,building automation security,extract_variant:Gebäudeautomation Sicherheit,8.5,ok
+2026-12-11 22:22:16,building automation security,extract_variant:KNX,27.7,ok
+2026-12-11 22:22:45,building automation security,extract_variant:BACnet,29.3,ok
+2026-12-11 22:23:02,ADS-B spoofing,extract,16.5,ok
+2026-12-11 22:23:42,ADS-B spoofing,extract_variant:ADS-B security,40.2,ok
+2026-12-11 22:24:18,ADS-B spoofing,extract_variant:aircraft transponder,36.6,ok
+2026-12-11 22:24:58,vulnerability disclosure,extract,39.5,ok
+2026-12-11 22:25:34,vulnerability disclosure,extract_variant:responsible disclosure,36.4,ok
+2026-12-11 22:26:27,vulnerability disclosure,extract_variant:zero-day,52.1,ok
+2026-12-11 22:27:20,binary code analysis,extract,53.3,ok
+2026-12-11 22:28:02,binary code analysis,extract_variant:reverse engineering,42.2,ok
+2026-12-11 22:28:07,binary code analysis,extract_variant:Binärcode-Analyse,5.0,ok
+2026-12-11 22:28:41,deepfake,extract,33.9,ok
+2026-12-11 22:29:22,deepfake,extract_variant:synthetic media,40.9,ok
+2026-12-11 22:29:50,deepfake,extract_variant:Desinformation,27.8,ok
+2026-12-11 22:30:29,disinformation campaign,extract,39.5,ok
+2026-12-11 22:30:58,disinformation campaign,extract_variant:désinformation,28.6,ok
+2026-12-11 22:31:45,data poisoning,extract,47.4,ok
+2026-12-11 22:32:25,data poisoning,extract_variant:training data poisoning,39.6,ok
+2026-12-11 22:33:17,quantum key distribution,extract,52.1,ok
+2026-12-11 22:33:45,quantum key distribution,extract_variant:QKD,27.9,ok
+2026-12-11 22:34:14,quantum key distribution,extract_variant:Quantenkommunikation,29.0,ok
+2026-12-11 22:34:59,quantum computing threat,extract,45.2,ok
+2026-12-11 22:35:25,quantum computing threat,extract_variant:Quantencomputer,26.4,ok
+2026-12-11 22:36:09,quantum computing threat,extract_variant:Q-Day,43.5,ok
+2026-12-11 22:36:47,graph analytics,extract,38.5,ok
+2026-12-11 22:36:58,graph analytics,extract_variant:Graphanalyse,10.5,ok
+2026-12-11 22:37:14,graph analytics,extract_variant:knowledge graph intelligence,15.8,ok
+2026-12-11 22:37:54,electronic warfare,extract,39.9,ok
+2026-12-11 22:38:28,electronic warfare,extract_variant:elektronische Kriegsführung,33.9,ok
+2026-12-11 22:38:59,electronic warfare,extract_variant:guerre électronique,31.2,ok
+2026-12-11 22:39:40,military deception,extract,41.5,ok
+2026-12-11 22:40:09,military deception,extract_variant:Täuschung,29.0,ok
+2026-12-11 22:40:37,military deception,extract_variant:Tarnung,27.9,ok
+2026-12-11 22:41:07,military deception,extract_variant:decoy,29.3,ok
+2026-12-11 22:41:41,loitering munition,extract,34.9,ok
+2026-12-11 22:42:14,loitering munition,extract_variant:Kamikaze-Drohne,32.0,ok
+2026-12-11 22:42:31,loitering munition,extract_variant:munition rôdeuse,17.1,ok
+2026-12-11 22:43:06,FPV drone,extract,35.6,ok
+2026-12-11 22:43:35,FPV drone,extract_variant:FPV-Drohne,28.3,ok
+2026-12-11 22:44:04,FPV drone,extract_variant:drone FPV,29.5,ok
+2026-12-11 22:44:42,swarm drones,extract,37.6,ok
+2026-12-11 22:45:03,swarm drones,extract_variant:Drohnenschwarm,20.8,ok
+2026-12-11 22:45:34,swarm drones,extract_variant:essaim de drones,31.9,ok
+2026-12-11 22:46:17,autonomous weapon systems,extract,43.0,ok
+2026-12-11 22:46:57,autonomous weapon systems,extract_variant:LAWS,39.4,ok
+2026-12-11 22:47:25,autonomous weapon systems,extract_variant:autonome Waffensysteme,28.4,ok
+2026-12-11 22:48:09,unmanned ground vehicle,extract,43.7,ok
+2026-12-11 22:48:41,unmanned ground vehicle,extract_variant:UGV,31.7,ok
+2026-12-11 22:49:13,unmanned ground vehicle,extract_variant:Bodenroboter,32.2,ok
+2026-12-11 22:50:01,hypersonic missile,extract,47.7,ok
+2026-12-11 22:50:30,hypersonic missile,extract_variant:Hyperschallwaffe,29.5,ok
+2026-12-11 22:51:04,hypersonic missile,extract_variant:missile hypersonique,33.7,ok
+2026-12-11 22:51:44,F-35A,extract,40.4,ok
+2026-12-11 22:52:26,F-35A,extract_variant:F-35,41.4,ok
+2026-12-11 22:52:52,F-35A,extract_variant:Kampfflugzeug,26.2,ok
+2026-12-11 22:53:35,Patriot air defence,extract,43.1,ok
+2026-12-11 22:54:07,Patriot air defence,extract_variant:Patriot,32.4,ok
+2026-12-11 22:54:28,Patriot air defence,extract_variant:Luftverteidigung grösserer Reichweite,20.8,ok
+2026-12-11 22:54:58,Skynex,extract,29.8,ok
+2026-12-11 22:55:26,Skynex,extract_variant:Oerlikon Skynex,27.8,ok
+2026-12-11 22:56:01,Skynex,extract_variant:Rheinmetall Air Defence,34.9,ok
+2026-12-11 22:56:46,European Sky Shield Initiative,extract,44.7,ok
+2026-12-11 22:57:15,European Sky Shield Initiative,extract_variant:ESSI,29.1,ok
+2026-12-11 22:57:44,Securiton,extract,29.1,ok
+2026-12-11 22:57:47,Securiton,extract_variant:Securiton drone detection,2.8,ok
+2026-12-11 22:58:16,RUAG,extract,29.4,ok
+2026-12-11 22:58:46,RUAG,extract_variant:RUAG MRO,30.0,ok
+2026-12-11 22:59:24,RUAG,extract_variant:RUAG International,38.0,ok
+2026-12-11 22:59:56,SICPA,extract,32.0,ok
+2026-12-11 23:00:04,SICPA,extract_variant:SICPA security ink,7.7,ok
+2026-12-11 23:00:33,Kudelski,extract,28.8,ok
+2026-12-11 23:01:05,Kudelski,extract_variant:Kudelski Security,32.4,ok
+2026-12-11 23:01:35,Kudelski,extract_variant:Nagra,30.2,ok
+2026-12-11 23:02:11,Pilatus Aircraft,extract,35.5,ok
+2026-12-11 23:02:45,Pilatus Aircraft,extract_variant:Pilatus PC-21,34.4,ok
+2026-12-11 23:03:07,Kriegsmaterialgesetz,extract,21.7,ok
+2026-12-11 23:04:00,Kriegsmaterialgesetz,extract_variant:war material act,53.3,ok
+2026-12-11 23:04:16,Kriegsmaterialgesetz,extract_variant:arms exports Switzerland,15.7,ok
+2026-12-11 23:04:22,Swiss neutrality arms,extract,6.5,ok
+2026-12-11 23:04:25,Swiss neutrality arms,extract_variant:Neutralität Waffenlieferung,2.5,ok
+2026-12-11 23:04:32,Starlink military,extract,7.5,ok
+2026-12-11 23:05:05,Starlink military,extract_variant:Starlink Ukraine,32.7,ok
+2026-12-11 23:05:17,Starlink military,extract_variant:satellite internet war,11.7,ok
+2026-12-11 23:05:53,satellite constellation,extract,36.5,ok
+2026-12-11 23:06:23,satellite constellation,extract_variant:Satellitenkonstellation,29.7,ok
+2026-12-11 23:06:56,satellite constellation,extract_variant:LEO constellation,32.6,ok
+2026-12-11 23:07:27,wargaming,extract,31.6,ok
+2026-12-11 23:07:54,wargaming,extract_variant:Kriegsspiel,27.0,ok
+2026-12-11 23:08:28,wargaming,extract_variant:simulation militaire,33.5,ok
+2026-12-11 23:09:00,SIGINT,extract,32.2,ok
+2026-12-11 23:09:36,SIGINT,extract_variant:signals intelligence,35.7,ok
+2026-12-11 23:10:02,SIGINT,extract_variant:Funkaufklärung,26.1,ok
+2026-12-11 23:10:14,secure messaging military,extract,11.8,ok
+2026-12-11 23:10:51,secure messaging military,extract_variant:tactical communication,37.3,ok
+2026-12-11 23:11:19,secure messaging military,extract_variant:Threema,28.4,ok
+2026-12-11 23:11:33,portable fuel cell soldier,extract,13.5,ok
+2026-12-11 23:11:37,portable fuel cell soldier,extract_variant:Brennstoffzelle Soldat,3.6,ok
+2026-12-11 23:12:25,supply chain attack,extract,48.1,ok
+2026-12-11 23:13:04,supply chain attack,extract_variant:software supply chain,39.1,ok
+2026-12-11 23:13:13,supply chain attack,extract_variant:Lieferkettenangriff,8.9,ok
+2026-12-11 23:13:14,counter-drone,paragraphs,1.8,ok
+2026-12-11 23:15:36,counter-drone,embed,141.6,ok
+2026-12-11 23:16:17,counter-drone,cluster,40.7,ok
+2026-12-12 12:40:27,counter-drone,label,48250.5,ok
+2026-12-12 12:40:31,GPS spoofing,paragraphs,3.0,ok
+2026-12-12 12:43:08,GPS spoofing,embed,156.8,ok
+2026-12-12 12:44:09,GPS spoofing,cluster,60.6,ok
+2026-12-12 13:06:09,ADS-B spoofing,extract,0.3,ok
+2026-12-12 13:07:37,ADS-B spoofing,extract,0.2,ok
+2026-12-12 13:24:55,GPS spoofing,label,1036.8,ok
+2026-12-12 13:24:58,post-quantum cryptography,paragraphs,2.0,ok
+2026-12-12 13:28:30,post-quantum cryptography,embed,212.0,ok
+2026-12-12 13:29:08,post-quantum cryptography,cluster,38.2,ok
+2026-12-12 13:37:00,post-quantum cryptography,label,471.8,ok
+2026-12-12 13:37:02,prompt injection,paragraphs,1.6,ok
+2026-12-12 13:38:28,prompt injection,embed,85.2,ok
+2026-12-12 13:38:56,prompt injection,cluster,28.2,ok
+2026-12-12 13:58:27,prompt injection,label,1170.9,ok
+2026-12-12 13:58:29,hybrid warfare,paragraphs,2.0,ok
+2026-12-12 14:58:49,hybrid warfare,embed,3619.4,ok
+2026-12-12 14:59:34,hybrid warfare,cluster,45.2,ok
+2026-12-12 15:16:19,hybrid warfare,label,1005.4,ok
+2026-12-12 15:16:22,satellite security,paragraphs,2.2,ok
+2026-12-12 15:17:23,satellite security,embed,60.4,ok
+2026-12-12 15:17:45,satellite security,cluster,22.6,ok
+2026-12-12 15:32:42,satellite security,label,896.6,ok
+2026-12-12 15:32:45,zero-knowledge proof,paragraphs,2.2,ok
+2026-12-12 15:36:18,zero-knowledge proof,embed,213.7,ok
+2026-12-12 15:37:08,zero-knowledge proof,cluster,49.7,ok
+2026-12-12 15:57:31,zero-knowledge proof,label,1223.0,ok
+2026-12-12 15:57:34,IRIS-T SLM,paragraphs,2.3,ok
+2026-12-12 16:00:32,IRIS-T SLM,embed,177.6,ok
+2026-12-12 16:01:01,IRIS-T SLM,cluster,28.5,ok
+2026-12-12 18:42:09,ADS-B spoofing,extract,1.5,ok
+2026-12-12 18:50:10,IRIS-T SLM,label,447.5,ok
+2026-12-12 18:50:12,dual-use technology,paragraphs,2.2,ok
+2026-12-12 18:52:36,dual-use technology,embed,143.4,ok
+2026-12-12 18:53:32,dual-use technology,cluster,56.0,ok
+2026-12-12 19:09:05,dual-use technology,label,933.5,ok
+2026-12-12 19:09:08,OSINT,paragraphs,1.9,ok
+2026-12-12 22:03:53,ADS-B spoofing,extract,0.2,ok
+2026-12-12 22:04:36,electronic identity,paragraphs,1.6,ok
+2026-12-12 22:06:19,electronic identity,embed,103.1,ok
+2026-12-12 22:06:52,electronic identity,cluster,32.7,ok
+2026-12-12 22:17:30,electronic identity,label,633.7,ok
+2026-12-13 10:57:09,SCADA security,paragraphs,2.9,ok
+2026-12-13 11:01:02,SCADA security,embed,232.3,ok
+2026-12-13 11:01:35,SCADA security,cluster,33.3,ok
+2026-12-13 11:07:58,SCADA security,label,382.7,ok
+2026-12-13 11:08:01,building automation security,paragraphs,2.3,ok
+2026-12-13 11:10:55,building automation security,embed,174.2,ok
+2026-12-13 11:11:33,building automation security,cluster,38.5,ok
+2026-12-13 11:37:09,building automation security,label,1535.5,ok
+2026-12-13 11:37:21,ADS-B spoofing,extract,0.2,ok
+2026-12-13 11:51:03,ADS-B spoofing,extract,0.2,ok
+2026-12-13 11:51:07,ADS-B spoofing,paragraphs,3.5,ok
+2026-12-13 11:52:14,ADS-B spoofing,embed,67.6,ok
+2026-12-13 11:52:36,ADS-B spoofing,cluster,22.3,ok
+2026-12-13 12:55:12,ADS-B spoofing,label,3755.0,ok
+2026-12-13 12:55:24,vulnerability disclosure,paragraphs,1.4,ok
+2026-12-13 12:57:48,vulnerability disclosure,embed,143.3,ok
+2026-12-13 12:58:32,vulnerability disclosure,cluster,43.8,ok
+2026-12-13 13:09:02,vulnerability disclosure,label,630.4,ok
+2026-12-13 13:09:05,binary code analysis,paragraphs,2.3,ok
+2026-12-13 13:10:53,binary code analysis,embed,107.7,ok
+2026-12-13 13:11:23,binary code analysis,cluster,30.2,ok
+2026-12-13 13:22:24,binary code analysis,label,660.9,ok
+2026-12-13 13:22:26,deepfake,paragraphs,2.1,ok
+2026-12-13 13:27:17,deepfake,embed,290.8,ok
+2026-12-13 13:28:12,deepfake,cluster,55.1,ok
+2026-12-13 13:42:10,deepfake,label,837.3,ok
+2026-12-13 13:42:12,disinformation campaign,paragraphs,1.4,ok
+2026-12-13 13:43:41,disinformation campaign,embed,89.5,ok
+2026-12-13 13:43:59,disinformation campaign,cluster,18.1,ok
+2026-12-13 13:51:10,disinformation campaign,label,430.5,ok
+2026-12-13 13:51:12,data poisoning,paragraphs,1.7,ok
+2026-12-13 13:52:53,data poisoning,embed,100.7,ok
+2026-12-13 13:53:16,data poisoning,cluster,23.7,ok
+2026-12-13 14:00:46,data poisoning,label,449.3,ok
+2026-12-13 14:00:48,quantum key distribution,paragraphs,2.2,ok
+2026-12-13 14:05:21,quantum key distribution,embed,272.9,ok
+2026-12-13 14:05:53,quantum key distribution,cluster,31.8,ok
+2026-12-13 14:17:47,quantum key distribution,label,713.7,ok
+2026-12-13 14:17:50,quantum computing threat,paragraphs,2.5,ok
+2026-12-13 14:19:12,quantum computing threat,embed,81.8,ok
+2026-12-13 14:19:50,quantum computing threat,cluster,38.7,ok
+2026-12-13 14:34:24,quantum computing threat,label,873.6,ok
+2026-12-13 14:34:26,graph analytics,paragraphs,1.5,ok
+2026-12-13 14:36:11,graph analytics,embed,105.0,ok
+2026-12-13 14:36:36,graph analytics,cluster,24.6,ok
+2026-12-13 14:45:41,graph analytics,label,544.9,ok
+2026-12-13 14:45:43,electronic warfare,paragraphs,1.8,ok
+2026-12-13 14:48:29,electronic warfare,embed,165.6,ok
+2026-12-13 14:49:23,electronic warfare,cluster,54.7,ok
+2026-12-13 15:00:35,electronic warfare,label,671.1,ok
+2026-12-13 15:00:38,military deception,paragraphs,2.1,ok
+2026-12-13 15:03:03,military deception,embed,145.0,ok
+2026-12-13 15:03:40,military deception,cluster,37.3,ok
+2026-12-13 15:18:25,military deception,label,884.5,ok
+2026-12-13 15:18:27,loitering munition,paragraphs,1.6,ok
+2026-12-13 15:20:10,loitering munition,embed,103.9,ok
+2026-12-13 15:20:40,loitering munition,cluster,30.0,ok
+2026-12-13 15:33:25,loitering munition,label,764.6,ok
+2026-12-13 15:33:27,FPV drone,paragraphs,1.7,ok
+2026-12-13 15:36:09,FPV drone,embed,161.5,ok
+2026-12-13 15:36:56,FPV drone,cluster,47.1,ok
+2026-12-13 15:58:48,FPV drone,label,1312.4,ok
+2026-12-13 15:58:51,swarm drones,paragraphs,2.2,ok
+2026-12-13 16:00:19,swarm drones,embed,87.9,ok
+2026-12-13 16:01:03,swarm drones,cluster,44.7,ok
+2026-12-13 16:12:16,swarm drones,label,672.1,ok
+2026-12-13 16:12:18,autonomous weapon systems,paragraphs,1.7,ok
+2026-12-13 16:14:50,autonomous weapon systems,embed,152.7,ok
+2026-12-13 16:15:38,autonomous weapon systems,cluster,48.0,ok
+2026-12-13 16:24:14,autonomous weapon systems,label,515.4,ok
+2026-12-13 16:24:16,unmanned ground vehicle,paragraphs,1.6,ok
+2026-12-13 16:26:21,unmanned ground vehicle,embed,125.7,ok
+2026-12-13 16:26:55,unmanned ground vehicle,cluster,33.4,ok
+2026-12-13 16:39:39,unmanned ground vehicle,label,764.5,ok
+2026-12-13 16:39:42,hypersonic missile,paragraphs,1.4,ok
+2026-12-13 16:41:45,hypersonic missile,embed,123.8,ok
+2026-12-13 16:42:26,hypersonic missile,cluster,40.2,ok
+2026-12-13 16:53:23,hypersonic missile,label,656.9,ok
+2026-12-13 16:53:25,F-35A,paragraphs,1.7,ok
+2026-12-13 16:56:57,F-35A,embed,212.3,ok
+2026-12-13 16:57:36,F-35A,cluster,39.3,ok
+2026-12-13 17:51:16,autonomous weapon systems,paragraphs,4.3,ok
+2026-12-13 19:35:22,autonomous weapon systems,embed,6246.0,ok
+2026-12-13 19:36:13,autonomous weapon systems,cluster,50.5,ok
+2026-12-13 19:38:07,autonomous weapon systems,paragraphs,1.6,ok
+2026-12-13 19:39:56,autonomous weapon systems,embed,109.0,ok
+2026-12-13 19:40:40,autonomous weapon systems,cluster,43.8,ok
+2026-12-13 19:42:12,autonomous weapon systems,label,91.7,ok
+2026-12-13 19:44:17,F-35A,label,123.0,ok
+2026-12-13 19:44:20,Patriot air defence,paragraphs,2.0,ok
+2026-12-13 19:59:33,Patriot air defence,embed,913.3,ok
+2026-12-13 20:00:13,Patriot air defence,cluster,39.6,ok
+2026-12-13 20:14:44,Patriot air defence,label,870.8,ok
+2026-12-13 20:14:44,Patriot air defence,pipeline,1825.6999999999998,FAILED PermissionError
+2026-12-13 20:14:46,Skynex,paragraphs,2.0,ok
+2026-12-13 20:17:09,Skynex,embed,142.2,ok
+2026-12-13 20:17:35,Skynex,cluster,25.7,ok
+2026-12-14 12:20:09,autonomous weapon systems,label,656.1,ok
+2026-12-14 12:22:01,Skynex,label,109.1,ok
+2026-12-14 12:22:04,European Sky Shield Initiative,paragraphs,1.8,ok
+2026-12-14 12:23:47,European Sky Shield Initiative,embed,103.1,ok
+2026-12-14 12:24:06,European Sky Shield Initiative,cluster,19.5,ok
+2026-12-14 12:32:31,European Sky Shield Initiative,label,504.1,ok
+2026-12-14 12:32:31,Securiton,pipeline,0.0,FAILED CalledProcessError
+2026-12-14 12:32:33,RUAG,paragraphs,1.5,ok
+2026-12-14 12:34:45,RUAG,embed,131.6,ok
+2026-12-14 12:35:14,RUAG,cluster,29.9,ok
+2026-12-14 12:46:12,Securiton,paragraphs,1.2,ok
+2026-12-14 12:47:19,Securiton,embed,66.5,ok
+2026-12-14 12:47:40,Securiton,cluster,20.8,ok
+2026-12-14 12:53:34,Securiton,label,354.1,ok
+2026-12-14 12:55:12,RUAG,label,98.1,ok
+2026-12-14 12:55:14,Kudelski,paragraphs,1.6,ok
+2026-12-14 12:57:26,Kudelski,embed,131.4,ok
+2026-12-14 12:57:53,Kudelski,cluster,26.7,ok
+2026-12-14 13:10:55,Kudelski,label,782.2,ok
+2026-12-14 13:10:57,Pilatus Aircraft,paragraphs,1.6,ok
+2026-12-14 13:12:16,Pilatus Aircraft,embed,79.1,ok
+2026-12-14 13:12:40,Pilatus Aircraft,cluster,24.3,ok
+2026-12-14 13:19:03,Pilatus Aircraft,label,382.9,ok
+2026-12-14 13:19:06,Kriegsmaterialgesetz,paragraphs,2.2,ok
+2026-12-14 13:20:22,Kriegsmaterialgesetz,embed,76.0,ok
+2026-12-14 13:20:50,Kriegsmaterialgesetz,cluster,27.5,ok
+2026-12-14 13:37:02,Kriegsmaterialgesetz,label,972.7,ok
+2026-12-14 13:37:04,Swiss neutrality arms,pipeline,0.0,FAILED CalledProcessError
+2026-12-14 13:37:05,Starlink military,paragraphs,1.1,ok
+2026-12-14 13:46:25,Starlink military,embed,560.5,ok
+2026-12-14 13:46:40,Starlink military,cluster,14.2,ok
+2026-12-14 13:51:44,Starlink military,label,304.8,ok
+2026-12-14 13:51:46,satellite constellation,paragraphs,1.6,ok
+2026-12-14 13:53:39,satellite constellation,embed,112.4,ok
+2026-12-14 13:54:04,satellite constellation,cluster,25.2,ok
+2026-12-14 14:06:12,satellite constellation,label,728.2,ok
+2026-12-14 14:06:15,wargaming,paragraphs,1.8,ok
+2026-12-14 14:09:23,wargaming,embed,188.8,ok
+2026-12-14 14:10:09,wargaming,cluster,45.2,ok
+2026-12-14 14:27:15,wargaming,label,1026.0,ok
+2026-12-14 14:27:18,SIGINT,paragraphs,2.1,ok
+2026-12-14 14:31:18,SIGINT,embed,240.5,ok
+2026-12-14 14:31:59,SIGINT,cluster,40.8,ok
+2026-12-14 14:41:32,SIGINT,label,572.9,ok
+2026-12-14 14:41:34,secure messaging military,paragraphs,1.0,ok
+2026-12-14 14:42:12,secure messaging military,embed,38.7,ok
+2026-12-14 14:42:32,secure messaging military,cluster,20.1,ok
+2026-12-14 14:53:17,secure messaging military,label,645.0,ok
+2026-12-14 14:53:18,portable fuel cell soldier,pipeline,0.0,FAILED CalledProcessError
+2026-12-14 14:53:20,supply chain attack,paragraphs,1.7,ok
+2026-12-14 14:55:25,supply chain attack,embed,125.4,ok
+2026-12-14 14:56:06,supply chain attack,cluster,40.3,ok
+2026-12-14 15:07:00,supply chain attack,label,654.0,ok

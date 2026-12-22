@@ -1,0 +1,33 @@
+{
+  "topic": 21,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"graph analytics\"\nKnown variants of the seed (already searched): \"Graphanalyse\", \"knowledge graph intelligence\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nsupply, supply chain, routes, chain, transportation, optimize, suppliers, supply chains, delivery, logistics\n\n8 example paragraphs from the cluster (36 paragraphs in total, from 22 documents):\n[1] (en) Technology for transportation companies The transportation industry is a major cog in the supply chain, and companies within that industry are always looking at ways technology can help them provide the best service while maximizing their earning potential. When the transportation industry is at its best, customers have a wide variety of choices at competitive prices, while carriers are able to offer optimum performance at low cost.\n[2] (en) Supply Chain Optimization Graph analysis algorithms such as shortest path and partitioning can be used to optimize routes in airlines, transportation networks and supply chain networks. Companies that provide services such as water, sewage services, electricity, dams and natural gas use graph analysis to create the most suitable distribution network. Graph technology has different uses in many other sectors. You may contact us to benefit from the best relevant data analytics technology for your goals.\n[3] (en) 3. Supply Chain Visibility Supply chains are now a complex interconnected mesh consisting of various nodes, thanks to rapid globalization and the evolution of digital technologies. With businesses sourcing raw materials and other supplies from different global suppliers, the supply chain network is a complex interconnected system similar to an interconnected graph database.\n[4] (en) Supply Chain Optimization Graph analysis algorithms such as shortest path and partitioning can be used to optimize routes in airlines, transportation networks and supply chain networks. Utility Optimization\n[5] (en) Supply Chain Optimization: Graph analytics enables businesses to optimize complex supply chain networks. By analyzing the dependencies, routes, and relationships between suppliers, manufacturers, and distributors, organizations can streamline logistics, improve inventory management, and reduce costs. This approach is particularly useful for industries such as retail, manufacturing, and logistics.\n[6] (en) Modern supply chains are complex networks spanning factories, suppliers, warehouses, transportation, labor, components and processes. These interdependent systems are increasingly difficult to visualize and analyze using traditional relational database approaches, due to data model and query complexity, as well as performance for both real-time transactions and graph analytics.\n[7] (en) Graph analytics can be used for supply chain management. Using graph analytics algorithms such as partitioning and shortest path, one can easily optimize routes in supply chain and transportation networks.\n[8] (en) Supply chain optimization: Graph analytics can be used to optimize supply chains by identifying bottlenecks, inefficiencies, and alternative routes for goods and services. Graph analytics requires specialized tools and techniques, and the size and complexity of the graph can make analysis challenging. However, recent advancements in graph databases and distributed computing technologies have made it easier to perform graph analytics on large datasets.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"graph analytics\" itself or its known variants (\"Graphanalyse\", \"knowledge graph intelligence\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Supply Chain Graph Analysis\",\n  \"description\": \"The cluster discusses the use of graph analytics to optimize supply chains, transportation networks, and logistics.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"supply chain optimization graph\",\n    \"transportation network analysis\",\n    \"logistics graph algorithms\",\n    \"supply chain visibility graph\",\n    \"graph analytics for logistics\",\n    \"supply chain route optimization\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 101,
+    "prompt_tokens": 957,
+    "total_tokens": 1058,
+    "prompt_tokens_details": {
+      "cached_tokens": 111
+    }
+  },
+  "parsed": {
+    "label": "Supply Chain Graph Analysis",
+    "description": "The cluster discusses the use of graph analytics to optimize supply chains, transportation networks, and logistics.",
+    "is_noise": false,
+    "search_terms": [
+      "supply chain optimization graph",
+      "transportation network analysis",
+      "logistics graph algorithms",
+      "supply chain visibility graph",
+      "supply chain route optimization"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "graph analytics for logistics"
+    ]
+  },
+  "seconds": 18.1
+}

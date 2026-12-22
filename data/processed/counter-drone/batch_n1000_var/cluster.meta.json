@@ -1,0 +1,70 @@
+{
+  "query": "counter-drone",
+  "n_paragraphs": 7387,
+  "n_topics": 48,
+  "outlier_share": 0.487,
+  "outlier_share_keyword": 0.493,
+  "outlier_share_neighbor": 0.479,
+  "params": {
+    "umap": {
+      "n_neighbors": 15,
+      "n_components": 5,
+      "min_dist": 0.0,
+      "metric": "cosine",
+      "random_state": 42
+    },
+    "hdbscan": {
+      "min_cluster_size": 18,
+      "min_samples": null
+    },
+    "attempts": [
+      {
+        "min_cluster_size": 73,
+        "n_topics": 3,
+        "largest_share": 0.828
+      },
+      {
+        "min_cluster_size": 36,
+        "n_topics": 3,
+        "largest_share": 0.828
+      },
+      {
+        "min_cluster_size": 18,
+        "n_topics": 48,
+        "largest_share": 0.088
+      }
+    ],
+    "vectorizer": {
+      "ngram_range": [
+        1,
+        2
+      ],
+      "min_df": 2
+    },
+    "removed_keyword_words": [
+      "anti",
+      "anties",
+      "antis",
+      "c",
+      "ces",
+      "counter",
+      "counteres",
+      "counters",
+      "cs",
+      "drohnenabwehr",
+      "drohnenabwehres",
+      "drohnenabwehrs",
+      "drone",
+      "dronees",
+      "drones",
+      "droneses",
+      "droness",
+      "lutte",
+      "luttees",
+      "luttes",
+      "uas",
+      "uases",
+      "uass"
+    ]
+  }
+}

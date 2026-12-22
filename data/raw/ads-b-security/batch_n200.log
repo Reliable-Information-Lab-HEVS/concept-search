@@ -1,0 +1,13 @@
+2026-12-11 22:23:06,619 INFO query='ADS-B security' mode=phrase languages=all excluded datasets=['stackv2-edu', 'starcoder', 'starcoder-extras']: 647 matching documents (exact count)
+2026-12-11 22:23:06,625 INFO reachable ranks 1..647; page size 20; 10 main sample positions
+2026-12-11 22:23:08,960 INFO page 0 (ranks 1-20): 20 hits, 20 new -> 20/200 docs
+2026-12-11 22:23:12,951 INFO page 3 (ranks 61-80): 20 hits, 20 new -> 40/200 docs
+2026-12-11 22:23:16,500 INFO page 6 (ranks 121-140): 20 hits, 20 new -> 60/200 docs
+2026-12-11 22:23:19,616 INFO page 9 (ranks 181-200): 20 hits, 20 new -> 80/200 docs
+2026-12-11 22:23:22,896 INFO page 13 (ranks 261-280): 20 hits, 20 new -> 100/200 docs
+2026-12-11 22:23:26,386 INFO page 16 (ranks 321-340): 20 hits, 20 new -> 120/200 docs
+2026-12-11 22:23:30,021 INFO page 19 (ranks 381-400): 20 hits, 20 new -> 140/200 docs
+2026-12-11 22:23:33,473 INFO page 23 (ranks 461-480): 20 hits, 20 new -> 160/200 docs
+2026-12-11 22:23:37,155 INFO page 26 (ranks 521-540): 20 hits, 20 new -> 180/200 docs
+2026-12-11 22:23:41,319 INFO page 29 (ranks 581-600): 20 hits, 20 new -> 200/200 docs
+2026-12-11 22:23:42,336 INFO run batch_n200 done: 200 docs saved to data/raw/ads-b-security/batch_n200.jsonl.gz

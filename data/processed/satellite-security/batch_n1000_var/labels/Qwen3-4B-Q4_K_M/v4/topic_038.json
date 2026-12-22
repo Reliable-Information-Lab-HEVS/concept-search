@@ -1,0 +1,32 @@
+{
+  "topic": 38,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"satellite security\"\nKnown variants of the seed (already searched): \"Satellitensicherheit\", \"sécurité des satellites\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nspace command, survive, command, gen, commander, emphasized, initial, tasks include, importance space, john\n\n8 example paragraphs from the cluster (13 paragraphs in total, from 8 documents):\n[1] (en) The German Army Space Command, newly established in 2021, is responsible for planning and executing space operations. These tasks include protecting and monitoring satellites as well as monitoring dangerous space debris.\n[2] (en) âItâs no longer good enough to have a satellite that can survive launch, begin to operate, and survive initial operations,â said Gen. John Raymond, commander of the recently created U.S. Space Command. âYou have to have a satellite that is defendable, and so Space Command will put a sharp focus on that.â\n[3] (en) The strategy defines three areas on which the armed forces should focus: organizational clarity, the rule of law, and excellent defense, as previously discussed. In addition to renaming the air force the Air and Space Force to reflect its expanded duties, on September 1st, a Space Command will be created, bringing together all military space-related units.\n[4] (en) â€œItâ€™s no longer good enough to have a satellite that can survive launch, begin to operate, and survive initial operations,â€ said Gen. John Raymond, commander of the recently created U.S. Space Command. â€œYou have to have a satellite that is defendable, and so Space Command will put a sharp focus on that.â€\n[5] (en) “We need military control of satellite operations and we need to position ourselves more strongly in space,” Pistorius said. Many German citizens were barely aware of the military’s latest unit, he said.\n[6] (en) “It’s no longer good enough to have a satellite that can survive launch, begin to operate, and survive initial operations,” said Gen. John Raymond, commander of the recently created U.S. Space Command. “You have to have a satellite that is defendable, and so Space Command will put a sharp focus on that.”\n[7] (en) The next frontier of warfare, according to Boyd, is data and data security. “Information, or the lack of it, is power,” he said. “GPS satellite systems critical to our national defense, along with maintaining and advancing virtually all segments of our consumer economy, are housed in space.”\n[8] (en) Space plays a major role in defense and modern warfare, for example through satellite-based technology and weapon systems. NATO declared space as an independent military area this year. French President Emmanuel Macron announced the establishment of a military space command in July.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"satellite security\" itself or its known variants (\"Satellitensicherheit\", \"sécurité des satellites\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Space Command and Satellite Security\",\n  \"description\": \"The cluster discusses the establishment and role of space commands in ensuring satellite security and operational resilience.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"U.S. Space Command\",\n    \"German Army Space Command\",\n    \"Space Command focus\",\n    \"Satellite defense\",\n    \"Space operations security\",\n    \"Military space command\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 98,
+    "prompt_tokens": 966,
+    "total_tokens": 1064,
+    "prompt_tokens_details": {
+      "cached_tokens": 118
+    }
+  },
+  "parsed": {
+    "label": "Space Command and Satellite Security",
+    "description": "The cluster discusses the establishment and role of space commands in ensuring satellite security and operational resilience.",
+    "is_noise": false,
+    "search_terms": [
+      "U.S. Space Command",
+      "German Army Space Command",
+      "Space Command focus",
+      "Satellite defense",
+      "Space operations security",
+      "Military space command"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": []
+  },
+  "seconds": 18.2
+}

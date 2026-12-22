@@ -1,0 +1,34 @@
+{
+  "topic": 46,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"GPS spoofing\"\nKnown variants of the seed (already searched): \"GNSS jamming\", \"GPS-Störung\", \"brouillage GPS\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nsystems general, united states, owned, global, term used, united, glonass, global positioning, states, navigation satellite\n\n8 example paragraphs from the cluster (21 paragraphs in total, from 21 documents):\n[1] (en) Understanding GPS Technology: Global Positioning System (GPS) is a network of satellites that enables precise location determination, navigation, and timing services. GPS receivers use signals from multiple satellites to triangulate a user’s position, making it a crucial technology for various applications, including navigation, transportation, and emergency response.\n[2] (en) Global Navigation Satellite Systems, or GNSS, is a general term for satellite navigation systems that provide autonomous geospatial positioning with global coverage. This term encompasses systems like the United States’ Global Positioning System (GPS), Russia’s GLONASS, the European Union’s Galileo, and China’s BeiDou. These systems utilize a network of satellites that transmit precise microwave signals, enabling GNSS receivers to calculate an accurate location anywhere on Earth.\n[3] (en) GLObal NAvigation Satellite System (GLONASS) is another. GNSS system launched by 30 Oct 2020 As most of you know, a GPS enabled device benefits most when it has connection to at least three satellites simultaneously. If I'm not mistaken,\n[4] (en) Advanced Multi-constellation Spoofing As GPS technology has advanced, multi-constellation systems using signals from multiple satellite constellations (such as the US GPS, Russian GLONASS, European Galileo, and Chinese BeiDou) have become common. However, sophisticated attackers now spoof multiple constellations, generating false signals across several systems to create even more deceptive and resilient spoofing attempts.\n[5] (en) GPS spoofing Image: C4ADS GPS spoofing is also often referred to as GNSS spoofing, with GNSS standing for the Global Navigation Satellite System (GNSS), a term used to describe global positioning systems in general. The GPS system was developed and is still owned by the United States government. Other GPS-like systems also exist or are currently being developed, and are often described as GPS systems, although, a more accurate naming would be as GNSSes.\n[6] (en) Global Positioning System What is GPS Spoofing? What is GPS:- Global Positioning System (GPS) is a radionavigation system, which is satellite-based. It is one of Global Navigation Satellite Systems (GNSS). GPS is owned by United States of America, and it is operated by United States Air Force. GPS is used in building, ship, aircraft or car for navigation purpose.There are some more Alternatives to GPS such as GLONASS, INS etc but still GPS is the main Navigation system being used.\n[7] (en) Two of the most common global navigation satellite systems (GNSS) are the United States Global Positioning System (GPS) and Russia’s Global Navigation Satellite System (GLONASS). How Does GPS Spoofing Work?\n[8] (en) GPS spoofing is also often referred to as GNSS spoofing, GNSS designating the Global Navigation Satellite System (GNSS), a term used to describe global positioning systems in general. The GPS system has been developed and still belongs to the United States Government. Other GPS-based systems also exist or are under development and are often described as GPS systems, although a more precise denomination would be GNSS.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"GPS spoofing\" itself or its known variants (\"GNSS jamming\", \"GPS-Störung\", \"brouillage GPS\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"GNSS Spoofing and Navigation Systems\",\n  \"description\": \"The cluster discusses GPS spoofing, GNSS systems, and related technologies, including their applications, components, and security implications.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"GNSS spoofing\",\n    \"GLONASS\",\n    \"Global Navigation Satellite Systems\",\n    \"GPS jamming\",\n    \"BeiDou\",\n    \"Galileo\",\n    \"GNSS spoofing\",\n    \"GNSS systems\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 118,
+    "prompt_tokens": 1120,
+    "total_tokens": 1238,
+    "prompt_tokens_details": {
+      "cached_tokens": 120
+    }
+  },
+  "parsed": {
+    "label": "GNSS Spoofing and Navigation Systems",
+    "description": "The cluster discusses GPS spoofing, GNSS systems, and related technologies, including their applications, components, and security implications.",
+    "is_noise": false,
+    "search_terms": [
+      "GNSS spoofing",
+      "GLONASS",
+      "Global Navigation Satellite Systems",
+      "GPS jamming",
+      "BeiDou",
+      "Galileo",
+      "GNSS spoofing",
+      "GNSS systems"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": []
+  },
+  "seconds": 23.4
+}

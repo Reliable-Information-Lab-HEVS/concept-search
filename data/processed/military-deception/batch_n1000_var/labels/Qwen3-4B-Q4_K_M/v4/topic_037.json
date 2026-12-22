@@ -1,0 +1,33 @@
+{
+  "topic": 37,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"military deception\"\nKnown variants of the seed (already searched): \"Täuschung\", \"Tarnung\", \"decoy\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nfilm, netflix, jennifer, min, vater, trailer, leider, dvd, staffel, bildquelle\n\n8 example paragraphs from the cluster (39 paragraphs in total, from 25 documents):\n[1] (deu) Molly und ihre beste, lesbische Freundin Amy haben in BOOKSMART alle Hände voll zu tun, die ganze mit Lernen vergeudete Zeit der letzten Highschooljahre in nur einer einzigen Nacht voller Sex, Drogen und Rock'n'Roll aufzuholen.\n[2] (deu) Die Macht des Präsidenten (gebundenes Buch) Thriller, JACK RYAN 18 ISBN/EAN: 9783453271142 Sprache: Deutsch Umfang: 816 S., 5 s/w Illustr. Format (T/L/B): 5.3 x 22 x 14.8 cm Einband: gebundenes Buch Erschienen am 29.05.2018\n[3] (deu) Wolfgang Kaehler/LightRocket via Getty Images - Eine Felsformation in Arizona, die \"The Wave\" genannt wird, spielt mit der Tiefenwirkung und scheint fast in Bewegung zu sein. Aufgrund der hohen Nachfrage und der Empfindlichkeit der Felsformation ist für den Besuch der Felsformation eine Genehmigung erforderlich, die über ein Losverfahren verteilt wird.\n[4] (deu) „Fack Ju Göhte“ — Stream Die „Fack Ju Göhte“-Filmreihe ist inzwischen ein echtes Phänomen. Sogar in Mexico wurde das Erfolgskonzept mit der Komödie „No Manches Frida“ kopiert. Insgesamt konnte „Fack Ju Göhte“ von Bora Dagtekin („Türkisch für Anfänger“) 72 Millionen Euro einspielen sowie zahlreiche Preise gewinnen und gehört damit zu den erfolgreichsten deutschen Filmen aller Zeiten. Auch die Nachfolger „Fack ju Göhte 2“ und „Fack ju Göhte 3“ haben überzeugt, obwohl beim dritten Teil Karoline Herfurth nicht mehr mit dabei war.\n[5] (deu) Infolge ihrer Schwangerschaft fehlte Jaime Pressly in den Episoden 8 bis 12, davor war sie teilweise nur noch bei Videoanrufen zu sehen. Die Autoren haben ihr zur Tarnung der Schwangerschaft eine Fresssucht mit anschließender Kur in ihre Rolle geschrieben.\n[6] (deu) Widescreen 1,78:1 * Deutsch: DTS HD 7.1 und Dolby Digital 5.1 * Spanisch: DTS HD 5.1 und Dolby Digital 5.1 * FSK ungeprüft 14 Jahre, nachdem er aus Eifersucht seine Freundin tötete, wird Antonio Frau aus dem Gefängnis entlassen und erbt die heruntergekommene Pension seiner Tante. Antonio baut sich das Haus zur Mördergrube aus, heiratet zur bürgerlichen Tarnung die Krankenschwester Francesca und begibt sich ohne Umschweife auf die Jagd nach Prostituierten, die er dann in seinem Hobbykeller qualvoll ins Jenseits befördert. Als ihm schließlich die Polizei auf die Schliche kommt, hat Antonio noch  …\n[7] (en) (writer: \"Venus\" - as Van Leeuwen) (writer: \"Venus\" - as Robert van Leeuwen) (TV Series) (writer - 1 episode) (TV Series) (writer - 3 episodes) - 20: Ende ... (writer: \"Venus\" - uncredited) Alles nur Tarnung\n[8] (deu) Connie (Nia Vardalos, \"My Big Fat Greek Wedding\") und Carla (Toni Collette) haben in Chicago weder Erfolg mit den Männern noch mit ihren Musical-Nummern. Das ändert sich, als die beiden zu Zeuginnen eines Mafia-Mordes werden und Hals über Kopf nach L.A. flüchten. Dort gibt sich das Duo in einem Drag Queen-Club als Travestiekünstler aus und feiert riesige Erfolge. Dumm nur, dass sich Connie in den schüchternen Jeff (David Duchovny) verliebt. Muss sie jetzt ihre Tarnung aufgeben?MN n\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"military deception\" itself or its known variants (\"Täuschung\", \"Tarnung\", \"decoy\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Military Deception in Media\",\n  \"description\": \"The cluster contains paragraphs about military deception, with a focus on media content such as films, TV shows, and related topics.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Fack Ju Göhte film\",\n    \"Tarnung in TV series\",\n    \"decoy in movies\",\n    \"Täuschung in documentaries\",\n    \"military deception in netflix\",\n    \"Jennifer min film\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 116,
+    "prompt_tokens": 1400,
+    "total_tokens": 1516,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "parsed": {
+    "label": "Military Deception in Media",
+    "description": "The cluster contains paragraphs about military deception, with a focus on media content such as films, TV shows, and related topics.",
+    "is_noise": false,
+    "search_terms": [
+      "Fack Ju Göhte film",
+      "Jennifer min film"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "Tarnung in TV series",
+      "decoy in movies",
+      "Täuschung in documentaries",
+      "military deception in netflix"
+    ]
+  },
+  "seconds": 27.8
+}

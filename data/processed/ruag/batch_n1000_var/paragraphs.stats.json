@@ -1,0 +1,50 @@
+{
+  "input": [
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/ruag/batch_n1000.jsonl.gz",
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/ruag-mro/batch_n200.jsonl.gz",
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/ruag-international/batch_n200.jsonl.gz"
+  ],
+  "query": "RUAG",
+  "variants": [
+    "RUAG MRO",
+    "RUAG International"
+  ],
+  "keyword_regex": "(?<!\\w)ruag(?:s|es)?(?!\\w)|(?<!\\w)ruag\\W+mro(?:s|es)?(?!\\w)|(?<!\\w)ruag\\W+international(?:s|es)?(?!\\w)",
+  "docs": 1349,
+  "docs_per_query": {
+    "RUAG": 1000,
+    "RUAG MRO": 178,
+    "RUAG International": 171
+  },
+  "docs_without_keyword_in_text": 8,
+  "paragraphs_split": 10778,
+  "paragraphs_junk": 270,
+  "paragraphs_selected": 7423,
+  "duplicates_dropped": 838,
+  "paragraphs_saved": 6585,
+  "role_counts": {
+    "keyword": 4694,
+    "neighbor": 1891
+  },
+  "median_chars": 376,
+  "max_chars": 1498,
+  "languages": {
+    "en": 3628,
+    "deu": 1596,
+    "fra": 483,
+    "ita": 394,
+    "rus": 127,
+    "por": 62,
+    "spa": 54,
+    "swe": 36,
+    "hun": 32,
+    "cmn": 25
+  },
+  "params": {
+    "MIN_CHARS": 200,
+    "MAX_CHARS": 1500,
+    "MIN_KEEP": 40,
+    "MIN_ALPHA": 0.5,
+    "neighbors": 1
+  }
+}

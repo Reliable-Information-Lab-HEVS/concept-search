@@ -1,0 +1,13 @@
+2026-12-11 22:43:09,106 INFO query='FPV-Drohne' mode=phrase languages=all excluded datasets=['stackv2-edu', 'starcoder', 'starcoder-extras']: 497 matching documents (exact count)
+2026-12-11 22:43:09,110 INFO reachable ranks 1..497; page size 20; 10 main sample positions
+2026-12-11 22:43:10,339 INFO page 0 (ranks 1-20): 20 hits, 20 new -> 20/200 docs
+2026-12-11 22:43:12,834 INFO page 2 (ranks 41-60): 20 hits, 20 new -> 40/200 docs
+2026-12-11 22:43:15,180 INFO page 5 (ranks 101-120): 20 hits, 20 new -> 60/200 docs
+2026-12-11 22:43:17,485 INFO page 7 (ranks 141-160): 20 hits, 20 new -> 80/200 docs
+2026-12-11 22:43:20,213 INFO page 10 (ranks 201-220): 20 hits, 20 new -> 100/200 docs
+2026-12-11 22:43:22,658 INFO page 12 (ranks 241-260): 20 hits, 20 new -> 120/200 docs
+2026-12-11 22:43:25,027 INFO page 15 (ranks 301-320): 20 hits, 20 new -> 140/200 docs
+2026-12-11 22:43:27,544 INFO page 17 (ranks 341-360): 20 hits, 20 new -> 160/200 docs
+2026-12-11 22:43:30,790 INFO page 20 (ranks 401-420): 20 hits, 20 new -> 180/200 docs
+2026-12-11 22:43:33,984 INFO page 22 (ranks 441-460): 20 hits, 20 new -> 200/200 docs
+2026-12-11 22:43:35,011 INFO run batch_n200 done: 200 docs saved to data/raw/fpv-drohne/batch_n200.jsonl.gz

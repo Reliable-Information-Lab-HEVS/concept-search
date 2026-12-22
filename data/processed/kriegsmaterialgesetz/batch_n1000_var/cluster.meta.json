@@ -1,0 +1,65 @@
+{
+  "query": "Kriegsmaterialgesetz",
+  "n_paragraphs": 2950,
+  "n_topics": 33,
+  "outlier_share": 0.316,
+  "outlier_share_keyword": 0.294,
+  "outlier_share_neighbor": 0.331,
+  "params": {
+    "umap": {
+      "n_neighbors": 15,
+      "n_components": 5,
+      "min_dist": 0.0,
+      "metric": "cosine",
+      "random_state": 42
+    },
+    "hdbscan": {
+      "min_cluster_size": 14,
+      "min_samples": null
+    },
+    "attempts": [
+      {
+        "method": "eom",
+        "min_cluster_size": 29,
+        "n_topics": 3,
+        "largest_share": 0.839
+      },
+      {
+        "method": "eom",
+        "min_cluster_size": 14,
+        "n_topics": 33,
+        "largest_share": 0.133
+      }
+    ],
+    "vectorizer": {
+      "ngram_range": [
+        1,
+        2
+      ],
+      "min_df": 2
+    },
+    "removed_keyword_words": [
+      "act",
+      "actes",
+      "acts",
+      "arms",
+      "armses",
+      "armss",
+      "exports",
+      "exportses",
+      "exportss",
+      "kriegsmaterialgesetz",
+      "kriegsmaterialgesetzes",
+      "kriegsmaterialgesetzs",
+      "material",
+      "materiales",
+      "materials",
+      "switzerland",
+      "switzerlandes",
+      "switzerlands",
+      "war",
+      "wares",
+      "wars"
+    ]
+  }
+}

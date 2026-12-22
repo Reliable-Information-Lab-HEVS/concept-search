@@ -1,0 +1,32 @@
+{
+  "topic": 32,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"zero-knowledge proof\"\nKnown variants of the seed (already searched): \"Zero-Knowledge-Beweis\", \"preuve à divulgation nulle\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\nedge, task, delivery, edge nodes, initiators, tasks, initiator, scalability, techniques used, outsource\n\n8 example paragraphs from the cluster (37 paragraphs in total, from 27 documents):\n[1] (en) It allows us to outsource the computation while maintaining verifiable results. The entity submits the results with proof proving that the program was executed correctly. Verifiable computation is crucial for improving blockchain designs and speeds without compromising security.\n[2] (en) 3 seconds per block with 2M blocksize design could support 1,000 to 10,000 transactions per second, and completely solved the most contended bitcoin congestion problem, and increase the adption and utilization.\n[3] (en) For instance, Chainlink’s Verifiable Source of Randomness (VRF) is one such solution. It’s a tool for random number generation for smart contracts. NFT teams can leverage it to protect the smart contracts with tamper-proof randomness that nobody can manipulate them. This way, NFT projects can distribute rare assets by assigning randomized attributes to each NFT in the collection.\n[4] (en) This is accomplished by a method known as “batching,” in which numerous transactions are bundled into a single proof in order to reduce the amount of computing effort that is required by the network. On its website, ZeroSync states the following:\n[5] (en) Edge Nodes can work as a generic computational platform which can host various software including the solver for the tasks issued by task initiators. Edge Nodes poll the task initiators to download tasks. Once a task is solved, the Edge Node can upload the solution to relevant smart contracts on the blockchain. These smart contracts act as the verifier for the solution, and as a trustless escrow for the task rewards. Once a submitted solution is verified, smart contracts will transfer the reward to the solver (i.e. a particular Edge Node) automatically and transparently. If a Task Initiator do …\n[6] (en) Technical Use Cases Aside from merely demonstrating knowledge, the same modern techniques that are used to build highly efficient zero-knowledge proofs also have the surprising application of increasing efficiency of a transactional system, such as a blockchain. The techniques can be used to create a proof of correctness for a computation, such as verification of a large block of transactions, which is faster to verify than the computation itself.\n[7] (en) Using zero-knowledge proofs for greater scalability Zero-knowledge proofs are increasingly used in layer 2 scaling solutions as well as modern blockchain protocols for their ability to improve blockchain scalability.\n[8] (en) One of the most significant advantages of the zkWASM prover is its impact on NEAR validators. By employing the zero-knowledge proof method, the computational overhead involved in confirming a shard is significantly reduced. This reduction in computational demand is projected to lead to “better scalability and increased decentralization” for the NEAR network, according to the joint statement.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"zero-knowledge proof\" itself or its known variants (\"Zero-Knowledge-Beweis\", \"preuve à divulgation nulle\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Zero-Knowledge Proof Applications\",\n  \"description\": \"The cluster discusses the use of zero-knowledge proofs in blockchain scalability, smart contracts, and distributed computing.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"verifiable computation\",\n    \"smart contract verification\",\n    \"edge node computing\",\n    \"batching transactions\",\n    \"NEAR validators\",\n    \"Chainlink VRF\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 99,
+    "prompt_tokens": 1028,
+    "total_tokens": 1127,
+    "prompt_tokens_details": {
+      "cached_tokens": 121
+    }
+  },
+  "parsed": {
+    "label": "Zero-Knowledge Proof Applications",
+    "description": "The cluster discusses the use of zero-knowledge proofs in blockchain scalability, smart contracts, and distributed computing.",
+    "is_noise": false,
+    "search_terms": [
+      "verifiable computation",
+      "smart contract verification",
+      "edge node computing",
+      "batching transactions",
+      "NEAR validators",
+      "Chainlink VRF"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": []
+  },
+  "seconds": 19.7
+}

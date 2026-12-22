@@ -1,0 +1,50 @@
+{
+  "input": [
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/scada-security/batch_n1000.jsonl.gz",
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/industrial-control-system/batch_n200.jsonl.gz",
+    "/mnt/c/Users/anastasi.kucheren/Documents/2025-2026/Concept_search/data/raw/ics-security/batch_n200.jsonl.gz"
+  ],
+  "query": "SCADA security",
+  "variants": [
+    "industrial control system",
+    "ICS security"
+  ],
+  "keyword_regex": "(?<!\\w)scada\\W+security(?:s|es)?(?!\\w)|(?<!\\w)industrial\\W+control\\W+system(?:s|es)?(?!\\w)|(?<!\\w)ics\\W+security(?:s|es)?(?!\\w)",
+  "docs": 1396,
+  "docs_per_query": {
+    "SCADA security": 1000,
+    "industrial control system": 199,
+    "ICS security": 197
+  },
+  "docs_without_keyword_in_text": 10,
+  "paragraphs_split": 16487,
+  "paragraphs_junk": 104,
+  "paragraphs_selected": 7129,
+  "duplicates_dropped": 1588,
+  "paragraphs_saved": 5541,
+  "role_counts": {
+    "keyword": 2835,
+    "neighbor": 2706
+  },
+  "median_chars": 346,
+  "max_chars": 1499,
+  "languages": {
+    "en": 5445,
+    "deu": 27,
+    "rus": 10,
+    "kor": 10,
+    "spa": 7,
+    "ces": 6,
+    "ita": 4,
+    "hun": 3,
+    "fra": 3,
+    "slk": 3
+  },
+  "params": {
+    "MIN_CHARS": 200,
+    "MAX_CHARS": 1500,
+    "MIN_KEEP": 40,
+    "MIN_ALPHA": 0.5,
+    "neighbors": 1
+  }
+}

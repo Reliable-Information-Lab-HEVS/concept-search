@@ -1,0 +1,33 @@
+{
+  "topic": 21,
+  "model": "/home/anastasikucheren/models/Qwen3-4B-Q4_K_M.gguf",
+  "prompt_version": "v4",
+  "system": "You are an analyst helping to build a concept search over web documents. You are given one cluster of paragraphs that were found around a seed keyword. Describe what the cluster is about and propose new search terms that would find documents about the same concept even when the seed keyword is absent. Answer only with the requested JSON.",
+  "prompt": "Seed keyword: \"electronic warfare\"\nKnown variants of the seed (already searched): \"elektronische Kriegsführung\", \"guerre électronique\"\n\nMost characteristic words of this cluster (the seed keyword itself is removed):\ntls, stryker, terrestrial layer, terrestrial, bct, tls bct, layer, brigade, brigade combat, combat team\n\n8 example paragraphs from the cluster (44 paragraphs in total, from 15 documents):\n[1] (en) The Army awarded multimillion-dollar contracts for the Terrestrial Layer System-Brigade Combat Team and its beefier counterpart, the Terrestrial Layer System-Echelons Above Brigade, in 2022. Lockheed Martin and General Dynamics Mission Systems are involved.\n[2] (en) “One requirement mov[ing] forward from both the intelligence perspective for the SIGINT side of the house and from the electronic warfare side,” he said. Dotson said the Army is working to get the first ground system approved this fiscal year, which will be for the Terrestrial Layer System type of truck.\n[3] (en) Now the Army plans to field TLS-BCT vehicles in an Electronic Warfare platoon in each maneuver brigade’s Military Intelligence Company. Currently, field formations are fielding several lighter and less versatile stop-gap EW vehicles. Mechanized units use the Tactical Electronic Warfare System (TEWS) mounted on a basic M1126 Stryker hull. Light infantry use the TEW-Light on a Flyer72 special operations truck which can only perform ESM duties. These are supplemented by AN/MLQ-44A Prophet signals intelligence trucks. All will be passed down to National Guard units as the Army begins receiving TL- …\n[4] (en) Additionally, the Army is employing cross-functional teams and is facilitating the rapid prototyping of new systems. In December, the service received approval from the Joint Requirements Oversight Council — which greenlights projects — for the ground-based portion of the next-generation terrestrial layer intelligence system, or TLIS, he said. That will fuse signals intelligence with electronic warfare, giving commanders the option to employ both of those effects at the tactical level, he added.\n[5] (en) The truck-mounted TLS-EAB will be much larger and more powerful than the TLS-BCT systems located closer to the front line, using the Stryker chassis, and the MFEW-Air-Large, which is mounted on the drone and is responsible for jamming / sensing. However, TLS-EAB will exchange data with them, allowing less powerful electronic warfare to avoid remote threats. In addition, the TLS-EAB is expected to be connected to extensive command and control systems, even accessing data collected by spy satellites.\n[6] (en) Other systems include the Terrestrial Layer System-Brigade Combat Team — the service’s first integrated electronic warfare, signals intelligence and cyber platform mounted on a Stryker for brigades — and the TLS-Echelons Above Brigade — a larger version of TLS-BCT designed to see signals deeper into enemy territory for theater, corps and division levels.\n[7] (en) On TLS-EAB, the Army started bifurcating the electronic warfare and signals intelligence capabilities based on lessons learned from Europe, despite initially envisioning it as one system that does it all. That program initiated after the brigade version.\n[8] (en) While the Army works through future dismounted electronic warfare capabilities, it is adding a dismounted feature to its forthcoming Stryker-based system, Terrestrial Layer System-Brigade Combat Team.\n\nReturn JSON with these fields:\n- \"label\": a short name for the cluster's topic (max 8 words, English)\n- \"description\": one sentence describing what the paragraphs are about\n- \"is_noise\": true if the cluster is boilerplate or not a real topic (job ads, cookie or terms-of-use text,\n  navigation menus, spam, lists of vendor names, text grouped only by language), else false\n- \"search_terms\": 3 to 6 search queries (words or short phrases) that would find documents about this concept even\n  when the seed keyword is absent. Rules:\n  * never include the seed keyword \"electronic warfare\" itself or its known variants (\"elektronische Kriegsführung\", \"guerre électronique\")\n  * be distinctive: specific names, technical terms, programs, products, places; no generic words such as\n    \"solutions\", \"business practices\", \"technology\", \"security\" on their own\n  * each term should cover a different aspect; do not repeat the same word in every term\n  * if some paragraphs are written in languages other than English (see the language code before each\n    paragraph), include terms in those languages exactly as written there; do NOT translate them into English;\n    such terms are especially valuable\n- \"confidence\": \"high\", \"medium\" or \"low\"\n",
+  "raw": "{\n  \"label\": \"Terrestrial Layer Systems and Electronic Warfare\",\n  \"description\": \"The cluster discusses the development and deployment of terrestrial layer systems and their integration with electronic warfare in military units.\",\n  \"is_noise\": false,\n  \"search_terms\": [\n    \"Terrestrial Layer System-Brigade Combat Team\",\n    \"TLS-BCT\",\n    \"TLS-EAB\",\n    \"Stryker chassis\",\n    \"Tactical Electronic Warfare System\",\n    \"AN/MLQ-44A Prophet\"\n  ],\n  \"confidence\": \"high\"\n}",
+  "usage": {
+    "completion_tokens": 116,
+    "prompt_tokens": 1099,
+    "total_tokens": 1215,
+    "prompt_tokens_details": {
+      "cached_tokens": 119
+    }
+  },
+  "parsed": {
+    "label": "Terrestrial Layer Systems and Electronic Warfare",
+    "description": "The cluster discusses the development and deployment of terrestrial layer systems and their integration with electronic warfare in military units.",
+    "is_noise": false,
+    "search_terms": [
+      "Terrestrial Layer System-Brigade Combat Team",
+      "TLS-BCT",
+      "TLS-EAB",
+      "Stryker chassis",
+      "AN/MLQ-44A Prophet"
+    ],
+    "confidence": "high",
+    "dropped_terms_with_keyword": [
+      "Tactical Electronic Warfare System"
+    ]
+  },
+  "seconds": 21.5
+}
